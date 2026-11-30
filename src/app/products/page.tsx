@@ -159,7 +159,7 @@ export default function ProductsPage() {
           <span>
             <span className="block text-sm font-semibold text-teal-700">3D 디지털 디오라마</span>
             <span className="mt-1 block text-base font-bold text-ink group-hover:text-teal-700 sm:text-lg">
-              우리 제품 18가지가 실제 크기로 놓인 동네를 직접 돌려 보세요
+              판매 중인 우리 제품 72가지가 실제 크기로 놓인 동네를 직접 돌려 보세요
             </span>
           </span>
           <span aria-hidden className="text-xl text-teal-700">→</span>

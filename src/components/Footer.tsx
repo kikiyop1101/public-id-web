@@ -30,7 +30,8 @@ export default function Footer() {
                 <ul className="mt-2 text-sm lg:mt-4 lg:space-y-2">
                   {g.links.map((n) => (
                     <li key={n.href}>
-                      <Link href={n.href} className="flex min-h-11 items-center transition hover:text-white lg:inline lg:min-h-0">
+                      {/* /diorama = 정적 3D 페이지로 넘기는 주소라 미리 불러오기(RSC)가 404를 낸다 — 미리 불러오지 않는다 */}
+                      <Link href={n.href} prefetch={n.href === "/diorama" ? false : undefined} className="flex min-h-11 items-center transition hover:text-white lg:inline lg:min-h-0">
                         {n.label}
                       </Link>
                     </li>
