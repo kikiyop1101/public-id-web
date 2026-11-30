@@ -463,6 +463,7 @@ addEventListener('resize', () => {
 // 핫스팟 위치 갱신
 const v = new THREE.Vector3(), camT = new THREE.Vector3();
 function placeHotspots() {
+  camera.updateMatrixWorld();                       // 방금 controls.update가 옮긴 카메라로 투영(번호 점이 한 박자 늦게 밀리지 않게)
   controls.getTarget(camT);
   const camDist = camera.position.distanceTo(camT);
   for (const s of data.spots) {
