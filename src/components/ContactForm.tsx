@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type ChangeEvent, type FormEvent } from "react";
+import { useEffect, useRef, useState, type ChangeEvent, type FormEvent, type InvalidEvent } from "react";
 import { site } from "@/lib/site";
 import { track } from "@vercel/analytics";
 import { readUtm } from "@/lib/utm";
@@ -10,7 +10,7 @@ import { readUtm } from "@/lib/utm";
 const WEB3FORMS_ACCESS_KEY = "3ea63b3e-2e66-41da-a857-3ae8594354b7";
 
 const field =
-  "w-full rounded-xl border border-line bg-white px-4 py-3 text-base text-ink sm:text-[15px] outline-none transition focus:border-teal focus:ring-2 focus:ring-teal/20";
+  "w-full rounded-xl border border-line bg-white px-4 py-3 text-base text-ink sm:text-[15px] outline-none transition focus:border-teal focus:ring-2 focus:ring-teal/20 aria-invalid:border-red-600 aria-invalid:focus:ring-red-600/20";
 
 type Fields = { name: string; email: string; phone: string; message: string };
 type Status = "idle" | "sending" | "sent" | "error";
@@ -24,6 +24,13 @@ export default function ContactForm() {
   });
   const [status, setStatus] = useState<Status>("idle");
   const [botcheck, setBotcheck] = useState(false);
+  const [errs, setErrs] = useState<Partial<Record<keyof Fields, string>>>({});
+  const doneRef = useRef<HTMLDivElement>(null);
+
+  // 전송 완료로 폼이 사라지면 포커스가 날아가므로 완료 문구로 옮긴다.
+  useEffect(() => {
+    if (status === "sent") doneRef.current?.focus();
+  }, [status]);
 
   // 홈페이지 도우미에서 넘어온 상담 내용(?msg=)을 문의 내용에 미리 채운다.
   useEffect(() => {
@@ -35,8 +42,32 @@ export default function ContactForm() {
 
   const set =
     (k: keyof Fields) =>
-    (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
+    (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
       setF((p) => ({ ...p, [k]: e.target.value }));
+      setErrs((p) => (p[k] ? { ...p, [k]: undefined } : p));
+    };
+
+  // 브라우저 기본 말풍선 대신 입력칸 아래에 오류 문구를 보여 주고 aria로 연결한다.
+  const bad =
+    (k: keyof Fields) =>
+    (e: InvalidEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+      e.preventDefault();
+      // 기본 말풍선을 막으면 첫 오류칸 포커스도 사라지므로 직접 옮긴다.
+      if (e.currentTarget.form?.querySelector(":invalid") === e.currentTarget) e.currentTarget.focus();
+      const msg = e.currentTarget.validationMessage;
+      setErrs((p) => ({ ...p, [k]: msg }));
+    };
+  const a11y = (k: keyof Fields) => ({
+    "aria-invalid": errs[k] ? (true as const) : undefined,
+    "aria-describedby": errs[k] ? `cf-${k}-err` : undefined,
+    onInvalid: bad(k),
+  });
+  const err = (k: keyof Fields) =>
+    errs[k] ? (
+      <span id={`cf-${k}-err`} className="mt-1 block text-sm text-red-700">
+        {errs[k]}
+      </span>
+    ) : null;
 
   const onSubmit = async (e: FormEvent) => {
     e.preventDefault();
@@ -95,9 +126,11 @@ export default function ContactForm() {
   if (status === "sent") {
     return (
       <div
+        ref={doneRef}
+        tabIndex={-1}
         role="status"
         aria-live="polite"
-        className="rounded-3xl border border-line bg-white p-8 text-center shadow-sm sm:p-12"
+        className="rounded-3xl border border-line bg-white p-8 text-center shadow-sm outline-none sm:p-12"
       >
         <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-arch text-white">
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
@@ -136,6 +169,7 @@ export default function ContactForm() {
           <input
             required
             name="name"
+            {...a11y("name")}
             autoComplete="name"
             maxLength={100}
             value={f.name}
@@ -143,6 +177,7 @@ export default function ContactForm() {
             className={field}
             placeholder="홍길동 / (주)○○"
           />
+          {err("name")}
         </label>
         <label className="block">
           <span className="mb-1.5 block text-sm font-medium text-ink">
@@ -150,6 +185,7 @@ export default function ContactForm() {
           </span>
           <input
             name="phone"
+            {...a11y("phone")}
             type="tel"
             autoComplete="tel"
             maxLength={40}
@@ -158,6 +194,7 @@ export default function ContactForm() {
             className={field}
             placeholder="010-0000-0000"
           />
+          {err("phone")}
         </label>
       </div>
 
@@ -166,6 +203,7 @@ export default function ContactForm() {
         <input
           required
           name="email"
+          {...a11y("email")}
           type="email"
           autoComplete="email"
           autoCapitalize="none"
@@ -176,6 +214,7 @@ export default function ContactForm() {
           className={field}
           placeholder="you@example.com"
         />
+        {err("email")}
       </label>
 
       <label className="mt-4 block">
@@ -185,6 +224,7 @@ export default function ContactForm() {
         <textarea
           required
           name="message"
+          {...a11y("message")}
           maxLength={4000}
           rows={5}
           value={f.message}
@@ -192,6 +232,7 @@ export default function ContactForm() {
           className={`${field} resize-none`}
           placeholder="구독 상담 / 시공 견적 등 문의 내용을 적어주세요."
         />
+        {err("message")}
       </label>
 
       <button
