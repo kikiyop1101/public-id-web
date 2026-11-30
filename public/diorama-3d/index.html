@@ -155,8 +155,8 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--primary-strong);out
   <img src="img/logo.png" alt="퍼블릭아이디">
   <span class="eyebrow">Safe Town · Digital Diorama</span>
   <h1>우리 동네가 안전해지는 자리</h1>
-  <p>친환경그래픽노면표시재와 친환경 직물시트로 만든 18가지 제품을 실제 크기로 놓았습니다. 끌어서 돌려 보고, 제품을 누르면 그 자리로 날아갑니다.</p>
-  <p class="msub" hidden>퍼블릭아이디 안전 표지 18가지 — 번호를 눌러 보세요</p>
+  <p>퍼블릭아이디가 판매 중인 친환경그래픽노면표시재·친환경 직물시트 제품 <span class="cnt"></span>가지를 실제 크기로 놓았습니다. 끌어서 돌려 보고, 제품을 누르면 그 자리로 날아갑니다.</p>
+  <p class="msub" hidden>퍼블릭아이디 제품 <span class="cnt"></span>가지 — 번호를 눌러 보세요</p>
   <button class="story" id="bLegacy">예전엔 손으로 만들었습니다 — 실물 디오라마 보기</button>
 </header>
 <div class="film legacy" id="legacy" role="dialog" aria-modal="true" aria-label="실물 디오라마">
@@ -231,9 +231,9 @@ const camera = new THREE.PerspectiveCamera(MOBILE ? 48 : 38, innerWidth / innerH
 // 빛: 하늘 반사광 + 남서쪽 해(Blender 렌더와 같은 방향)
 scene.add(new THREE.HemisphereLight(0xf3f7f9, 0xc9c4bb, 1.7));
 const sun = new THREE.DirectionalLight(0xfff5e8, 2.5);
-sun.position.set(-48, 86, 48); sun.castShadow = true;
+sun.position.set(-18, 86, 48); sun.target.position.set(30, 0, 0); scene.add(sun.target); sun.castShadow = true;
 sun.shadow.mapSize.set(MOBILE ? 2048 : 4096, MOBILE ? 2048 : 4096);
-Object.assign(sun.shadow.camera, { left: -80, right: 80, top: 80, bottom: -80, near: 1, far: 300 });
+Object.assign(sun.shadow.camera, { left: -110, right: 110, top: 110, bottom: -110, near: 1, far: 320 });
 sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.03;
 scene.add(sun);
 const ground = new THREE.Mesh(new THREE.PlaneGeometry(3000, 3000), new THREE.MeshStandardMaterial({ color: BG, roughness: 1 }));
@@ -257,7 +257,7 @@ const asphaltTex = canvasTex((g, s) => {
   g.fillStyle = '#44484c'; g.fillRect(0, 0, s, s);
   for (let i = 0; i < 9000; i++) { const v = 55 + Math.random() * 40 | 0; g.fillStyle = `rgba(${v},${v + 2},${v + 4},.55)`; g.fillRect(Math.random() * s, Math.random() * s, 1.6, 1.6); }
 });
-asphaltTex.repeat.set(60, 42);
+asphaltTex.repeat.set(90, 42);                                       // 판 180×84m(11-30 동쪽 확장)
 
 // 데이터·모형 불러오기
 const fill = document.getElementById('fill');
@@ -316,21 +316,22 @@ composer.addPass(new OutputPass());
 const controls = new CameraControls(camera, canvas);
 controls.smoothTime = REDUCED ? 0 : 0.55;
 controls.draggingSmoothTime = 0.12;
-controls.minDistance = 1.2; controls.maxDistance = 240;
+controls.minDistance = 1.2; controls.maxDistance = 300;
 controls.maxPolarAngle = Math.PI * 0.485;
-controls.setBoundary(new THREE.Box3(new THREE.Vector3(-62, -1, -46), new THREE.Vector3(62, 40, 46)));
+controls.setBoundary(new THREE.Box3(new THREE.Vector3(-62, -1, -46), new THREE.Vector3(122, 40, 46)));
 controls.dollyToCursor = true;
-const OV = MOBILE ? { pos: [-20, -96, 118], target: [-13, 4, -2] } : data.overview;
-controls.setLookAt(...B([-95, -190, 150]).toArray(), ...B(OV.target).toArray(), false);
+const OV = MOBILE ? { pos: [10, -150, 190], target: [30, 2, -2] } : data.overview;
+controls.setLookAt(...B([-70, -240, 190]).toArray(), ...B(OV.target).toArray(), false);
 
 // 목록·핫스팟
 const list = document.getElementById('list');
-const groups = [['친환경그래픽노면표시재', '노면표시재'], ['친환경 직물시트', '직물시트']];
+// 목록은 동네 구역별(11-30 확장 — 판매 중인 제품을 구역마다 묶는다)
 const chips = {}, hsEls = {};
 data.spots.forEach((s, i) => { s.n = i + 1; s.anchorV = B(s.anchor); });
-for (const [mat, short] of groups) {
-  const h = document.createElement('h2'); h.textContent = short; list.appendChild(h);
-  for (const s of data.spots.filter((x) => x.mat.startsWith(mat))) {
+document.querySelectorAll('.cnt').forEach((e) => { e.textContent = data.spots.length; });
+for (const zone of data.zones) {
+  const h = document.createElement('h2'); h.textContent = zone; list.appendChild(h);
+  for (const s of data.spots.filter((x) => x.zone === zone)) {
     const b = document.createElement('button'); b.className = 'chip'; b.innerHTML = `<span class="n">${s.n}</span><span>${s.title}</span>`;
     b.onclick = () => { stopTour(); go(s.id); }; list.appendChild(b); chips[s.id] = b;
   }
@@ -338,7 +339,7 @@ for (const [mat, short] of groups) {
 for (const s of data.spots) {
   const el = document.createElement('div'); el.className = 'hs'; el.innerHTML = `<span class="dot">${s.n}</span><span class="lbl">${s.title}</span>`;
   // 번호 점은 목록·카드·창 아래(앞 번호가 위)
-  el.style.zIndex = String(25 - s.n); el.onclick = () => { stopTour(); go(s.id); }; document.body.appendChild(el); hsEls[s.id] = el;
+  el.style.zIndex = String(5 + Math.round(19 * (1 - s.n / data.spots.length))); el.onclick = () => { stopTour(); go(s.id); }; document.body.appendChild(el); hsEls[s.id] = el;
 }
 
 // 카드
@@ -468,7 +469,8 @@ function placeHotspots() {
     const el = hsEls[s.id];
     v.copy(s.anchorV).project(camera);
     const d = camera.position.distanceTo(s.anchorV);
-    const vis = v.z < 1 && Math.abs(v.x) < 1.05 && Math.abs(v.y) < 1.05 && d < Math.max(70, camDist * 1.6);
+    // 멀리서는 구역 대표 번호만, 가까이 가면 그 근처 번호가 모두 — 점이 70개 넘게 겹치지 않게
+    const vis = v.z < 1 && Math.abs(v.x) < 1.05 && Math.abs(v.y) < 1.05 && d < Math.max(70, camDist * 1.6) && (cur >= 0 ? (data.spots[cur].id === s.id || d < 14) : (s.lead || d < 42));
     el.style.display = vis ? 'flex' : 'none';
     if (vis) {
       el.style.transform = `translate(${(v.x * .5 + .5) * innerWidth}px,${(-v.y * .5 + .5) * innerHeight}px) translate(-13px,-13px)`;
