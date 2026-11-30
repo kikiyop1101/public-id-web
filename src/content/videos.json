@@ -1,5 +1,26 @@
 [
   {
+    "id": "90kO2nmySHk",
+    "title": "요양원 낙상예방 표지, 어디에 무엇을 붙이나요?",
+    "published": "2026-11-30",
+    "category": "안전·시공",
+    "kind": "long"
+  },
+  {
+    "id": "Xb_gsY19F9U",
+    "title": "세종 내년 새 아파트 입주 0가구? 한 달 새 음식점 38곳｜세종 숫자",
+    "published": "2026-11-30",
+    "category": "생활·계절",
+    "kind": "short"
+  },
+  {
+    "id": "kVENzi6r3yM",
+    "title": "고려대 세종캠퍼스는 어떻게 세종의 대학이 됐을까?｜지도로 본 세종",
+    "published": "2026-11-30",
+    "category": "생활·계절",
+    "kind": "short"
+  },
+  {
     "id": "GmbfpHr8WlE",
     "title": "세종 길 또 놓는 이유? 청주공항 38분→20분 계획｜세종 왜?",
     "published": "2026-11-29",
@@ -1956,13 +1977,6 @@
     "kind": "short"
   },
   {
-    "id": "Gkl8oA0SoII",
-    "title": "가격 바꿀 때마다 외주 맡기세요? 가격표 한 장 뚝딱",
-    "published": "2026-09-30",
-    "category": "소상공인·우리회사OS",
-    "kind": "short"
-  },
-  {
     "id": "rK9LRtIfqOc",
     "title": "세종 행정수도, 대통령은 '신속히'라 했다 — 남은 건 국회",
     "published": "2026-09-22",
@@ -2321,26 +2335,5 @@
     "category": "안전·시공",
     "kind": "long",
     "series": "안전시설관리 구독 1편"
-  },
-  {
-    "id": "d5HykXuSc_o",
-    "title": "세종 자전거길이 346km? 퍼이가 타 본 가을 코스",
-    "published": "2026-09-30",
-    "category": "생활·계절",
-    "kind": "short"
-  },
-  {
-    "id": "0o7cluVkKvs",
-    "title": "배달앱에 매출의 26%가 나간대요, 새는 돈부터 확인해 보세요",
-    "published": "2026-09-30",
-    "category": "소상공인·우리회사OS",
-    "kind": "short"
-  },
-  {
-    "id": "tNVHl7mrGeM",
-    "title": "어르신 다니는 길에도 보호구역이 있어요",
-    "published": "2026-09-30",
-    "category": "안전·시공",
-    "kind": "short"
   }
 ]
