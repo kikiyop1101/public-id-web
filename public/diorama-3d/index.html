@@ -60,6 +60,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--primary-strong);out
   body.focus .list:hover{width:268px;overflow:auto}
   body.focus .list h2{opacity:0}
   body.focus .list:hover h2{opacity:1}
+  body.focus .list:not(:hover) .chip>span:not(.n){display:none}   /* 접힌 목록 = 번호만(글자가 한 자씩 세로로 접혀 보이던 것) */
   .list{transition:width .4s var(--ease)}
   body.focus .brand p{display:none}
 }
