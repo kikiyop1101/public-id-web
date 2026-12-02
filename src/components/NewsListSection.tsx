@@ -17,8 +17,8 @@ export default function NewsListSection({ items }: { items: NewsItem[] }) {
                 아직 올라온 글이 없습니다.
               </p>
             ) : null}
-            {items.map((n, i) => (
-              <Reveal key={n.slug} delay={Math.min(i, 6) * 60}>
+            {items.map((n, i) => {
+              const card = (
                 <article
                   id={n.slug}
                   className="cv-defer group scroll-mt-24 rounded-3xl [--cv:420px] border border-line bg-white p-7 shadow-sm transition hover:border-teal-700/40 sm:p-9"
@@ -48,8 +48,16 @@ export default function NewsListSection({ items }: { items: NewsItem[] }) {
                     전문 읽기 →
                   </Link>
                 </article>
-              </Reveal>
-            ))}
+              );
+              // 첫 화면 두 장은 Reveal(숨김→0.7초 페이드)을 걸지 않는다 — 하이드레이션 뒤에야 보여서 LCP가 1.4초까지 밀렸다(웹 건강검진 11-26·27)
+              return i < 2 ? (
+                <div key={n.slug}>{card}</div>
+              ) : (
+                <Reveal key={n.slug} delay={Math.min(i, 6) * 60}>
+                  {card}
+                </Reveal>
+              );
+            })}
           </div>
         </div>
 
