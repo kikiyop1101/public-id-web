@@ -1505,7 +1505,7 @@ function loop(t) {
 const loader = new THREE.TextureLoader();
 const loadTex = (u) => new Promise((r) => loader.load(u, (t) => { t.encoding = THREE.sRGBEncoding; t.anisotropy = renderer.capabilities.getMaxAnisotropy(); r(t); }, undefined, () => r(null)));
 (async () => {
-  try { await Promise.race([document.fonts.load(`800 40px ${FONT}`), sleep(2.5)]); } catch (e) { /* 글꼴 없이도 진행 */ }
+  try { await Promise.race([document.fonts.load(`800 40px ${FONT}`), sleep(2.5)]); } catch { /* 글꼴 없이도 진행 */ }
   const [foot, bandLR, bandLook] = await Promise.all([loadTex('assets/foot-pair.png'), loadTex('assets/band-lr.png'), loadTex('assets/band-look.png')]);
   buildTextures({ foot, bandLR, bandLook });
   buildWorld();

@@ -62,8 +62,29 @@ for (const file of walk(DIR)) {
     continue;
   }
   const desc = fit(text(lead));
-  const tags = `<meta name="description" content="${esc(desc)}">\n<link rel="canonical" href="${SITE}/${rel}">\n`;
-  const has = /<meta name="description"/.test(html) && /<link rel="canonical"/.test(html);
+  const title = text(html.match(/<title>([\s\S]*?)<\/title>/i)?.[1] ?? "퍼블릭아이디 디자인시스템");
+  // 공유 미리보기(OG·트위터 카드) — 사이트 공통 이미지 /og.png(1200×630). 2026-12-03 점검: 28쪽 og:image 없음.
+  const og = [
+    ["property", "og:title", title],
+    ["property", "og:description", desc],
+    ["property", "og:url", `${SITE}/${rel}`],
+    ["property", "og:site_name", "퍼블릭아이디"],
+    ["property", "og:locale", "ko_KR"],
+    ["property", "og:image", `${SITE}/og.png`],
+    ["property", "og:image:width", "1200"],
+    ["property", "og:image:height", "630"],
+    ["property", "og:image:alt", "퍼블릭아이디 — 우리회사OS · 디자인 구독 · 안전시설 관리"],
+    ["property", "og:type", "website"],
+    ["name", "twitter:card", "summary_large_image"],
+    ["name", "twitter:title", title],
+    ["name", "twitter:description", desc],
+    ["name", "twitter:image", `${SITE}/og.png`],
+  ]
+    .map(([k, n, v]) => `<meta ${k}="${n}" content="${esc(v)}">\n`)
+    .join("");
+  const tags = `<meta name="description" content="${esc(desc)}">\n<link rel="canonical" href="${SITE}/${rel}">\n${og}`;
+  const has =
+    /<meta name="description"/.test(html) && /<link rel="canonical"/.test(html) && /<meta property="og:image"/.test(html);
   if (check) {
     if (!has) {
       console.error(`메타 없음: ${rel}`);
@@ -74,6 +95,7 @@ for (const file of walk(DIR)) {
   const next = html
     .replace(/<meta name="description"[^>]*>\r?\n?/g, "")
     .replace(/<link rel="canonical"[^>]*>\r?\n?/g, "")
+    .replace(/<meta (?:property="og:[^"]*"|name="twitter:[^"]*")[^>]*>\r?\n?/g, "")
     .replace(/(<\/title>\r?\n?)/, `$1${tags}`);
   if (next !== html) {
     fs.writeFileSync(file, next);
