@@ -8,6 +8,7 @@ import ProductSection from '@/components/ProductSection'
 import PageHero from '@/components/PageHero'
 import FaqBlock, { type FaqItem } from '@/components/FaqBlock'
 import Image from 'next/image'
+import ProposalLink from '@/components/ProposalLink'
 import { CONTENT_PROPOSALS } from '@/lib/content-proposals'
 
 // 제품 FAQ (2026-09-08 AEO 감사) — 답변엔진이 "가격·설치·차이" 질문에 우리 페이지를 인용하도록.
@@ -241,11 +242,13 @@ export default function ProductsPage() {
                 key={c.code}
                 className={`flex flex-col overflow-hidden rounded-2xl border bg-white ${i === 0 ? 'border-teal ring-1 ring-teal' : 'border-line'}`}
               >
-                <a
+                <ProposalLink
+                  kind="download"
+                  code={c.code}
                   href={c.file}
-                  download={c.name}
+                  downloadName={c.name}
                   className="group block bg-[#e9eeef] p-3 sm:p-4"
-                  aria-label={`${c.code} ${c.title} 제안서 PDF 내려받기`}
+                  ariaLabel={`${c.code} ${c.title} 제안서 PDF 내려받기`}
                 >
                   <Image
                     src={c.thumb}
@@ -255,7 +258,7 @@ export default function ProductsPage() {
                     sizes="(min-width: 1024px) 260px, 45vw"
                     className="mx-auto w-full rounded-md shadow-sm transition duration-300 group-hover:-translate-y-1"
                   />
-                </a>
+                </ProposalLink>
                 <div className="flex flex-1 flex-col p-4 sm:p-5">
                   <span
                     className="font-display inline-flex w-fit items-center rounded-full px-2.5 py-0.5 text-xs font-extrabold"
@@ -265,16 +268,26 @@ export default function ProductsPage() {
                   </span>
                   <p className="text-ink mt-2 text-base font-bold sm:text-lg">{c.title}</p>
                   <p className="text-ink-soft mt-1 text-[13px] leading-relaxed sm:text-sm">{c.desc}</p>
-                  <a
+                  <ProposalLink
+                    kind="download"
+                    code={c.code}
                     href={c.file}
-                    download={c.name}
+                    downloadName={c.name}
                     className="mt-auto flex flex-col items-start gap-0.5 pt-4 text-sm font-semibold text-teal-700 hover:text-teal sm:flex-row sm:items-center sm:justify-between sm:gap-2"
                   >
                     <span className="whitespace-nowrap">PDF 내려받기 ↓</span>
                     <span className="text-ink-soft whitespace-nowrap text-xs font-normal">
                       {c.pages}쪽 · {c.mb.toFixed(1)}MB
                     </span>
-                  </a>
+                  </ProposalLink>
+                  <ProposalLink
+                    kind="consult"
+                    code={c.code}
+                    href={`/contact?msg=${encodeURIComponent(`[${c.code} ${c.title} 제안서] 이 제안서를 보고 상담을 요청드립니다.\n장소·예산(대략): `)}`}
+                    className="mt-2 inline-flex w-fit items-center py-1 text-sm font-semibold text-ink hover:text-teal-700"
+                  >
+                    이 제안서로 상담 요청 →
+                  </ProposalLink>
                 </div>
               </li>
             ))}
