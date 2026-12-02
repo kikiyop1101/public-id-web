@@ -23,6 +23,7 @@ DNS 레코드는 Vercel 프로젝트의 **Settings → Domains**에서 관리한
 
 - 환경변수는 Vercel 프로젝트 설정에만 둔다. `.env*`는 커밋하지 않는다.
 - 프로덕션 배포가 성공하면 `.github/workflows/indexnow.yml`이 바뀐 공개 URL을 IndexNow로 자동 제출한다.
+- 빌드 건너뛰기(2026-12-02, Vercel 12-08 빌드 사용량 과금 대비): `vercel.json`의 `ignoreCommand`가 `src`·`public`·`package*.json`·`next.config.ts`·`tsconfig.json`·`postcss.config.mjs`·`vercel.json`이 안 바뀐 커밋은 빌드하지 않는다(문서·스크립트·`.github`만 바뀐 push). 소식·블로그·videos 데이터는 `src/content`라 항상 빌드된다. 사이트에 영향 없는 커밋이라도 꼭 다시 배포해야 하면 커밋 메시지에 `[build]`를 넣는다. 빌드 경로에 새 최상위 폴더를 쓰게 되면 그 폴더를 `ignoreCommand` 목록에 더한다.
 - 볼트 없이 이 저장소만 받은 환경(클라우드 세션)에서는 `master`에 직접 push 하지 말고 브랜치+PR로 낸다.
 
 ## 로컬 명령어
