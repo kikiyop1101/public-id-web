@@ -7,6 +7,8 @@ import ProductTabs from '@/components/ProductTabs'
 import ProductSection from '@/components/ProductSection'
 import PageHero from '@/components/PageHero'
 import FaqBlock, { type FaqItem } from '@/components/FaqBlock'
+import Image from 'next/image'
+import { CONTENT_PROPOSALS } from '@/lib/content-proposals'
 
 // 제품 FAQ (2026-09-08 AEO 감사) — 답변엔진이 "가격·설치·차이" 질문에 우리 페이지를 인용하도록.
 // 사실 정본 = src/lib/assistant-knowledge.ts(기준가·시공 조건·인증). 협력·제조 기관은 일반화, 가격은 "기준가".
@@ -216,6 +218,71 @@ export default function ProductsPage() {
               </p>
             </Link>
           </div>
+        </div>
+      </section>
+
+      {/* 콘텐츠별 제안서 C00~C07 내려받기 — 2026-12-02 대표 "만든것들을 다운받을 수 있도록 우리 홈페이지에 맞는 페이지에 넣어주고" */}
+      <section id="contents" className="scroll-mt-24 border-t border-line bg-cloud/60">
+        <div className="mx-auto max-w-[1200px] px-5 py-20 sm:px-8 sm:py-24">
+          <p className="font-display text-sm font-semibold uppercase tracking-[0.18em] text-teal-700">
+            Content Proposals
+          </p>
+          <h2 className="text-ink mt-3 text-2xl font-extrabold tracking-tight sm:text-3xl">
+            필요한 콘텐츠만 골라 제안서를 내려받으세요
+          </h2>
+          <p className="text-ink-soft mt-3 max-w-2xl leading-relaxed">
+            학교 앞·놀이·골목·공원·행사 공간·건물 안·트릭아트 — 판매 중인 제품을 일곱 가지 콘텐츠로
+            나눴습니다. 맨 앞 안내서에 콘텐츠별 기준가와 예산 예시가 있고, 가용 예산을 알려 주시면
+            콘텐츠를 배분한 맞춤안으로 다시 제안드립니다.
+          </p>
+          <ul className="mt-10 grid grid-cols-2 gap-4 sm:gap-5 lg:grid-cols-4">
+            {CONTENT_PROPOSALS.map((c, i) => (
+              <li
+                key={c.code}
+                className={`flex flex-col overflow-hidden rounded-2xl border bg-white ${i === 0 ? 'border-teal ring-1 ring-teal' : 'border-line'}`}
+              >
+                <a
+                  href={c.file}
+                  download={c.name}
+                  className="group block bg-[#e9eeef] p-3 sm:p-4"
+                  aria-label={`${c.code} ${c.title} 제안서 PDF 내려받기`}
+                >
+                  <Image
+                    src={c.thumb}
+                    alt={`${c.code} ${c.title} 제안서 표지`}
+                    width={480}
+                    height={679}
+                    sizes="(min-width: 1024px) 260px, 45vw"
+                    className="mx-auto w-full rounded-md shadow-sm transition duration-300 group-hover:-translate-y-1"
+                  />
+                </a>
+                <div className="flex flex-1 flex-col p-4 sm:p-5">
+                  <span
+                    className="font-display inline-flex w-fit items-center rounded-full px-2.5 py-0.5 text-xs font-extrabold"
+                    style={{ background: c.color, color: c.ink }}
+                  >
+                    {c.code}
+                  </span>
+                  <p className="text-ink mt-2 text-base font-bold sm:text-lg">{c.title}</p>
+                  <p className="text-ink-soft mt-1 text-[13px] leading-relaxed sm:text-sm">{c.desc}</p>
+                  <a
+                    href={c.file}
+                    download={c.name}
+                    className="mt-auto flex flex-col items-start gap-0.5 pt-4 text-sm font-semibold text-teal-700 hover:text-teal sm:flex-row sm:items-center sm:justify-between sm:gap-2"
+                  >
+                    <span className="whitespace-nowrap">PDF 내려받기 ↓</span>
+                    <span className="text-ink-soft whitespace-nowrap text-xs font-normal">
+                      {c.pages}쪽 · {c.mb.toFixed(1)}MB
+                    </span>
+                  </a>
+                </div>
+              </li>
+            ))}
+          </ul>
+          <p className="text-ink-soft mt-6 text-xs leading-relaxed">
+            제안서의 금액은 부가세 포함 기준가이며, 정확한 견적은 현장·수량에 맞춰 안내드립니다. 표지의
+            로고 칸은 받으시는 기업·기관 로고를 넣는 자리입니다.
+          </p>
         </div>
       </section>
 

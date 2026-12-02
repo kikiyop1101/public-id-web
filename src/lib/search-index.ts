@@ -22,6 +22,7 @@ export const SEARCH_INDEX: SearchEntry[] = [
   { label: "친환경 그래픽 직물시트", href: "/products#fabric", group: "제품", desc: "벽면·기둥·천장을 덮는 친환경 직물시트", keywords: "직물시트 벽면 래핑 기둥 안내판" },
   { label: "노란볼라드", href: "/products#bollard", group: "제품", desc: "기존 볼라드 직물시트 드레스업 — 2023 굿디자인 선정", keywords: "노란볼라드 볼라드 드레스업 어린이보호구역 스쿨존 gd 굿디자인" },
   { label: "친환경 홍보판촉물", href: "/products#promo", group: "제품", desc: "타이벡 소재 친환경 판촉물", keywords: "판촉물 타이벡 홍보물 굿즈 기념품" },
+  { label: "콘텐츠별 제안서 내려받기", href: "/products#contents", group: "제품", desc: "C00 안내서 + 어린이 교통안전·놀이와 건강·안심 거리·공원·행사 공간·건물 안·트릭아트 제안서 PDF", keywords: "제안서 다운로드 내려받기 PDF 자료 콘텐츠 트릭아트 착시 포토존 사회공헌 예산" },
   { label: "명화 컬렉션", href: "/products/art-fabric", group: "제품", desc: "명화 132점 — 직물시트·현수막 두 소재로 출력", keywords: "명화 그림 아트 반고흐 모네 클림트 민화 갤러리 직물시트 현수막" },
   { label: "국내외 지도 컬렉션", href: "/products/map-banner", group: "제품", desc: "전도·행정지도·세계지도 — 직물시트·현수막 두 소재로 출력", keywords: "지도 현수막 직물시트 전도 행정지도 세계지도 대동여지도 대형 출력" },
   { label: "부착 가이드 · 설치 영상", href: "/guide", group: "제품", desc: "노면표시재 셀프 부착 방법 영상", keywords: "설치 부착 시공 방법 가이드 영상 diy" },

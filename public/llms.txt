@@ -42,6 +42,7 @@
 - 제품 5종 + 제품 FAQ(가격·설치 조건·차이점): https://www.public-id.co.kr/products
 - 명화 컬렉션(직물시트·현수막 출력): https://www.public-id.co.kr/products/art-fabric
 - 국내외 지도 컬렉션: https://www.public-id.co.kr/products/map-banner
+- 콘텐츠별 제안서 PDF 8종(C00 안내서 + 어린이 교통안전·놀이와 건강·안심 거리·공원·산책길·행사·문화 공간·건물 안·계단·트릭아트): https://www.public-id.co.kr/products#contents
 - 부착 가이드(시공 영상·FAQ): https://www.public-id.co.kr/guide
 - 맞춤 견적: https://www.public-id.co.kr/quote
 - 견적 시뮬레이터(규격·수량 슬라이더로 기준가 합계·예산 역산, 맞춤 견적 페이지 안): https://www.public-id.co.kr/quote#simulator

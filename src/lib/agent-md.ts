@@ -6,6 +6,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { site } from "@/lib/site";
 import { PRODUCTS } from "@/lib/products";
+import { CONTENT_PROPOSALS } from "@/lib/content-proposals";
 import { KITS, KIT_GROUPS, ALL_IN_ONE, formatPrice, priceLabel } from "@/lib/os-kits";
 import { KIT_PAGES, getKitPage } from "@/lib/os-kit-pages";
 import { news, getNews } from "@/lib/news";
@@ -41,6 +42,10 @@ function mdProducts(): string {
 가격은 모두 기준가(VAT 포함)이며 정확한 견적은 규격·수량·현장 조건에 따라 문의로 안내합니다. 견적 시뮬레이터 ${url("/quote#simulator")} · 맞춤 견적 ${url("/quote")} · 전화 ${site.tel}
 
 ${body}
+
+## 콘텐츠별 제안서 PDF
+
+${CONTENT_PROPOSALS.map((c) => `- ${c.code} ${c.title} — ${c.desc} (${c.pages}쪽): ${url(c.file)}`).join("\n")}
 `;
 }
 

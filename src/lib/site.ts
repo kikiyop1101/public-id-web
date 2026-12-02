@@ -47,6 +47,7 @@ export const site = {
         { label: "친환경 홍보판촉물", href: "/products#promo" },
         { label: "명화 컬렉션", href: "/products/art-fabric" },
         { label: "국내외 지도 컬렉션", href: "/products/map-banner" },
+        { label: "콘텐츠별 제안서 내려받기", href: "/products#contents" }, // 2026-12-02 C00~C07
         { label: "부착 가이드 · 설치 영상", href: "/guide" },
         { label: "맞춤 견적 · 시뮬레이터", href: "/quote" },
       ],
@@ -97,6 +98,7 @@ export const site = {
         { label: "친환경 홍보판촉물", href: "/products#promo" },
         { label: "명화 컬렉션", href: "/products/art-fabric" },
         { label: "국내외 지도 컬렉션", href: "/products/map-banner" },
+        { label: "콘텐츠별 제안서", href: "/products#contents" },
         { label: "부착 가이드", href: "/guide" },
         { label: "맞춤 견적 · 시뮬레이터", href: "/quote" },
       ],
