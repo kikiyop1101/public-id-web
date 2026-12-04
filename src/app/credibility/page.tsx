@@ -5,7 +5,6 @@ import PageHero from "@/components/PageHero";
 import Container from "@/components/Container";
 import Reveal from "@/components/Reveal";
 import { credibility as c } from "@/lib/credibility";
-import { site } from "@/lib/site";
 import BreadcrumbLd from "@/components/BreadcrumbLd";
 
 export const metadata: Metadata = pageMeta({
@@ -56,13 +55,6 @@ const credentialGroups = [
       { t: "우수디자인(GD) · 우수특허대상", d: "디자인 · 특허 수상" },
     ],
   },
-];
-
-const company: [string, string][] = [
-  ["대표", site.ceo],
-  ["사업자등록번호", site.bizRegNo],
-  ["통신판매업 신고", site.mailOrderNo],
-  ["소재지", `(${site.zip}) ${site.address}`],
 ];
 
 // ── 성장 곡선 SVG(빌드 시 서버 렌더 · 클라이언트 JS 0) ──
@@ -131,9 +123,9 @@ export default function CredibilityPage() {
         eyebrow="실적·인증"
         title={
           <>
-            숫자로 증명하는
+            숫자로 보는 실적,
             <br />
-            7년의 신뢰
+            문서로 보는 인증
           </>
         }
         description="2019년 이후 한 해도 멈추지 않고, 공공기관·지자체와 기업 곁에서 쌓아 온 실행 이력입니다."
@@ -155,6 +147,8 @@ export default function CredibilityPage() {
               </Reveal>
             ))}
           </div>
+          {/* 2026-12-04 맨 아래 남색 상자 안에 있던 집계 기준을 숫자 바로 아래로 */}
+          <p className="mt-4 text-xs text-ink-soft">※ 수치는 {c.period} 실제 실행 이력 기준 집계입니다.</p>
         </Container>
       </section>
 
@@ -188,7 +182,7 @@ export default function CredibilityPage() {
             <Reveal>
               <div className="h-full rounded-3xl border border-line bg-white p-7 shadow-sm">
                 <div className="h-1.5 w-12 rounded-full bg-arch" />
-                <h3 className="mt-4 text-lg font-bold text-ink">사업영역 구성</h3>
+                <h3 className="mt-4 text-lg font-bold text-ink">분야별 실적 비중({c.period})</h3>
                 <p className="mt-1 text-sm text-ink-soft">노면표시재·직물시트·사인 시스템을 아우르는 친환경 그래픽 전문성.</p>
                 <div className="mt-6"><Bars rows={c.lineDistribution} /></div>
               </div>
@@ -263,57 +257,26 @@ export default function CredibilityPage() {
               </Reveal>
             ))}
           </div>
-
-          <Reveal className="mt-14">
-            <div className="rounded-3xl border border-line bg-white p-8 sm:p-10">
-              <h3 className="text-sm font-semibold tracking-normal text-teal-700">
-                회사 정보
-              </h3>
-              <p className="mt-2 text-2xl font-bold text-ink">{site.legalName}</p>
-              <dl className="mt-6 grid gap-x-8 gap-y-1 sm:grid-cols-2">
-                {company.map(([k, v]) => (
-                  <div key={k} className="flex gap-4 border-b border-line py-3">
-                    <dt className="w-28 shrink-0 text-sm font-medium text-ink-soft">{k}</dt>
-                    <dd className="whitespace-pre-line text-sm leading-relaxed text-ink">{v}</dd>
-                  </div>
-                ))}
-              </dl>
-              <p className="mt-6 text-sm text-ink-soft">
-                특허·인증서 사본 및 시공 실적 자료는{" "}
-                <Link href="/contact" className="font-semibold text-teal-700">
-                  문의
-                </Link>{" "}
-                주시면 제공해 드립니다.
-              </p>
-            </div>
-          </Reveal>
         </Container>
       </section>
 
-      {/* 맺음 · CTA */}
+      {/* 맺음 · CTA — 2026-12-04 '회사 정보' 상자(바닥글 법정 표기와 같음)와 인증 되풀이 문장·알약을 뺐다. 자료 안내 한 줄 + 버튼만 */}
       <section className="py-20 sm:py-24">
         <Container>
           <Reveal>
             <div className="rounded-3xl border border-line bg-navy px-8 py-10 text-white sm:px-12 sm:py-14">
-              <h3 className="text-sm font-semibold tracking-normal text-teal-300">인증과 특허</h3>
-              <p className="mt-3 max-w-2xl text-2xl font-bold leading-snug">
-                관련 특허받은 친환경 기술과 국내외 인증으로 뒷받침되는 신뢰입니다.
+              <p className="max-w-2xl break-keep text-2xl font-bold leading-snug">
+                특허·인증서 사본 및 시공 실적 자료는 문의 주시면 제공해 드립니다.
               </p>
-              <div className="mt-7 flex flex-wrap gap-2.5">
-                {["인증 사회적기업", "KIDP 산업디자인전문회사", "GREENGUARD GOLD (UL 2818)"].map((b) => (
-                  <span key={b} className="rounded-full border border-white/20 bg-white/5 px-4 py-2 text-sm font-medium text-white/90">{b}</span>
-                ))}
-              </div>
               <div className="mt-9 flex flex-wrap gap-3">
                 {/* 네이비 밴드 위 주 버튼 = button-light(정본). 종전 Tailwind 기본 teal-500 + 흰 글자는 2.42:1(2026-11-04 axe) */}
                 <Link href="/contact" className="rounded-full bg-white px-6 py-3 text-sm font-semibold text-navy transition hover:bg-cloud">
-                  프로젝트 문의
+                  상담·견적 문의
                 </Link>
                 <Link href="/quote" className="rounded-full border border-white/25 px-6 py-3 text-sm font-semibold text-white/90 transition hover:bg-white/10">
                   맞춤 견적
                 </Link>
               </div>
-              <p className="mt-6 text-xs text-white/50">※ 수치는 2019–2025 실제 실행 이력 기준 집계입니다.</p>
             </div>
           </Reveal>
         </Container>

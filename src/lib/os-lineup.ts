@@ -19,7 +19,7 @@ export const OS_JOBS: OsJob[] = [
 ]
 
 export const OS_PRICE = {
-  quote: 2_200_000,
+  quote: 1_980_000,
   quoteYearly: 330_000,
   build: 5_500_000,
   buildYearly: 1_100_000,

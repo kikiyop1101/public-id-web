@@ -10,13 +10,12 @@ export default function ContactCTA() {
     <section className="cv-defer relative overflow-hidden bg-arch">
       <Container className="flex flex-col items-center gap-6 py-16 text-center sm:py-20">
         <h2 className="max-w-2xl break-keep text-3xl font-extrabold tracking-tight text-navy sm:text-4xl">
-          안전한 거리도, 우리 브랜드도
+          회사 일도, 브랜드도, 거리의 안전도
           <br />
           상담 한 번이면 시작됩니다
         </h2>
         <p className="max-w-2xl break-keep text-navy">
-          상담은 무료입니다. 문의를 남겨주시면 영업일 기준 빠르게 답변드립니다 —
-          전국 어디든 시공합니다.
+          상담은 무료입니다. 문의를 남겨주시면 영업일 기준 빠르게 답변드립니다.
         </p>
         <div className="flex flex-wrap items-center justify-center gap-3">
           <Button href="/contact" variant="navy">

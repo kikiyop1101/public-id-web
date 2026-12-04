@@ -61,8 +61,7 @@ export default function ProductSection({
 
           {/* 설명 */}
           <div className={reversed ? 'md:order-1' : ''}>
-            <p className="text-teal-700 text-sm font-semibold">{product.tagline}</p>
-            <h2 className="text-ink mt-2 text-2xl font-bold sm:text-3xl">{product.name}</h2>
+            <h2 className="text-ink text-2xl font-bold sm:text-3xl">{product.name}</h2>
             <p className="text-ink-soft mt-4 leading-relaxed">{product.summary}</p>
             {product.basePrice && (
               <p className="text-ink mt-3 text-sm font-semibold">
@@ -86,19 +85,14 @@ export default function ProductSection({
                 ),
               )}
             </ul>
-            {/* 다음 행동 — GNB가 /products#<id>로 바로 내려주므로 섹션마다 견적·문의로 잇는다(2026-09-27 동선 점검) */}
+            {/* 다음 행동 — GNB가 /products#<id>로 바로 내려주므로 섹션마다 견적으로 잇는다(2026-09-27 동선 점검).
+                2026-12-04 정리: 보조 '문의하기'는 뺐다 — 일반 문의는 머리 메뉴 '상담·견적'과 페이지 끝이 맡는다. */}
             <div className="mt-7 flex flex-wrap gap-3">
               <Link
                 href={`/quote?items=${encodeURIComponent(`[${product.name}]\n설치 장소·규격·수량: `)}`}
                 className="bg-teal-700 hover:bg-teal inline-flex h-10 items-center justify-center rounded-full px-5 text-sm font-semibold text-white transition"
               >
                 이 제품 견적 받기
-              </Link>
-              <Link
-                href="/contact"
-                className="border-line text-ink hover:border-teal hover:text-teal-700 inline-flex h-10 items-center justify-center rounded-full border px-5 text-sm font-semibold transition"
-              >
-                문의하기
               </Link>
             </div>
           </div>

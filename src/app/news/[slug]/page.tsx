@@ -46,6 +46,16 @@ export default async function NewsDetailPage({
   const prev = idx > 0 ? news[idx - 1] : undefined; // 더 최신
   const next = idx >= 0 && idx < news.length - 1 ? news[idx + 1] : undefined; // 이전 글
 
+  // 2026-12-04 우리회사OS 개편(키트 47종 → 10가지 일·견적시스템·구축). 지난 글 본문은 발행 기록이라 그대로 두고,
+  // 옛 상품 구성으로 쓴 글(sme-ai-*)은 머리에 한 줄 안내를 붙이고 다음 행동을 /os로 보낸다. 보임 글(boim-*)은 보임으로.
+  const isOldOs = item.slug.startsWith("sme-ai-");
+  const isBoim = item.slug.startsWith("boim-");
+  const primary = isOldOs
+    ? { href: "/os", label: "우리회사OS 보기" }
+    : isBoim
+      ? { href: site.boim, label: "보임 바로가기" }
+      : { href: "/quote", label: "맞춤 견적 받기" };
+
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "NewsArticle",
@@ -102,6 +112,14 @@ export default async function NewsDetailPage({
             <p className="mt-4 break-keep text-lg font-medium leading-relaxed text-ink-soft">
               {item.subtitle}
             </p>
+            {isOldOs ? (
+              <p className="mt-6 break-keep rounded-2xl border border-line bg-cloud/50 px-5 py-4 text-sm leading-relaxed text-ink">
+                이 글은 지난 상품 구성 기준입니다. 지금의 우리회사OS는 &lsquo;10가지 일 · 견적시스템 · 구축&rsquo;입니다.{" "}
+                <Link href="/os" className="font-semibold text-teal-700 underline underline-offset-2 hover:text-teal">
+                  우리회사OS 보기
+                </Link>
+              </p>
+            ) : null}
 
             <div className="mt-8 space-y-5 border-t border-line pt-8">
               {item.body.map((p, pi) => (
@@ -140,10 +158,10 @@ export default async function NewsDetailPage({
                 회사 소개
               </p>
               <p className="mt-2 text-lg font-bold text-ink">{site.legalName}</p>
+              {/* 회사 소개 = 바닥글 소개문과 같은 문장(2026-12-04 — 주종목 우리회사OS가 빠져 있던 옛 문장 교체) */}
               <p className="mt-3 break-keep text-sm leading-relaxed text-ink-soft">
-                2017년 세종에 설립된 인증 사회적기업(제2020-227호)이자 KIDP 종합
-                산업디자인전문회사입니다. 친환경 그래픽 노면표시재 기반 노면표시·안전표지의
-                시공과 정기 시설 관리, 전용 마스코트·웹툰·디자인 시스템 구독을 제공합니다.
+                {site.tagline}. AI 업무 시스템 우리회사OS, 디자인 구독, 친환경 노면표시·안전표지의
+                시공과 정기 관리를 하는 {site.descriptor}.
               </p>
               <p className="mt-5 text-sm text-ink-soft">
                 취재·자료 요청은{" "}
@@ -152,20 +170,25 @@ export default async function NewsDetailPage({
                 </Link>
                 {" "}또는 {site.email} 로 부탁드립니다.
               </p>
-              {/* 다음 행동 — 기사를 읽은 발주 담당자용(2026-09-27 동선 점검) */}
-              <div className="mt-6 flex flex-wrap gap-3">
-                <Link
-                  href="/quote"
-                  className="inline-flex h-10 items-center justify-center rounded-full bg-teal-700 px-5 text-sm font-semibold text-white transition hover:bg-teal"
-                >
-                  맞춤 견적 받기
-                </Link>
-                <Link
-                  href="/contact"
-                  className="inline-flex h-10 items-center justify-center rounded-full border border-line px-5 text-sm font-semibold text-ink transition hover:border-teal hover:text-teal-700"
-                >
-                  문의하기
-                </Link>
+              {/* 다음 행동 하나 — 글 주제에 맞춰(공공안전 = 견적, 옛 우리회사OS 글 = /os, 보임 글 = 보임). 문의는 위 글 속 링크 */}
+              <div className="mt-6">
+                {primary.href.startsWith("http") ? (
+                  <a
+                    href={primary.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex h-10 items-center justify-center rounded-full bg-teal-700 px-5 text-sm font-semibold text-white transition hover:bg-teal"
+                  >
+                    {primary.label}
+                  </a>
+                ) : (
+                  <Link
+                    href={primary.href}
+                    className="inline-flex h-10 items-center justify-center rounded-full bg-teal-700 px-5 text-sm font-semibold text-white transition hover:bg-teal"
+                  >
+                    {primary.label}
+                  </Link>
+                )}
               </div>
             </div>
 
@@ -175,7 +198,7 @@ export default async function NewsDetailPage({
                   href={`/news/${prev.slug}`}
                   className="rounded-2xl border border-line bg-white p-5 transition hover:border-teal-700/40"
                 >
-                  <span className="text-xs font-semibold text-ink-soft">다음 소식</span>
+                  <span className="text-xs font-semibold text-ink-soft">최신 글</span>
                   <span className="mt-1 block break-keep text-sm font-bold text-ink">
                     {prev.title}
                   </span>
@@ -188,7 +211,7 @@ export default async function NewsDetailPage({
                   href={`/news/${next.slug}`}
                   className="rounded-2xl border border-line bg-white p-5 transition hover:border-teal-700/40 sm:text-right"
                 >
-                  <span className="text-xs font-semibold text-ink-soft">이전 소식</span>
+                  <span className="text-xs font-semibold text-ink-soft">지난 글</span>
                   <span className="mt-1 block break-keep text-sm font-bold text-ink">
                     {next.title}
                   </span>

@@ -93,9 +93,9 @@ export default function ShowcaseStrip() {
           className="flex w-[60vw] shrink-0 snap-start items-center justify-center rounded-2xl border border-line bg-navy text-center transition hover:bg-teal-700 sm:w-[300px]"
         >
           <span className="px-6 text-lg font-bold leading-relaxed text-white">
-            시공 실적
+            실적·인증
             <br />
-            전부 보기
+            보기
           </span>
         </Link>
       </div>

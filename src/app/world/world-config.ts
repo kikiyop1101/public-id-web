@@ -32,11 +32,8 @@ export const WORLD_SECTIONS: WorldSection[] = [
     accent: '#069CBB',
     eyebrow: '친환경에서 시작합니다',
     title: '재료부터 다릅니다.',
-    body: '친환경 그래픽 자재와 GREENGUARD GOLD(UL) 인증받은 Latex 잉크로 출력합니다.',
-    tags: [
-    { label: 'Homepage', href: '/' },
-    { label: 'Products', href: '/products' },
-  ],
+    body: '친환경 그래픽 자재와 GREENGUARD GOLD(UL) 인증받은 라텍스 잉크로 출력합니다.',
+    // 2026-12-04 영어 버튼 'Homepage'·'Products'를 뺐다 — 첫 장면은 스크롤 안내만
     scroll: 2.1,
   },
   {
@@ -86,8 +83,8 @@ export const WORLD_SECTIONS: WorldSection[] = [
     title: '붙이고 끝이 아닙니다.',
     body: '안전시설관리 구독(정기점검)으로 상태를 확인하고, 필요한 곳을 점검합니다.',
     tags: [
-    { label: '노란볼라드', href: '/products#fabric' },
-    { label: '안전시설관리점검', href: 'https://www.public-id.co.kr/safety-map' },
+    { label: '노란볼라드', href: '/products#bollard' },
+    { label: '안전관리 지도', href: '/safety-map' },
   ],
     scroll: 2.1,
   },
@@ -101,11 +98,11 @@ export const WORLD_SECTIONS: WorldSection[] = [
     accent: '#069CBB',
     eyebrow: '제품군',
     title: '콘텐츠 · 아이템, 한 곳에서.',
-    body: '친환경(그래픽노면표시재 · 그래픽직물시트 · 홍보판촉물)\n& 다양한 콘텐츠와 캠페인 아이템.',
+    body: '친환경 노면표시재 · 직물시트 · 홍보판촉물과 다양한 콘텐츠·캠페인 아이템.',
     scroll: 2.7,
     linger: 0.5,
     cta: {
-      primary: { label: '제품 살펴보기', href: '/' },
+      primary: { label: '제품 살펴보기', href: '/products' },
       secondary: {
         label: '스마트스토어에서 구매',
         href: 'https://smartstore.naver.com/public-id',

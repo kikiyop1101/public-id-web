@@ -13,7 +13,7 @@ export default function Footer() {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/logo-white.png" alt={site.name} width={480} height={142} loading="lazy" decoding="async" className="h-8 w-auto" />
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-white/70">
-              {site.tagline}. 기업 맞춤 AI 업무 자동화 우리회사OS, 디자인 구독,
+              {site.tagline}. AI 업무 시스템 우리회사OS, 디자인 구독,
               친환경 노면표시·안전표지의 시공과 정기 관리를 하는 {site.descriptor}.
             </p>
           </div>
@@ -53,25 +53,20 @@ export default function Footer() {
                 <dd>{site.ceo}</dd>
               </div>
               <div className="flex gap-3">
-                <dt className="w-12 shrink-0 text-white/65">Tel</dt>
+                <dt className="w-12 shrink-0 text-white/65">전화</dt>
                 <dd>{site.tel}</dd>
               </div>
               <div className="flex gap-3">
-                <dt className="w-12 shrink-0 text-white/65">Email</dt>
+                <dt className="w-12 shrink-0 text-white/65">메일</dt>
                 <dd>{site.email}</dd>
               </div>
-              <div className="flex gap-3">
-                <dt className="w-12 shrink-0 text-white/65">주소</dt>
-                <dd className="whitespace-pre-line leading-relaxed">
-                  ({site.zip}) {site.address}
-                </dd>
-              </div>
+              {/* 주소는 아래 법정 표기 한 곳에만(2026-12-04 — 같은 주소가 두 번 나왔다) */}
             </dl>
           </div>
 
           <div className="text-sm md:col-span-4">
             <h3 className="text-xs font-semibold tracking-normal text-teal-100">
-              온라인 스토어
+              스토어 · 채널
             </h3>
             <ul className="mt-2 lg:mt-4 lg:space-y-2">
               {site.stores.map((s) => (
@@ -154,7 +149,7 @@ export default function Footer() {
             ({site.zip}) {site.address}
           </p>
           <p>
-            Tel {site.tel} · Fax {site.fax} · Email {site.email}
+            전화 {site.tel} · 팩스 {site.fax} · 메일 {site.email}
           </p>
           <p className="pt-2 text-white/55">
             © 2026 {site.legalName}. All rights reserved. ·{" "}

@@ -4,6 +4,8 @@ import { pageMeta } from "@/lib/seo";
 import PageHero from "@/components/PageHero";
 import Container from "@/components/Container";
 import BreadcrumbLd from "@/components/BreadcrumbLd";
+import Button from "@/components/Button";
+import ReadingNav from "@/components/ReadingNav";
 import { site } from "@/lib/site";
 import { answers } from "@/lib/answers";
 
@@ -36,7 +38,7 @@ export default function AnswersPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
       <PageHero
-        eyebrow="자주 묻는 답"
+        eyebrow="질문 답변"
         title={
           <>
             발주 전에
@@ -46,6 +48,7 @@ export default function AnswersPage() {
         }
         description="업체 선정, 우선구매, 시공 견적, 사후 관리까지. 확인할 기준을 표로 정리하고 퍼블릭아이디가 실제로 하는 방식을 함께 적었습니다."
       />
+      <ReadingNav current="/answers" />
       <section className="py-20 sm:py-28">
         <Container>
           <ul className="mx-auto grid max-w-4xl gap-4">
@@ -68,6 +71,13 @@ export default function AnswersPage() {
               </li>
             ))}
           </ul>
+          {/* 목록 끝 다음 행동 하나(2026-12-04) */}
+          <div className="mx-auto mt-12 flex max-w-4xl flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <p className="break-keep text-lg font-bold text-ink">찾는 질문이 없으면 물어봐 주세요.</p>
+            <Button href="/contact" variant="teal">
+              문의하기
+            </Button>
+          </div>
         </Container>
       </section>
     </>

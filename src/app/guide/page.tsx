@@ -270,10 +270,14 @@ export default function GuidePage() {
               실측부터 제작·설치, 시공 후 점검·보수까지 진행합니다. 규격과 수량을 알려주시면 맞춤 견적을 드립니다.
             </p>
             <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
-              <Button href="/contact" variant="arch" size="lg">
-                시공 문의하기
+              <Button
+                href={`/quote?items=${encodeURIComponent('[친환경 그래픽 노면표시재 시공]\n설치 장소·면적: ')}`}
+                variant="arch"
+                size="lg"
+              >
+                시공 견적 받기
               </Button>
-              <Button href="/subscribe" variant="light" size="lg">
+              <Button href="/subscribe#safety" variant="light" size="lg">
                 안전시설관리 구독 보기
               </Button>
             </div>

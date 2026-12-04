@@ -196,18 +196,15 @@ export default function SafetyMapApp({ token }: { token?: string }) {
 
   return (
     <div className="mx-auto w-full max-w-[1200px]">
-      <div className="mb-4">
-        {token ? (
+      {/* 공개 화면 안내 문장은 바로 위 머리글과 같은 말이라 뺐다(2026-12-04 정리) — 발주처 전용 링크 안내만 남긴다 */}
+      {token && (
+        <div className="mb-4">
           <p className="text-sm text-ink-soft">
             <b className="font-semibold text-ink">{scopedClient}</b> 전용 안전시설
             현황입니다. 이 링크는 귀 기관 전용으로 발급되었습니다.
           </p>
-        ) : (
-          <p className="text-sm text-ink-soft">
-            퍼블릭아이디가 설치·관리하는 전국 안전시설 현황입니다.
-          </p>
-        )}
-      </div>
+        </div>
+      )}
 
       {loadError && (
         <div className="mb-4 rounded-xl border border-line bg-cloud px-4 py-3 text-sm text-ink-soft">
@@ -215,8 +212,9 @@ export default function SafetyMapApp({ token }: { token?: string }) {
         </div>
       )}
 
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-        {kpis.map((k) => {
+      {/* 0인 상태 칸은 숨긴다(빈 칸이 줄지어 보이지 않게, 2026-12-04 정리) — 남은 칸이 한 줄을 채운다 */}
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-[repeat(auto-fit,minmax(150px,1fr))]">
+        {kpis.filter((k) => k.key === "all" || k.value > 0).map((k) => {
           const isActive = statusF === k.key && k.key !== "all";
           return (
             <button
@@ -328,7 +326,8 @@ export default function SafetyMapApp({ token }: { token?: string }) {
                     className="w-10 shrink-0 text-right text-xs font-medium"
                     style={{ color: dd.color }}
                   >
-                    {dd.text}
+                    {/* 관리 종료·철거·설치 완료는 왼쪽 상태 표시와 같은 말이라 남은 날(D-day)이 있을 때만 쓴다 */}
+                    {st === "planned" || st === "managed" ? dd.text : ""}
                   </span>
                 </button>
               );
@@ -355,8 +354,7 @@ export default function SafetyMapApp({ token }: { token?: string }) {
       )}
 
       <p className="mt-4 text-xs text-ink-soft">
-        ※ 데이터는 구글 시트에서 자동으로 불러옵니다(수정 후 최대 1분 내 반영). 마커
-        색은 상태(설치 예정·설치 완료·관리중·관리 종료·철거 완료), 아이콘은 시설
+        마커 색은 상태(설치 예정·설치 완료·관리중·관리 종료·철거 완료), 아이콘은 시설
         종류를 나타냅니다.
       </p>
     </div>

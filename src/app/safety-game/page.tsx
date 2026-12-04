@@ -48,7 +48,7 @@ export default async function SafetyGamePage({
             <span className="text-teal-700">60초 안에 8곳</span>
           </>
         }
-        description="아이가 매일 걷는 학교 앞, 우리 아파트 단지, 일하는 공장 마당. 그림 속 위험을 찾을 때마다 왜 위험한지, 어떻게 고치는지 바로 보여 드립니다. 학교·기관 안전 교육 자료로 자유롭게 링크하세요."
+        description="아이가 매일 걷는 학교 앞, 우리 아파트 단지, 일하는 공장 마당. 그림 속 위험을 찾을 때마다 왜 위험한지, 어떻게 고치는지 바로 보여 드립니다."
       />
       <section className="bg-paper">
         <Container className="py-12 sm:py-16">

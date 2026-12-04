@@ -20,7 +20,7 @@ const PRODUCT_FAQ: FaqItem[] = [
   },
   {
     q: '노면표시재 가격은 얼마인가요?',
-    a: '친환경 그래픽 노면표시재는 기준가 132,000원/㎡(VAT 포함), 친환경 그래픽 직물시트는 88,000원/㎡입니다. 노란발자국은 전면형 60만 원~, 우측면형 40만 원~, 아이타존(승하차 안전구역)은 150만 원~부터입니다. 수량·규격·현장 조건에 따라 달라지므로 정확한 금액은 맞춤 견적으로 안내해 드립니다.',
+    a: '친환경 그래픽 노면표시재는 기준가 132,000원/㎡(부가세 포함), 친환경 그래픽 직물시트는 88,000원/㎡입니다. 노란발자국은 전면형 600,000원부터, 우측면형 400,000원부터, 아이타존(승하차 안전구역)은 1,500,000원부터입니다. 수량·규격·현장 조건에 따라 달라지므로 정확한 금액은 맞춤 견적으로 안내해 드립니다.',
   },
   {
     q: '노란발자국은 어디에 설치하는 표시인가요?',
@@ -48,13 +48,13 @@ export const metadata: Metadata = pageMeta({
   markdown: true,
 })
 
-// 공개 기준가(VAT 포함, 정본=assistant-knowledge.ts) — 있는 제품만 Offer 기재
+// 공개 기준가(부가세 포함, 정본=assistant-knowledge.ts) — 있는 제품만 Offer 기재
 const BASE_PRICES: Partial<Record<string, string>> = {
   roadmark: '132000',
   fabric: '88000',
 }
 
-// 노란발자국은 ㎡ 단가가 아니라 형태별 "~부터" 기준가(위 FAQ: 우측면형 40만 원~ · 전면형 60만 원~)
+// 노란발자국은 ㎡ 단가가 아니라 형태별 "부터" 기준가(위 FAQ: 우측면형 400,000원부터 · 전면형 600,000원부터)
 const FROM_PRICES: Partial<Record<string, { lowPrice: string; offerCount: number }>> = {
   footprint: { lowPrice: '400000', offerCount: 2 },
 }
@@ -150,23 +150,8 @@ export default function ProductsPage() {
             다섯 가지 제품
           </>
         }
-        description="관련 특허받은 부착식 노면표시재부터 직물시트·홍보판촉물·출력 라인업까지 — 현장 사진과 기준가를 그대로 보여드립니다. 아래 탭으로 바로 이동하세요."
+        description="관련 특허받은 부착식 노면표시재부터 직물시트·홍보판촉물까지, 현장 사진과 기준가를 그대로 보여드립니다."
       />
-
-      {/* 2026-11-26 세이프타운 디지털 디오라마(정적 3D 페이지 /diorama)로 가는 길 — 제품이 실제 크기로 놓인 동네 */}
-      <div className="mx-auto max-w-[1200px] px-5 pt-8 sm:px-8">
-        <a
-          href="/diorama"
-          className="group flex items-center justify-between gap-4 rounded-2xl border border-line bg-white px-6 py-5 transition hover:border-teal"
-        >
-          <span>
-            <span className="block text-sm font-semibold text-teal-700">3D 디지털 디오라마</span>
-            <span className="mt-1 block text-base font-bold text-ink group-hover:text-teal-700 sm:text-lg">
-              판매 중인 우리 제품 74가지가 실제 크기로 놓인 동네를 직접 돌려 보세요
-            </span>
-          </span>
-        </a>
-      </div>
 
       <ProductTabs />
 
@@ -178,6 +163,22 @@ export default function ProductsPage() {
           index={index}
         />
       ))}
+
+      {/* 2026-11-26 세이프타운 디지털 디오라마(정적 3D 페이지 /diorama)로 가는 길.
+          2026-12-04 정리: 첫 화면 h1 "다섯 가지 제품" 바로 밑에서 "74가지"가 부딪혀 다섯 제품 뒤로 옮겼다(74 = 판매 품목 수). */}
+      <div className="mx-auto max-w-[1200px] px-5 pb-4 pt-12 sm:px-8">
+        <a
+          href="/diorama"
+          className="group flex items-center justify-between gap-4 rounded-2xl border border-line bg-white px-6 py-5 transition hover:border-teal"
+        >
+          <span>
+            <span className="block text-sm font-semibold text-teal-700">3D 디지털 디오라마</span>
+            <span className="mt-1 block text-base font-bold text-ink group-hover:text-teal-700 sm:text-lg">
+              노면표시재·직물시트 판매 품목 74가지가 실제 크기로 놓인 3D 동네를 돌려 보세요
+            </span>
+          </span>
+        </a>
+      </div>
 
       {/* 출력 라인업 2종 — 보관고 기반 (2026-08-25 신설) */}
       <section className="bg-white">
@@ -268,23 +269,24 @@ export default function ProductsPage() {
                     downloadName={c.name}
                     className="mt-auto flex flex-col items-start gap-0.5 pt-4 text-sm font-semibold text-teal-700 hover:text-teal sm:flex-row sm:items-center sm:justify-between sm:gap-2"
                   >
-                    <span className="whitespace-nowrap">PDF 내려받기 ↓</span>
+                    <span className="whitespace-nowrap">PDF 내려받기</span>
                     <span className="text-ink-soft whitespace-nowrap text-xs font-normal">
                       {c.pages}쪽 · {c.mb.toFixed(1)}MB
                     </span>
-                  </ProposalLink>
-                  <ProposalLink
-                    kind="consult"
-                    code={c.code}
-                    href={`/contact?msg=${encodeURIComponent(`[${c.code} ${c.title} 제안서] 이 제안서를 보고 상담을 요청드립니다.\n장소·예산(대략): `)}`}
-                    className="mt-2 inline-flex w-fit items-center py-1 text-sm font-semibold text-ink hover:text-teal-700"
-                  >
-                    이 제안서로 상담 요청
                   </ProposalLink>
                 </div>
               </li>
             ))}
           </ul>
+          {/* 2026-12-04 정리: 카드마다 있던 '이 제안서로 상담 요청'(8개)을 격자 아래 하나로 */}
+          <ProposalLink
+            kind="consult"
+            code="ALL"
+            href={`/contact?msg=${encodeURIComponent('[콘텐츠별 제안서 상담] 제안서를 보고 상담을 요청드립니다.\n관심 콘텐츠·장소·예산(대략): ')}`}
+            className="mt-8 inline-flex h-11 items-center justify-center rounded-full bg-teal-700 px-6 text-sm font-semibold text-white transition hover:bg-teal"
+          >
+            제안서 보고 상담 요청
+          </ProposalLink>
           <p className="text-ink-soft mt-6 text-xs leading-relaxed">
             제안서의 금액은 부가세 포함 기준가이며, 정확한 견적은 현장·수량에 맞춰 안내드립니다. 표지의
             로고 칸은 받으시는 기업·기관 로고를 넣는 자리입니다.

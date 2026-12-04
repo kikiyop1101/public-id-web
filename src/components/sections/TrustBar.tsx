@@ -39,7 +39,7 @@ export default function TrustBar() {
             을 함께했습니다 · 그중 {B2G}%가 공공기관·지자체
           </p>
           <Link href="/credibility" className="text-sm font-semibold text-teal-700 transition hover:text-teal">
-            고객사·실적 전체 보기
+            실적·인증 보기
           </Link>
         </div>
         <ul aria-label="함께한 고객사" className="mt-6 flex flex-wrap items-center gap-x-7 gap-y-3 sm:gap-x-9">

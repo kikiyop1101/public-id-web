@@ -370,7 +370,7 @@ export default function SafetyScoreClient() {
             <p className="text-sm font-semibold tracking-normal text-teal-700">
               질문 {step + 1} / {QUESTIONS.length}
             </p>
-            <p className="text-xs text-ink-soft">키보드 1~4로도 고를 수 있습니다</p>
+            <p className="text-xs text-ink-soft">숫자 키로도 고를 수 있습니다</p>
           </div>
           <div className="mt-3 flex gap-1.5" aria-hidden>
             {QUESTIONS.map((q, i) => (

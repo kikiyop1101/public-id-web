@@ -11,7 +11,7 @@ const GAME = "/games/yellow-footprint/index.html";
 export const metadata: Metadata = pageMeta({
   title: "노란발자국 캠페인 게임 — 함께 붙이는 통학로",
   description:
-    "횡단보도 앞 인도를 쓸고, 이형지를 떼고, 고무망치로 두드려 노란발자국을 붙여 보세요. 가로등과 볼라드는 친환경그래픽직물시트로 감싸고, 퍼이와 친구들·조용민 대표와 기념사진까지 찍는 무료 3D 캠페인 게임입니다.",
+    "횡단보도 앞 인도를 쓸고, 이형지를 떼고, 고무망치로 두드려 노란발자국을 붙여 보세요. 가로등과 볼라드는 친환경 그래픽 직물시트로 감싸고, 퍼이와 친구들·조용민 대표와 기념사진까지 찍는 무료 3D 캠페인 게임입니다.",
   path: "/campaign-game",
   ogTitle: "노란발자국 캠페인 게임 | 퍼블릭아이디",
   ogDescription: "바닥 쓸기→이형지 떼기→고무망치→노란볼라드→아이들 횡단→기념사진. 학교·기업 캠페인을 미리 해 보세요.",
@@ -42,7 +42,7 @@ export default function CampaignGamePage() {
             <span className="text-teal-700">우리가 함께 붙여요</span>
           </>
         }
-        description="학생·선생님·기업 봉사자·동네 주민이 되어 횡단보도 앞 인도를 쓸고, 이형지를 떼고, 고무망치로 탁탁 두드려 노란발자국을 붙여 보세요. 일을 할수록 퍼이와 친구들이 하나씩 함께해요."
+        description="퍼블릭아이디가 학교·기관·기업과 실제로 하는 노란발자국 캠페인을 게임으로 해 봅니다. 순서는 현장 그대로예요."
       />
       <section className="bg-paper">
         <Container className="py-10 sm:py-14">

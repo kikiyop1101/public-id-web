@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>세이프타운 디지털 디오라마 | 퍼블릭아이디</title>
-<meta name="description" content="퍼블릭아이디의 친환경그래픽노면표시재·친환경 직물시트 제품이 실제 크기로 놓인 3D 도시. 원하는 시점으로 돌려 보고, 제품을 누르면 그 자리로 날아갑니다.">
+<meta name="description" content="퍼블릭아이디의 친환경 그래픽 노면표시재·직물시트 제품이 실제 크기로 놓인 3D 도시. 원하는 시점으로 돌려 보고, 제품을 누르면 그 자리로 날아갑니다.">
 <meta property="og:title" content="세이프타운 디지털 디오라마 | 퍼블릭아이디">
-<meta property="og:description" content="노란발자국·노란볼라드·안전놀이표지 등 18가지 제품을 3D 도시에서 자유 시점으로 둘러보세요.">
+<meta property="og:description" content="노란발자국·노란볼라드·안전놀이표지 등 판매 중인 제품을 3D 도시에서 자유 시점으로 둘러보세요.">
 <meta property="og:image" content="https://www.public-id.co.kr/diorama-3d/og.jpg">
 <meta property="og:url" content="https://www.public-id.co.kr/diorama-3d/index.html">
 <meta property="og:type" content="website">
@@ -15,7 +15,6 @@
 <link rel="canonical" href="https://www.public-id.co.kr/diorama-3d/index.html">
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@600&display=swap">
 <style>
 :root{
   --primary:#069CBB;--primary-strong:#0b6c7d;--primary-soft:#dff3f6;--navy:#16303D;--navy-800:#122631;
@@ -35,7 +34,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--primary-strong);out
 /* 머리 */
 .brand{position:fixed;top:20px;left:24px;z-index:30;display:flex;flex-direction:column;gap:10px;pointer-events:none}
 .brand img{height:26px;width:auto;align-self:flex-start}
-.brand .eyebrow{font-family:Poppins,sans-serif;font-weight:600;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--primary-strong)}
+.brand .home{pointer-events:auto;align-self:flex-start;line-height:0}
 .brand h1{font-size:28px;font-weight:800;letter-spacing:-.025em;line-height:1.2;color:var(--ink)}
 .brand p{font-size:14px;line-height:1.5;color:var(--ink-soft);max-width:26em}
 .brand .story{pointer-events:auto;align-self:flex-start;font-size:13px;font-weight:600;color:var(--primary-strong);border-bottom:1px solid currentColor;padding-bottom:1px}
@@ -153,10 +152,9 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--primary-strong);out
 <canvas id="c" tabindex="0" aria-label="퍼블릭아이디 세이프타운 3D 디오라마 — 끌어서 돌리고, 휠·두 손가락으로 확대합니다"></canvas>
 
 <header class="brand">
-  <img src="img/logo.png" alt="퍼블릭아이디">
-  <span class="eyebrow">Safe Town · Digital Diorama</span>
+  <a class="home" href="/products" aria-label="퍼블릭아이디 제품 화면으로"><img src="img/logo.png" alt="퍼블릭아이디"></a>
   <h1>우리 동네가 안전해지는 자리</h1>
-  <p>퍼블릭아이디가 판매 중인 친환경그래픽노면표시재·친환경 직물시트 제품 <span class="cnt"></span>가지를 실제 크기로 놓았습니다. 끌어서 돌려 보고, 제품을 누르면 그 자리로 날아갑니다.</p>
+  <p>퍼블릭아이디가 판매 중인 친환경 그래픽 노면표시재·직물시트 제품 <span class="cnt"></span>가지를 실제 크기로 놓았습니다. 끌어서 돌려 보고, 제품을 누르면 그 자리로 날아갑니다.</p>
   <p class="msub" hidden>퍼블릭아이디 제품 <span class="cnt"></span>가지 — 번호를 눌러 보세요</p>
   <button class="story" id="bLegacy">예전엔 손으로 만들었습니다 — 실물 디오라마 보기</button>
 </header>
@@ -180,7 +178,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--primary-strong);out
   <div class="nav">
     <button class="btn btn-outline" id="prev" aria-label="이전 제품">이전</button>
     <button class="btn btn-outline" id="next" aria-label="다음 제품">다음</button>
-    <a class="btn btn-arch" href="https://www.public-id.co.kr/contact" target="_blank" rel="noopener">도입 문의</a>
+    <a class="btn btn-arch" href="/quote">이 제품 견적 받기</a>
   </div>
 </aside>
 

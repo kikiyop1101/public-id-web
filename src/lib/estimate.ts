@@ -1,5 +1,5 @@
 // 견적 시뮬레이터(/quote#simulator) 계산 정본 — 순수 함수만. UI는 EstimateClient.tsx.
-// 단가는 공개 "기준가"(VAT 포함) 그대로이며 출처는 assistant-knowledge.ts·products.ts 한 곳이다.
+// 단가는 공개 "기준가"(부가세 포함) 그대로이며 출처는 assistant-knowledge.ts·products.ts 한 곳이다.
 // 시공·출장비·디자인비는 현장 견적이라 여기서 계산하지 않는다(결과 화면에 반드시 명시).
 // 자동 견적 규칙(대표 확정): 1장 총액 1,000만 원 미만 + 전 항목이 단가표 안 → 자동 발행 대상.
 
@@ -207,7 +207,7 @@ export function summaryText(r: EstimateResult, install: InstallMode = 'self'): s
   return [
     '[견적 시뮬레이터 구성]',
     ...rows,
-    `자재 기준가 합계(VAT 포함): ${won(r.total)}`,
+    `자재 기준가 합계(부가세 포함): ${won(r.total)}`,
     install === 'pro'
       ? '■ 시공 요청: 퍼블릭아이디 전문 시공팀 — 시공비·출장비는 현장 실측 후 별도 산정(위 합계에 미포함)'
       : '■ 셀프 부착(자재만): 시공비 없음, 부착 가이드 제공',

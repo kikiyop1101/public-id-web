@@ -19,7 +19,11 @@ const KOREA = maps.filter((m) => m.type === 'korea' || m.type === 'vicinity')
 const WORLD = maps.filter((m) => m.type === 'world')
 const OLD = maps.filter((m) => m.type === 'old')
 const SIDO = maps.filter((m) => m.type === 'region-sido' || m.type === 'region-all')
+// 머리글·스펙 띠의 "시·도 17종"과 맞춘다 — SIDO에는 전국 시·도 구역도(region-all) 1장이 더 들어 있다(2026-12-04 정리)
+const SIDO_ONLY = maps.filter((m) => m.type === 'region-sido').length
 const SIGUN = maps.filter((m) => m.type === 'region-sigun')
+// 시·군 지도는 앞 12장만 펼쳐 두고 나머지는 <details>로 접는다 — 접힌 그림도 HTML에 남아 검색 로봇이 읽는다
+const PREVIEW = 12
 
 function MapCard({ item, compact = false }: { item: MapItem; compact?: boolean }) {
   return (
@@ -171,7 +175,7 @@ export default function MapBannerPage() {
       <section className="bg-white">
         <Container className="py-20 sm:py-28">
           <h2 className="text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
-            시·도 행정지도 {SIDO.length}종
+            시·도 행정지도 {SIDO_ONLY}종과 전국 시·도 구역도
           </h2>
           <p className="mt-3 max-w-2xl text-ink-soft">
             관할 구역 전체가 한눈에 — 시·군 경계와 지명을 담은 광역 행정지도입니다.
@@ -196,10 +200,24 @@ export default function MapBannerPage() {
             찾으시는 지역이 있습니다.
           </p>
           <div className="mt-10 grid grid-cols-2 items-start gap-4 sm:grid-cols-4 lg:grid-cols-6">
-            {SIGUN.map((m) => (
+            {SIGUN.slice(0, PREVIEW).map((m) => (
               <MapCard key={m.id} item={m} compact />
             ))}
           </div>
+          <details className="group mt-6">
+            <summary className="border-line text-ink-soft hover:border-teal hover:text-teal-700 inline-flex h-10 cursor-pointer list-none items-center gap-1.5 rounded-full border bg-white px-5 text-sm font-medium transition [&::-webkit-details-marker]:hidden">
+              <span className="group-open:hidden">시·군 지도 {SIGUN.length}종 모두 보기</span>
+              <span className="hidden group-open:inline">접기</span>
+              <span aria-hidden className="transition-transform group-open:rotate-180">
+                ⌄
+              </span>
+            </summary>
+            <div className="mt-6 grid grid-cols-2 items-start gap-4 sm:grid-cols-4 lg:grid-cols-6">
+              {SIGUN.slice(PREVIEW).map((m) => (
+                <MapCard key={m.id} item={m} compact />
+              ))}
+            </div>
+          </details>
         </Container>
       </section>
 
@@ -233,10 +251,10 @@ export default function MapBannerPage() {
           </p>
           <div className="mt-7 flex flex-wrap justify-center gap-3">
             <Link
-              href="/quote"
+              href={`/quote?items=${encodeURIComponent('[국내외 지도 컬렉션 출력]\n지역·벽면 폭×높이: ')}`}
               className="bg-arch inline-flex h-12 items-center justify-center rounded-full px-6 text-[15px] font-semibold text-white transition duration-300 hover:brightness-105"
             >
-              견적 문의하기
+              이 지도로 견적 받기
             </Link>
             <Link
               href="/products/art-fabric"

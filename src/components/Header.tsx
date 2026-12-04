@@ -154,7 +154,7 @@ export default function Header() {
             </svg>
           </button>
           {/* 2026-11-17 버튼 4개 → 2개(design.md §7 nav-bar "주 액션 navy + 보조 1개"). 첫 화면에서 누를 것이 9개(헤더 4·히어로 2·질문창·칩·도우미)라
-              어느 것도 주 행동으로 읽히지 않았다. 3D 월드 = 회사소개 메뉴, 견적 = 제품 메뉴 끝·히어로 칩·도우미, 상담·견적 문의 = 이 버튼 하나. */}
+              어느 것도 주 행동으로 읽히지 않았다. 3D 월드 = 푸터·/about 맨 아래 링크(12-04 헤더에서 내림), 견적 = 제품 메뉴 끝·히어로 칩·도우미, 상담·견적 문의 = 이 버튼 하나. */}
           {/* 주종목 우리회사OS 상시 노출 — 2026-09-19 어사이드 점검 "상단에서 /os가 안 보인다" */}
           <Link
             href="/os"
@@ -229,17 +229,29 @@ export default function Header() {
       >
         {menuMounted && (
         <nav aria-label="모바일 메뉴" className="flex max-h-[calc(100dvh-68px)] flex-col gap-1 overflow-y-auto overscroll-contain px-5 py-4 pb-8">
+          {/* 2026-12-04 주종목·상담 버튼을 서랍 맨 위로 — 메뉴 20여 줄 맨 끝에 있어 휴대폰에서 안 보였다 */}
+          <Link
+            href="/os"
+            onClick={() => setOpen(false)}
+            className="inline-flex h-12 items-center justify-center rounded-full border border-teal bg-white px-5 font-semibold text-teal-700"
+          >
+            우리회사OS (AI 업무 시스템)
+          </Link>
+          <Link
+            href="/contact"
+            onClick={() => setOpen(false)}
+            className="mb-2 inline-flex h-12 items-center justify-center rounded-full bg-navy px-5 font-semibold text-white"
+          >
+            상담·견적 문의
+          </Link>
           {site.nav.map((n) => (
             <div key={n.href}>
               <Link
                 href={n.href}
                 onClick={() => setOpen(false)}
-                className="flex items-center justify-between rounded-xl px-3 py-3 text-base font-medium text-ink hover:bg-cloud"
+                className="flex items-center rounded-xl px-3 py-3 text-base font-medium text-ink hover:bg-cloud"
               >
-                <span>{n.label}</span>
-                <span className="text-xs tracking-wider text-ink-soft">
-                  {n.en}
-                </span>
+                {n.label}
               </Link>
               <div className="grid grid-cols-2 gap-x-1 pb-1 pl-3">
                 {n.children.map((c) => (
@@ -256,20 +268,6 @@ export default function Header() {
               </div>
             </div>
           ))}
-          <Link
-            href="/os"
-            onClick={() => setOpen(false)}
-            className="mt-2 inline-flex h-12 items-center justify-center rounded-full border border-teal bg-white px-5 font-semibold text-teal-700"
-          >
-            우리회사OS (AI 업무 시스템)
-          </Link>
-          <Link
-            href="/contact"
-            onClick={() => setOpen(false)}
-            className="inline-flex h-12 items-center justify-center rounded-full bg-navy px-5 font-semibold text-white"
-          >
-            상담·견적 문의
-          </Link>
         </nav>
         )}
       </div>

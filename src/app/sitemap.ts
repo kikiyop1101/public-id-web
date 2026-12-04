@@ -18,7 +18,7 @@ const base = "https://www.public-id.co.kr";
 const routes = ["", "/subscribe", "/design", "/guide", "/about", "/credibility", "/contact", "/news", "/safety-map", "/privacy",
   // 2026-08-25 스토어 통합으로 편입된 경로
   // /scan은 2026-08-26 /os#scan으로 통합(301)
-  "/products", "/quote", "/os", "/os/demo", ...OS_JOB_DETAILS.map((j) => `/os/jobs/${j.slug}`), "/blog", "/safety-report", "/safety-report/new", "/world",
+  "/products", "/quote", "/os", ...OS_JOB_DETAILS.map((j) => `/os/jobs/${j.slug}`), "/blog", "/safety-report", "/safety-report/new", "/world",
   // 2026-08-25 보관고 상품 라인
   "/products/art-fabric", "/products/map-banner",
   // 2026-08-27 축제·행사 콜라보 랜딩(store 루트가 이 페이지를 서빙)

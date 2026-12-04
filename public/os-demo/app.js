@@ -4,7 +4,8 @@
   var C = window.OSQ_CALC;
   var KEY = 'osq-demo-v1';
   var MAX_IMG = 300 * 1024;
-  var CONTACT_URL = 'https://www.public-id.co.kr/contact';
+  // /os의 '구축 상담'과 같게 문의 내용을 미리 채운다(2026-12-04 정리)
+  var CONTACT_URL = 'https://www.public-id.co.kr/contact?msg=' + encodeURIComponent('[우리회사OS 구축 상담] ');
   var S; // 상태
 
   /* ---------- 유틸 ---------- */

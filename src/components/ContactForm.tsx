@@ -230,7 +230,7 @@ export default function ContactForm() {
           value={f.message}
           onChange={set("message")}
           className={`${field} resize-none`}
-          placeholder="구독 상담 / 시공 견적 등 문의 내용을 적어주세요."
+          placeholder="우리회사OS·디자인 구독·제휴 등 문의 내용을 적어 주세요."
         />
         {err("message")}
       </label>

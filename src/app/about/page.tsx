@@ -19,7 +19,7 @@ export const metadata: Metadata = pageMeta({
 const facts = [
   { k: "전문성", v: "KIDP 종합산업디자인전문회사 (시각 · 제품 · 환경)" },
   { k: "가치", v: "윤리적 가치를 담은 인증 사회적기업" },
-  { k: "분야", v: "우리회사OS(AI 업무자동화) · 디자인 구독 · 친환경 그래픽 노면표시 · 안전시설관리" },
+  { k: "분야", v: "우리회사OS(AI 업무 시스템) · 디자인 구독 · 친환경 그래픽 노면표시 · 안전시설관리" },
   { k: "거점", v: "세종특별자치시 · 전국 시공" },
 ];
 
@@ -33,20 +33,32 @@ const history = [
 
 // 사업영역(#work) — 2026-11-17 옛 /work 쪽을 회사소개 안으로 합쳤다(대표 "페이지가 너무 많은 느낌", /work → /about#work 301).
 // 그림은 AI 연출 컷(/work/gen-*) 대신 자사 실제 시공·캠페인 사진으로 — "우리가 했다"를 말하는 자리(루트 규약). 문구는 옛 쪽 그대로(특허 줄만 '보유'로).
-const works = [
+// 2026-12-04 홈페이지 전체 정리: 메뉴 '사업영역'으로 온 사람이 주종목을 못 봤다 → 맨 앞에 우리회사OS·디자인 구독 두 칸(문구·그림 = 홈 세 갈래와 같은 것).
+//  겹치던 칸은 합쳤다(노면 그래픽 콘텐츠+노면표시재, 이벤트·캠페인+전국 안전 시공) — 6칸 유지.
+type Work = { img: string; alt: string; title: string; desc: string; tag?: string; href?: string; fit?: "top" | "contain" };
+const works: Work[] = [
+  {
+    img: "/os/layer1-sheet.webp",
+    alt: "우리회사OS 회사 기록을 한곳에 모은 화면(예시 데이터)",
+    title: "우리회사OS",
+    desc: "견적·수금·마감처럼 매주 돌아오는 회사 일 10가지를 우리 회사 방식대로 AI에 맡기는 업무 시스템.",
+    href: "/os",
+    fit: "top",
+  },
+  {
+    img: "/mascot/pui-wave.png",
+    alt: "디자인 구독의 얼굴, 마스코트 퍼이",
+    title: "디자인 구독",
+    desc: "홈페이지 제작 · 전용 마스코트 · 매월 웹툰 · 디자인 시스템.",
+    href: "/subscribe",
+    fit: "contain",
+  },
   {
     img: "/products/친환경그래픽노면표시재/참조14.jpg",
     alt: "광장 바닥에 부착한 놀이 그래픽과 색색의 달리기 선",
-    title: "노면 그래픽 콘텐츠",
-    desc: "횡단보도 앞 안전보행, 아이들의 안전한 놀이공간, 금연표지를 비롯한 표지 등을 유도하는 노면 그래픽.",
-    tag: "대표 사업",
-  },
-  {
-    img: "/products/친환경그래픽노면표시재/참조23.jpg",
-    alt: "경사로와 계단을 따라 부착한 파랑·빨강 동선 표시",
     title: "친환경 그래픽 노면표시재",
     // 특허는 '보유'로만 쓴다(대표 2026-11-09 — 제품에 '적용'이라고 쓰지 않는다)
-    desc: "공공·산업 공간의 노면 그래픽. 자체 특허(제10-1974029호)와 국제특허(유럽특허 EP 1 677 974) 보유 · GREENGUARD GOLD 인증 잉크로 인쇄.",
+    desc: "횡단보도 앞 안전보행, 아이들의 안전한 놀이공간, 금연표지를 비롯한 표지 등을 유도하는 노면 그래픽. 자체 특허(제10-1974029호)와 국제특허(유럽특허 EP 1 677 974) 보유 · GREENGUARD GOLD 인증 잉크로 인쇄.",
     tag: "특허 보유",
   },
   {
@@ -64,14 +76,8 @@ const works = [
   {
     img: "/products/친환경그래픽노면표시재-노란발자국/참조16.jpg",
     alt: "횡단보도 앞 보도에 노란발자국을 함께 붙이는 캠페인 참가자들",
-    title: "이벤트 · 캠페인",
-    desc: "축제·캠페인 현장의 사인과 바닥 그래픽.",
-  },
-  {
-    img: "/products/친환경그래픽노면표시재-노란발자국/참조21.jpg",
-    alt: "횡단보도 앞 보도에 노란 대기선을 부착하는 시공 장면",
-    title: "전국 안전 시공",
-    desc: "전국 관공서·공공기관 등의 안전 노면표시를 직접 제작·설치·점검합니다.",
+    title: "전국 시공 · 캠페인",
+    desc: "전국 관공서·공공기관 등의 안전 노면표시를 직접 제작·설치·점검하고, 축제·캠페인 현장의 사인과 바닥 그래픽을 만듭니다.",
   },
 ];
 
@@ -135,7 +141,7 @@ export default function AboutPage() {
               </p>
               <p>
                 그 전문성을 이제 작은 회사를 위한{" "}
-                <b className="font-semibold text-ink">우리회사OS(AI 업무 자동화)</b>와{" "}
+                <b className="font-semibold text-ink">우리회사OS(AI 업무 시스템)</b>와{" "}
                 <b className="font-semibold text-ink">디자인 구독</b>으로 넓혀가고
                 있습니다. 디자인이 만드는 안전과 가치를, 더 많은 곳에 더 가까이.
               </p>
@@ -169,33 +175,54 @@ export default function AboutPage() {
         <Container>
           <Reveal className="max-w-2xl">
             <h2 className="text-3xl font-extrabold leading-[1.2] tracking-tight text-ink sm:text-4xl">
-              공공의 안전을 디자인합니다
+              사업영역
             </h2>
             <p className="mt-5 text-lg leading-relaxed text-ink-soft">
-              노면표시부터 도시 사인까지. 사람을 먼저 생각하는 공공디자인으로 더 안전한 거리를 만듭니다.
+              작은 회사의 업무 시스템과 디자인, 거리의 안전시설까지 한 회사에서 맡습니다.
             </p>
           </Reveal>
           <ul className="mt-12 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
-            {works.map((w, i) => (
-              <Reveal as="li" key={w.title} delay={(i % 3) * 80}>
-                <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-line bg-cloud">
-                  <Image
-                    src={w.img}
-                    alt={w.alt}
-                    fill
-                    sizes="(min-width:1024px) 368px, (min-width:640px) 50vw, 100vw"
-                    className="object-cover"
-                  />
-                  {w.tag && (
-                    <span className="absolute left-3 top-3 rounded-full bg-white/90 px-2.5 py-1 text-[11px] font-semibold text-teal-700">
-                      {w.tag}
-                    </span>
+            {works.map((w, i) => {
+              const body = (
+                <>
+                  <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-line bg-cloud">
+                    <Image
+                      src={w.img}
+                      alt={w.alt}
+                      fill
+                      sizes="(min-width:1024px) 368px, (min-width:640px) 50vw, 100vw"
+                      className={
+                        w.fit === "contain"
+                          ? "bg-teal-100 object-contain p-6"
+                          : w.fit === "top"
+                            ? "object-cover object-left-top"
+                            : "object-cover"
+                      }
+                    />
+                    {w.tag && (
+                      <span className="absolute left-3 top-3 rounded-full bg-white/90 px-2.5 py-1 text-[11px] font-semibold text-teal-700">
+                        {w.tag}
+                      </span>
+                    )}
+                  </div>
+                  <h3 className={w.href ? "mt-4 text-lg font-bold text-ink transition group-hover:text-teal-700" : "mt-4 text-lg font-bold text-ink"}>
+                    {w.title}
+                  </h3>
+                  <p className="mt-2 break-keep text-sm leading-relaxed text-ink-soft">{w.desc}</p>
+                </>
+              );
+              return (
+                <Reveal as="li" key={w.title} delay={(i % 3) * 80}>
+                  {w.href ? (
+                    <Link href={w.href} className="group block">
+                      {body}
+                    </Link>
+                  ) : (
+                    body
                   )}
-                </div>
-                <h3 className="mt-4 text-lg font-bold text-ink">{w.title}</h3>
-                <p className="mt-2 break-keep text-sm leading-relaxed text-ink-soft">{w.desc}</p>
-              </Reveal>
-            ))}
+                </Reveal>
+              );
+            })}
           </ul>
           <p className="mt-12 flex flex-wrap gap-x-8 gap-y-2 text-sm font-semibold">
             <Link href="/products" className="link-underline inline-flex min-h-11 items-center gap-1.5 text-teal-700">
@@ -236,20 +263,21 @@ export default function AboutPage() {
 
       <FaqBlock title="회사에 대해 자주 묻는 질문" items={ABOUT_FAQ} className="bg-white" />
 
-      {/* 다음 행동 — 회사·사업영역을 본 뒤 견적·문의로(2026-09-27 동선 점검, 옛 /work 맺음) */}
+      {/* 다음 행동 — 회사·사업영역을 본 뒤 상담으로(2026-09-27 동선 점검, 옛 /work 맺음).
+          2026-12-04 회사소개는 두 손님(작은 회사·공공기관)이 다 보므로 공공안전 견적만 말하던 문구를 넓히고, 버튼 이름을 머리 버튼(상담·견적)과 맞췄다 */}
       <section className="border-t border-line bg-cloud/50 py-20 text-center sm:py-24">
         <Container>
-          <h2 className="text-2xl font-bold text-ink sm:text-3xl">우리 공간에도 적용할 수 있을까요?</h2>
+          <h2 className="text-2xl font-bold text-ink sm:text-3xl">무엇부터 맡길지 알려 주세요</h2>
           <p className="mx-auto mt-3 max-w-xl text-ink-soft">
-            설치 장소·규격·수량을 알려주시면 맞춤 견적으로 회신드립니다.
+            하실 일과 장소를 알려 주시면 맞춤으로 안내해 드립니다.
           </p>
           <div className="mt-7 flex flex-wrap justify-center gap-3">
-            <Button href="/quote">맞춤 견적 받기</Button>
-            <Button href="/contact" variant="navy">문의하기</Button>
+            <Button href="/contact">상담·견적 문의</Button>
+            <Button href="/os" variant="outline">우리회사OS 보기</Button>
           </div>
           <p className="mt-6 text-sm text-ink-soft">
             소재부터 시공·관리까지 스크롤로 둘러보려면{" "}
-            <a href="/world" target="_blank" rel="noopener noreferrer" className="font-semibold text-teal-700 hover:underline">
+            <a href="/world" className="font-semibold text-teal-700 hover:underline">
               퍼블릭아이디 3D 월드
             </a>
           </p>

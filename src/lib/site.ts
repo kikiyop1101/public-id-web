@@ -26,20 +26,21 @@ export const site = {
   //  · 합친 쪽은 그 쪽 안의 자리(#)로 잇는다 — 사업영역 = /about#work, 인증·특허 = /credibility#credentials,
   //    견적 시뮬레이터 = /quote#simulator, 보도자료 = /news. 옛 주소는 next.config.ts 301.
   //  · 게임·진단·웹툰·제보는 헤더에서 내리고 푸터 '체험·참여' 묶음과 홈 PlayStrip에서 닿는다(방문 기록상 헤더가 아니라 홈·영상 댓글에서 들어온다).
+  //  · 2026-12-04 이름 맞추기(홈페이지 전체 정리): 칸 5개·순서는 그대로, 우리회사OS 풀이 = 'AI 업무 시스템' 하나,
+  //    3D 월드는 헤더에서 내림(푸터·/about 맨 아래 링크만), 휴대폰 서랍의 영어 꼬리(en) 삭제.
   nav: [
     {
-      label: "회사소개", en: "About", href: "/about",
+      label: "회사소개", href: "/about",
       children: [
         { label: "사업영역", href: "/about#work" },
-        { label: "3D 월드", href: "/world" },
       ],
     },
     {
       // 제품 메뉴 = /products 페이지 구성 그대로(제품 5종 → 출력 컬렉션 2종 → 가이드 → 견적)
       // — 대표 지적 2026-08-26 "제품이 메뉴와 하단 구성이 맞질 않아".
-      label: "제품", en: "Products", href: "/products",
+      label: "제품", href: "/products",
       children: [
-        { label: "3D로 둘러보기 · 숨은 74가지", href: "/diorama" }, // 2026-11-27 3D 디지털 디오라마(11-30 72가지 → 12-01 74가지)
+        { label: "3D 디지털 디오라마 · 제품 74가지", href: "/diorama" }, // 2026-11-27 3D 디지털 디오라마(11-30 72가지 → 12-01 74가지)
         { label: "친환경 그래픽 노면표시재", href: "/products#roadmark" },
         { label: "노란발자국", href: "/products#footprint" },
         { label: "친환경 그래픽 직물시트", href: "/products#fabric" },
@@ -48,29 +49,30 @@ export const site = {
         { label: "명화 컬렉션", href: "/products/art-fabric" },
         { label: "국내외 지도 컬렉션", href: "/products/map-banner" },
         { label: "콘텐츠별 제안서 내려받기", href: "/products#contents" }, // 2026-12-02 C00~C07
-        { label: "부착 가이드 · 설치 영상", href: "/guide" },
-        { label: "맞춤 견적 · 시뮬레이터", href: "/quote" },
+        { label: "노면표시재 부착 가이드", href: "/guide" },
+        { label: "맞춤 견적 · 기준가 계산", href: "/quote" },
       ],
     },
     {
-      label: "구독 서비스", en: "Subscription", href: "/subscribe",
+      label: "구독 서비스", href: "/subscribe",
       children: [
-        { label: "우리회사OS (AI 자동화)", href: "/os" }, // 2026-09-17 대표 지시 — 제품 메뉴에서 구독 메뉴로 이동 · 09-19 주종목이라 맨 위로
+        { label: "우리회사OS (AI 업무 시스템)", href: "/os" }, // 2026-09-17 대표 지시 — 제품 메뉴에서 구독 메뉴로 이동 · 09-19 주종목이라 맨 위로
         { label: "디자인 구독", href: "/subscribe" },
         { label: "디자인 시스템", href: "/design" },
         { label: "안전관리 지도", href: "/safety-map" },
       ],
     },
     {
-      label: "실적·인증", en: "Track Record", href: "/credibility",
+      label: "실적·인증", href: "/credibility",
       children: [{ label: "인증·특허", href: "/credibility#credentials" }],
     },
     {
-      label: "소식", en: "News", href: "/news",
+      label: "소식", href: "/news",
       children: [
         { label: "보도자료", href: "/news" },
         { label: "블로그", href: "/blog" },
         { label: "영상관", href: "/videos" },
+        { label: "질문 답변", href: "/answers" },
       ],
     },
   ],
@@ -81,16 +83,17 @@ export const site = {
       links: [
         { label: "회사소개", href: "/about" },
         { label: "사업영역", href: "/about#work" },
-        { label: "실적", href: "/credibility" },
+        { label: "실적·인증", href: "/credibility" },
         { label: "인증·특허", href: "/credibility#credentials" },
         { label: "3D 월드", href: "/world" },
+        { label: "상담·견적 문의", href: "/contact" },
       ],
     },
     {
       label: "제품",
       links: [
         { label: "제품 전체", href: "/products" },
-        { label: "3D 디지털 디오라마", href: "/diorama" },
+        { label: "3D 디지털 디오라마 · 제품 74가지", href: "/diorama" },
         { label: "친환경 그래픽 노면표시재", href: "/products#roadmark" },
         { label: "노란발자국", href: "/products#footprint" },
         { label: "친환경 그래픽 직물시트", href: "/products#fabric" },
@@ -99,15 +102,15 @@ export const site = {
         { label: "명화 컬렉션", href: "/products/art-fabric" },
         { label: "국내외 지도 컬렉션", href: "/products/map-banner" },
         { label: "콘텐츠별 제안서", href: "/products#contents" },
-        { label: "부착 가이드", href: "/guide" },
-        { label: "맞춤 견적 · 시뮬레이터", href: "/quote" },
+        { label: "노면표시재 부착 가이드", href: "/guide" },
+        { label: "맞춤 견적 · 기준가 계산", href: "/quote" },
       ],
     },
     {
       label: "구독 서비스",
       links: [
-        { label: "우리회사OS (AI 자동화)", href: "/os" },
-        { label: "AI 자동화 무료 진단", href: "/os#scan" },
+        { label: "우리회사OS (AI 업무 시스템)", href: "/os" },
+        { label: "3분 무료 진단", href: "/os#scan" },
         { label: "디자인 구독", href: "/subscribe" },
         { label: "디자인 시스템", href: "/design" },
         { label: "안전관리 지도", href: "/safety-map" },
@@ -130,7 +133,6 @@ export const site = {
         { label: "블로그", href: "/blog" },
         { label: "영상관", href: "/videos" },
         { label: "질문 답변", href: "/answers" },
-        { label: "문의", href: "/contact" },
       ],
     },
   ],

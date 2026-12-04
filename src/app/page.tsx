@@ -8,7 +8,6 @@ import ProductGateway from "@/components/sections/ProductGateway";
 import ProofSection from "@/components/sections/ProofSection";
 import PlayStrip from "@/components/sections/PlayStrip";
 import DioramaTeaser from "@/components/sections/DioramaTeaser";
-import Story from "@/components/sections/Story";
 import NewsStrip from "@/components/sections/NewsStrip";
 import ContactCTA from "@/components/sections/ContactCTA";
 import FaqBlock, { type FaqItem } from "@/components/FaqBlock";
@@ -54,7 +53,7 @@ const HOME_FAQ: FaqItem[] = [
   },
   {
     q: "견적은 어떻게 받나요?",
-    a: "맞춤 견적 페이지의 시뮬레이터에서 기준가 합계를 바로 확인하고 그대로 견적을 신청하실 수 있습니다. 금액은 수량·규격·현장 조건에 따라 달라지므로, 정확한 견적은 견적 신청이나 전화(070-4150-1172)·이메일(public-id@naver.com)로 문의해 주세요.",
+    a: "맞춤 견적 페이지에서 기준가 합계를 바로 확인하고 그대로 견적을 신청하실 수 있습니다. 금액은 수량·규격·현장 조건에 따라 달라지므로, 정확한 견적은 견적 신청이나 전화(070-4150-1172)·이메일(public-id@naver.com)로 문의해 주세요.",
   },
 ];
 
@@ -63,17 +62,18 @@ export default function Home() {
     <>
       <Hero />
       <TrustBar />
-      {/* 2026-11-27 대표 "모르는 사람이 궁금함을 가지고 누를 수 있게" — 3D 디지털 디오라마 입구(숨은 제품 찾기 — 11-30 72가지, 12-01 현수막·배너 더해 74가지) */}
-      <DioramaTeaser />
       <ProductGateway />
       <ShowcaseStrip />
       {/* 2026-11-19 디자인 시안 레퍼런스 최근 4건(시안 사이트에서 읽어 옴) — 작품 줄과 같은 흰 면에 이어 붙는다 */}
       <DesignRefStrip />
-      {/* 2026-10-08 엑사 구조 대조 — 근거(미끄럼저항·시험·실적·인증) 탭. 고객사 이름 줄은 TrustBar */}
+      {/* 2026-11-27 대표 "모르는 사람이 궁금함을 가지고 누를 수 있게" — 3D 디지털 디오라마 입구(숨은 제품 찾기 — 11-30 72가지, 12-01 현수막·배너 더해 74가지).
+          2026-12-04 세 갈래(ProductGateway) 앞 → 작품 줄 뒤로: 세 갈래보다 먼저 나와 휴대폰에서 주종목 우리회사OS가 약 2,200px 아래로 밀렸다. 입구는 그대로. */}
+      <DioramaTeaser />
+      {/* 2026-10-08 엑사 구조 대조 — 근거(미끄럼저항·시험·인증) 탭. 실적 한 줄은 TrustBar */}
       <ProofSection />
       {/* 2026-09-08 체류시간 기획안 — 만질거리(위험 찾기·캠페인 게임·안전 점수) + 영상 3칸(2026-11-17 한 섹션) */}
       <PlayStrip />
-      <Story />
+      {/* 2026-12-04 가치+퍼이 밴드(Story)를 뺐다 — 제목이 /about 첫 제목과 같고, 디자인 구독 안내는 세 갈래 둘째 줄과 겹쳤다 */}
       <NewsStrip />
       <FaqBlock title="자주 묻는 질문" intro="퍼블릭아이디에 처음 문의하실 때 가장 많이 확인하시는 내용입니다." items={HOME_FAQ} />
       <ContactCTA />

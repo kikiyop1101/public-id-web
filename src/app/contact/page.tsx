@@ -8,9 +8,9 @@ import { site } from "@/lib/site";
 import BreadcrumbLd from "@/components/BreadcrumbLd";
 
 export const metadata: Metadata = pageMeta({
-  title: "문의 — 구독 상담·시공 견적",
+  title: "상담·견적 문의",
   description:
-    "구독 상담부터 시공 견적까지 전화(070-4150-1172)·이메일·문의 폼으로 퍼블릭아이디에 편하게 문의하세요.",
+    "우리회사OS 구축, 디자인 구독, 제품·시공 견적까지 전화(070-4150-1172)·이메일·문의 폼으로 퍼블릭아이디에 편하게 문의하세요.",
   path: "/contact",
 });
 
@@ -24,11 +24,12 @@ const info: [string, string][] = [
 export default function ContactPage() {
   return (
     <>
-      <BreadcrumbLd trail={[{ name: "문의", path: "/contact" }]} />
+      <BreadcrumbLd trail={[{ name: "상담·견적 문의", path: "/contact" }]} />
+      {/* 2026-12-04 정리: 머리 메뉴 버튼 '상담·견적'과 이름을 맞추고, 주종목 우리회사OS를 첫 문장에 */}
       <PageHero
-        eyebrow="문의"
-        title="문의하기"
-        description="구독 상담부터 시공 견적까지, 편하게 문의해 주세요. 영업일 기준 빠르게 답변드리겠습니다."
+        eyebrow="상담·견적"
+        title="상담·견적 문의"
+        description="우리회사OS 구축, 디자인 구독, 제품·시공 견적까지 편하게 문의해 주세요. 영업일 기준 빠르게 답변드리겠습니다."
       />
 
       <section className="py-20 sm:py-28">
@@ -47,7 +48,7 @@ export default function ContactPage() {
                 </span>
               </span>
               <span className="inline-flex h-10 shrink-0 items-center rounded-full border border-line px-4 text-sm font-semibold text-teal-700 transition group-hover:border-teal">
-                맞춤 견적 · 시뮬레이터
+                맞춤 견적 · 기준가 계산
               </span>
             </Link>
             <ContactForm />
@@ -79,34 +80,7 @@ export default function ContactPage() {
                 </div>
               ))}
             </dl>
-
-            <h2 className="mt-10 text-sm font-semibold tracking-normal text-teal-700">
-              온라인 스토어
-            </h2>
-            <ul className="mt-3 text-sm">
-              {site.stores.map((s) => (
-                <li key={s.label}>
-                  <a
-                    href={s.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex min-h-11 items-center text-ink transition hover:text-teal-700"
-                  >
-                    {s.label}
-                  </a>
-                </li>
-              ))}
-              <li>
-                <a
-                  href={site.blog}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex min-h-11 items-center text-ink transition hover:text-teal-700"
-                >
-                  네이버 블로그
-                </a>
-              </li>
-            </ul>
+            {/* 온라인 스토어 목록은 바로 아래 바닥글과 같아 뺐다(2026-12-04 정리) */}
           </div>
         </Container>
       </section>

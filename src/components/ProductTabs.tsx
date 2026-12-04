@@ -11,7 +11,7 @@ export default function ProductTabs() {
             href={`#${p.id}`}
             className="text-ink-soft hover:text-teal hover:border-teal whitespace-nowrap border-b-2 border-transparent px-4 py-4 text-sm font-medium transition-colors"
           >
-            {p.name}
+            {p.short}
           </a>
         ))}
       </div>

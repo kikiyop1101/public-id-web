@@ -15,7 +15,7 @@ export type SearchEntry = {
 export const SEARCH_INDEX: SearchEntry[] = [
   // 회사소개
   { label: "회사소개", href: "/about", group: "회사소개", desc: "사회적기업 · KIDP 종합산업디자인전문회사", keywords: "퍼블릭아이디 소개 연혁 사회적기업 조용민 세종" },
-  { label: "사업영역", href: "/about#work", group: "회사소개", desc: "노면표시 · 브랜드 콘텐츠 · 웨이파인딩 등 하는 일 전체", keywords: "사업 서비스 포트폴리오 디자인 영역" },
+  { label: "사업영역", href: "/about#work", group: "회사소개", desc: "우리회사OS · 디자인 구독 · 노면표시 · 웨이파인딩 등 하는 일 전체", keywords: "사업 서비스 포트폴리오 디자인 영역" },
   { label: "3D 월드", href: "/world", group: "회사소개", desc: "스크롤로 둘러보는 퍼블릭아이디 월드", keywords: "월드 3d 소개 영상 인터랙티브" },
   // 제품
   { label: "제품 전체", href: "/products", group: "제품", desc: "친환경 제품군 5종 — 사진과 기준가", keywords: "제품 카탈로그 가격 기준가" },
@@ -27,22 +27,22 @@ export const SEARCH_INDEX: SearchEntry[] = [
   { label: "콘텐츠별 제안서 내려받기", href: "/products#contents", group: "제품", desc: "C00 안내서 + 어린이 교통안전·놀이와 건강·안심 거리·공원·행사 공간·건물 안·트릭아트 제안서 PDF", keywords: "제안서 다운로드 내려받기 PDF 자료 콘텐츠 트릭아트 착시 포토존 사회공헌 예산" },
   { label: "명화 컬렉션", href: "/products/art-fabric", group: "제품", desc: "명화 132점 — 직물시트·현수막 두 소재로 출력", keywords: "명화 그림 아트 반고흐 모네 클림트 민화 갤러리 직물시트 현수막" },
   { label: "국내외 지도 컬렉션", href: "/products/map-banner", group: "제품", desc: "전도·행정지도·세계지도 — 직물시트·현수막 두 소재로 출력", keywords: "지도 현수막 직물시트 전도 행정지도 세계지도 대동여지도 대형 출력" },
-  { label: "부착 가이드 · 설치 영상", href: "/guide", group: "제품", desc: "노면표시재 셀프 부착 방법 영상", keywords: "설치 부착 시공 방법 가이드 영상 diy" },
+  { label: "노면표시재 부착 가이드", href: "/guide", group: "제품", desc: "노면표시재 셀프 부착 방법 영상", keywords: "설치 부착 시공 방법 가이드 영상 diy" },
   { label: "맞춤 견적", href: "/quote", group: "제품", desc: "규격·수량 넣고 바로 받는 견적", keywords: "견적 가격 문의 계산 주문" },
-  { label: "견적 시뮬레이터", href: "/quote#simulator", group: "제품", desc: "규격·수량 슬라이더로 기준가 합계 즉시 확인 · 예산 역산 — 맞춤 견적 안", keywords: "견적 계산기 시뮬레이터 예산 단가 가격 계산 얼마" },
-  { label: "우리회사OS (AI 업무 시스템)", href: "/os", group: "구독 서비스", desc: "회사 일 10가지를 우리 회사 방식대로 — 무료 진단·견적시스템 써 보기부터", keywords: "os ai 자동화 업무 견적 수금 마감 돈관리 사람관리 손님응대 소상공인 진단 구축 챗gpt" },
-  { label: "견적시스템 써 보기", href: "/os/demo", group: "구독 서비스", desc: "가입 없이 바로 — 면적·옵션 계산, 견적 3안, 견적서 인쇄, 수금 문자", keywords: "견적 견적서 견적프로그램 견적시스템 데모 3안 거래명세서 수금 문자 면적 단가" },
-  { label: "AI 자동화 무료 진단", href: "/os#scan", group: "구독 서비스", desc: "우리 회사 업무 자동화 여지를 3분 만에 — 우리회사OS 안", keywords: "진단 무료진단 스캔 자가진단 진단테스트 업무진단 자동화 ai scan 3분" },
+  { label: "맞춤 견적 · 기준가 계산", href: "/quote#simulator", group: "제품", desc: "규격·수량 슬라이더로 기준가 합계 즉시 확인 · 예산 역산 — 맞춤 견적 안", keywords: "견적 계산기 시뮬레이터 예산 단가 가격 계산 얼마" },
+  { label: "우리회사OS (AI 업무 시스템)", href: "/os", group: "우리회사OS", desc: "회사 일 10가지를 우리 회사 방식대로 — 무료 진단·견적시스템 써 보기부터", keywords: "os ai 자동화 업무 견적 수금 마감 돈관리 사람관리 손님응대 소상공인 진단 구축 챗gpt" },
+  { label: "견적시스템 써 보기", href: "/os/demo", group: "우리회사OS", desc: "가입 없이 바로 — 면적·옵션 계산, 견적 3안, 견적서 인쇄, 수금 문자", keywords: "견적 견적서 견적프로그램 견적시스템 데모 3안 거래명세서 수금 문자 면적 단가" },
+  { label: "3분 무료 진단", href: "/os#scan", group: "우리회사OS", desc: "우리 회사 업무 자동화 여지를 3분 만에 — 우리회사OS 안", keywords: "진단 무료진단 스캔 자가진단 진단테스트 업무진단 자동화 ai scan 3분" },
   // 2026-12-04 우리회사OS 10가지 일 상세페이지 — 이름·한 줄·고민 문구는 os-jobs.ts 자료 그대로
   ...OS_JOB_DETAILS.map((j): SearchEntry => ({
     label: `우리회사OS ${j.name}`,
     href: `/os/jobs/${j.slug}`,
-    group: "구독 서비스",
+    group: "우리회사OS",
     desc: j.line,
     keywords: j.pains.join(" "),
   })),
   // 구독
-  { label: "구독 서비스", href: "/subscribe", group: "구독 서비스", desc: "디자인 구독(홈페이지 제작 포함) · 안전 시설 관리 구독", keywords: "구독 정기 멤버십 디자인구독 홈페이지 홈페이지제작 AI자동화" },
+  { label: "구독 서비스", href: "/subscribe", group: "구독 서비스", desc: "디자인 구독(홈페이지 제작 포함) · 안전 시설 관리 구독", keywords: "구독 정기 멤버십 디자인구독 홈페이지 홈페이지제작" },
   { label: "디자인 시스템", href: "/design", group: "구독 서비스", desc: "색 하나 바꾸면 전부 바뀌는 정본 — 체험 데모·문서 전체", keywords: "마스코트 웹툰 로고 브랜드 디자인시스템 캐릭터 토큰 정본" },
   { label: "안전관리 지도", href: "/safety-map", group: "구독 서비스", desc: "시공한 안전시설을 지도에서 한눈에 관리", keywords: "안전지도 시설관리 지도 관리구독 발주처" },
   { label: "안전 리포트 · 제보", href: "/safety-report", group: "체험·참여", desc: "노란발자국·노란볼라드 등 통학로 위험 지점 제보", keywords: "제보 신고 노란발자국 노란볼라드 통학로 스쿨존 안전리포트 캠페인" },
@@ -51,16 +51,17 @@ export const SEARCH_INDEX: SearchEntry[] = [
   { label: "우리 동네 안전 점수", href: "/safety-score", group: "체험·참여", desc: "통학로 8개 항목 2분 자가진단 — 점수·등급·처방", keywords: "안전점수 진단 자가진단 통학로 스쿨존 점검 체크리스트 어린이보호구역 테스트" },
   { label: "웹툰 — 우산 도둑", href: "/webtoon", group: "체험·참여", desc: "퍼블릭아이디 웹툰 1호 10컷 전편", keywords: "웹툰 만화 우산도둑 디자인구독 캐릭터" },
   // 실적·인증
-  { label: "실적", href: "/credibility", group: "실적·인증", desc: "전국 시공 실적과 현장 사진", keywords: "실적 레퍼런스 사례 시공사진 포트폴리오" },
+  { label: "실적", href: "/credibility", group: "실적·인증", desc: "연도별 실적 추이와 함께한 고객사", keywords: "실적 레퍼런스 사례 시공사진 포트폴리오" },
   { label: "인증·특허", href: "/credibility#credentials", group: "실적·인증", desc: "KIDP·사회적기업·GD 인증과 특허·성적서", keywords: "인증 특허 성적서 kidp gd 사회적기업 증빙" },
   // 소식
   { label: "소식 · 보도자료", href: "/news", group: "소식", desc: "보도자료와 활동 소식 전체", keywords: "뉴스 소식 활동 보도자료 언론 프레스 기사 press" },
   { label: "기업 블로그", href: "/blog", group: "소식", desc: "퍼블릭아이디의 이야기와 현장 소식", keywords: "블로그 글 이야기 현장" },
   { label: "영상관", href: "/videos", group: "소식", desc: "제품·구독 시리즈 설명영상(2~7분) + 1분 쇼츠 — 안전점검·노면표시재·디자인 구독·우리회사OS", keywords: "영상 유튜브 동영상 쇼츠 롱폼 설명영상 영상관 스쿨존 노면표시재 디자인구독" },
-  { label: "문의하기", href: "/contact", group: "소식", desc: "상담·견적 문의 — 영업일 기준 빠른 회신", keywords: "문의 상담 연락 전화 이메일 컨택" },
+  { label: "상담·견적 문의", href: "/contact", group: "회사소개", desc: "상담·견적 문의 — 영업일 기준 빠른 회신", keywords: "문의 상담 연락 전화 이메일 컨택" },
   // 스토어(외부)
   { label: "네이버 스마트스토어", href: "https://smartstore.naver.com/public-id", group: "스토어", desc: "네이버에서 바로 구매", keywords: "스마트스토어 네이버 구매 쇼핑", external: true },
-  { label: "네이버 블로그", href: "https://blog.naver.com/public-id", group: "스토어", desc: "네이버 블로그 최신 글", keywords: "네이버 블로그", external: true },
+  { label: "네이버 블로그", href: "https://blog.naver.com/public-id", group: "소식", desc: "네이버 블로그 최신 글", keywords: "네이버 블로그", external: true },
 ];
 
-export const SEARCH_GROUPS = ["회사소개", "제품", "구독 서비스", "체험·참여", "실적·인증", "소식", "스토어"];
+// 2026-12-04 우리회사OS 줄은 "구독 서비스"가 아니라 제 이름 묶음으로(구독 상품이 아니다) · 문의 = 회사소개 · 네이버 블로그 = 소식
+export const SEARCH_GROUPS = ["회사소개", "제품", "우리회사OS", "구독 서비스", "체험·참여", "실적·인증", "소식", "스토어"];

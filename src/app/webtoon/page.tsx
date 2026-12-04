@@ -26,14 +26,15 @@ export default function WebtoonPage() {
       {/* 첫 컷 preload는 클라이언트 <link> 컴포넌트로만(2026-09-18). React가 셸의 non-lazy <img>를 자동 preload 힌트로 만들면
           GNB 프리페치를 타고 홈·/os 문서에도 실려 "preloaded but not used" 경고가 났다 — 아래 <img>는 <picture>로 감싸 자동 힌트를 끈다. */}
       <PreloadImage href="/webtoon/umbrella/01.webp" />
+      {/* 2026-12-04 첫 화면에서 왜 회사 홈페이지에 웹툰이 있는지 읽히게(디자인 구독 견본) — 다음 화가 없어 '1화'는 뺐다 */}
       <PageHero
-        eyebrow="웹툰 · 1화"
+        eyebrow="디자인 구독 웹툰"
         title={
           <>
             우산 도둑
           </>
         }
-        description="편의점 앞에서 자꾸 사라지는 우산 — 범인을 잡으러 잠복한 고등학생이 발견한 것은. 10컷 단편, 아래로 내리면서 읽습니다."
+        description="편의점 앞에서 자꾸 사라지는 우산 — 범인을 잡으러 잠복한 고등학생이 발견한 것은. 10컷 단편, 아래로 내리면서 읽습니다. 디자인 구독으로 매달 한 편씩 만들어 드리는 웹툰의 한 예입니다."
       />
       <section className="bg-white">
         <Container className="py-12 sm:py-16">
@@ -56,7 +57,7 @@ export default function WebtoonPage() {
               ))}
             </ol>
             <p className="mt-4 text-center text-xs text-ink-soft">
-              1화 끝 · 퍼블릭아이디 새 소식은 인스타그램{" "}
+              끝 · 퍼블릭아이디 새 소식은 인스타그램{" "}
               <a
                 href={site.instagram}
                 target="_blank"

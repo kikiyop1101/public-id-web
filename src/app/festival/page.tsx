@@ -51,7 +51,7 @@ const PRODUCTS = [
       '철거 시 끈적임 없음 — 단기 행사 후 원상복구가 됩니다.',
     ],
     price: '기준가 132,000원/㎡',
-    priceNote: 'VAT 포함 · 정확한 금액은 견적 문의',
+    priceNote: '부가세 포함 · 정확한 금액은 견적 문의',
   },
   {
     name: '친환경 그래픽 직물시트',
@@ -66,7 +66,7 @@ const PRODUCTS = [
       '기존 안내판·시설물도 감싸서 새것처럼 바꿉니다.',
     ],
     price: '기준가 88,000원/㎡',
-    priceNote: 'VAT 포함 · 정확한 금액은 견적 문의',
+    priceNote: '부가세 포함 · 정확한 금액은 견적 문의',
   },
   {
     name: '친환경 현수막',
@@ -139,7 +139,7 @@ const PROCESS = [
   { step: '상담·견적', desc: '행사명·기간·장소·필요 면적을 알려주시면 규격과 견적을 회신합니다.' },
   { step: '디자인', desc: '행사 아이덴티티에 맞춰 바닥·벽면·배너·굿즈를 한 디자인 언어로 설계합니다.' },
   { step: '제작', desc: '친환경 소재에 인쇄해 부착형 시트와 배너·판촉물로 제작합니다.' },
-  { step: '부착 시공', desc: '행사 개장 전 현장에 부착합니다. 페인트 도색이 아니라 공사 소음·냄새가 없습니다.' },
+  { step: '부착 시공', desc: '행사 개장 전 현장에 부착합니다. 공사 소음·냄새가 없습니다.' },
   { step: '행사 후 철거', desc: '끈적임 없이 떼어내 원상복구합니다. 현수막처럼 폐기물 더미가 남지 않습니다.' },
 ]
 
@@ -367,7 +367,7 @@ export default function FestivalPage() {
                 />
               </div>
               <figcaption className="mt-3 text-xs text-ink-soft">
-                부착 시공 현장 — 붙이는 방식이라 도색 공사가 아닙니다
+                부착 시공 현장
               </figcaption>
             </figure>
           </div>
@@ -377,9 +377,9 @@ export default function FestivalPage() {
       {/* 신뢰 밴드 */}
       <section className="bg-navy">
         <Container className="py-20 sm:py-28">
+          {/* 2026-12-04 제목이 첫 화면 문장('디자인부터 … 한 번에 진행합니다')과 겹쳐 버튼 이름에 맞춤 */}
           <h2 className="max-w-3xl text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
-            디자인부터 시공·철거까지
-            <br />한 회사가 책임집니다
+            인증과 실적
           </h2>
           <ul className="mt-10 max-w-3xl divide-y divide-white/15">
             {[

@@ -44,7 +44,7 @@ export default function PlayStrip() {
             읽지 말고 직접 해 보세요
           </h2>
           <p className="mt-4 max-w-2xl break-keep text-lg leading-relaxed text-ink-soft">
-            안전은 설명보다 손으로 해 볼 때 더 잘 보입니다. 게임·캠페인·진단은 가입 없이 바로 되고, 영상은 여기서 바로 재생됩니다.
+            안전은 설명보다 손으로 해 볼 때 더 잘 보입니다. 게임·캠페인·안전 점수는 가입 없이 바로 되고, 영상은 여기서 바로 재생됩니다.
           </p>
         </Reveal>
         <div className="mt-10 grid gap-5 md:grid-cols-3">
@@ -82,7 +82,7 @@ export default function PlayStrip() {
         <div className="mt-14 flex flex-wrap items-end justify-between gap-x-6 gap-y-2 border-t border-line pt-10 sm:mt-16">
           <div>
             <h3 className="break-keep text-2xl font-extrabold leading-[1.25] tracking-tight text-ink sm:text-[28px]">
-              3분이면 이해되는 퍼블릭아이디
+              영상으로 보는 퍼블릭아이디
             </h3>
             <p className="mt-2 max-w-xl break-keep text-[15px] leading-relaxed text-ink-soft">
               제품·구독 시리즈별 설명영상 {LONG_COUNT_LABEL}과 쇼츠 {SHORT_COUNT_LABEL}.

@@ -12,6 +12,10 @@ export const metadata: Metadata = pageMeta({
   path: "/privacy",
 });
 
+// 시행일 — 머리 라벨과 맨 아래 고지 두 곳이 같은 값을 쓴다(개정 때 여기 하나만 바꾼다)
+const EFFECTIVE = "2026년 11월 18일";
+const OFFICER_H = "11. 개인정보 보호책임자";
+
 const sections: { h: string; body: (string | string[])[] }[] = [
   {
     h: "1. 수집하는 개인정보 항목 및 수집 방법",
@@ -127,8 +131,9 @@ export default function PrivacyPage() {
   return (
     <>
       <BreadcrumbLd trail={[{ name: "개인정보처리방침", path: "/privacy" }]} />
+      {/* 2026-12-04 제목 위 라벨이 제목을 되풀이했다 → 그 자리에 시행일. 본문 앞에 조항 목차(본문 글자는 그대로) */}
       <PageHero
-        eyebrow="개인정보 처리방침"
+        eyebrow={`${EFFECTIVE} 시행`}
         title="개인정보처리방침"
         description="주식회사 퍼블릭아이디는 이용자의 개인정보를 소중히 다루며, 관계 법령을 준수합니다."
       />
@@ -136,10 +141,21 @@ export default function PrivacyPage() {
       <section className="py-20 sm:py-28">
         <Container>
           <div className="mx-auto max-w-3xl">
+            <nav aria-label="조항 목차" className="mb-12 rounded-2xl border border-line bg-white/70 p-6">
+              <ul className="grid gap-x-6 gap-y-1 text-sm sm:grid-cols-2">
+                {[...sections.map((s) => s.h), OFFICER_H].map((h, i) => (
+                  <li key={h}>
+                    <a href={`#p${i + 1}`} className="inline-flex min-h-9 items-center text-ink-soft transition hover:text-teal-700">
+                      {h}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
             <div className="space-y-10">
-              {sections.map((s) => (
+              {sections.map((s, si) => (
                 <div key={s.h}>
-                  <h2 className="text-lg font-bold text-ink">{s.h}</h2>
+                  <h2 id={`p${si + 1}`} className="scroll-mt-24 text-lg font-bold text-ink">{s.h}</h2>
                   {s.body.map((b, i) =>
                     Array.isArray(b) ? (
                       <ul
@@ -163,8 +179,8 @@ export default function PrivacyPage() {
               ))}
 
               <div className="rounded-3xl border border-line bg-cloud/50 p-8">
-                <h2 className="text-lg font-bold text-ink">
-                  11. 개인정보 보호책임자
+                <h2 id={`p${sections.length + 1}`} className="scroll-mt-24 text-lg font-bold text-ink">
+                  {OFFICER_H}
                 </h2>
                 <dl className="mt-4 space-y-1.5 text-sm leading-relaxed text-ink-soft">
                   <div>
@@ -181,7 +197,7 @@ export default function PrivacyPage() {
                   </div>
                 </dl>
                 <p className="mt-4 text-sm leading-relaxed text-ink-soft">
-                  본 방침은 2026년 11월 18일부터 시행됩니다(이전 방침 시행일:
+                  본 방침은 {EFFECTIVE}부터 시행됩니다(이전 방침 시행일:
                   2026년 11월 5일, 2026년 9월 30일, 2026년 7월 24일). 2026년 11월 18일
                   개정에서 소통 게시판 운영을 끝내고 관련 항목을 뺐습니다. 게시판에 남아 있던 글과
                   답글은 삭제했고, 백업 사본은 8주 안에 차례로 지워집니다. 내용이 변경되는 경우 본

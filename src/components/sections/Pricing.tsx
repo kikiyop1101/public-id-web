@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Container from "@/components/Container";
 import Reveal from "@/components/Reveal";
 import Button from "@/components/Button";
@@ -16,7 +17,6 @@ const tiers = [
       "월 1편 웹툰",
       "기본 로고 · 컬러 가이드",
       "SNS 프로필 키트",
-      "우리회사OS 3가지 일",
     ],
     kit: {
       label: "우리회사OS — 3가지 일",
@@ -40,10 +40,9 @@ const tiers = [
       "홈페이지 제작 (디자인 시스템 기반)",
       "마스코트 + 표정·포즈 변형",
       "월 1편 웹툰",
-      "DTC Ads · SNS·홍보용 템플릿",
+      "SNS 광고 이미지 · 홍보용 템플릿",
       "월 1회 디자인 요청",
       "디자인 원본 파일 제공",
-      "우리회사OS 5가지 일",
     ],
     kit: {
       label: "우리회사OS — 5가지 일",
@@ -141,6 +140,13 @@ export default function Pricing() {
                       ))}
                     </ul>
                     <p className="mt-3 text-xs leading-relaxed text-ink-soft">{t.kit.note}</p>
+                    {/* 체크 목록의 '우리회사OS N가지 일' 줄은 이 펼침 줄과 같은 말이라 뺐다 — 10가지 전체는 /os(2026-12-04 정리) */}
+                    <Link
+                      href="/os"
+                      className="mt-2 inline-flex text-xs font-semibold text-teal-700 underline underline-offset-2 hover:text-teal"
+                    >
+                      10가지 일 전체 보기
+                    </Link>
                   </details>
                 )}
                 <div className="mt-6 border-t border-line pt-4">

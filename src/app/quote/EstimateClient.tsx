@@ -495,7 +495,7 @@ export default function EstimateClient() {
                   </p>
                 </div>
                 <Link
-                  href="/contact"
+                  href={`/contact?msg=${encodeURIComponent('[친환경 홍보판촉물 문의] ')}`}
                   onClick={() => cta('/contact#promo')}
                   className="inline-flex h-10 items-center justify-center rounded-full border border-line bg-white px-4 text-sm font-semibold text-teal-700 transition hover:border-teal"
                 >
@@ -530,7 +530,7 @@ export default function EstimateClient() {
           <div className="mx-auto flex max-w-3xl items-center justify-between gap-3">
             <div className="min-w-0">
               <p className="text-[11px] font-semibold tracking-normal text-teal-700">
-                자재 기준가 · VAT 포함
+                자재 기준가 · 부가세 포함
               </p>
               {/* 390px 폭에서 칩이 '시공비/별도'로 쪼개지던 문제(11-04 화면 점검) — 금액·칩을 각각 한 덩어리로 묶고, 모자라면 칩 전체가 다음 줄로 */}
               <p className="flex flex-wrap items-center gap-x-2 gap-y-0.5 font-display text-xl font-bold text-ink">
@@ -625,7 +625,7 @@ function SummaryCard({
       )}
 
       <div className="mt-5 flex items-end justify-between gap-3">
-        <span className="text-sm text-ink-soft">자재 합계 · VAT 포함</span>
+        <span className="text-sm text-ink-soft">자재 합계 · 부가세 포함</span>
         <span className="font-display text-3xl font-bold tracking-tight text-ink" aria-live="polite">
           {won(total)}
         </span>
@@ -689,7 +689,7 @@ function SummaryCard({
           이 구성으로 견적 신청
         </Link>
         <Link
-          href="/contact"
+          href={`/contact?msg=${encodeURIComponent('[견적 상담] ')}`}
           onClick={() => onCta('/contact')}
           className="inline-flex h-12 items-center justify-center rounded-full border border-line bg-white px-6 text-[15px] font-semibold text-ink transition hover:border-teal hover:text-teal-700"
         >
@@ -725,7 +725,7 @@ function BudgetView({
       <div className="space-y-6">
         <section className="rounded-3xl border border-line bg-white p-5 sm:p-6">
           <h2 className="text-base font-bold text-ink">예산</h2>
-          <p className="mt-1 text-sm text-ink-soft">예산 전액을 한 품목에 쓸 때 가능한 물량입니다(기준가·VAT 포함, 시공비 제외).</p>
+          <p className="mt-1 text-sm text-ink-soft">예산 전액을 한 품목에 쓸 때 가능한 물량입니다(기준가·부가세 포함, 시공비 제외).</p>
           <div className="mt-4 flex flex-wrap gap-2">
             {BUDGET_PRESETS.map((b) => (
               <button key={b} type="button" aria-pressed={budget === b} onClick={() => setBudget(b)} className={pillCls(budget === b)}>
@@ -806,7 +806,7 @@ function BudgetView({
             예산으로 견적 신청
           </Link>
           <Link
-            href="/contact"
+            href={`/contact?msg=${encodeURIComponent('[견적 상담] ')}`}
             onClick={() => onCta('/contact#budget')}
             className="inline-flex h-12 items-center justify-center rounded-full bg-white px-6 text-[15px] font-semibold text-navy transition hover:bg-cloud"
           >

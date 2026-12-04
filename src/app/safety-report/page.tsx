@@ -117,7 +117,7 @@ export default async function SafetyReportPage() {
       {/* 지도 */}
       <section className="bg-cloud">
         <div className="mx-auto max-w-[1200px] px-5 py-20 sm:px-8">
-          <h2 className="text-ink text-2xl font-bold sm:text-3xl">전국 제보·개선 지도</h2>
+          <h2 className="text-ink text-2xl font-bold sm:text-3xl">제보·개선 지도</h2>
           <p className="text-ink-soft mt-3 max-w-2xl">
             승인된 제보와 개선·시공 사례를 지도에 모읍니다. 개인정보 보호를 위해 위치는
             대략적으로만 표시됩니다.
@@ -243,8 +243,9 @@ export default async function SafetyReportPage() {
             >
               위험 지점 제보하기
             </Link>
+            {/* 2026-12-04 버튼 글자('문의')와 도착지를 맞춤 — 전에는 구독 화면(/subscribe)으로 갔다 */}
             <Link
-              href="/subscribe"
+              href="/contact"
               className="inline-flex h-12 items-center justify-center rounded-full border border-white/40 px-6 text-[15px] font-semibold text-white transition-colors hover:bg-white/10"
             >
               기관 담당자 문의

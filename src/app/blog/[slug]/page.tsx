@@ -6,6 +6,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { getPostBySlug } from '@/lib/blog'
 import BreadcrumbLd from '@/components/BreadcrumbLd'
+import Button from '@/components/Button'
 
 export const dynamic = 'force-dynamic'
 
@@ -13,6 +14,9 @@ export const dynamic = 'force-dynamic'
 const YOUTUBE_LINE =
   /^https?:\/\/(?:(?:www\.|m\.)?youtube\.com\/watch\?(?:\S*?&)?v=|youtu\.be\/)([\w-]{11})\S*$/
 const URL_IN_TEXT = /https?:\/\/[^\s<>"']+/g
+// "제품 더 보기: https://www.public-id.co.kr/products"처럼 '라벨: 우리 사이트 주소'만 있는 줄은
+// 주소 글자 대신 라벨을 사이트 안 링크로 보인다(2026-12-04 — 본문 글자는 그대로, 보이는 방식만).
+const SELF_LINK_LINE = /^([^:：]{1,30})[:：]\s*https?:\/\/(?:www\.)?public-id\.co\.kr(\/\S*)?$/
 
 function linkify(text: string, keyPrefix: string): ReactNode[] {
   const out: ReactNode[] = []
@@ -41,6 +45,26 @@ function linkify(text: string, keyPrefix: string): ReactNode[] {
 function renderBody(body: string, title: string): ReactNode[] {
   const blocks: ReactNode[] = []
   let buf: string[] = []
+  let links: { label: string; href: string }[] = []
+  const flushLinks = () => {
+    if (links.length) {
+      const key = `l${blocks.length}`
+      blocks.push(
+        <p key={key} className="mt-6 flex flex-col items-start gap-1">
+          {links.map((l) => (
+            <Link
+              key={`${l.label}-${l.href}`}
+              href={l.href}
+              className="font-semibold text-teal-700 underline underline-offset-2 hover:text-teal"
+            >
+              {l.label}
+            </Link>
+          ))}
+        </p>,
+      )
+    }
+    links = []
+  }
   const flush = () => {
     // 영상 앞뒤의 빈 줄은 영상 여백이 대신한다
     while (buf.length && buf[0].trim() === '') buf.shift()
@@ -56,6 +80,13 @@ function renderBody(body: string, title: string): ReactNode[] {
     buf = []
   }
   for (const line of body.split(/\r?\n/)) {
+    const self = line.trim().match(SELF_LINK_LINE)
+    if (self) {
+      flush()
+      links.push({ label: self[1].trim(), href: (self[2] ?? '/').replace(/[.,!?)\]]+$/, '') || '/' })
+      continue
+    }
+    flushLinks()
     const yt = line.trim().match(YOUTUBE_LINE)
     if (yt) {
       flush()
@@ -67,6 +98,7 @@ function renderBody(body: string, title: string): ReactNode[] {
     }
   }
   flush()
+  flushLinks()
   return blocks
 }
 
@@ -128,7 +160,7 @@ export default async function BlogPostPage({
         }}
       />
       <Link href="/blog" className="text-teal-700 text-sm hover:underline">
-        ← 블로그로
+        ← 블로그 목록
       </Link>
 
       {post.cover_image && (
@@ -155,6 +187,18 @@ export default async function BlogPostPage({
       </time>
 
       <div className="text-ink mt-6 leading-relaxed">{renderBody(post.body, post.title)}</div>
+
+      {/* 꼬리 — 소식 글과 같은 틀: 다음 행동 하나 + 목록으로(2026-12-04 홈페이지 전체 정리) */}
+      <div className="border-line mt-12 border-t pt-8">
+        <Button href="/quote" variant="teal">
+          맞춤 견적 받기
+        </Button>
+        <p className="mt-6">
+          <Link href="/blog" className="text-teal-700 text-sm hover:underline">
+            ← 블로그 목록
+          </Link>
+        </p>
+      </div>
     </article>
   )
 }

@@ -4,6 +4,7 @@ import PageHero from "@/components/PageHero";
 import Container from "@/components/Container";
 import Button from "@/components/Button";
 import BreadcrumbLd from "@/components/BreadcrumbLd";
+import ReadingNav from "@/components/ReadingNav";
 import VideoGrid from "./VideoGrid";
 import { site } from "@/lib/site";
 import { videos, longforms, isLive, LONG_COUNT_LABEL } from "@/lib/videos";
@@ -54,17 +55,20 @@ export default function VideosPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(videoJsonLd).replace(/</g, "\\u003c") }}
       />
+      {/* 2026-12-04 설명은 한 문장으로 — 시리즈 구조(1편·2편·3편·도트 게임판)는 목록 아래 각주(VideoGrid)에만 둔다.
+          제목의 '3분'은 뺐다(롱폼은 2~7분). */}
       <PageHero
         eyebrow="영상관"
         title={
           <>
             보고 나면 이해되는
             <br />
-            3분 설명영상관
+            설명영상관
           </>
         }
-        description={`제품·구독마다 1편(개요)·2편(가격·사례)·3편(화이트보드 3분 정리)·도트 게임판(2분)으로 이어지는 시리즈 설명영상 ${LONG_COUNT_LABEL}, 그리고 현장에서 자주 받는 질문에 답하는 1분 쇼츠. 여기서 바로 재생됩니다.`}
+        description={`제품·구독 설명영상 ${LONG_COUNT_LABEL}과 1분 쇼츠를 여기서 바로 봅니다.`}
       />
+      <ReadingNav current="/videos" />
       <section className="bg-white">
         <Container className="py-16 sm:py-20">
           <VideoGrid videos={videos} builtAt={BUILT_AT} />
@@ -86,7 +90,7 @@ export default function VideosPage() {
                 유튜브 채널 구독
               </Button>
               <Button href="/quote" variant="outline">
-                맞춤 견적
+                맞춤 견적 받기
               </Button>
             </div>
           </div>

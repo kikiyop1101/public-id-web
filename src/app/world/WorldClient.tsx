@@ -36,7 +36,7 @@ export default function WorldClient() {
         window.innerWidth <= 860
       const pace = mobile ? 2.2 : 1
       window.mountScrollWorld(el, {
-        brand: { name: '퍼블릭아이디 STORE', href: 'https://www.public-id.co.kr' },
+        brand: { name: '퍼블릭아이디', href: '/' },
         diveScroll: 2.0 * pace,
         connScroll: 1.3 * pace,
         hint: '스크롤하면 날아갑니다',

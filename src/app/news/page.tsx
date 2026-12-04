@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { pageMeta } from "@/lib/seo";
 import PageHero from "@/components/PageHero";
 import NewsListSection from "@/components/NewsListSection";
+import ReadingNav from "@/components/ReadingNav";
 import { site } from "@/lib/site";
 import { news } from "@/lib/news";
 import BreadcrumbLd from "@/components/BreadcrumbLd";
@@ -36,18 +37,15 @@ export default function NewsPage() {
           __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
         }}
       />
+      {/* 2026-12-04 홈페이지 전체 정리: h1 = 메뉴 이름 '보도자료', 설명은 실제로 실린 글(안전·우리회사OS·회사 소식)에 맞춤 */}
       <PageHero
         eyebrow="소식"
-        title={
-          <>
-            퍼블릭아이디
-            <br />
-            소식 · 보도자료
-          </>
-        }
-        description="안전이 되는 디자인을 현장에서 만들어 온 이야기. 보도자료와 활동 소식을 전합니다."
+        title="보도자료"
+        description="퍼블릭아이디가 낸 보도자료입니다. 통학로·보호구역 안전 소식과 우리회사OS·회사 소식을 전합니다."
       />
-      <NewsListSection items={news} />
+      <ReadingNav current="/news" />
+      {/* 목록 카드는 제목·부제만 쓴다 — 본문까지 클라이언트로 넘기지 않게 필요한 칸만 추린다 */}
+      <NewsListSection items={news.map(({ slug, title, subtitle }) => ({ slug, title, subtitle }))} />
     </>
   );
 }

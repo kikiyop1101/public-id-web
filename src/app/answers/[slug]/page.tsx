@@ -161,7 +161,8 @@ export default async function AnswerDetailPage({
           </Container>
         </section>
 
-        <FaqBlock title="자주 묻는 질문" items={item.faq} />
+        {/* 목록 제목('발주 전에 자주 묻는 질문')과 이름이 겹치지 않게(2026-12-04) */}
+        <FaqBlock title="함께 묻는 질문" items={item.faq} />
 
         <section className="py-20 sm:py-28">
           <Container>
@@ -169,7 +170,7 @@ export default async function AnswerDetailPage({
               <div className="rounded-3xl border border-line bg-cloud/50 p-7 sm:p-9">
                 <h2 className="break-keep text-2xl font-bold text-ink sm:text-3xl">다음 단계</h2>
                 <p className="mt-3 break-keep leading-relaxed text-ink-soft">
-                  가격은 모두 기준가이며, 정확한 금액과 일정은 현장 조건을 확인한 뒤 안내해 드립니다. 전화{" "}
+                  정확한 금액과 일정은 현장 조건을 확인한 뒤 안내해 드립니다. 전화{" "}
                   {site.tel} · {site.email}
                 </p>
                 <div className="mt-6 flex flex-wrap gap-3">

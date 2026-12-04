@@ -18,6 +18,8 @@ type Artwork = (typeof artworks)[number]
 const A_GRADE = artworks.filter((a) => a.grade === 'A')
 const MINHWA = artworks.filter((a) => a.grade === '민화')
 const COLLECTION = artworks.filter((a) => a.grade === 'B' || a.grade === 'B-')
+// 확장 컬렉션은 앞 12점만 펼쳐 두고 나머지는 <details>로 접는다 — 접힌 그림도 HTML에 남아 검색 로봇이 읽는다(2026-12-04 정리)
+const PREVIEW = 12
 
 function ArtCard({ art, compact = false }: { art: Artwork; compact?: boolean }) {
   return (
@@ -188,10 +190,24 @@ export default function ArtFabricPage() {
             공간 분위기를 알려주시면 어울리는 그림을 함께 골라 드립니다.
           </p>
           <div className="mt-10 grid grid-cols-2 items-start gap-4 sm:grid-cols-4 lg:grid-cols-6">
-            {COLLECTION.map((a) => (
+            {COLLECTION.slice(0, PREVIEW).map((a) => (
               <ArtCard key={a.id} art={a} compact />
             ))}
           </div>
+          <details className="group mt-6">
+            <summary className="border-line text-ink-soft hover:border-teal hover:text-teal-700 inline-flex h-10 cursor-pointer list-none items-center gap-1.5 rounded-full border bg-white px-5 text-sm font-medium transition [&::-webkit-details-marker]:hidden">
+              <span className="group-open:hidden">컬렉션 {COLLECTION.length}점 모두 보기</span>
+              <span className="hidden group-open:inline">접기</span>
+              <span aria-hidden className="transition-transform group-open:rotate-180">
+                ⌄
+              </span>
+            </summary>
+            <div className="mt-6 grid grid-cols-2 items-start gap-4 sm:grid-cols-4 lg:grid-cols-6">
+              {COLLECTION.slice(PREVIEW).map((a) => (
+                <ArtCard key={a.id} art={a} compact />
+              ))}
+            </div>
+          </details>
         </Container>
       </section>
 
@@ -202,16 +218,16 @@ export default function ArtFabricPage() {
             이 그림, 우리 벽면에는 얼마일까요?
           </h2>
           <p className="mx-auto mt-3 max-w-xl text-white/70">
-            작품 번호(또는 화가 이름)와 벽면 폭·높이를 알려주시면 규격 견적으로
+            작품 이름(또는 화가 이름)과 벽면 폭·높이를 알려주시면 규격 견적으로
             회신드립니다. 게시 위치에 맞는 소재(직물시트·현수막) 제안과 시공,
             사후 관리까지 함께합니다.
           </p>
           <div className="mt-7 flex flex-wrap justify-center gap-3">
             <Link
-              href="/quote"
+              href={`/quote?items=${encodeURIComponent('[명화 컬렉션 출력]\n작품·벽면 폭×높이: ')}`}
               className="bg-arch inline-flex h-12 items-center justify-center rounded-full px-6 text-[15px] font-semibold text-white transition duration-300 hover:brightness-105"
             >
-              견적 문의하기
+              이 그림으로 견적 받기
             </Link>
             <Link
               href="/products/map-banner"

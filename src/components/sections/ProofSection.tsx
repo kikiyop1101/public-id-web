@@ -1,6 +1,5 @@
 import Link from "next/link";
 import Container from "@/components/Container";
-import { credibility as c } from "@/lib/credibility";
 
 // 근거 섹션(2026-10-08) — 엑사 홈의 "BENCHMARKS"(탭 + 막대 + 출처 링크) 구조를 우리 사실로.
 // 경쟁사 비교는 하지 않는다 — 우리 수치를 공인 기준·시험기관과 나란히 놓고, 탭마다 근거 페이지로 잇는다.
@@ -8,10 +7,10 @@ import { credibility as c } from "@/lib/credibility";
 // (서울시 보도포장 기준 평지 40·완경사 45 "충족"만 말한다, 급경사 50은 말하지 않는다) · credibility.ts(매출장 실거래, 금액 없음).
 // 탭 내용은 전부 HTML에 그려 두고 CSS로만 가린다 — 검색·AI가 숨은 탭까지 읽는다.
 // 탭 전환은 자바스크립트 없이 라디오 + :has()로 한다(첫 배포의 클라이언트 탭이 휴대폰 TBT를 약 110ms 늘려 10-08 같은 날 교체).
+// 2026-12-04 '공공 실적' 탭을 뺐다 — 바로 위 TrustBar(실적 한 줄)와 /credibility 그래프·고객 구성을 되풀이했다.
 const TABS = [
   { id: "slip", label: "미끄럼저항" },
   { id: "eco", label: "친환경·안전 시험" },
-  { id: "track", label: "공공 실적" },
   { id: "cert", label: "인증·특허" },
 ] as const;
 
@@ -39,7 +38,6 @@ const CERT = [
 ];
 
 const MAX_SLIP = 80;
-const lastProjects = c.cumulativeProjects[c.cumulativeProjects.length - 1];
 
 function Source({ href, children }: { href: string; children: React.ReactNode }) {
   return (
@@ -122,7 +120,7 @@ export default function ProofSection() {
                 ))}
               </ul>
               <p className="mt-6 break-keep text-sm text-ink-soft">독일 MPI 시험에서 R10 등급(DIN 51130)도 받았습니다.</p>
-              <Source href="/credibility#credentials">시험성적서·인증 보기</Source>
+              <Source href="/credibility#credentials">인증·시험성적서 보기</Source>
             </div>
 
             {/* 친환경·안전 시험 */}
@@ -134,43 +132,7 @@ export default function ProofSection() {
               <div className="mt-6">
                 <Rows rows={ECO} />
               </div>
-              <Source href="/credibility#credentials">시험성적서·인증 보기</Source>
-            </div>
-
-            {/* 공공 실적 — 누적 프로젝트 막대 + 고객 구성 */}
-            <div id="proof-panel-track" className="hidden group-has-[#proof-r-track:checked]/proof:block">
-              <h3 className="break-keep text-xl font-bold text-ink sm:text-2xl">
-                {c.yearsActive}년 동안 {c.totalProjects.toLocaleString()}건, 끊기지 않고 이어 왔습니다
-              </h3>
-              <p className="mt-2 break-keep text-[15px] text-ink-soft">누적 프로젝트 수 · 매출장 실거래 기준({c.period})</p>
-              <div className="mt-7 flex h-44 items-end gap-2 sm:gap-3" role="img" aria-label={`누적 프로젝트 ${c.years[0]}년 ${c.cumulativeProjects[0]}건에서 ${c.years[c.years.length - 1]}년 ${lastProjects}건까지`}>
-                {c.years.map((y, i) => {
-                  const v = c.cumulativeProjects[i];
-                  const last = i === c.years.length - 1;
-                  return (
-                    <div key={y} className="flex h-full min-w-0 flex-1 flex-col items-center justify-end gap-1.5">
-                      <span className={last ? "font-display text-sm font-bold text-navy" : "font-display text-xs font-semibold text-ink-soft"}>{v}</span>
-                      <div className={last ? "w-full rounded-t-lg bg-navy" : "w-full rounded-t-lg bg-line-input/70"} style={{ height: `${(v / lastProjects) * 78}%` }} />
-                      <span className="text-xs text-ink-soft">{String(y).slice(2)}년</span>
-                    </div>
-                  );
-                })}
-              </div>
-              <p className="mt-7 text-sm font-semibold text-ink">고객 구성(건수 기준)</p>
-              <div className="mt-2 flex h-3 overflow-hidden rounded-full">
-                {c.segmentMix.map((s, i) => (
-                  <div key={s.label} className={["bg-navy", "bg-teal-700", "bg-line-input"][i]} style={{ width: `${s.pct}%` }} />
-                ))}
-              </div>
-              <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm text-ink-soft">
-                {c.segmentMix.map((s, i) => (
-                  <li key={s.label} className="flex items-center gap-1.5">
-                    <span aria-hidden className={`h-2.5 w-2.5 rounded-full ${["bg-navy", "bg-teal-700", "bg-line-input"][i]}`} />
-                    {s.label} {s.pct}%
-                  </li>
-                ))}
-              </ul>
-              <Source href="/credibility">실적·고객사 전체 보기</Source>
+              <Source href="/credibility#credentials">인증·시험성적서 보기</Source>
             </div>
 
             {/* 인증·특허 */}
@@ -182,7 +144,7 @@ export default function ProofSection() {
               <div className="mt-6">
                 <Rows rows={CERT} />
               </div>
-              <Source href="/credibility#credentials">인증·특허 보기</Source>
+              <Source href="/credibility#credentials">인증·시험성적서 보기</Source>
             </div>
           </div>
         </div>
