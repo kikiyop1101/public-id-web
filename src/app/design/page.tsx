@@ -46,17 +46,17 @@ const proofPoints = [
 
 const steps = [
   {
-    n: "01",
+    n: "1단계",
     title: "브랜드 진단",
     desc: "지금 쓰는 로고·색·산출물을 모아 무엇이 흩어져 있는지 함께 확인합니다.",
   },
   {
-    n: "02",
+    n: "2단계",
     title: "디자인 정본 구축",
     desc: "귀사의 색·글꼴·규칙을 정본 문서로 만들고, 그 정본과 제공 자료로 홈페이지까지 제작해 드립니다.",
   },
   {
-    n: "03",
+    n: "3단계",
     title: "월 디자인구독 운영",
     desc: "매월 필요한 명함·현수막·카드뉴스·웹 배너를 정본 기준으로 제작해 드립니다.",
   },
@@ -192,8 +192,8 @@ export default function DesignPage() {
           <div className="mt-14 grid gap-6 lg:grid-cols-3">
             {steps.map((s, i) => (
               <Reveal key={s.n} delay={i * 80}>
-                <div className="h-full rounded-2xl border border-t-4 border-line border-t-teal bg-white p-6">
-                  <span className="font-display text-3xl font-bold text-teal-700">{s.n}</span>
+                <div className="h-full border-t border-line pt-5">
+                  <span className="text-sm font-bold text-teal-700">{s.n}</span>
                   <h3 className="mt-3 font-bold text-ink">{s.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-ink-soft">{s.desc}</p>
                 </div>

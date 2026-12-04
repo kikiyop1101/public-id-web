@@ -23,22 +23,22 @@ const conditions = [
 
 const steps = [
   {
-    n: "01",
+    n: "1단계",
     t: "위치 선정",
     d: "붙이기 전에 실제 자리에 대어 보고 보행 동선과 시선 방향을 확인합니다. 한 번 붙이면 옮기기 어려우므로 이 단계에서 충분히 결정하고, 가장자리에 표시를 남깁니다.",
   },
   {
-    n: "02",
+    n: "2단계",
     t: "청소",
     d: "모래·먼지·작은 돌을 쓸어내고 기름기는 닦아냅니다. 이물질이 남은 자리부터 들뜨기 시작하므로, 부착력의 대부분이 이 단계에서 결정됩니다.",
   },
   {
-    n: "03",
+    n: "3단계",
     t: "이형지 제거 후 부착",
     d: "뒷면 이형지를 벗기고 표시해 둔 자리에 한쪽 끝부터 천천히 붙입니다. 가운데에서 바깥으로 쓸어내리듯 눌러 공기를 빼고, 큰 시트는 두 사람이 양쪽을 잡습니다.",
   },
   {
-    n: "04",
+    n: "4단계",
     t: "고무망치 밀착",
     d: "노면의 요철을 따라 붙도록 두드립니다. 들뜸은 늘 가장자리에서 시작되므로 모서리와 가장자리를 특히 꼼꼼히 두드립니다.",
   },
@@ -201,7 +201,7 @@ export default function GuidePage() {
                 delay={i * 70}
                 className="grid gap-3 border-t border-line py-8 sm:grid-cols-[88px_1fr] sm:gap-10"
               >
-                <span className="font-display text-2xl font-bold text-teal-700">{s.n}</span>
+                <span className="text-base font-bold text-teal-700">{s.n}</span>
                 <div>
                   <h3 className="text-xl font-bold text-ink">{s.t}</h3>
                   <p className="mt-3 max-w-3xl leading-relaxed text-ink-soft">{s.d}</p>

@@ -3,22 +3,22 @@ import Reveal from "@/components/Reveal";
 
 const steps = [
   {
-    n: "01",
+    n: "1단계",
     title: "구독 신청 & 브랜드 진단",
     desc: "간단한 상담으로 업종·목표·톤앤매너를 함께 정리합니다.",
   },
   {
-    n: "02",
+    n: "2단계",
     title: "마스코트 & 디자인 시스템 제작",
     desc: "전용 캐릭터와 로고·컬러·템플릿 키트를 설계하고, 그 정본으로 홈페이지까지 제작합니다.",
   },
   {
-    n: "03",
+    n: "3단계",
     title: "매월 콘텐츠 전달",
     desc: "웹툰·홍보물·디자인 에셋을 매월 정기적으로 받습니다.",
   },
   {
-    n: "04",
+    n: "4단계",
     title: "정기 안전 관리 (선택)",
     desc: "노면표시·안전표지를 주기적으로 점검하고 교체합니다.",
   },
@@ -40,8 +40,8 @@ export default function HowItWorks() {
         <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {steps.map((s, i) => (
             <Reveal key={s.n} delay={i * 80}>
-              <div className="h-full rounded-2xl border border-line bg-white p-6">
-                <span className="font-display text-3xl font-bold text-teal-700">
+              <div className="h-full border-t border-line pt-5">
+                <span className="text-sm font-bold text-teal-700">
                   {s.n}
                 </span>
                 <h3 className="mt-3 font-bold text-ink">{s.title}</h3>
