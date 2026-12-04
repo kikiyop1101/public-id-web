@@ -72,7 +72,7 @@ export default function DesignTokenDemo() {
               className="mb-3 inline-block rounded-full px-3 text-xs font-bold"
               style={{ background: "var(--d-accent)", color: "var(--d-anchor)" }}
             >
-              NEW
+              신규
             </span>
             <div className="text-lg font-extrabold">신제품 출시 안내</div>
           </div>
