@@ -85,6 +85,8 @@ const nextConfig: NextConfig = {
       beforeFiles: [
         { source: "/pis", destination: "https://pi-contract-web.vercel.app/" },
         { source: "/pis/:path*", destination: "https://pi-contract-web.vercel.app/:path*" },
+        // 2026-12-04 대표 "데모 먼저 … 이게 가장 좋을듯해" — 우리회사OS 견적시스템 써 보기(정적, 브라우저 저장만). 파일 = public/os-demo/.
+        { source: "/os/demo", destination: "/os-demo/index.html" },
       ],
       afterFiles: [],
       fallback: [],

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>우리회사OS 견적시스템 써 보기(데모)</title>
+<meta name="description" content="가상 회사로 견적 작성부터 견적서 인쇄, 입금 확인, 수금 문자까지 브라우저에서 직접 써 보는 데모입니다. 입력한 내용은 이 브라우저에만 저장됩니다.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="/os-demo/fonts.css">
+<link rel="stylesheet" href="/os-demo/app.css">
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<div class="shell">
+  <aside class="side" id="side">
+    <div class="brand">
+      <strong id="brandName">가나다인테리어(가상)</strong>
+      <span>견적시스템 데모</span>
+    </div>
+    <nav class="nav" id="nav" aria-label="메뉴">
+      <a href="#home" data-nav="home">처음</a>
+      <a href="#quotes" data-nav="quotes">견적</a>
+      <a href="#items" data-nav="items">품목·단가</a>
+      <a href="#clients" data-nav="clients">거래처</a>
+      <a href="#company" data-nav="company">회사 정보</a>
+    </nav>
+    <p class="side-note">입력한 내용은 이 브라우저에만 저장됩니다.</p>
+  </aside>
+  <main class="main" id="main" tabindex="-1"></main>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="/os-demo/calc.js"></script>
+<script src="/os-demo/app.js"></script>
+</body>
+</html>
