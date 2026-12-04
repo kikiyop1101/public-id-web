@@ -11,7 +11,7 @@ const LEGACY_HOSTS = new Set([
 ])
 
 // 마크다운이 있는 사람용 경로 — src/lib/agent-md.ts의 mdFor()와 같이 고친다(슬러그 유효성은 /md 라우트가 404로 가린다).
-const MD_PATH = /^\/(?:|products|os|search|(?:os|news|answers)\/[^/]+)$/
+const MD_PATH = /^\/(?:|products|os|search|(?:os|news|answers)\/[^/]+|os\/jobs\/[^/]+)$/
 
 /** Accept 헤더에서 text/markdown이 가장 높은 우선순위인지(같은 q면 먼저 적힌 쪽) */
 function prefersMarkdown(accept: string | null): boolean {

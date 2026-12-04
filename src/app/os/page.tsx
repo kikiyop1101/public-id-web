@@ -1,10 +1,12 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
+import Link from 'next/link'
 import { pageMeta } from '@/lib/seo'
 import { OS_FAQ, OS_INDUSTRY, OS_JOBS, OS_PRICE, OS_STEPS, OS_SUMMARY, OS_TIERS, won } from '@/lib/os-lineup'
 import ScanClient from '@/components/ScanClient'
 import LazyIframe from '@/components/LazyIframe'
 import BreadcrumbLd from '@/components/BreadcrumbLd'
+import { OS_JOB_DETAILS } from '@/lib/os-jobs'
 
 // 2026-12-04 대표 확정 — 키트 47종 목록을 10가지 일 + 가격 세 단(무료 · 견적시스템 · 전체 구축)으로.
 // 시안 A안(휴대폰 화면 중심, public-greensign.com/2026-12-04/os-page-10/)을 옮겼다. 문구·값 정본 = src/lib/os-lineup.ts.
@@ -166,25 +168,40 @@ export default function OsPage() {
       <section id="kits" className={`cv-defer scroll-mt-24 ${WRAP}`}>
         <h2 className={SECTION_H2}>맡길 수 있는 일은 10가지입니다</h2>
         <p className="text-ink-soft mt-5 max-w-[42em] break-keep text-lg leading-relaxed">
-          우리 회사에 필요한 것만 골라 회사 양식과 말투에 맞춰 넣어 드립니다. 두 가지는 지금 바로 써 볼 수 있습니다.
+          우리 회사에 필요한 것만 골라 회사 양식과 말투에 맞춰 넣어 드립니다. 이렇게 한마디로 시키면 됩니다.
         </p>
         <ul className="border-line-strong mt-10 grid gap-x-12 border-t md:grid-cols-2">
-          {OS_JOBS.map((j) => (
-            <li key={j.name} className="border-line border-b py-5">
-              <p className="break-keep">
-                <b className="text-ink mr-2 text-base font-bold">{j.name}</b>
+          {OS_JOBS.map((j) => {
+            const d = OS_JOB_DETAILS.find((x) => x.name === j.name)
+            const slug = d?.slug
+            const text = (
+              <p className="min-w-0 break-keep">
+                <b className="text-ink group-hover:underline group-hover:underline-offset-4 mr-2 text-base font-bold">{j.name}</b>
                 <span className="text-ink-soft text-[15px]">{j.line}</span>
+                {d && <span className="text-teal-700 mt-1.5 block text-[15px] font-semibold">“{d.ask}”</span>}
               </p>
-              {j.href && (
-                <a
-                  href={j.href}
-                  className="text-teal-700 mt-2 inline-block text-sm font-semibold underline underline-offset-4 hover:no-underline"
-                >
-                  {j.linkLabel}
-                </a>
-              )}
-            </li>
-          ))}
+            )
+            return (
+              <li key={j.name} className="border-line border-b py-3">
+                {slug ? (
+                  <Link href={`/os/jobs/${slug}`} className="group flex min-h-12 items-baseline justify-between gap-4 py-2">
+                    {text}
+                    <span className="text-ink-soft flex-none text-sm">자세히</span>
+                  </Link>
+                ) : (
+                  <div className="py-2">{text}</div>
+                )}
+                {j.href && (
+                  <a
+                    href={j.href}
+                    className="text-teal-700 inline-flex min-h-10 items-center text-sm font-semibold underline underline-offset-4 hover:no-underline"
+                  >
+                    {j.linkLabel}
+                  </a>
+                )}
+              </li>
+            )
+          })}
         </ul>
       </section>
 

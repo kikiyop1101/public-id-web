@@ -8,6 +8,7 @@ import { site } from "@/lib/site";
 import { PRODUCTS } from "@/lib/products";
 import { CONTENT_PROPOSALS } from "@/lib/content-proposals";
 import { OS_FAQ, OS_INDUSTRY, OS_JOBS, OS_SUMMARY, OS_TIERS } from "@/lib/os-lineup";
+import { OS_JOB_DETAILS, osJobBySlug } from "@/lib/os-jobs";
 import { news, getNews } from "@/lib/news";
 import { answers, getAnswer } from "@/lib/answers";
 import { searchSite } from "@/lib/site-search";
@@ -49,7 +50,10 @@ ${CONTENT_PROPOSALS.map((c) => `- ${c.code} ${c.title} — ${c.desc} (${c.pages}
 }
 
 function mdOsHub(): string {
-  const jobs = OS_JOBS.map((j) => `| ${cell(j.name)} | ${cell(j.line)} | ${j.href ? url(j.href.startsWith("#") ? `/os${j.href}` : j.href) : ""} |`).join("\n");
+  const jobs = OS_JOBS.map((j) => {
+    const slug = OS_JOB_DETAILS.find((d) => d.name === j.name)?.slug;
+    return `| ${cell(j.name)} | ${cell(j.line)} | ${slug ? url(`/os/jobs/${slug}`) : ""} | ${j.href ? url(j.href.startsWith("#") ? `/os${j.href}` : j.href) : ""} |`;
+  }).join("\n");
   const tiers = OS_TIERS.map((t) => `### ${t.name} — ${t.price}${t.vat ? "(부가세 포함)" : ""}\n${t.items.map((x) => `- ${x}`).join("\n")}`).join("\n\n");
   const industry = OS_INDUSTRY.map(([n, js]) => `- ${n}: ${js.join(" · ")}`).join("\n");
   return `${head("우리회사OS — 회사 일 10가지를 우리 회사 방식대로", "/os")}
@@ -62,8 +66,8 @@ ${OS_SUMMARY}
 
 ## 맡길 수 있는 일 10가지
 
-| 일 | 하는 일 | 지금 써 보기 |
-|---|---|---|
+| 일 | 하는 일 | 자세히 | 지금 써 보기 |
+|---|---|---|---|
 ${jobs}
 
 ## 가격
@@ -137,12 +141,48 @@ ${list}
 `;
 }
 
+function mdOsJob(slug: string): string | null {
+  const j = osJobBySlug(slug);
+  if (!j) return null;
+  const ex = j.example;
+  const table = (rows: string[][]) =>
+    [`| ${rows[0].map(cell).join(" | ")} |`, `|${rows[0].map(() => "---").join("|")}|`, ...rows.slice(1).map((r) => `| ${r.map(cell).join(" | ")} |`)].join("\n");
+  const result = ex.out_rows?.length ? table(ex.out_rows) : ex.out_text ? ex.out_text.split("\n").map((l) => `> ${l}`).join("\n") : "";
+  const free = j.paths.free ? url(j.paths.free) : url("/os#scan");
+  return `${head(`우리회사OS ${j.name} — ${j.title.replace(/\n/g, " ")}`, `/os/jobs/${j.slug}`)}
+${j.sub}
+
+## 사장님이 한마디
+- ${j.ask}
+- ${j.ask_detail.replace(/\n/g, " ")}
+
+## 돌아오는 것${ex.out_label ? ` — ${ex.out_label}` : ""}
+${result}
+${ex.check ? `\n${ex.check}.\n` : ""}
+## 맡기면 이런 것이 나옵니다
+${j.outputs.map((o) => `- ${o.name}: ${o.line}`).join("\n")}
+
+## 이런 날에 씁니다
+${j.pains.map((p) => `- ${p}`).join("\n")}
+
+## 이 일은 이렇게 쓸 수 있습니다
+- 무료로 써 보기: ${free}
+${j.paths.quote ? `- 견적시스템: ${url("/os#quote-system")}\n` : ""}${j.paths.build ? `- 구축: ${url("/os#build")}\n` : ""}- 값: ${url("/os#price")}
+${j.faq.length ? `\n${j.faq.map((f) => `**${f.q}** ${f.a}`).join("\n\n")}\n` : ""}
+## 함께 쓰면 좋은 일
+${j.related.map((s) => osJobBySlug(s)).filter((r): r is NonNullable<typeof r> => !!r).map((r) => `- ${r.name}: ${url(`/os/jobs/${r.slug}`)}`).join("\n")}
+
+- 우리회사OS 전체: ${url("/os")}
+`;
+}
+
 /** 빌드 때 미리 만드는 마크다운 주소(사람용 경로 기준). /search는 동적이라 뺀다. */
 export function mdPaths(): string[] {
   return [
     "/",
     "/products",
     "/os",
+    ...OS_JOB_DETAILS.map((j) => `/os/jobs/${j.slug}`),
     ...news.map((n) => `/news/${n.slug}`),
     ...answers.map((a) => `/answers/${a.slug}`),
   ];
@@ -153,6 +193,8 @@ export function mdFor(pagePath: string): string | null {
   if (pagePath === "/") return mdHome();
   if (pagePath === "/products") return mdProducts();
   if (pagePath === "/os") return mdOsHub();
+  const job = pagePath.match(/^\/os\/jobs\/([^/]+)$/);
+  if (job) return mdOsJob(decodeURIComponent(job[1]));
   const m = pagePath.match(/^\/(news|answers)\/([^/]+)$/);
   if (!m) return null;
   const slug = decodeURIComponent(m[2]);

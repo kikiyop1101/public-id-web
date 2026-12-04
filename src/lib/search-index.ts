@@ -1,6 +1,8 @@
 // 사이트 전체 검색 인덱스 (2026-08-26 신설 — 대표: "페이지를 줄이긴 싫고, 찾기 쉽게").
 // 2026-11-17 합친 쪽(사업영역·인증·특허·견적 시뮬레이터)은 그 쪽 안의 자리(#)를 가리킨다. 보도자료 = 소식, 소통 게시판은 없앴다.
 // 페이지가 늘면 여기 한 줄을 추가한다. keywords에는 방문자가 칠 법한 말(제품명·비표준 표기·용도)을 넣는다.
+import { OS_JOB_DETAILS } from "./os-jobs";
+
 export type SearchEntry = {
   label: string;
   href: string;
@@ -31,6 +33,14 @@ export const SEARCH_INDEX: SearchEntry[] = [
   { label: "우리회사OS (AI 업무 시스템)", href: "/os", group: "구독 서비스", desc: "회사 일 10가지를 우리 회사 방식대로 — 무료 진단·견적시스템 써 보기부터", keywords: "os ai 자동화 업무 견적 수금 마감 돈관리 사람관리 손님응대 소상공인 진단 구축 챗gpt" },
   { label: "견적시스템 써 보기", href: "/os/demo", group: "구독 서비스", desc: "가입 없이 바로 — 면적·옵션 계산, 견적 3안, 견적서 인쇄, 수금 문자", keywords: "견적 견적서 견적프로그램 견적시스템 데모 3안 거래명세서 수금 문자 면적 단가" },
   { label: "AI 자동화 무료 진단", href: "/os#scan", group: "구독 서비스", desc: "우리 회사 업무 자동화 여지를 3분 만에 — 우리회사OS 안", keywords: "진단 무료진단 스캔 자가진단 진단테스트 업무진단 자동화 ai scan 3분" },
+  // 2026-12-04 우리회사OS 10가지 일 상세페이지 — 이름·한 줄·고민 문구는 os-jobs.ts 자료 그대로
+  ...OS_JOB_DETAILS.map((j): SearchEntry => ({
+    label: `우리회사OS ${j.name}`,
+    href: `/os/jobs/${j.slug}`,
+    group: "구독 서비스",
+    desc: j.line,
+    keywords: j.pains.join(" "),
+  })),
   // 구독
   { label: "구독 서비스", href: "/subscribe", group: "구독 서비스", desc: "디자인 구독(홈페이지 제작 포함) · 안전 시설 관리 구독", keywords: "구독 정기 멤버십 디자인구독 홈페이지 홈페이지제작 AI자동화" },
   { label: "디자인 시스템", href: "/design", group: "구독 서비스", desc: "색 하나 바꾸면 전부 바뀌는 정본 — 체험 데모·문서 전체", keywords: "마스코트 웹툰 로고 브랜드 디자인시스템 캐릭터 토큰 정본" },
