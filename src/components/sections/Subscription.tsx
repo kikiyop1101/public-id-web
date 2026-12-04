@@ -44,7 +44,7 @@ const designBullets = [
   { label: "디자인 원본 파일 제공", sub: "PDF, JPG, PNG" },
   { label: "상표 등록 가능한 캐릭터" },
   { label: "간단 인쇄물 · Sign물 제작 가이드" },
-  { label: "AI 자동화 키트", sub: "Basic 기본 · Standard 심화" },
+  { label: "우리회사OS — AI 업무 자동화", sub: "Basic 3가지 일 · Standard 5가지 일" },
 ];
 
 const safetyFeatures = [

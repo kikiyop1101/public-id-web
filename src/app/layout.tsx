@@ -133,7 +133,7 @@ export default function RootLayout({
           price: "1100000",
           priceCurrency: "KRW",
           description:
-            "홈페이지 제작·전용 마스코트·월 1편 웹툰·기본 로고/컬러 가이드·SNS 프로필 키트·AI 자동화 기본 키트 (연)",
+            "홈페이지 제작·전용 마스코트·월 1편 웹툰·기본 로고/컬러 가이드·SNS 프로필 키트·우리회사OS 3가지 일 (연)",
         },
         {
           "@type": "Offer",
@@ -141,7 +141,7 @@ export default function RootLayout({
           price: "4000000",
           priceCurrency: "KRW",
           description:
-            "디자인 시스템·홈페이지 제작·마스코트 변형·월 1편 웹툰·SNS 템플릿·월 1회 디자인 요청·원본 제공·AI 자동화 심화 키트 (연)",
+            "디자인 시스템·홈페이지 제작·마스코트 변형·월 1편 웹툰·SNS 템플릿·월 1회 디자인 요청·원본 제공·우리회사OS 5가지 일 (연)",
         },
         {
           "@type": "Offer",

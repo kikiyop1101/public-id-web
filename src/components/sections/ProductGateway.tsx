@@ -15,7 +15,7 @@ const GATES = [
     desc: "기업 맞춤형 AI-OS — 무료 진단과 견적시스템 써 보기로 시작",
     // 2026-11-17 네이비 바탕에 'OS' 글자뿐이던 칸 → 실제 화면(주종목이 셋 중 가장 빈약해 보였다)
     img: "/os/layer1-sheet.webp",
-    imgAlt: "우리회사OS 업무시트 관제탑 화면(예시 데이터)",
+    imgAlt: "우리회사OS 회사 기록을 한곳에 모은 화면(예시 데이터)",
     imgFit: "top" as const,
   },
   {
