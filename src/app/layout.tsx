@@ -88,7 +88,7 @@ export default function RootLayout({
     logo: `${site.url}/logo.png`,
     image: `${site.url}/og.png`,
     description:
-      "우리회사OS(기업 맞춤형 AI 업무 자동화 키트), 전용 마스코트·매월 웹툰·디자인 시스템·홈페이지 제작 구독, 친환경 그래픽 노면표시재 기반 노면표시·안전표지 정기 시설 관리를 제공하는 KIDP 종합산업디자인전문회사이자 인증 사회적기업.",
+      "우리회사OS(기업 맞춤형 AI 업무 시스템), 전용 마스코트·매월 웹툰·디자인 시스템·홈페이지 제작 구독, 친환경 그래픽 노면표시재 기반 노면표시·안전표지 정기 시설 관리를 제공하는 KIDP 종합산업디자인전문회사이자 인증 사회적기업.",
     foundingDate: "2017-08-08",
     founder: { "@type": "Person", name: site.ceo },
     telephone: site.tel,
@@ -106,7 +106,8 @@ export default function RootLayout({
     priceRange: "기준가 88,000~132,000원/㎡",
     knowsAbout: [
       "우리회사OS",
-      "AI 업무 자동화 키트",
+      "AI 업무 자동화",
+      "견적 프로그램",
       "친환경 그래픽 노면표시재",
       "노란발자국",
       "노란볼라드",

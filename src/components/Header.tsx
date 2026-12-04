@@ -261,7 +261,7 @@ export default function Header() {
             onClick={() => setOpen(false)}
             className="mt-2 inline-flex h-12 items-center justify-center rounded-full border border-teal bg-white px-5 font-semibold text-teal-700"
           >
-            우리회사OS (AI 자동화 키트)
+            우리회사OS (AI 업무 시스템)
           </Link>
           <Link
             href="/contact"

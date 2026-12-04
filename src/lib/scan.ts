@@ -1,5 +1,5 @@
 // 우리회사OS 무료 진단 데이터 — 5영역 × 3문항(빈도·시간·방식). 점수 0~3, 영역 0~9, 총 0~45.
-// 판매채널 정본 = 래피드(latpeed.com). 가격은 `PI-OS\배포판\가격안-내부용.md` §상품명 정본을 따른다(부가세 포함).
+// 결과 끝에서 권하는 일의 이름은 src/lib/os-lineup.ts의 10가지와 같아야 한다(2026-12-04 개편).
 
 export type Area = {
   name: string
@@ -220,38 +220,11 @@ export function verdict(total: number): { level: string; summary: string } {
   }
 }
 
-/** 판매채널 정본 = 래피드. 래피드에는 구매자용 검색이 없어(2026-08-20 실측: /search·/explore 404)
- *  반드시 상품 직링크로 보낸다 — "래피드에서 검색" 안내는 고객이 실행할 수 없다. */
-export const LATPEED_URL = 'https://www.latpeed.com/products/Iwc4O'
-
-export const SERIES = [
-  {
-    name: '②업무시트',
-    desc: '구글시트 한 판으로 세우는 회사 운영',
-    price: '99,000원',
-    url: 'https://www.latpeed.com/products/RyQ0W',
-  },
-  {
-    name: '③콘텐츠',
-    desc: '인스타·유튜브·스레드 자동 발행',
-    price: '290,000원',
-    url: 'https://www.latpeed.com/products/UW-uP',
-  },
-  {
-    name: '④AI 직원 5명',
-    desc: '24시간 일하는 AI 팀, 승인만 대표가',
-    price: '590,000원',
-    url: 'https://www.latpeed.com/products/Vrm20',
-  },
-  {
-    name: '④셀러편',
-    desc: '1인 쇼핑몰 전용 AI 직원 프리셋',
-    price: '590,000원',
-    url: 'https://www.latpeed.com/products/OWLtA',
-  },
+/** 영역(AREAS 순서)마다 맞는 우리회사OS 일 — 이름은 os-lineup.ts OS_JOBS와 같다. */
+export const AREA_JOBS: string[][] = [
+  ['회사문서', '견적청구'],
+  ['홍보콘텐츠'],
+  ['손님응대'],
+  ['견적청구', '일감찾기'],
+  ['돈관리', '재고발주'],
 ]
-
-/** 래피드 퍼블릭아이디 스토어 — 시리즈 전체 보기.
- *  컬렉션(`/collections/6a79…`)이 아니라 **스토어**를 쓴다 — 컬렉션엔 주력 5종만 있고
- *  스토어 목록에 우리회사OS 전 상품이 있다(2026-08-31 실측, 09-16 무료점검→①진단 통합 · 종수 = os-kits.ts KITS.length). 정본표 = PI-Kits\래피드-상품링크-정본.md */
-export const LATPEED_COLLECTION_URL = 'https://www.latpeed.com/stores/TebXT'

@@ -28,7 +28,8 @@ export const SEARCH_INDEX: SearchEntry[] = [
   { label: "부착 가이드 · 설치 영상", href: "/guide", group: "제품", desc: "노면표시재 셀프 부착 방법 영상", keywords: "설치 부착 시공 방법 가이드 영상 diy" },
   { label: "맞춤 견적", href: "/quote", group: "제품", desc: "규격·수량 넣고 바로 받는 견적", keywords: "견적 가격 문의 계산 주문" },
   { label: "견적 시뮬레이터", href: "/quote#simulator", group: "제품", desc: "규격·수량 슬라이더로 기준가 합계 즉시 확인 · 예산 역산 — 맞춤 견적 안", keywords: "견적 계산기 시뮬레이터 예산 단가 가격 계산 얼마" },
-  { label: "우리회사OS (AI 자동화)", href: "/os", group: "구독 서비스", desc: "소상공인 AI 자동화 키트 — 무료 진단부터", keywords: "os ai 자동화 템플릿 키트 소상공인 진단 챗gpt" },
+  { label: "우리회사OS (AI 업무 시스템)", href: "/os", group: "구독 서비스", desc: "회사 일 10가지를 우리 회사 방식대로 — 무료 진단·견적시스템 써 보기부터", keywords: "os ai 자동화 업무 견적 수금 마감 돈관리 사람관리 손님응대 소상공인 진단 구축 챗gpt" },
+  { label: "견적시스템 써 보기", href: "/os/demo", group: "구독 서비스", desc: "가입 없이 바로 — 면적·옵션 계산, 견적 3안, 견적서 인쇄, 수금 문자", keywords: "견적 견적서 견적프로그램 견적시스템 데모 3안 거래명세서 수금 문자 면적 단가" },
   { label: "AI 자동화 무료 진단", href: "/os#scan", group: "구독 서비스", desc: "우리 회사 업무 자동화 여지를 3분 만에 — 우리회사OS 안", keywords: "진단 무료진단 스캔 자가진단 진단테스트 업무진단 자동화 ai scan 3분" },
   // 구독
   { label: "구독 서비스", href: "/subscribe", group: "구독 서비스", desc: "디자인 구독(홈페이지 제작 포함) · 안전 시설 관리 구독", keywords: "구독 정기 멤버십 디자인구독 홈페이지 홈페이지제작 AI자동화" },

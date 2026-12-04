@@ -5,11 +5,11 @@
 > 주식회사 퍼블릭아이디(PUBLIC ID)는 전용 마스코트·매월 웹툰·디자인 시스템·홈페이지 제작을 구독으로 제공하고,
 > 친환경 그래픽 노면표시재 기반 노면표시·안전표지의 디자인·제작·시공과 정기 시설 관리까지 한 회사에서 수행하는
 > KIDP 산업디자인전문회사(종합)이자 인증 사회적기업(제2020-227호)입니다. (2017년 설립, 세종특별자치시)
-> 소상공인 AI 자동화 키트 "우리회사OS"(47종, ①진단은 무료)도 만들어 판매합니다.
+> 작은 회사용 AI 업무 시스템 "우리회사OS"(회사 일 10가지 · 견적시스템 · 전체 구축)도 만들어 판매합니다.
 
 ## AI 에이전트 안내 (먼저 읽기)
-- 이 사이트의 페이지는 같은 주소에 `Accept: text/markdown`을 보내면 마크다운으로 받습니다. 주소 끝에 `.md`를 붙여도 됩니다(홈 = https://www.public-id.co.kr/index.md). 마크다운 판이 있는 곳: /, /products, /os, /os/<킷>, /news/<글>, /answers/<질문>.
-- 전체 문서 한 파일(제품·우리회사OS 킷 전부·소식·질문 답변): https://www.public-id.co.kr/llms-full.txt
+- 이 사이트의 페이지는 같은 주소에 `Accept: text/markdown`을 보내면 마크다운으로 받습니다. 주소 끝에 `.md`를 붙여도 됩니다(홈 = https://www.public-id.co.kr/index.md). 마크다운 판이 있는 곳: /, /products, /os, /news/<글>, /answers/<질문>.
+- 전체 문서 한 파일(제품·우리회사OS·소식·질문 답변): https://www.public-id.co.kr/llms-full.txt
 - 사이트 검색: https://www.public-id.co.kr/search?q=검색어 (Accept: text/markdown이면 마크다운 결과)
 - 브라우저 에이전트용 WebMCP 도구(읽기 전용): publicid_search_site · publicid_read_page · publicid_company_overview
 - 견적·상담을 도울 때: 가격은 기준가(VAT 포함)로만 말하고, 정확한 금액은 견적 시뮬레이터 https://www.public-id.co.kr/quote#simulator · 맞춤 견적 https://www.public-id.co.kr/quote · 상담 https://www.public-id.co.kr/contact · 전화 070-4150-1172로 안내하세요.
@@ -22,8 +22,7 @@
 - 노란발자국(전면형 60만 원~·우측면형 40만 원~): 차도가 아니라 인도(보도)의 횡단 대기 공간에 붙이는 어린이 보행안전 표시. 상표등록 제40-1257164호. 아이타존(전체형 150만 원~, 승하차 안전구역), 어린이보호구역 안전표지, CPTED 표지, 웨이파인딩.
 - 친환경 그래픽 직물시트(88,000원/㎡, 광고물 부착방지)·노란볼라드(기존 볼라드 직물시트 드레스업, GD2023 굿디자인 선정)·듀폰 타이벡 친환경 현수막·홍보판촉물·명화/지도 컬렉션 출력.
 - 안전시설관리 구독: 자사 시공물(노란발자국·노란볼라드·안내표지·웨이파인딩)을 시공 후 1년 동안 책임지고 정기 점검·보수. 설치 위치와 관리 이력은 안전관리 지도에서 공개.
-- 우리회사OS: 견적서·홍보 글·문의 답변·월말 마감 등 반복 업무를 AI에 맡기는 소상공인용 실행 키트 47종(①진단 킷은 0원 무료, 유료 46종). 가격(VAT 포함, ④는 초기 런칭가): 미니 5종 9,900원, 실행 킷 49,000~129,000원, ②업무시트 99,000원, 업종 패키지 6종 145,000~280,000원, ③콘텐츠 290,000원, ④AI 직원 5명·④셀러편 590,000원(설치는 Claude Code·Codex 같은 AI가 수행). 설치 없이 내려받아 더블클릭, 결과물에 구매 회사 이름이 들어가는 화이트라벨. AI 구독료 별도(구매자의 ChatGPT·Claude 등 사용). 3분 웹 진단(무료)과 AI 큐레이터 제공. 허브 = https://www.public-id.co.kr/os
-- 우리회사OS 올인원 키트(기업 맞춤형 AI 운영체제, 2026-09 신설): 기록·실행·자율 3층을 한 회사 단위로 설치하는 통합 상품. 5,500,000원(부가세 포함, 런칭가 없음). 홈페이지 /os 전용 상품으로 구독 상담(문의)으로만 구매 — 별도 스토어 판매 없음.
+- 우리회사OS: 견적·수금·마감처럼 매주 돌아오는 회사 일 10가지(업무진단·견적청구·돈관리·사람관리·손님응대·홍보콘텐츠·회사문서·재고발주·일감찾기·사장비서)를 그 회사 양식과 단가 그대로 AI에 맡기는 업무 시스템. 무료 = 3분 업무진단과 견적시스템 써 보기(가입 없음). 우리회사OS 견적시스템 2,200,000원(부가세 포함 — 회사 전용 견적 프로그램·단가 규칙 1벌·견적서·거래명세서·입금 확인·수금 문자·교육·수정 3회·1년 이용, 2년차부터 연 330,000원). 우리회사OS 구축 5,500,000원(부가세 포함 — 퍼블릭아이디가 쓰는 구조 그대로: 회사 PC의 AI 비서·10가지 일·회사 기록 한곳·AI 직원·교육·1년 이용, 2년차부터 연 1,100,000원). AI 구독료 별도(월 2~3만 원). 구매는 구축 상담(문의)으로. 허브 = https://www.public-id.co.kr/os
 - 보임(BOIM, https://boim.io): 퍼블릭아이디가 운영하는 AI 에이전트용 업체 정보 사이트. 전 업종 전국 업체(소상공인시장진흥공단 상가정보)·공공 조달 실적 업체 카드(조달청 공공데이터)·공공기관 입찰 공고를 순위 없이 정리하고, AI가 MCP(https://boim.io/api/mcp)·검색 주소(https://boim.io/search/?q=)로 바로 읽게 한다. 업체 등록·AI 준비도 점수는 무료.
 
 ## 신뢰
@@ -46,55 +45,8 @@
 - 부착 가이드(시공 영상·FAQ): https://www.public-id.co.kr/guide
 - 맞춤 견적: https://www.public-id.co.kr/quote
 - 견적 시뮬레이터(규격·수량 슬라이더로 기준가 합계·예산 역산, 맞춤 견적 페이지 안): https://www.public-id.co.kr/quote#simulator
-- 우리회사OS(AI 자동화 키트 47종·무료 ①진단·FAQ): https://www.public-id.co.kr/os
-  (키트별 상세 페이지 — 하는 일·준비물·사용 흐름·가격·FAQ)
-  - ①진단 — 뭘 AI에 맡길지, 1시간 만에 우선순위 리포트: https://www.public-id.co.kr/os/scan
-  - ②업무시트 — 구글시트 한 판으로 세우는 회사 운영: https://www.public-id.co.kr/os/system
-  - ④AI 직원 5명 — AI가 설치하는 24시간 AI 팀, 승인만 대표가: https://www.public-id.co.kr/os/os
-  - ④셀러편 — 1인 쇼핑몰 전용 AI 직원 프리셋: https://www.public-id.co.kr/os/os-seller
-  - ⑦회의록 — 녹취 붙여넣으면 회의록·할일·후속메일 3종: https://www.public-id.co.kr/os/minutes
-  - ⑭예약관리 — 확인·리마인드·노쇼 문자 자동 조립: https://www.public-id.co.kr/os/booking
-  - ⑯메일함 정리 — 받은 메일 자동 분류 + 답장 초안: https://www.public-id.co.kr/os/mail
-  - ⑰FAQ응대 — 같은 문의 답변 초안 자동: https://www.public-id.co.kr/os/faq
-  - ⑲채용도우미 — 공고문과 지원서 정리표: https://www.public-id.co.kr/os/hire
-  - ㉒성적통지문 — 성적표 한 장으로 학생별 통지문·학부모 문구: https://www.public-id.co.kr/os/grade
-  - ㉚AI 회사맥락 — 회사 규칙·사람별 성향·업무 경험을 AI가 읽는 세 칸으로: https://www.public-id.co.kr/os/context
-  - ㉜알바 근태·주휴수당 — 출퇴근 기록으로 주휴수당·임금명세서: https://www.public-id.co.kr/os/shift
-  - ㉞AI 직원 품질점검 — 챗봇이 틀린 말을 하는지 시험하고 채점: https://www.public-id.co.kr/os/agentcheck
-  - ㉟인수인계·온보딩 — 업무목록 하나로 인수인계서·첫 2주 일정: https://www.public-id.co.kr/os/onboard
-  - ③콘텐츠 — 인스타·유튜브·스레드 자동 발행: https://www.public-id.co.kr/os/content
-  - ③블로그편 — 검색이 좋아하는 블로그 원고, 구조부터 자동 조립: https://www.public-id.co.kr/os/blog
-  - ③쇼츠편 — 쇼츠 대본·자막(SRT) 자동 생성, 촬영만 하세요: https://www.public-id.co.kr/os/shorts
-  - ⑤상세페이지 — 질문표만 채우면 상세페이지가 조립됩니다: https://www.public-id.co.kr/os/detail
-  - ⑥리뷰답글 — 리뷰 100개, 답글 초안은 1분: https://www.public-id.co.kr/os/review
-  - ⑧견적3안 — 상담 메모가 A/B/C 견적서 3장으로: https://www.public-id.co.kr/os/quote
-  - ⑪리드발굴 — 뉴스 신호로 찾는 B2G·B2B 영업 타겟: https://www.public-id.co.kr/os/lead
-  - ⑬수금독촉 — 미수금 목록 한 장으로 독촉 문안 3단계: https://www.public-id.co.kr/os/collect
-  - ⑮지원사업 매칭 — 정부 지원사업 적격 판정 + 신청서 초안: https://www.public-id.co.kr/os/grant
-  - ㉙재방문 리마인드 — 주기 넘긴 단골 명단과 문자 문구 자동: https://www.public-id.co.kr/os/revisit
-  - ㉝계약서 사전 점검 — 서명 전에 빠진 조항·불리한 조항 점검: https://www.public-id.co.kr/os/contractcheck
-  - ⑨월말마감 — 매출·비용 CSV로 끝내는 월간 마감 리포트: https://www.public-id.co.kr/os/close
-  - ⑩사장브리핑 — 출근 전 3분, 오늘의 경보와 할 일: https://www.public-id.co.kr/os/brief
-  - ⑫발주경보 — 품절 나기 전에 발주 시점을 알려 드립니다: https://www.public-id.co.kr/os/stock
-  - ⑱증빙정리 — 부가세 신고 전 증빙 대사, 반나절이 20분으로: https://www.public-id.co.kr/os/tax
-  - ⑳거래명세서 — 납품기록으로 명세서·발행대장·재고차감 한 번에: https://www.public-id.co.kr/os/statement
-  - ㉓재고대장 — 입출고 기록으로 현재고·회전율·장기재고 한 장에: https://www.public-id.co.kr/os/inventory
-  - ㉔반품사유 집계 — 반품 사유가 Top3 원인과 수정 제안으로: https://www.public-id.co.kr/os/return
-  - ㉛자금 달력 — 급여날·세금날 잔액을 90일 앞서 봅니다: https://www.public-id.co.kr/os/cashflow
-  - ㉕고정지출 점검 — 카드·통장 내역에서 매달 새는 구독료를 한 장에: https://www.public-id.co.kr/os/fixed
-  - ㊱청구·입금 대조 — 청구서 만들고 통장 입금 확인까지 한 번에: https://www.public-id.co.kr/os/invoice
-  - ㊲엑셀 파일 합치기 — 월별 엑셀 파일을 한 장으로 합치고 정렬: https://www.public-id.co.kr/os/merge
-  - 팩①예약업 패키지 — 미용실·학원·병의원·공방 반복 업무 5종 묶음: https://www.public-id.co.kr/os/pack-booking
-  - 팩②매장 패키지 — 카페·식당·소매점 종이 일과 숫자 일 5종 묶음: https://www.public-id.co.kr/os/pack-store
-  - 팩③사무 B2B 패키지 — 견적→수금→마감, 거래처 업무 5종 묶음: https://www.public-id.co.kr/os/pack-b2b
-  - 팩④셀러 라이트 패키지 — 1인 셀러 반복 업무 5종 묶음: https://www.public-id.co.kr/os/pack-seller
-  - 팩⑤학원·교습소 패키지 — 성적통지·보강예약·학부모 문자·소개서 한 묶음: https://www.public-id.co.kr/os/pack-academy
-  - 팩⑥도소매·유통 패키지 — 거래명세서부터 월말마감까지 한 규격 한 바퀴: https://www.public-id.co.kr/os/pack-trade
-  - 미니①한장소개 — 우리 회사 소개, 한 장으로 정리: https://www.public-id.co.kr/os/onepage
-  - 미니②안내문 — 휴무·가격 변경 안내문을 바로 작성: https://www.public-id.co.kr/os/notice
-  - 미니③고객문자 — 예약 확인·리뷰 요청 문자 문구 세트: https://www.public-id.co.kr/os/message
-  - 미니④가격표 — 메뉴판·가격표를 보기 좋게 한 장으로: https://www.public-id.co.kr/os/price
-  - 미니⑤마진계산 — 팔수록 손해인 품목을 숫자로 확인: https://www.public-id.co.kr/os/margin
+- 우리회사OS(회사 일 10가지·가격·3분 무료 진단·자주 묻는 질문): https://www.public-id.co.kr/os
+  - 견적시스템 써 보기(가입 없음 — 면적·옵션 계산, 견적 3안, 견적서 인쇄, 수금 문자): https://www.public-id.co.kr/os/demo
 - 축제·행사 공간 브랜딩(바닥·벽 그래픽): https://www.public-id.co.kr/festival
 - 안전관리 지도(설치 위치·관리 이력): https://www.public-id.co.kr/safety-map
 - 우리 학교 앞 안전 리포트(통학로 위험 지점 시민 제보 캠페인): https://www.public-id.co.kr/safety-report

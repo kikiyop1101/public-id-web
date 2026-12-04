@@ -3,11 +3,9 @@
 import { useRef, useState } from 'react'
 import {
   AREAS,
-  LATPEED_COLLECTION_URL,
-  LATPEED_URL,
+  AREA_JOBS,
   MAX_TOTAL,
   QUESTIONS,
-  SERIES,
   areaScores,
   priorityOrder,
   savedHours,
@@ -16,7 +14,8 @@ import {
 
 // 2026-08-26 /scan 페이지 통합(대표: "같은 페이지 아닌가? 합쳐라") —
 // 별도 랜딩의 중복 마케팅(페인포인트·소개)은 /os 본문이 이미 하므로 버리고,
-// 진단 엔진(15문항 → 리포트 → 키트 업셀)만 /os 안의 #scan 섹션으로 임베드.
+// 진단 엔진(15문항 → 리포트 → 맞는 일 안내)만 /os 안의 #scan 섹션으로 임베드.
+// 2026-12-04 개편 — 결과 끝의 래피드 키트 안내를 10가지 일 + 견적시스템 써 보기·구축 상담으로 바꿨다.
 // 구 /scan 주소는 next.config 301 → /os#scan.
 type View = 'intro' | 'quiz' | 'result'
 
@@ -94,25 +93,16 @@ export default function ScanClient() {
             <p className="text-ink-soft mt-5 max-w-[42em] text-lg leading-relaxed">
               도구가 없어서가 아니라 <strong className="text-ink font-semibold">순서</strong>가
               없어서 막힙니다. 15문항으로 아래 5개 영역을 점검하면, AI에 맡기면 좋은
-              우선순위 TOP3와 주당 절감 시간이 그 자리에서 나옵니다. 이어서 0원인 ①진단 킷을
-              받으면 우리 회사 이름이 들어간 실행 순서 리포트까지 만들 수 있습니다.
+              우선순위 세 가지와 주당 절감 시간이 그 자리에서 나옵니다.
             </p>
-            <ul className="mt-6 flex flex-wrap gap-2">
-              {AREAS.map((a, i) => (
-                <li
-                  key={a.name}
-                  className="border-line text-ink rounded-full border bg-white/60 px-4 py-1.5 text-sm font-semibold"
-                >
-                  <span className="text-teal-700 mr-1">{['①', '②', '③', '④', '⑤'][i]}</span>
-                  {a.short}
-                </li>
-              ))}
-            </ul>
+            <p className="text-ink mt-5 break-keep text-[15px] font-semibold">
+              점검하는 영역: {AREAS.map((a) => a.short).join(' · ')}
+            </p>
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <button
                 type="button"
                 onClick={start}
-                className="bg-arch inline-flex h-14 items-center justify-center rounded-full px-7 text-[15px] font-semibold text-white transition hover:brightness-105"
+                className="bg-teal-700 inline-flex h-14 items-center justify-center rounded-full px-7 text-[15px] font-semibold text-white transition hover:brightness-110"
               >
                 3분 무료 진단 시작하기
               </button>
@@ -291,78 +281,39 @@ export default function ScanClient() {
               )}
             </div>
 
-            {/* 업셀 — 진단 키트·시리즈 (구 /scan 하단 네이비 밴드 → 패널로) */}
-            <div className="mt-12 rounded-3xl bg-navy p-7 sm:p-10">
-              <h3 className="text-xl font-extrabold tracking-[-0.025em] text-white sm:text-2xl">
-                이 우선순위, 무료 ①진단 킷으로 이어 가세요
+            {/* 결과에 맞는 일 — 우선순위 세 영역을 10가지 일 이름으로 잇는다 */}
+            <div className="bg-navy mt-12 rounded-3xl p-7 sm:p-10">
+              <h3 className="break-keep text-xl font-extrabold tracking-[-0.025em] text-white sm:text-2xl">
+                이 우선순위에 맞는 우리회사OS 일
               </h3>
-              <p className="mt-4 max-w-[42em] text-sm leading-relaxed text-white/75">
-                3분 웹 진단이 방향을 알려 줬다면, ①진단 킷은 실행 순서를 만들어 줍니다. 값은
-                0원이고, 업무 데이터를 넣으면 우리 회사 이름이 박힌 우선순위 리포트가 1시간 안에
-                나옵니다.
+              <ul className="mt-6 border-t border-white/15">
+                {order.slice(0, 3).map((ai) => (
+                  <li
+                    key={AREAS[ai].name}
+                    className="grid gap-1 border-b border-white/15 py-4 text-sm sm:grid-cols-[180px_1fr] sm:gap-6"
+                  >
+                    <span className="text-white/70">{AREAS[ai].name}</span>
+                    <b className="break-keep text-base text-white">{AREA_JOBS[ai].join(' · ')}</b>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-6 max-w-[42em] break-keep text-sm leading-relaxed text-white/75">
+                견적시스템은 가입 없이 바로 써 볼 수 있습니다. 우리 회사에 맞춰 깔아 드리는 구축은 상담으로
+                이어집니다.
               </p>
-
-              <div className="mt-8 rounded-2xl border border-white/15 bg-white/5 p-6 sm:p-8">
-                <h4 className="text-lg font-bold text-white">
-                  우리회사OS ①진단 | 뭘 AI에 맡길지, 1시간 만에 우선순위 리포트
-                </h4>
-                <div className="mt-4 flex flex-wrap items-baseline gap-3">
-                  {/* 2026-09-16 ①진단 0원 — 무료점검(Sp-3I)을 흡수한 깔때기 첫 상품 */}
-                  <span className="text-3xl font-extrabold text-white">무료</span>
-                  <span className="text-xs text-white/70">
-                    0원 · 누구나 · 래피드에서 0원 결제로 바로 받기
-                  </span>
-                </div>
-                <ul className="mt-5 space-y-2.5 text-sm text-white/85">
-                  <li>더블클릭으로 실행하는 진단 앱 — 설치 부담 없이 바로 시작</li>
-                  <li>결과 리포트에 우리 회사 이름이 들어가는 화이트라벨 구성</li>
-                  <li>3분 웹 진단보다 깊은 문항과 업무별 실행 순서 리포트</li>
-                </ul>
+              <div className="mt-6 flex flex-wrap items-center gap-3">
                 <a
-                  href={LATPEED_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="bg-arch mt-7 inline-flex h-14 items-center justify-center rounded-full px-7 text-[15px] font-semibold text-white transition hover:brightness-105"
+                  href="/os/demo"
+                  className="text-navy inline-flex h-12 items-center justify-center rounded-full bg-white px-6 text-sm font-semibold transition hover:bg-white/90"
                 >
-                  래피드에서 무료로 받기
+                  견적시스템 써 보기
                 </a>
-              </div>
-
-              <div className="mt-10">
-                <p className="text-teal-100 text-xs font-semibold tracking-normal">
-                  우리회사OS 시리즈
-                </p>
-                <p className="mt-3 text-sm text-white/75">
-                  진단 다음 단계도 시리즈로 준비되어 있습니다.
-                </p>
-                <ul className="mt-4 space-y-3">
-                  {SERIES.map((s) => (
-                    <li key={s.name} className="border-b border-white/10 pb-3">
-                      <a
-                        href={s.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex flex-wrap items-baseline gap-x-3 text-sm transition hover:opacity-80"
-                      >
-                        <b className="text-white">{s.name}</b>
-                        <span className="text-white/70">
-                          {s.desc} · {s.price}
-                        </span>
-                      </a>
-                    </li>
-                  ))}
-                </ul>
                 <a
-                  href={LATPEED_COLLECTION_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-6 inline-flex h-11 items-center rounded-full border border-white/25 bg-white/10 px-5 text-sm font-semibold text-white transition hover:bg-white/20"
+                  href={`/contact?msg=${encodeURIComponent('[우리회사OS 구축 상담] ')}`}
+                  className="inline-flex h-12 items-center justify-center rounded-full border border-white/40 px-6 text-sm font-semibold text-white transition hover:border-white"
                 >
-                  래피드에서 시리즈 전체 보기
+                  구축 상담
                 </a>
-                <p className="mt-4 text-xs text-white/60">
-                  시리즈 전 상품 부가세 포함 표기 · 런칭가는 초기 10명 한정
-                </p>
               </div>
             </div>
           </>

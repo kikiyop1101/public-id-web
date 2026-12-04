@@ -3,7 +3,6 @@ import { createClient } from "@supabase/supabase-js";
 import { parseBlogListItem } from "@/lib/blog";
 import { news } from "@/lib/news";
 import { answers } from "@/lib/answers";
-import { KIT_PAGES } from "@/lib/os-kit-pages";
 // 디자인시스템 문서(정적 HTML, /design에서 링크) — 문서 묶음의 검색 색인 목록이 곧 쪽 목록이다(빌드 때 번들, 런타임 파일 읽기 없음).
 import designDocsIndex from "../../public/design-docs/assets/search-index.json";
 
@@ -18,7 +17,7 @@ const base = "https://www.public-id.co.kr";
 const routes = ["", "/subscribe", "/design", "/guide", "/about", "/credibility", "/contact", "/news", "/safety-map", "/privacy",
   // 2026-08-25 스토어 통합으로 편입된 경로
   // /scan은 2026-08-26 /os#scan으로 통합(301)
-  "/products", "/quote", "/os", "/blog", "/safety-report", "/safety-report/new", "/world",
+  "/products", "/quote", "/os", "/os/demo", "/blog", "/safety-report", "/safety-report/new", "/world",
   // 2026-08-25 보관고 상품 라인
   "/products/art-fabric", "/products/map-banner",
   // 2026-08-27 축제·행사 콜라보 랜딩(store 루트가 이 페이지를 서빙)
@@ -81,11 +80,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.7,
     lastModified: new Date(a.dateModified),
   }));
-  // 2026-09-27 우리회사OS 상품별 페이지(/os/[slug]) — 정적 데이터(os-kit-pages.json)라 실패 지점 없음.
-  const kitEntries: MetadataRoute.Sitemap = KIT_PAGES.map((p) => ({
-    url: `${base}/os/${p.slug}`,
-    priority: 0.7,
-  }));
+  // 2026-12-04 우리회사OS 상품별 페이지(/os/[slug]) 47개는 10가지 개편으로 없앴다(/os로 301). /os/demo = 견적시스템 써 보기.
   // 2026-11-04 디자인시스템 문서(public/design-docs) — 홈 + 색인 목록의 쪽들. 메타는 scripts/design-docs-meta.mjs가 넣는다.
   const designDocEntries: MetadataRoute.Sitemap = ["index.html", ...(designDocsIndex as { url: string }[]).map((d) => d.url)].map((u) => ({
     url: `${base}/design-docs/${u}`,
@@ -93,5 +88,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }));
   // 2026-11-26 세이프타운 디지털 디오라마(정적 3D 페이지 — /diorama는 이 주소로 넘기는 짧은 주소)
   const dioramaEntry: MetadataRoute.Sitemap = [{ url: `${base}/diorama-3d/index.html`, priority: 0.7 }];
-  return [...staticEntries, ...dioramaEntry, ...newsEntries, ...answerEntries, ...kitEntries, ...designDocEntries, ...(await blogEntries())];
+  return [...staticEntries, ...dioramaEntry, ...newsEntries, ...answerEntries, ...designDocEntries, ...(await blogEntries())];
 }
