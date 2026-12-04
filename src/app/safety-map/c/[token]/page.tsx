@@ -18,7 +18,7 @@ export default async function ClientSafetyMapPage({
   return (
     <>
       <PageHero
-        eyebrow="Safety Map"
+        eyebrow="안전 지도"
         title={
           <>
             발주처 전용

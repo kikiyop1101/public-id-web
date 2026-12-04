@@ -77,7 +77,7 @@ export default function VideoGrid({ videos, builtAt }: { videos: Video[]; builtA
           <li key={v.id} className="cv-defer [--cv:300px]">
             <LiteYouTube id={v.id} title={v.title} place="videos" />
             <p className="mt-3 break-keep text-[15px] font-bold leading-snug text-ink">{v.title}</p>
-            <p className="mt-1 text-xs font-semibold uppercase tracking-[0.12em] text-teal-700">
+            <p className="mt-1 text-xs font-semibold tracking-normal text-teal-700">
               {v.kind === "long" ? `설명영상 · ${v.series ?? v.category}` : `쇼츠 · ${v.category}`}
             </p>
           </li>

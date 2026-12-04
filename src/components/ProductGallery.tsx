@@ -167,7 +167,7 @@ export default function ProductGallery({
                 onClick={() => move(1)}
                 className="rounded-full border border-white/30 px-4 py-1.5 transition hover:border-white hover:text-white"
               >
-                다음 →
+                다음
               </button>
             </div>
             <button

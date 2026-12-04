@@ -100,7 +100,7 @@ export default function AboutPage() {
     <>
       <BreadcrumbLd trail={[{ name: "회사소개", path: "/about" }]} />
       <PageHero
-        eyebrow="About"
+        eyebrow="회사 소개"
         title={
           <>
             디자인으로
@@ -168,10 +168,7 @@ export default function AboutPage() {
       <section id="work" className="scroll-mt-24 border-t border-line bg-white py-20 sm:py-28">
         <Container>
           <Reveal className="max-w-2xl">
-            <p className="font-display text-sm font-semibold uppercase tracking-[0.18em] text-teal-700">
-              Our Work
-            </p>
-            <h2 className="mt-4 text-3xl font-extrabold leading-[1.2] tracking-tight text-ink sm:text-4xl">
+            <h2 className="text-3xl font-extrabold leading-[1.2] tracking-tight text-ink sm:text-4xl">
               공공의 안전을 디자인합니다
             </h2>
             <p className="mt-5 text-lg leading-relaxed text-ink-soft">
@@ -202,13 +199,13 @@ export default function AboutPage() {
           </ul>
           <p className="mt-12 flex flex-wrap gap-x-8 gap-y-2 text-sm font-semibold">
             <Link href="/products" className="link-underline inline-flex min-h-11 items-center gap-1.5 text-teal-700">
-              제품과 기준가 보기 <span aria-hidden>→</span>
+              제품과 기준가 보기
             </Link>
             <Link href="/guide" className="link-underline inline-flex min-h-11 items-center gap-1.5 text-teal-700">
-              칠하지 않고 붙이는 부착 가이드 <span aria-hidden>→</span>
+              칠하지 않고 붙이는 부착 가이드
             </Link>
             <Link href="/credibility" className="link-underline inline-flex min-h-11 items-center gap-1.5 text-teal-700">
-              실적·인증 보기 <span aria-hidden>→</span>
+              실적·인증 보기
             </Link>
           </p>
         </Container>
@@ -217,10 +214,7 @@ export default function AboutPage() {
       <section id="history" className="border-y border-line bg-cloud/50 py-20 sm:py-24">
         <Container>
           <Reveal className="max-w-2xl">
-            <p className="font-display text-sm font-semibold uppercase tracking-[0.18em] text-teal-700">
-              History
-            </p>
-            <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
+            <h2 className="text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
               걸어온 길
             </h2>
           </Reveal>

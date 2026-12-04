@@ -32,8 +32,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   })
 }
 
-const SECTION_EYEBROW = 'font-display text-teal-700 text-sm font-semibold uppercase tracking-[0.18em]'
-const SECTION_H2 = 'text-ink mt-4 break-keep text-3xl font-extrabold leading-[1.2] tracking-[-0.025em] sm:text-4xl'
+const SECTION_EYEBROW = 'text-teal-700 text-sm font-semibold'
+const SECTION_H2 = 'text-ink break-keep text-3xl font-extrabold leading-[1.2] tracking-[-0.025em] sm:text-4xl'
 
 function PriceTag({ p, size = 'sm' }: { p: KitPage; size?: 'sm' | 'lg' }) {
   const { price, listPrice } = p.kit
@@ -122,7 +122,7 @@ export default async function OsKitPage({ params }: { params: Promise<{ slug: st
         </Link>
         <div className="mt-8 grid gap-10 lg:grid-cols-[minmax(0,1fr)_440px] lg:gap-x-16 lg:gap-y-10">
           <div className="min-w-0">
-            <p className={SECTION_EYEBROW}>Ourcompany OS</p>
+            <p className={SECTION_EYEBROW}>우리회사OS</p>
             <p className="text-ink mt-4 text-base font-bold">
               <span className="text-teal-700">{kit.no}</span>
               {kit.name}
@@ -183,7 +183,6 @@ export default async function OsKitPage({ params }: { params: Promise<{ slug: st
         /* 업종 패키지 — 구성 킷 */
         <section className="bg-cloud border-line border-y">
           <div className="mx-auto max-w-[1200px] px-5 py-20 sm:px-8 sm:py-28">
-            <p className={SECTION_EYEBROW}>What&apos;s inside</p>
             <h2 className={SECTION_H2}>이 패키지에 든 킷 {p.members.length}종</h2>
             <p className="text-ink-soft mt-5 max-w-[42em] break-keep text-lg leading-relaxed">
               킷마다 한 가지 일을 맡습니다. 이름을 누르면 킷별로 무엇을 덜어 주는지, 준비물과 사용 흐름을 볼 수
@@ -214,7 +213,6 @@ export default async function OsKitPage({ params }: { params: Promise<{ slug: st
           {/* 이런 일을 덜어 줍니다 */}
           <section className="bg-cloud border-line border-y">
             <div className="mx-auto max-w-[1200px] px-5 py-20 sm:px-8 sm:py-28">
-              <p className={SECTION_EYEBROW}>What it does</p>
               <h2 className={SECTION_H2}>이런 일을 덜어 줍니다</h2>
               <dl className="mt-10 grid gap-x-10 gap-y-8 md:grid-cols-2">
                 {p.features.map(([t, d]) => (
@@ -231,7 +229,6 @@ export default async function OsKitPage({ params }: { params: Promise<{ slug: st
           <section className="mx-auto max-w-[1200px] px-5 py-20 sm:px-8 sm:py-28">
             <div className="grid gap-16 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
               <div>
-                <p className={SECTION_EYEBROW}>Before you start</p>
                 <h2 className={SECTION_H2}>준비물</h2>
                 <ul className="mt-8 space-y-4">
                   {p.needs.map((n) => (
@@ -243,7 +240,6 @@ export default async function OsKitPage({ params }: { params: Promise<{ slug: st
                 </ul>
               </div>
               <div>
-                <p className={SECTION_EYEBROW}>How it works</p>
                 <h2 className={SECTION_H2}>이렇게 씁니다</h2>
                 <ol className="mt-8">
                   {p.steps.map(([t, d], i) => (
@@ -272,7 +268,6 @@ export default async function OsKitPage({ params }: { params: Promise<{ slug: st
       {/* 같은 묶음의 다른 킷 · 허브 */}
       <section className={isPack ? 'bg-cloud border-line border-t' : ''}>
         <div className="mx-auto max-w-[1200px] px-5 py-20 sm:px-8 sm:py-28">
-          <p className={SECTION_EYEBROW}>More kits</p>
           <h2 className={SECTION_H2}>{isPack ? '다른 업종 패키지' : `${group?.title ?? '같은 묶음'}의 다른 킷`}</h2>
           <ul className="border-line mt-10 border-t">
             {related.map((r) => (

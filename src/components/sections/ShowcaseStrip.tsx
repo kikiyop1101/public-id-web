@@ -51,10 +51,7 @@ export default function ShowcaseStrip() {
   return (
     <section className="overflow-hidden bg-white">
       <Container className="pt-20 sm:pt-28">
-        <p className="font-display text-sm font-semibold uppercase tracking-[0.18em] text-teal-700">
-          Public Works
-        </p>
-        <h2 className="mt-3 max-w-3xl break-keep text-3xl font-extrabold leading-[1.2] tracking-tight text-ink sm:text-4xl">
+        <h2 className="max-w-3xl break-keep text-3xl font-extrabold leading-[1.2] tracking-tight text-ink sm:text-4xl">
           우리는 <span className="text-teal-700">안전과 브랜드</span>를
           <br className="sm:hidden" /> 거리 위에 디자인합니다.
         </h2>
@@ -98,7 +95,7 @@ export default function ShowcaseStrip() {
           <span className="px-6 text-lg font-bold leading-relaxed text-white">
             시공 실적
             <br />
-            전부 보기 →
+            전부 보기
           </span>
         </Link>
       </div>

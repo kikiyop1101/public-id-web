@@ -118,7 +118,7 @@ export default function MapBannerPage() {
         }}
       />
       <PageHero
-        eyebrow="Eco Map Banner"
+        eyebrow="친환경 지도 배너"
         title={
           <>
             우리 동네부터 세계까지,
@@ -139,7 +139,7 @@ export default function MapBannerPage() {
             ['범위', '전도 · 시도 17 · 시군 152 · 세계지도'],
           ].map(([k, v]) => (
             <div key={k}>
-              <p className="font-display text-xs font-semibold uppercase tracking-[0.16em] text-teal-700">
+              <p className="text-xs font-semibold tracking-normal text-teal-700">
                 {k}
               </p>
               <p className="mt-1 font-semibold text-ink">{v}</p>
@@ -151,10 +151,7 @@ export default function MapBannerPage() {
       {/* 대한민국 전도·주변도 */}
       <section className="bg-paper">
         <Container className="py-20 sm:py-28">
-          <p className="font-display text-sm font-semibold uppercase tracking-[0.18em] text-teal-700">
-            Korea
-          </p>
-          <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
+          <h2 className="text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
             대한민국 전도 · 주변도
           </h2>
           <p className="mt-3 max-w-2xl text-ink-soft">
@@ -173,10 +170,7 @@ export default function MapBannerPage() {
       {/* 시·도 행정지도 */}
       <section className="bg-white">
         <Container className="py-20 sm:py-28">
-          <p className="font-display text-sm font-semibold uppercase tracking-[0.18em] text-teal-700">
-            Province
-          </p>
-          <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
+          <h2 className="text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
             시·도 행정지도 {SIDO.length}종
           </h2>
           <p className="mt-3 max-w-2xl text-ink-soft">
@@ -194,10 +188,7 @@ export default function MapBannerPage() {
       {/* 시·군 행정지도 */}
       <section className="bg-paper">
         <Container className="py-20 sm:py-28">
-          <p className="font-display text-sm font-semibold uppercase tracking-[0.18em] text-teal-700">
-            City &amp; County
-          </p>
-          <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
+          <h2 className="text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
             시·군 행정지도 {SIGUN.length}종
           </h2>
           <p className="mt-3 max-w-2xl text-ink-soft">
@@ -215,10 +206,7 @@ export default function MapBannerPage() {
       {/* 세계지도·고지도 */}
       <section className="bg-white">
         <Container className="py-20 sm:py-28">
-          <p className="font-display text-sm font-semibold uppercase tracking-[0.18em] text-teal-700">
-            World &amp; Historic
-          </p>
-          <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
+          <h2 className="text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
             세계지도 · 대동여지도
           </h2>
           <p className="mt-3 max-w-2xl text-ink-soft">

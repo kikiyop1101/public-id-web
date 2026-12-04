@@ -162,10 +162,7 @@ export default function FestivalPage() {
         <Container className="py-16 sm:py-20 lg:py-24">
           <div className="grid items-center gap-10 lg:grid-cols-[1.05fr_1fr]">
             <div>
-              <p className="font-display text-sm font-semibold uppercase tracking-[0.18em] text-teal-700">
-                Festival &amp; Event
-              </p>
-              <h1 className="mt-4 text-4xl font-extrabold leading-[1.1] tracking-tight text-ink sm:text-5xl lg:text-[56px]">
+              <h1 className="text-4xl font-extrabold leading-[1.1] tracking-tight text-ink sm:text-5xl lg:text-[56px]">
                 축제의 바닥과 벽이
                 <br />
                 가장 큰 홍보 공간이 됩니다
@@ -212,10 +209,7 @@ export default function FestivalPage() {
         <Container className="py-20 sm:py-28">
           <div className="grid gap-10 lg:grid-cols-[1fr_1.3fr]">
             <div>
-              <p className="font-display text-sm font-semibold uppercase tracking-[0.18em] text-teal-700">
-                Why
-              </p>
-              <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
+              <h2 className="text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
                 행사 홍보물, 이런 고민
                 <br />
                 해보셨을 겁니다
@@ -249,10 +243,7 @@ export default function FestivalPage() {
       {/* 해법 — 4대 주축 제품 */}
       <section className="bg-cloud/50">
         <Container className="py-20 sm:py-28">
-          <p className="font-display text-sm font-semibold uppercase tracking-[0.18em] text-teal-700">
-            Solution
-          </p>
-          <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
+          <h2 className="text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
             행사에 쓰는 친환경 소재 4종
           </h2>
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-ink-soft">
@@ -302,10 +293,7 @@ export default function FestivalPage() {
       {/* 적용 장면 6종 */}
       <section id="scenes" className="bg-white">
         <Container className="py-20 sm:py-28">
-          <p className="font-display text-sm font-semibold uppercase tracking-[0.18em] text-teal-700">
-            Scenes
-          </p>
-          <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
+          <h2 className="text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
             행사장에서 이렇게 쓰입니다
           </h2>
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-ink-soft">
@@ -342,10 +330,7 @@ export default function FestivalPage() {
         <Container className="py-20 sm:py-28">
           <div className="grid gap-10 lg:grid-cols-[1.2fr_1fr]">
             <div>
-              <p className="font-display text-sm font-semibold uppercase tracking-[0.18em] text-teal-700">
-                Process
-              </p>
-              <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
+              <h2 className="text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
                 행사 일정에 맞춰
                 <br />
                 다섯 단계로 진행합니다
@@ -392,10 +377,7 @@ export default function FestivalPage() {
       {/* 신뢰 밴드 */}
       <section className="bg-navy">
         <Container className="py-20 sm:py-28">
-          <p className="font-display text-sm font-semibold uppercase tracking-[0.18em] text-teal-100">
-            Why Public ID
-          </p>
-          <h2 className="mt-4 max-w-3xl text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+          <h2 className="max-w-3xl text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
             디자인부터 시공·철거까지
             <br />한 회사가 책임집니다
           </h2>
@@ -422,10 +404,7 @@ export default function FestivalPage() {
       <section id="apply" className="bg-white">
         <Container className="py-20 sm:py-28">
           <div className="mx-auto max-w-2xl text-center">
-            <p className="font-display text-sm font-semibold uppercase tracking-[0.18em] text-teal-700">
-              Contact
-            </p>
-            <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
+            <h2 className="text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
               행사 견적·상담 신청
             </h2>
             <p className="mt-5 text-lg leading-relaxed text-ink-soft">

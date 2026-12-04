@@ -38,7 +38,7 @@ export default async function ProposalPage({
   const doc = d === "b" ? DOCS.b : d === "e" ? DOCS.e : d === "c1" ? DOCS.c1 : DOCS.a;
   return (
     <main className="mx-auto max-w-4xl px-4 py-10">
-      <p className="text-sm font-semibold tracking-widest text-[#069CBB]">PROPOSAL</p>
+      <p className="text-sm font-semibold text-[#069CBB]">제안서</p>
       <h1 className="mt-2 text-2xl font-bold text-[#16303D]">{doc.label}</h1>
       <p className="mt-2 text-[15px] text-[#57636b]">
         보내드린 제안서 원문입니다. 현장 실측·상담은 무료이니, 메일 회신 또는 070-4150-1172로 편하게 연락 주세요.

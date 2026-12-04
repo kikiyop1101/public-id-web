@@ -150,7 +150,6 @@ export default function HeroAsk() {
               className="flex w-full items-center gap-2 bg-cloud/60 px-4 py-3 text-left text-sm font-semibold text-teal-700 transition hover:bg-cloud"
             >
               <span className="truncate">AI 도우미에게 ‘{q.trim()}’ 물어보기</span>
-              <span aria-hidden>→</span>
             </button>
           </li>
         </ul>
@@ -162,7 +161,7 @@ export default function HeroAsk() {
               onClick={() => ask(q)}
               className="mr-1 text-sm font-semibold text-teal-700 transition hover:text-teal"
             >
-              맞는 페이지가 없어요 — AI 도우미에게 물어보기 →
+              맞는 페이지가 없어요 — AI 도우미에게 물어보기
             </button>
           )}
           {CHIPS.map((c) => (

@@ -24,7 +24,7 @@ export default async function BlogPage() {
       <BreadcrumbLd trail={[{ name: '기업 블로그', path: '/blog' }]} />
       {/* 2026-11-17 다른 쪽과 같은 머리로. 공개 화면에 있던 '글쓰기'(관리자 화면 진입) 버튼은 뺐다 — 글은 /admin 에서 쓴다 */}
       <PageHero
-        eyebrow="Blog"
+        eyebrow="블로그"
         title="기업 블로그"
         description="퍼블릭아이디의 이야기와 현장 소식을 전합니다."
       />

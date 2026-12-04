@@ -67,7 +67,7 @@ export default function DesignPage() {
     <>
       <BreadcrumbLd trail={[{ name: "디자인시스템", path: "/design" }]} />
       <PageHero
-        eyebrow="Design System"
+        eyebrow="디자인 시스템"
         title={
           <>
             디자인이 흔들리지 않는
@@ -82,10 +82,7 @@ export default function DesignPage() {
       <section className="bg-cloud py-20 sm:py-28">
         <Container>
           <Reveal className="max-w-2xl">
-            <p className="font-display text-sm font-semibold uppercase tracking-[0.18em] text-teal-700">
-              Why
-            </p>
-            <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
+            <h2 className="text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
               디자인이 흩어져 있으면,
               <br />
               만들 때마다 비용입니다
@@ -108,7 +105,7 @@ export default function DesignPage() {
       <section className="py-20 sm:py-28">
         <Container>
           <Reveal className="max-w-2xl">
-            <p className="font-display text-sm font-semibold uppercase tracking-[0.18em] text-teal-700">
+            <p className="text-sm font-semibold tracking-normal text-teal-700">
               3초 체험
             </p>
             <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
@@ -131,7 +128,7 @@ export default function DesignPage() {
       <section className="bg-cloud py-20 sm:py-28">
         <Container>
           <Reveal className="max-w-2xl">
-            <p className="font-display text-sm font-semibold uppercase tracking-[0.18em] text-teal-700">
+            <p className="text-sm font-semibold tracking-normal text-teal-700">
               말이 아니라 실물로
             </p>
             <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
@@ -182,10 +179,7 @@ export default function DesignPage() {
       <section className="py-20 sm:py-28">
         <Container>
           <Reveal className="mx-auto max-w-2xl text-center">
-            <p className="font-display text-sm font-semibold uppercase tracking-[0.18em] text-teal-700">
-              Subscription
-            </p>
-            <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
+            <h2 className="text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
               이 체계를, 귀사의 것으로
               <br />
               만들어 드립니다

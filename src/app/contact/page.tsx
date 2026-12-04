@@ -26,7 +26,7 @@ export default function ContactPage() {
     <>
       <BreadcrumbLd trail={[{ name: "문의", path: "/contact" }]} />
       <PageHero
-        eyebrow="Contact"
+        eyebrow="문의"
         title="문의하기"
         description="구독 상담부터 시공 견적까지, 편하게 문의해 주세요. 영업일 기준 빠르게 답변드리겠습니다."
       />
@@ -47,15 +47,15 @@ export default function ContactPage() {
                 </span>
               </span>
               <span className="inline-flex h-10 shrink-0 items-center rounded-full border border-line px-4 text-sm font-semibold text-teal-700 transition group-hover:border-teal">
-                맞춤 견적 · 시뮬레이터 →
+                맞춤 견적 · 시뮬레이터
               </span>
             </Link>
             <ContactForm />
           </div>
 
           <div className="lg:col-span-5">
-            <h2 className="font-display text-sm font-semibold uppercase tracking-[0.16em] text-teal-700">
-              Contact Info
+            <h2 className="text-sm font-semibold tracking-normal text-teal-700">
+              연락처
             </h2>
             <dl className="mt-5 space-y-1">
               {info.map(([k, v]) => (
@@ -80,8 +80,8 @@ export default function ContactPage() {
               ))}
             </dl>
 
-            <h2 className="mt-10 font-display text-sm font-semibold uppercase tracking-[0.16em] text-teal-700">
-              Online Store
+            <h2 className="mt-10 text-sm font-semibold tracking-normal text-teal-700">
+              온라인 스토어
             </h2>
             <ul className="mt-3 text-sm">
               {site.stores.map((s) => (

@@ -76,7 +76,7 @@ export default function SubscribePage() {
     <>
       <BreadcrumbLd trail={[{ name: "디자인 구독", path: "/subscribe" }]} />
       <PageHero
-        eyebrow="Subscription"
+        eyebrow="구독"
         title={
           <>
             구독으로 완성하는
@@ -92,10 +92,7 @@ export default function SubscribePage() {
       <section id="design-system" className="bg-cloud py-20 sm:py-28">
         <Container>
           <Reveal className="max-w-2xl">
-            <p className="font-display text-sm font-semibold uppercase tracking-[0.18em] text-teal-700">
-              Design System
-            </p>
-            <h2 className="mt-4 break-keep text-3xl font-extrabold leading-[1.2] tracking-tight text-ink sm:text-4xl">
+            <h2 className="break-keep text-3xl font-extrabold leading-[1.2] tracking-tight text-ink sm:text-4xl">
               구독하면, 디자인이
               <br />
               흔들리지 않는 정본이 생깁니다.
@@ -116,7 +113,7 @@ export default function SubscribePage() {
               href="/design"
               className="inline-flex h-12 items-center justify-center rounded-full bg-navy px-6 text-[15px] font-semibold text-white transition hover:bg-teal"
             >
-              디자인시스템 전체 보기 →
+              디자인시스템 전체 보기
             </Link>
           </div>
         </Container>

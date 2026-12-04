@@ -40,7 +40,7 @@ export default async function SafetyGamePage({
       <BreadcrumbLd trail={[{ name: "숨은 위험 찾기", path: "/safety-game" }]} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <PageHero
-        eyebrow="Safety Game"
+        eyebrow="안전 게임"
         title={
           <>
             숨은 위험 찾기
@@ -66,7 +66,7 @@ export default async function SafetyGamePage({
         <Container className="py-16 sm:py-20">
           <div className="grid gap-8 md:grid-cols-3">
             <div>
-              <p className="font-display text-sm font-semibold uppercase tracking-[0.18em] text-teal-700">교육용 링크</p>
+              <p className="text-sm font-semibold tracking-normal text-teal-700">교육용 링크</p>
               <p className="mt-3 break-keep text-sm leading-relaxed text-ink-soft">
                 학교 가정통신문, 아파트 공지, 사업장 안전 교육에 이 페이지 주소를 그대로 쓰셔도 됩니다. 장면별 바로가기:{" "}
                 {SCENES.map((s, i) => (
@@ -80,20 +80,20 @@ export default async function SafetyGamePage({
               </p>
             </div>
             <div>
-              <p className="font-display text-sm font-semibold uppercase tracking-[0.18em] text-teal-700">우리 동네는 몇 점?</p>
+              <p className="text-sm font-semibold tracking-normal text-teal-700">우리 동네는 몇 점?</p>
               <p className="mt-3 break-keep text-sm leading-relaxed text-ink-soft">
                 게임에서 본 8가지 항목으로 실제 통학로를 2분 만에 자가진단하고 처방을 받으세요.{" "}
                 <Link href="/safety-score" className="font-semibold text-teal-700 hover:text-teal">
-                  우리 동네 안전 점수 →
+                  우리 동네 안전 점수
                 </Link>
               </p>
             </div>
             <div>
-              <p className="font-display text-sm font-semibold uppercase tracking-[0.18em] text-teal-700">실제 현장 점검</p>
+              <p className="text-sm font-semibold tracking-normal text-teal-700">실제 현장 점검</p>
               <p className="mt-3 break-keep text-sm leading-relaxed text-ink-soft">
                 위험 지점을 알려 주시면 노란발자국·노란볼라드·노면 그래픽으로 고치는 방법과 기준가를 안내해 드립니다.{" "}
                 <Link href="/safety-report" className="font-semibold text-teal-700 hover:text-teal">
-                  점검 요청 →
+                  점검 요청
                 </Link>
               </p>
             </div>

@@ -102,10 +102,9 @@ const FAQ = [
 
 // 페이지 구성(2026-09-17 대표 지시 — hyperez Skein OS 정보 구조를 PI 디자인시스템으로):
 // 히어로 → 정의 → 왜(탭) → 비교 3열 + 핵심 설계 → 3층 구조(기록·실행·자율) → 업종별 구성 → 도입 단계 → 3분 진단 → 키트 목록(올인원) → FAQ → CTA
-const SECTION_EYEBROW = 'font-display text-teal-700 text-sm font-semibold uppercase tracking-[0.18em]'
 const JUMP_CHIP =
   'border-line text-ink inline-flex h-10 items-center rounded-full border bg-white px-4 text-sm font-semibold whitespace-nowrap transition hover:border-teal-700 hover:text-teal-700'
-const SECTION_H2 = 'text-ink mt-4 break-keep text-3xl font-extrabold leading-[1.2] tracking-[-0.025em] sm:text-4xl'
+const SECTION_H2 = 'text-ink break-keep text-3xl font-extrabold leading-[1.2] tracking-[-0.025em] sm:text-4xl'
 
 const COMPARE = [
   {
@@ -269,9 +268,8 @@ export default function OsPage() {
       <section className="mx-auto max-w-[1200px] px-5 py-16 sm:px-8 sm:py-20 lg:py-24">
         <div className="grid items-center gap-12 lg:grid-cols-[1fr_1.15fr] lg:gap-16">
           <div>
-            <p className={SECTION_EYEBROW}>Ourcompany OS</p>
             {/* 첫 화면 5초 — 무엇(자동화 키트)·이득(반복 업무를 AI에)·다음 행동(진단·키트·문의)이 한 화면에 보이게(2026-09-27) */}
-            <h1 className="text-ink mt-4 break-keep text-4xl font-extrabold leading-[1.15] tracking-[-0.025em] sm:text-5xl">
+            <h1 className="text-ink break-keep text-4xl font-extrabold leading-[1.15] tracking-[-0.025em] sm:text-5xl">
               견적·수금·마감을 AI에 맡기는 <span className="whitespace-nowrap">회사 자동화 키트</span>
             </h1>
             <p className="text-arch font-display mt-3 text-3xl font-extrabold tracking-[-0.02em] sm:text-4xl">
@@ -325,7 +323,6 @@ export default function OsPage() {
       {/* 정의 */}
       <section className="cv-defer bg-cloud border-line border-y">
         <div className="mx-auto max-w-[1200px] px-5 py-20 sm:px-8 sm:py-28">
-          <p className={SECTION_EYEBROW}>What it is</p>
           <h2 className={`${SECTION_H2} max-w-[22ch]`}>
             회사 기록 한 판 위에서, AI가 실제 업무를 처리합니다
           </h2>
@@ -353,7 +350,6 @@ export default function OsPage() {
           그림은 같은 사이트 정적 페이지 iframe(next.config /embed 같은 사이트 허용), 번호 설명은 여기 HTML로 둬 검색·AI가 읽게 한다. */}
       <section className="cv-defer border-line border-b">
         <div className="mx-auto max-w-[1200px] px-5 py-20 sm:px-8 sm:py-28">
-          <p className={SECTION_EYEBROW}>How we run</p>
           <h2 className={`${SECTION_H2} max-w-[24ch]`}>우리 회사부터 이렇게 돌아갑니다</h2>
           <p className="text-ink-soft mt-6 max-w-[44em] break-keep text-lg leading-relaxed">
             신호가 들어오면 AI 지휘실이 일을 세 줄로 나눠 만들고, 돈·계약 건만 대표가 승인합니다.
@@ -390,7 +386,6 @@ export default function OsPage() {
 
       {/* 왜 — 탭 */}
       <section className="cv-defer mx-auto max-w-[1200px] px-5 py-20 sm:px-8 sm:py-28">
-        <p className={SECTION_EYEBROW}>Why</p>
         <h2 className={SECTION_H2}>우리회사OS로 이루려는 것은 분명합니다</h2>
         <OsWhyTabs />
       </section>
@@ -398,7 +393,6 @@ export default function OsPage() {
       {/* 비교 3열 + 핵심 설계 */}
       <section className="cv-defer bg-cloud border-line border-y">
         <div className="mx-auto max-w-[1200px] px-5 py-20 sm:px-8 sm:py-28">
-          <p className={SECTION_EYEBROW}>Beyond chat</p>
           <h2 className={`${SECTION_H2} max-w-[24ch]`}>
             그때그때 묻는 AI를 넘어, 회사가 스스로 돌아가게
           </h2>
@@ -439,7 +433,6 @@ export default function OsPage() {
 
       {/* 3층 구조 */}
       <section className="cv-defer mx-auto max-w-[1200px] px-5 py-20 sm:px-8 sm:py-28">
-        <p className={SECTION_EYEBROW}>3-Layer Architecture</p>
         <h2 className={`${SECTION_H2} max-w-[26ch]`}>
           기록 · 실행 · 자율 3층 구조로, 끊기지 않는 업무 흐름을 만듭니다
         </h2>
@@ -517,7 +510,6 @@ export default function OsPage() {
       {/* 업종별 구성 */}
       <section id="industry" className="cv-defer bg-cloud border-line scroll-mt-24 border-y">
         <div className="mx-auto max-w-[1200px] px-5 py-20 sm:px-8 sm:py-28">
-          <p className={SECTION_EYEBROW}>By industry</p>
           <h2 className={SECTION_H2}>업종별로는 이렇게 묶었습니다</h2>
           <p className="text-ink-soft mt-5 max-w-[42em] break-keep text-lg leading-relaxed">
             3층 구조는 업종과 상관없이 같습니다. 달라지는 것은 실행층에 어떤 킷을 먼저 놓느냐뿐입니다.
@@ -556,7 +548,6 @@ export default function OsPage() {
 
       {/* 도입 단계 */}
       <section className="cv-defer mx-auto max-w-[1200px] px-5 py-20 sm:px-8 sm:py-28">
-        <p className={SECTION_EYEBROW}>How to start</p>
         <h2 className={SECTION_H2}>우리회사OS 도입 단계</h2>
         <ol className="mt-12 max-w-[52em]">
           {STEPS.map(([t, d], i) => (
@@ -581,7 +572,6 @@ export default function OsPage() {
 
       {/* 키트 목록 */}
       <section id="kits" className="cv-defer mx-auto max-w-[1200px] scroll-mt-24 px-5 py-20 sm:px-8 sm:py-28">
-        <p className={SECTION_EYEBROW}>Kits</p>
         <h2 className={SECTION_H2}>지금 있는 키트 {KITS.length}종</h2>
         <p className="text-ink-soft mt-5 max-w-[42em] break-keep text-lg leading-relaxed">
           ①진단은 0원 무료이고, 나머지 {KITS.length - 1}종은 하나씩 따로 삽니다. 가격은 미니 {ladder.mini}원 →
@@ -638,9 +628,6 @@ export default function OsPage() {
 
         {/* 올인원 키트 — 구독 상담으로만 판매(대표 확정 2026-09-17, 래피드·크몽 보류, 런칭가 없음) */}
         <div id="all-in-one" className="border-teal-700/30 mt-12 scroll-mt-24 rounded-2xl border bg-white p-6 sm:p-8">
-          <p className="font-display text-teal-700 text-xs font-semibold uppercase tracking-[0.18em]">
-            All-in-One Kit
-          </p>
           <div className="mt-3 flex flex-wrap items-end justify-between gap-6">
             <div className="min-w-0">
               <h3 className="text-ink text-xl font-extrabold tracking-[-0.02em] sm:text-2xl">
@@ -722,10 +709,7 @@ export default function OsPage() {
       {/* FAQ */}
       <section className="cv-defer bg-cloud border-line border-y">
         <div className="mx-auto max-w-[1200px] px-5 py-20 sm:px-8 sm:py-28">
-        <p className="font-display text-teal-700 text-sm font-semibold uppercase tracking-[0.18em]">
-          FAQ
-        </p>
-        <h2 className="text-ink mt-4 text-2xl font-extrabold tracking-[-0.025em] sm:text-3xl">
+        <h2 className="text-ink text-2xl font-extrabold tracking-[-0.025em] sm:text-3xl">
           자주 묻는 것
         </h2>
         <dl className="mt-10 space-y-6">
@@ -767,10 +751,7 @@ export default function OsPage() {
 
           {/* 첫 후기단 5명 — 실행 키트 8종 0원(대표 확정 2026-09-09, 09-18 8종·1주·래피드 후기로 개편) */}
           <div className="mx-auto mt-12 max-w-[42em] rounded-2xl border border-white/15 bg-white/5 px-6 py-6 text-left sm:px-8">
-            <p className="font-display text-lime text-xs font-semibold uppercase tracking-[0.18em]">
-              First reviewers
-            </p>
-            <h3 className="mt-2 text-lg font-bold text-white">
+            <h3 className="text-lg font-bold text-white">
               첫 후기단 5명 — 실행 키트 8종을 0원에
             </h3>
             <p className="mt-2 text-sm leading-relaxed text-white/75">
@@ -790,10 +771,7 @@ export default function OsPage() {
 
           {/* 무료 멤버십 — 아직 살 킷이 안 보이는 분의 다음 한 걸음 */}
           <div className="mx-auto mt-6 max-w-[42em] rounded-2xl border border-white/15 bg-white/5 px-6 py-6 text-left sm:px-8">
-            <p className="font-display text-lime text-xs font-semibold uppercase tracking-[0.18em]">
-              Free membership
-            </p>
-            <h3 className="mt-2 text-lg font-bold text-white">
+            <h3 className="text-lg font-bold text-white">
               아직 살 킷이 안 보이면, 무료 멤버로 먼저 받아 보세요
             </h3>
             <p className="mt-2 text-sm leading-relaxed text-white/75">

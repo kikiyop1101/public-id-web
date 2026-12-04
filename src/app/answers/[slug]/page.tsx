@@ -90,10 +90,7 @@ export default async function AnswerDetailPage({
                 ← 질문 답변 목록
               </Link>
               <div className="mt-8 h-1.5 w-12 rounded-full bg-arch" />
-              <p className="mt-5 font-display text-sm font-semibold uppercase tracking-[0.16em] text-teal-700">
-                Answer
-              </p>
-              <h1 className="mt-3 break-keep text-3xl font-extrabold leading-[1.22] tracking-tight text-ink sm:text-[34px]">
+              <h1 className="break-keep text-3xl font-extrabold leading-[1.22] tracking-tight text-ink sm:text-[34px]">
                 {item.question}
               </h1>
               <p className="mt-6 break-keep border-l-4 border-teal pl-5 text-lg leading-relaxed text-ink">

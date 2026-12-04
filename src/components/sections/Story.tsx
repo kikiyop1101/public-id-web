@@ -17,10 +17,7 @@ export default function Story() {
     <section id="about" className="cv-defer bg-navy py-20 text-white sm:py-28">
       <Container className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
         <Reveal className="lg:col-span-7">
-          <p className="font-display text-sm font-semibold uppercase tracking-[0.18em] text-teal-100">
-            Public Value
-          </p>
-          <h2 className="mt-4 max-w-xl break-keep text-3xl font-extrabold leading-[1.2] tracking-tight sm:text-4xl">
+          <h2 className="max-w-xl break-keep text-3xl font-extrabold leading-[1.2] tracking-tight sm:text-4xl">
             디자인으로
             <br />
             공공의 가치를 만듭니다.
@@ -71,7 +68,7 @@ export default function Story() {
               href="/subscribe"
               className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-lime transition hover:translate-x-0.5"
             >
-              디자인 구독 알아보기 →
+              디자인 구독 알아보기
             </Link>
           </div>
         </Reveal>

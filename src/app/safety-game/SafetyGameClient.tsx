@@ -300,7 +300,7 @@ export default function SafetyGameClient({ initialScene }: { initialScene?: stri
                 ) : null}
               </div>
               <div className="p-5">
-                <p className="font-display text-xs font-semibold uppercase tracking-[0.16em] text-teal-700">{s.eyebrow}</p>
+                <p className="text-xs font-semibold tracking-normal text-teal-700">{s.eyebrow}</p>
                 <h2 className="mt-2 text-lg font-bold text-ink">{s.name}</h2>
                 <p className="mt-2 break-keep text-sm leading-relaxed text-ink-soft">{s.intro}</p>
                 <p className="mt-3 text-xs text-ink-soft">추천: {s.audience}</p>
@@ -360,7 +360,7 @@ export default function SafetyGameClient({ initialScene }: { initialScene?: stri
       {/* 상태 바 */}
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-line bg-white px-4 py-3">
         <div className="min-w-0">
-          <p className="font-display text-[11px] font-semibold uppercase tracking-[0.16em] text-teal-700">{scene.eyebrow}</p>
+          <p className="text-[11px] font-semibold tracking-normal text-teal-700">{scene.eyebrow}</p>
           <p className="truncate text-sm font-bold text-ink">{scene.name}</p>
         </div>
         <div className="flex items-center gap-2 sm:gap-3">
@@ -520,7 +520,7 @@ export default function SafetyGameClient({ initialScene }: { initialScene?: stri
           )}
           {phase === "result" && (
             <div className="rounded-3xl border border-teal-700 bg-white p-6 shadow-lg shadow-teal/10">
-              <p className="font-display text-xs font-semibold uppercase tracking-[0.16em] text-teal-700">Result</p>
+              <p className="text-xs font-semibold tracking-normal text-teal-700">결과</p>
               <p className="mt-2 font-display text-5xl font-extrabold tracking-tight text-ink">
                 {foundCount}
                 <span className="text-2xl text-ink-soft"> / {total}</span>
@@ -589,7 +589,7 @@ export default function SafetyGameClient({ initialScene }: { initialScene?: stri
                   onClick={() => start(s, mode)}
                   className="inline-flex h-10 items-center rounded-full border border-line bg-white px-4 text-sm font-semibold text-ink transition hover:border-teal hover:text-teal-700"
                 >
-                  다음 장면: {s.name} →
+                  다음 장면: {s.name}
                 </button>
               ))}
             </div>
@@ -636,14 +636,14 @@ function HazardCard({
       </div>
       <p className="mt-3 break-keep text-sm leading-relaxed text-ink-soft">{hazard.why}</p>
       <div className="mt-4 rounded-2xl bg-cloud p-4">
-        <p className="font-display text-[11px] font-semibold uppercase tracking-[0.16em] text-teal-700">퍼블릭아이디는 이렇게</p>
+        <p className="text-[11px] font-semibold tracking-normal text-teal-700">퍼블릭아이디는 이렇게</p>
         <p className="mt-1.5 break-keep text-sm leading-relaxed text-ink">{hazard.fix}</p>
         <Link
           href={hazard.product.href}
           onClick={() => onCta(hazard.product.href)}
           className="mt-3 inline-flex items-center text-sm font-semibold text-teal-700 transition hover:text-teal"
         >
-          {hazard.product.label} 보기 →
+          {hazard.product.label} 보기
         </Link>
       </div>
     </div>

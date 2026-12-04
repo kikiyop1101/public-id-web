@@ -367,8 +367,8 @@ export default function SafetyScoreClient() {
         <div className="mx-auto max-w-3xl">
           {/* 진행바 */}
           <div className="flex items-center justify-between gap-4">
-            <p className="font-display text-sm font-semibold uppercase tracking-[0.14em] text-teal-700">
-              Question {step + 1} / {QUESTIONS.length}
+            <p className="text-sm font-semibold tracking-normal text-teal-700">
+              질문 {step + 1} / {QUESTIONS.length}
             </p>
             <p className="text-xs text-ink-soft">키보드 1~4로도 고를 수 있습니다</p>
           </div>
@@ -390,7 +390,7 @@ export default function SafetyScoreClient() {
               fade ? 'opacity-0' : 'opacity-100',
             )}
           >
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-ink-soft">
+            <p className="text-xs font-semibold tracking-normal text-ink-soft">
               {QUESTIONS[step].axis} · 비중 {QUESTIONS[step].weight}%
             </p>
             <h2 className="mt-3 break-keep text-2xl font-extrabold leading-[1.25] tracking-tight text-ink sm:text-3xl">
@@ -446,7 +446,7 @@ export default function SafetyScoreClient() {
                 disabled={answers[step] === null}
                 className="inline-flex h-11 items-center rounded-full bg-navy px-6 text-sm font-semibold text-white transition hover:bg-teal disabled:cursor-not-allowed disabled:opacity-40"
               >
-                {step === QUESTIONS.length - 1 ? '결과 보기' : '다음 →'}
+                {step === QUESTIONS.length - 1 ? '결과 보기' : '다음'}
               </button>
             </div>
           </div>
@@ -456,7 +456,7 @@ export default function SafetyScoreClient() {
           {/* 결과 헤더 */}
           <div className="grid gap-10 lg:grid-cols-[1.1fr_1fr] lg:items-center">
             <div>
-              <p className="font-display text-sm font-semibold uppercase tracking-[0.18em] text-teal-700">Result</p>
+              <p className="text-sm font-semibold tracking-normal text-teal-700">결과</p>
               <div className="mt-4 flex items-end gap-3">
                 <span className={cn('font-display text-[96px] font-extrabold leading-none tracking-tight sm:text-[128px]', gc.text)} aria-live="polite">
                   {shown}
@@ -517,15 +517,14 @@ export default function SafetyScoreClient() {
 
           {/* 처방 3 */}
           <div className="mt-16">
-            <p className="font-display text-sm font-semibold uppercase tracking-[0.18em] text-teal-700">What to fix first</p>
-            <h2 className="mt-3 break-keep text-2xl font-extrabold tracking-tight text-ink sm:text-3xl">
+            <h2 className="break-keep text-2xl font-extrabold tracking-tight text-ink sm:text-3xl">
               먼저 손볼 곳 세 가지
             </h2>
             <div className="mt-8 grid gap-5 md:grid-cols-3">
               {lowest.map(({ q, v }, idx) => (
                 <article key={q.id} className="flex flex-col rounded-3xl border border-line bg-white p-6 shadow-sm">
                   <div className="flex items-center justify-between">
-                    <span className="font-display text-xs font-semibold uppercase tracking-[0.14em] text-teal-700">
+                    <span className="text-xs font-semibold tracking-normal text-teal-700">
                       0{idx + 1} · {q.axis}
                     </span>
                     <span className={cn('font-display text-sm font-bold', v < 50 ? 'text-danger-deep' : v < 80 ? 'text-warning-deep' : 'text-success-deep')}>
@@ -539,7 +538,7 @@ export default function SafetyScoreClient() {
                     onClick={() => track('quiz_cta', { to: q.fix.href })}
                     className="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-teal-700 transition hover:text-teal"
                   >
-                    {q.fix.cta} →
+                    {q.fix.cta}
                   </Link>
                 </article>
               ))}
@@ -549,8 +548,7 @@ export default function SafetyScoreClient() {
           {/* CTA */}
           <div className="mt-16 grid gap-6 rounded-3xl bg-navy p-8 text-white sm:p-10 lg:grid-cols-[1.2fr_1fr] lg:items-center">
             <div>
-              <p className="font-display text-sm font-semibold uppercase tracking-[0.18em] text-teal-100">Next step</p>
-              <h2 className="mt-3 break-keep text-2xl font-extrabold leading-tight sm:text-3xl">
+              <h2 className="break-keep text-2xl font-extrabold leading-tight sm:text-3xl">
                 점수가 낮은 자리는
                 <br />
                 현장에서 한 번 더 확인해 드립니다

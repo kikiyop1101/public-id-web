@@ -28,7 +28,7 @@ export default async function DesignRefStrip() {
             rel="noopener"
             className="text-sm font-semibold text-teal-700 hover:underline"
           >
-            시안 레퍼런스 전체 보기 →
+            시안 레퍼런스 전체 보기
           </a>
         </div>
         <ul className="mt-6 grid grid-cols-2 gap-x-4 gap-y-8 lg:grid-cols-4 lg:gap-x-6">

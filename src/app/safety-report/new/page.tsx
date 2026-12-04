@@ -20,10 +20,7 @@ export default function NewReportPage() {
           { name: '위험 지점 제보', path: '/safety-report/new' },
         ]}
       />
-      <p className="font-display text-teal-700 text-sm font-semibold uppercase tracking-[0.18em]">
-        Safety Report
-      </p>
-      <h1 className="text-ink mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl">
+      <h1 className="text-ink text-3xl font-extrabold tracking-tight sm:text-4xl">
         위험 지점 제보하기
       </h1>
       <p className="text-ink-soft mt-5 text-lg leading-relaxed">

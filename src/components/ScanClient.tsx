@@ -88,10 +88,7 @@ export default function ScanClient() {
         {/* ── 시작 패널 ── */}
         {view === 'intro' && (
           <>
-            <p className="font-display text-teal-700 text-sm font-semibold uppercase tracking-[0.18em]">
-              Free Scan
-            </p>
-            <h2 className="text-ink mt-4 max-w-[24ch] text-2xl font-extrabold tracking-[-0.025em] sm:text-3xl">
+            <h2 className="text-ink max-w-[24ch] text-2xl font-extrabold tracking-[-0.025em] sm:text-3xl">
               우리 회사, 뭘 AI에 맡겨야 할까? — 3분 무료 진단
             </h2>
             <p className="text-ink-soft mt-5 max-w-[42em] text-lg leading-relaxed">
@@ -130,10 +127,7 @@ export default function ScanClient() {
         {/* ── 진단 ── */}
         {view === 'quiz' && (
           <div className="mx-auto max-w-[640px]">
-            <p className="font-display text-teal-700 text-sm font-semibold uppercase tracking-[0.18em]">
-              Free Scan
-            </p>
-            <h2 className="text-ink mt-4 text-2xl font-extrabold tracking-[-0.025em] sm:text-3xl">
+            <h2 className="text-ink text-2xl font-extrabold tracking-[-0.025em] sm:text-3xl">
               우리회사OS 무료 진단
             </h2>
 
@@ -193,10 +187,7 @@ export default function ScanClient() {
         {/* ── 결과 리포트 ── */}
         {view === 'result' && (
           <>
-            <p className="font-display text-teal-700 text-sm font-semibold uppercase tracking-[0.18em]">
-              Scan Report
-            </p>
-            <h2 className="text-ink mt-4 text-2xl font-extrabold tracking-[-0.025em] sm:text-3xl">
+            <h2 className="text-ink text-2xl font-extrabold tracking-[-0.025em] sm:text-3xl">
               우리 회사 AI 진단 리포트
             </h2>
             <div className="mt-6 flex items-baseline gap-3">
@@ -240,10 +231,7 @@ export default function ScanClient() {
 
             {/* TOP3 */}
             <div className="mt-12">
-              <p className="font-display text-teal-700 text-sm font-semibold uppercase tracking-[0.18em]">
-                Priority
-              </p>
-              <h3 className="text-ink mt-4 text-xl font-extrabold tracking-[-0.025em]">
+              <h3 className="text-ink text-xl font-extrabold tracking-[-0.025em]">
                 AI에 맡기면 좋은 우선순위 TOP3
               </h3>
               <ol className="mt-6 space-y-5">
@@ -305,10 +293,7 @@ export default function ScanClient() {
 
             {/* 업셀 — 진단 키트·시리즈 (구 /scan 하단 네이비 밴드 → 패널로) */}
             <div className="mt-12 rounded-3xl bg-navy p-7 sm:p-10">
-              <p className="font-display text-teal-100 text-xs font-semibold uppercase tracking-[0.16em]">
-                Next Step
-              </p>
-              <h3 className="mt-3 text-xl font-extrabold tracking-[-0.025em] text-white sm:text-2xl">
+              <h3 className="text-xl font-extrabold tracking-[-0.025em] text-white sm:text-2xl">
                 이 우선순위, 무료 ①진단 킷으로 이어 가세요
               </h3>
               <p className="mt-4 max-w-[42em] text-sm leading-relaxed text-white/75">
@@ -318,10 +303,7 @@ export default function ScanClient() {
               </p>
 
               <div className="mt-8 rounded-2xl border border-white/15 bg-white/5 p-6 sm:p-8">
-                <p className="font-display text-teal-100 text-xs font-semibold uppercase tracking-[0.16em]">
-                  Ourcompany OS ① Scan Kit
-                </p>
-                <h4 className="mt-3 text-lg font-bold text-white">
+                <h4 className="text-lg font-bold text-white">
                   우리회사OS ①진단 | 뭘 AI에 맡길지, 1시간 만에 우선순위 리포트
                 </h4>
                 <div className="mt-4 flex flex-wrap items-baseline gap-3">
@@ -347,8 +329,8 @@ export default function ScanClient() {
               </div>
 
               <div className="mt-10">
-                <p className="font-display text-teal-100 text-xs font-semibold uppercase tracking-[0.16em]">
-                  Series
+                <p className="text-teal-100 text-xs font-semibold tracking-normal">
+                  우리회사OS 시리즈
                 </p>
                 <p className="mt-3 text-sm text-white/75">
                   진단 다음 단계도 시리즈로 준비되어 있습니다.

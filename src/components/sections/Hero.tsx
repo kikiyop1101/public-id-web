@@ -146,22 +146,13 @@ export default function Hero() {
               className="hero-rise group mb-7 inline-flex max-w-full items-center gap-2.5 self-start rounded-full border border-line bg-white/80 py-1 pl-1 pr-3.5 text-sm text-ink-soft shadow-sm transition hover:border-teal"
               style={{ animationDelay: "0s" }}
             >
-              <span className="shrink-0 rounded-full bg-navy px-2.5 py-0.5 font-display text-[11px] font-semibold uppercase tracking-[0.12em] text-white">
-                New
+              <span className="shrink-0 rounded-full bg-navy px-2.5 py-0.5 text-[11px] font-semibold tracking-normal text-white">
+                새 소식
               </span>
               <span className="truncate group-hover:text-ink">{latest.title}</span>
-              <span aria-hidden className="shrink-0 text-teal-700 transition group-hover:translate-x-0.5">
-                →
-              </span>
             </Link>
           )}
-          <p
-            className="hero-rise font-display text-sm font-semibold uppercase tracking-[0.18em] text-teal-700"
-            style={{ animationDelay: "0.05s" }}
-          >
-            Design for Public
-          </p>
-          <h1 className="mt-5 max-w-3xl break-keep text-4xl font-extrabold leading-[1.08] tracking-tight text-ink sm:text-6xl lg:text-[76px]">
+          <h1 className="max-w-3xl break-keep text-4xl font-extrabold leading-[1.08] tracking-tight text-ink sm:text-6xl lg:text-[76px]">
             <span className="hero-rise block" style={{ animationDelay: "0.15s" }}>
               일상과 안전을 잇는
             </span>

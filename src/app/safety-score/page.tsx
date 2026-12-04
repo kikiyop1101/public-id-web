@@ -18,7 +18,7 @@ export default function SafetyScorePage() {
     <>
       <BreadcrumbLd trail={[{ name: '우리 동네 안전 점수', path: '/safety-score' }]} />
       <PageHero
-        eyebrow="Safety Score"
+        eyebrow="안전 점수"
         title={
           <>
             우리 동네 안전 점수,

@@ -24,7 +24,7 @@ export default function NewsListSection({ items }: { items: NewsItem[] }) {
                   className="cv-defer group scroll-mt-24 rounded-3xl [--cv:420px] border border-line bg-white p-7 shadow-sm transition hover:border-teal-700/40 sm:p-9"
                 >
                   <div className="h-1.5 w-12 rounded-full bg-arch" />
-                  <p className="mt-5 font-display text-sm font-semibold uppercase tracking-[0.16em] text-teal-700">
+                  <p className="mt-5 text-sm font-semibold tracking-normal text-teal-700">
                     {newsKind(n)}
                   </p>
                   <h2 className="mt-3 break-keep text-2xl font-extrabold leading-[1.25] tracking-tight text-ink sm:text-[26px]">
@@ -45,7 +45,7 @@ export default function NewsListSection({ items }: { items: NewsItem[] }) {
                     href={`/news/${n.slug}`}
                     className="-mb-3 mt-2 inline-flex items-center gap-1 py-3 text-sm font-semibold text-teal-700 transition hover:text-teal"
                   >
-                    전문 읽기 →
+                    전문 읽기
                   </Link>
                 </article>
               );
@@ -63,8 +63,8 @@ export default function NewsListSection({ items }: { items: NewsItem[] }) {
 
         <Reveal className="mx-auto mt-12 max-w-3xl">
           <div className="rounded-3xl border border-line bg-cloud/50 p-8 sm:p-10">
-            <h3 className="font-display text-sm font-semibold uppercase tracking-[0.16em] text-teal-700">
-              About
+            <h3 className="text-sm font-semibold tracking-normal text-teal-700">
+              회사 소개
             </h3>
             <p className="mt-2 text-lg font-bold text-ink">{site.legalName}</p>
             <p className="mt-3 break-keep text-sm leading-relaxed text-ink-soft">

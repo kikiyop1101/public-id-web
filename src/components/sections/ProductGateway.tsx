@@ -42,10 +42,7 @@ export default function ProductGateway() {
   return (
     <section className="bg-paper">
       <Container className="py-20 sm:py-28">
-        <p className="font-display text-sm font-semibold uppercase tracking-[0.18em] text-teal-700">
-          What We Offer
-        </p>
-        <h2 className="mt-3 max-w-3xl break-keep text-3xl font-extrabold leading-[1.2] tracking-tight text-ink sm:text-4xl">
+        <h2 className="max-w-3xl break-keep text-3xl font-extrabold leading-[1.2] tracking-tight text-ink sm:text-4xl">
           필요한 것부터,
           <br />셋 중 하나에서 시작하세요.
         </h2>
@@ -80,9 +77,6 @@ export default function ProductGateway() {
                 <span className="flex min-w-0 flex-1 flex-col gap-1.5 sm:gap-2">
                   <span className="text-xl font-extrabold tracking-tight text-ink transition group-hover:text-teal-700 sm:text-3xl">
                     {g.label}
-                    <span className="ml-2 inline-block transition group-hover:translate-x-1">
-                      →
-                    </span>
                   </span>
                   <span className="max-w-2xl break-keep text-sm text-ink-soft sm:text-base">
                     {g.desc}

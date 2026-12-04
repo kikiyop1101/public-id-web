@@ -128,7 +128,7 @@ export default function CredibilityPage() {
     <>
       <BreadcrumbLd trail={[{ name: "실적·인증", path: "/credibility" }]} />
       <PageHero
-        eyebrow="Track Record"
+        eyebrow="실적·인증"
         title={
           <>
             숫자로 증명하는
@@ -238,10 +238,7 @@ export default function CredibilityPage() {
       <section id="credentials" className="scroll-mt-24 border-y border-line bg-cloud/50 py-20 sm:py-28">
         <Container>
           <Reveal className="max-w-2xl">
-            <p className="font-display text-sm font-semibold uppercase tracking-[0.18em] text-teal-700">
-              Credentials
-            </p>
-            <h2 className="mt-4 text-3xl font-extrabold leading-[1.2] tracking-tight text-ink sm:text-4xl">
+            <h2 className="text-3xl font-extrabold leading-[1.2] tracking-tight text-ink sm:text-4xl">
               특허와 인증으로
               <br />
               검증된 전문성
@@ -269,8 +266,8 @@ export default function CredibilityPage() {
 
           <Reveal className="mt-14">
             <div className="rounded-3xl border border-line bg-white p-8 sm:p-10">
-              <h3 className="font-display text-sm font-semibold uppercase tracking-[0.16em] text-teal-700">
-                Company
+              <h3 className="text-sm font-semibold tracking-normal text-teal-700">
+                회사 정보
               </h3>
               <p className="mt-2 text-2xl font-bold text-ink">{site.legalName}</p>
               <dl className="mt-6 grid gap-x-8 gap-y-1 sm:grid-cols-2">
@@ -298,7 +295,7 @@ export default function CredibilityPage() {
         <Container>
           <Reveal>
             <div className="rounded-3xl border border-line bg-navy px-8 py-10 text-white sm:px-12 sm:py-14">
-              <h3 className="font-display text-sm font-semibold uppercase tracking-[0.16em] text-teal-300">Verified</h3>
+              <h3 className="text-sm font-semibold tracking-normal text-teal-300">인증과 특허</h3>
               <p className="mt-3 max-w-2xl text-2xl font-bold leading-snug">
                 관련 특허받은 친환경 기술과 국내외 인증으로 뒷받침되는 신뢰입니다.
               </p>

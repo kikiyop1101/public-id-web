@@ -74,10 +74,7 @@ export default async function SafetyReportPage() {
       <section>
         <div className="mx-auto grid max-w-[1200px] items-center gap-10 px-5 py-16 sm:px-8 sm:py-20 md:grid-cols-2">
           <div>
-            <p className="font-display text-teal-700 text-sm font-semibold uppercase tracking-[0.18em]">
-              Safety Report Campaign
-            </p>
-            <h1 className="text-ink mt-4 text-3xl font-extrabold leading-[1.1] tracking-tight sm:text-5xl lg:text-[56px]">
+            <h1 className="text-ink text-3xl font-extrabold leading-[1.1] tracking-tight sm:text-5xl lg:text-[56px]">
               우리 학교 앞,
               <br />
               안전한가요?
@@ -120,10 +117,7 @@ export default async function SafetyReportPage() {
       {/* 지도 */}
       <section className="bg-cloud">
         <div className="mx-auto max-w-[1200px] px-5 py-20 sm:px-8">
-          <p className="font-display text-teal-700 text-sm font-semibold uppercase tracking-[0.18em]">
-            Map
-          </p>
-          <h2 className="text-ink mt-4 text-2xl font-bold sm:text-3xl">전국 제보·개선 지도</h2>
+          <h2 className="text-ink text-2xl font-bold sm:text-3xl">전국 제보·개선 지도</h2>
           <p className="text-ink-soft mt-3 max-w-2xl">
             승인된 제보와 개선·시공 사례를 지도에 모읍니다. 개인정보 보호를 위해 위치는
             대략적으로만 표시됩니다.
@@ -150,10 +144,7 @@ export default async function SafetyReportPage() {
       {/* 진행 방식 — 순서가 곧 정보라 번호를 쓴다 */}
       <section>
         <div className="mx-auto max-w-[1200px] px-5 py-20 sm:px-8">
-          <p className="font-display text-teal-700 text-sm font-semibold uppercase tracking-[0.18em]">
-            How it works
-          </p>
-          <h2 className="text-ink mt-4 text-2xl font-bold sm:text-3xl">
+          <h2 className="text-ink text-2xl font-bold sm:text-3xl">
             제보 한 장이 개선까지 가는 길
           </h2>
           <ol className="mt-8 max-w-2xl space-y-5">
@@ -200,10 +191,7 @@ export default async function SafetyReportPage() {
       {/* 사례 */}
       <section id="stories" className="bg-cloud">
         <div className="mx-auto max-w-[1200px] px-5 py-20 sm:px-8">
-          <p className="font-display text-teal-700 text-sm font-semibold uppercase tracking-[0.18em]">
-            Stories
-          </p>
-          <h2 className="text-ink mt-4 text-2xl font-bold sm:text-3xl">제보와 개선 이야기</h2>
+          <h2 className="text-ink text-2xl font-bold sm:text-3xl">제보와 개선 이야기</h2>
           {stories.length === 0 ? (
             <p className="text-ink-soft mt-6">
               첫 이야기를 준비하고 있습니다. 지금 제보해 주시면 이곳에 변화가 기록됩니다.

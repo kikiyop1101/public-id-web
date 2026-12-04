@@ -93,7 +93,7 @@ export default async function NewsDetailPage({
               ← 소식 목록
             </Link>
             <div className="mt-8 h-1.5 w-12 rounded-full bg-arch" />
-            <p className="mt-5 font-display text-sm font-semibold uppercase tracking-[0.16em] text-teal-700">
+            <p className="mt-5 text-sm font-semibold tracking-normal text-teal-700">
               {newsKind(item)}
             </p>
             <h1 className="mt-3 break-keep text-3xl font-extrabold leading-[1.22] tracking-tight text-ink sm:text-[34px]">
@@ -136,8 +136,8 @@ export default async function NewsDetailPage({
             </div>
 
             <div className="mt-12 rounded-3xl border border-line bg-cloud/50 p-7 sm:p-9">
-              <p className="font-display text-sm font-semibold uppercase tracking-[0.16em] text-teal-700">
-                About
+              <p className="text-sm font-semibold tracking-normal text-teal-700">
+                회사 소개
               </p>
               <p className="mt-2 text-lg font-bold text-ink">{site.legalName}</p>
               <p className="mt-3 break-keep text-sm leading-relaxed text-ink-soft">

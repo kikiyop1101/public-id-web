@@ -17,7 +17,7 @@ export default function PageHero({
         className="pointer-events-none absolute -top-24 right-[-8%] h-[360px] w-[360px] rounded-full bg-arch opacity-[0.10] blur-[90px]"
       />
       <Container className="py-16 sm:py-20 lg:py-24">
-        <p className="font-display text-sm font-semibold uppercase tracking-[0.18em] text-teal-700">
+        <p className="text-sm font-semibold tracking-normal text-teal-700">
           {eyebrow}
         </p>
         <h1 className="mt-4 text-4xl font-extrabold leading-[1.1] tracking-tight text-ink sm:text-5xl lg:text-[56px]">

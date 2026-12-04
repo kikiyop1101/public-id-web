@@ -19,7 +19,7 @@ function renderAnswer(a: string) {
 }
 
 export default function FaqBlock({
-  eyebrow = "FAQ",
+  eyebrow,
   title,
   intro,
   items,
@@ -48,8 +48,8 @@ export default function FaqBlock({
       />
       <Container>
         <div className="mx-auto max-w-2xl text-center">
-          <p className="font-display text-sm font-semibold uppercase tracking-[0.18em] text-teal-700">{eyebrow}</p>
-          <h2 className="mt-4 break-keep text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">{title}</h2>
+          {eyebrow ? <p className="mb-4 text-sm font-semibold text-teal-700">{eyebrow}</p> : null}
+          <h2 className="break-keep text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">{title}</h2>
           {intro ? <p className="mt-4 break-keep text-lg text-ink-soft">{intro}</p> : null}
         </div>
         <div className="mx-auto mt-12 max-w-3xl divide-y divide-line overflow-hidden rounded-2xl border border-line bg-white">

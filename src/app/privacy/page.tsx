@@ -128,7 +128,7 @@ export default function PrivacyPage() {
     <>
       <BreadcrumbLd trail={[{ name: "개인정보처리방침", path: "/privacy" }]} />
       <PageHero
-        eyebrow="Privacy Policy"
+        eyebrow="개인정보 처리방침"
         title="개인정보처리방침"
         description="주식회사 퍼블릭아이디는 이용자의 개인정보를 소중히 다루며, 관계 법령을 준수합니다."
       />

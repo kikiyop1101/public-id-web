@@ -34,7 +34,7 @@ export default function CampaignGamePage() {
       <BreadcrumbLd trail={[{ name: "노란발자국 캠페인 게임", path: "/campaign-game" }]} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <PageHero
-        eyebrow="Campaign Game"
+        eyebrow="캠페인 게임"
         title={
           <>
             노란발자국 캠페인
@@ -70,7 +70,7 @@ export default function CampaignGamePage() {
           <p className="mt-3 break-keep text-sm text-ink-soft">
             화면이 작으면{" "}
             <a href={GAME} className="font-semibold text-teal-700 hover:text-teal">
-              전체 화면으로 하기 →
+              전체 화면으로 하기
             </a>
           </p>
         </Container>
@@ -79,29 +79,29 @@ export default function CampaignGamePage() {
         <Container className="py-16 sm:py-20">
           <div className="grid gap-8 md:grid-cols-3">
             <div>
-              <p className="font-display text-sm font-semibold uppercase tracking-[0.18em] text-teal-700">실제 캠페인</p>
+              <p className="text-sm font-semibold tracking-normal text-teal-700">실제 캠페인</p>
               <p className="mt-3 break-keep text-sm leading-relaxed text-ink-soft">
                 게임 속 순서는 실제 현장 그대로예요. 학교·기관·기업과 함께 바닥에 둘러앉아 노란발자국을 두드려 붙입니다.{" "}
                 <Link href="/contact" className="font-semibold text-teal-700 hover:text-teal">
-                  캠페인 문의 →
+                  캠페인 문의
                 </Link>
               </p>
             </div>
             <div>
-              <p className="font-display text-sm font-semibold uppercase tracking-[0.18em] text-teal-700">시공 뒤 1년 관리</p>
+              <p className="text-sm font-semibold tracking-normal text-teal-700">시공 뒤 1년 관리</p>
               <p className="mt-3 break-keep text-sm leading-relaxed text-ink-soft">
                 붙인 노란발자국·노란볼라드는 안전시설관리 구독으로 1년 동안 정기 점검·보수합니다.{" "}
                 <Link href="/subscribe" className="font-semibold text-teal-700 hover:text-teal">
-                  구독 보기 →
+                  구독 보기
                 </Link>
               </p>
             </div>
             <div>
-              <p className="font-display text-sm font-semibold uppercase tracking-[0.18em] text-teal-700">함께 해 볼 게임</p>
+              <p className="text-sm font-semibold tracking-normal text-teal-700">함께 해 볼 게임</p>
               <p className="mt-3 break-keep text-sm leading-relaxed text-ink-soft">
                 그림 속 위험 8곳을 60초 안에 찾는 안전 교육 게임도 있어요.{" "}
                 <Link href="/safety-game" className="font-semibold text-teal-700 hover:text-teal">
-                  숨은 위험 찾기 →
+                  숨은 위험 찾기
                 </Link>
               </p>
             </div>

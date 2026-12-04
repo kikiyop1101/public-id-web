@@ -142,7 +142,7 @@ export default function ProductsPage() {
       />
       {/* 2026-08-26 — 얇은 네이비 띠 → 표준 PageHero(서브페이지 통일). 탭이 바로 아래 목차 역할 */}
       <PageHero
-        eyebrow="Products"
+        eyebrow="제품"
         title={
           <>
             친환경 소재로 만드는
@@ -165,7 +165,6 @@ export default function ProductsPage() {
               판매 중인 우리 제품 74가지가 실제 크기로 놓인 동네를 직접 돌려 보세요
             </span>
           </span>
-          <span aria-hidden className="text-xl text-teal-700">→</span>
         </a>
       </div>
 
@@ -183,10 +182,7 @@ export default function ProductsPage() {
       {/* 출력 라인업 2종 — 보관고 기반 (2026-08-25 신설) */}
       <section className="bg-white">
         <div className="mx-auto max-w-[1200px] px-5 py-20 sm:px-8 sm:py-24">
-          <p className="font-display text-sm font-semibold uppercase tracking-[0.18em] text-teal-700">
-            Print Lines
-          </p>
-          <h2 className="text-ink mt-3 text-2xl font-extrabold tracking-tight sm:text-3xl">
+          <h2 className="text-ink text-2xl font-extrabold tracking-tight sm:text-3xl">
             골라서 출력하는 라인업
           </h2>
           <p className="text-ink-soft mt-3 max-w-2xl">
@@ -225,10 +221,7 @@ export default function ProductsPage() {
       {/* 콘텐츠별 제안서 C00~C07 내려받기 — 2026-12-02 대표 "만든것들을 다운받을 수 있도록 우리 홈페이지에 맞는 페이지에 넣어주고" */}
       <section id="contents" className="scroll-mt-24 border-t border-line bg-cloud/60">
         <div className="mx-auto max-w-[1200px] px-5 py-20 sm:px-8 sm:py-24">
-          <p className="font-display text-sm font-semibold uppercase tracking-[0.18em] text-teal-700">
-            Content Proposals
-          </p>
-          <h2 className="text-ink mt-3 text-2xl font-extrabold tracking-tight sm:text-3xl">
+          <h2 className="text-ink text-2xl font-extrabold tracking-tight sm:text-3xl">
             필요한 콘텐츠만 골라 제안서를 내려받으세요
           </h2>
           <p className="text-ink-soft mt-3 max-w-2xl leading-relaxed">

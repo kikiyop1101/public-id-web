@@ -29,10 +29,7 @@ export default function HowItWorks() {
     <section className="bg-cloud py-20 sm:py-28">
       <Container>
         <Reveal className="max-w-2xl">
-          <p className="font-display text-sm font-semibold uppercase tracking-[0.18em] text-teal-700">
-            How it works
-          </p>
-          <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
+          <h2 className="text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
             신청부터 정기 관리까지, 네 단계
           </h2>
           <p className="mt-4 text-lg text-ink-soft">

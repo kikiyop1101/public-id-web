@@ -59,10 +59,7 @@ export default function OsCurator() {
 
   return (
     <div className="border-line bg-cloud mt-12 rounded-2xl border p-6 sm:p-10">
-      <p className="font-display text-teal-700 text-sm font-semibold uppercase tracking-[0.18em]">
-        AI Curator
-      </p>
-      <h3 className="text-ink mt-3 text-xl font-extrabold tracking-[-0.025em] sm:text-2xl">
+      <h3 className="text-ink text-xl font-extrabold tracking-[-0.025em] sm:text-2xl">
         뭐가 필요한지 모르겠다면, 한 줄로 물어보세요
       </h3>
       <p className="text-ink-soft mt-3 max-w-[42em] text-sm leading-relaxed sm:text-base">
@@ -169,7 +166,7 @@ export default function OsCurator() {
                     href={p.path || '/os'}
                     className="inline-flex items-center text-sm font-semibold text-teal-700 transition hover:opacity-75"
                   >
-                    키트 자세히 보기 →
+                    키트 자세히 보기
                   </Link>
                   <KitLink
                     kit={`${p.no}${p.name}`}

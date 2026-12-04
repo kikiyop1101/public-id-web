@@ -12,19 +12,16 @@ export default function NewsStrip() {
       <Container className="py-20 sm:py-28">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="font-display text-sm font-semibold uppercase tracking-[0.18em] text-teal-700">
-              News
-            </p>
-            <h2 className="mt-3 break-keep text-3xl font-extrabold leading-[1.2] tracking-tight text-ink sm:text-4xl">
+            <h2 className="break-keep text-3xl font-extrabold leading-[1.2] tracking-tight text-ink sm:text-4xl">
               현장에서 온 최신 소식
             </h2>
           </div>
           <div className="flex flex-wrap gap-x-5 text-sm font-semibold">
             <Link href="/news" className="inline-flex min-h-11 items-center text-teal-700 transition hover:text-teal">
-              소식 전체 보기 →
+              소식 전체 보기
             </Link>
             <Link href="/blog" className="inline-flex min-h-11 items-center text-teal-700 transition hover:text-teal">
-              블로그 →
+              블로그
             </Link>
           </div>
         </div>
@@ -35,7 +32,7 @@ export default function NewsStrip() {
                 href={`/news/${n.slug}`}
                 className="group flex flex-col gap-1 py-5 sm:flex-row sm:items-baseline sm:gap-6"
               >
-                <span className="shrink-0 font-display text-sm font-semibold uppercase tracking-[0.12em] text-teal-700">
+                <span className="shrink-0 text-sm font-semibold tracking-normal text-teal-700">
                   {newsKind(n)}
                 </span>
                 <span className="min-w-0">

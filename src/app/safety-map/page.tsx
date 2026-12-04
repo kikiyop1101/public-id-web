@@ -17,7 +17,7 @@ export default function SafetyMapPage() {
     <>
       <BreadcrumbLd trail={[{ name: "안전관리 지도", path: "/safety-map" }]} />
       <PageHero
-        eyebrow="Safety Map"
+        eyebrow="안전 지도"
         title={
           <>
             설치 현황과 관리기간을

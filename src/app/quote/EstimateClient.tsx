@@ -529,7 +529,7 @@ export default function EstimateClient() {
         <div className="pi-estimate-bar fixed inset-x-0 bottom-0 z-40 border-t border-line bg-white/95 px-5 py-3 shadow-[0_-6px_16px_-8px_rgba(22,48,61,0.18)] backdrop-blur lg:hidden">
           <div className="mx-auto flex max-w-3xl items-center justify-between gap-3">
             <div className="min-w-0">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-teal-700">
+              <p className="text-[11px] font-semibold tracking-normal text-teal-700">
                 자재 기준가 · VAT 포함
               </p>
               {/* 390px 폭에서 칩이 '시공비/별도'로 쪼개지던 문제(11-04 화면 점검) — 금액·칩을 각각 한 덩어리로 묶고, 모자라면 칩 전체가 다음 줄로 */}
@@ -597,8 +597,7 @@ function SummaryCard({
   const empty = lines.length === 0
   return (
     <div className="rounded-3xl border border-line bg-white p-6 shadow-sm">
-      <p className="font-display text-xs font-semibold uppercase tracking-[0.18em] text-teal-700">Summary</p>
-      <h2 className="mt-2 text-lg font-bold text-ink">자재 기준가 합계</h2>
+      <h2 className="text-lg font-bold text-ink">자재 기준가 합계</h2>
 
       {empty ? (
         <p className="mt-4 rounded-2xl bg-cloud/60 p-4 text-sm text-ink-soft">
@@ -794,8 +793,7 @@ function BudgetView({
       </div>
 
       <aside className="rounded-3xl border border-line bg-navy p-6 text-white lg:sticky lg:top-24">
-        <p className="font-display text-xs font-semibold uppercase tracking-[0.18em] text-teal-100">Next</p>
-        <h2 className="mt-2 break-keep text-lg font-bold">예산에 맞춘 구성이 필요하시면</h2>
+        <h2 className="break-keep text-lg font-bold">예산에 맞춘 구성이 필요하시면</h2>
         <p className="mt-2 break-keep text-sm leading-relaxed text-white/70">
           설치 장소와 예산을 알려주시면 규격·수량을 예산 안에서 맞춰 제안드립니다.
         </p>

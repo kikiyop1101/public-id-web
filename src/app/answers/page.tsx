@@ -36,7 +36,7 @@ export default function AnswersPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
       <PageHero
-        eyebrow="Answers"
+        eyebrow="자주 묻는 답"
         title={
           <>
             발주 전에
@@ -62,7 +62,7 @@ export default function AnswersPage() {
                     {a.answer}
                   </p>
                   <span className="mt-4 inline-block text-sm font-semibold text-teal-700">
-                    답변 보기 <span aria-hidden>→</span>
+                    답변 보기
                   </span>
                 </Link>
               </li>

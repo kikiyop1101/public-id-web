@@ -27,7 +27,7 @@ export default function WebtoonPage() {
           GNB 프리페치를 타고 홈·/os 문서에도 실려 "preloaded but not used" 경고가 났다 — 아래 <img>는 <picture>로 감싸 자동 힌트를 끈다. */}
       <PreloadImage href="/webtoon/umbrella/01.webp" />
       <PageHero
-        eyebrow="Webtoon · 1화"
+        eyebrow="웹툰 · 1화"
         title={
           <>
             우산 도둑
@@ -75,10 +75,7 @@ export default function WebtoonPage() {
           <Reveal>
             <div className="flex flex-col items-start gap-6 sm:flex-row sm:items-center sm:justify-between">
               <div>
-                <p className="font-display text-sm font-semibold uppercase tracking-[0.18em] text-teal-700">
-                  Design Subscription
-                </p>
-                <h2 className="mt-3 break-keep text-2xl font-extrabold tracking-tight text-ink sm:text-3xl">
+                <h2 className="break-keep text-2xl font-extrabold tracking-tight text-ink sm:text-3xl">
                   디자인 구독에 매월 웹툰이 포함됩니다
                 </h2>
                 <p className="mt-3 max-w-xl break-keep text-ink-soft">

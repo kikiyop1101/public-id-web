@@ -69,7 +69,7 @@ export default async function QuotePage({
     <>
       <BreadcrumbLd trail={[{ name: '맞춤 견적', path: '/quote' }]} />
       <PageHero
-        eyebrow="Quote"
+        eyebrow="견적"
         title={
           <>
             기준가부터 보고,
@@ -97,10 +97,7 @@ export default async function QuotePage({
       <section className="border-t border-line bg-white py-20 sm:py-28">
         <Container className="grid gap-10 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-5">
-            <p className="font-display text-sm font-semibold uppercase tracking-[0.18em] text-teal-700">
-              Apply
-            </p>
-            <h2 className="mt-4 break-keep text-3xl font-extrabold leading-[1.2] tracking-tight text-ink sm:text-4xl">
+            <h2 className="break-keep text-3xl font-extrabold leading-[1.2] tracking-tight text-ink sm:text-4xl">
               견적 신청
             </h2>
             <p className="mt-5 break-keep text-lg leading-relaxed text-ink-soft">

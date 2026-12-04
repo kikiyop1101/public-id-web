@@ -20,8 +20,7 @@ export default function DioramaTeaser() {
       <Container className="py-20 sm:py-28">
         <div className="grid items-center gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-14">
           <Reveal>
-            <p className="font-display text-sm font-semibold uppercase tracking-[0.18em] text-teal-700">3D Digital Diorama</p>
-            <h2 className="mt-3 break-keep text-3xl font-extrabold leading-[1.2] tracking-tight text-ink sm:text-4xl">
+            <h2 className="break-keep text-3xl font-extrabold leading-[1.2] tracking-tight text-ink sm:text-4xl">
               이 동네엔 우리 제품
               <br />
               74가지가 숨어 있습니다
@@ -40,7 +39,7 @@ export default function DioramaTeaser() {
                 href={HREF}
                 className="inline-flex h-14 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-arch px-7 text-[15px] font-semibold text-white shadow-lg shadow-teal/20 transition duration-300 hover:-translate-y-0.5 hover:brightness-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700 focus-visible:ring-offset-2 motion-reduce:transition-none"
               >
-                나머지 69가지 찾으러 가기 <span aria-hidden="true">→</span>
+                나머지 69가지 찾으러 가기
               </a>
               <span className="text-sm text-ink-soft">1분이면 충분합니다</span>
             </div>

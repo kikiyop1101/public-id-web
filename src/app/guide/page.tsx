@@ -113,7 +113,7 @@ export default function GuidePage() {
       />
 
       <PageHero
-        eyebrow="Install Guide"
+        eyebrow="부착 가이드"
         title={
           <>
             칠하지 않고
@@ -140,10 +140,7 @@ export default function GuidePage() {
                 />
               </div>
               <div className="lg:pt-2">
-                <p className="font-display text-sm font-semibold uppercase tracking-[0.18em] text-teal-700">
-                  Video
-                </p>
-                <h2 className="mt-4 text-2xl font-extrabold tracking-tight text-ink sm:text-[28px]">
+                <h2 className="text-2xl font-extrabold tracking-tight text-ink sm:text-[28px]">
                   부착 과정 전체 보기
                 </h2>
                 <p className="mt-3 leading-relaxed text-ink-soft">
@@ -165,10 +162,7 @@ export default function GuidePage() {
       <section className="bg-cloud py-20 sm:py-28">
         <Container>
           <Reveal>
-            <p className="font-display text-sm font-semibold uppercase tracking-[0.18em] text-teal-700">
-              Before You Start
-            </p>
-            <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
+            <h2 className="text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
               시공 전 확인할 것
             </h2>
             <p className="mt-5 max-w-2xl text-lg leading-relaxed text-ink-soft">
@@ -192,10 +186,7 @@ export default function GuidePage() {
       <section className="py-20 sm:py-28">
         <Container>
           <Reveal>
-            <p className="font-display text-sm font-semibold uppercase tracking-[0.18em] text-teal-700">
-              4 Steps
-            </p>
-            <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
+            <h2 className="text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
               기본 4단계
             </h2>
             <p className="mt-5 max-w-2xl text-lg leading-relaxed text-ink-soft">
@@ -225,10 +216,7 @@ export default function GuidePage() {
       <section className="bg-cloud py-20 sm:py-28">
         <Container>
           <Reveal>
-            <p className="font-display text-sm font-semibold uppercase tracking-[0.18em] text-teal-700">
-              Winter
-            </p>
-            <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
+            <h2 className="text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
               추운 계절의 시공
             </h2>
             <p className="mt-5 max-w-2xl text-lg leading-relaxed text-ink-soft">
@@ -252,10 +240,7 @@ export default function GuidePage() {
       <section className="py-20 sm:py-28">
         <Container>
           <Reveal>
-            <p className="font-display text-sm font-semibold uppercase tracking-[0.18em] text-teal-700">
-              FAQ
-            </p>
-            <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
+            <h2 className="text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
               자주 묻는 질문
             </h2>
           </Reveal>

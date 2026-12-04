@@ -43,8 +43,7 @@ export default function PlayStrip() {
     <section id="play" className="cv-defer scroll-mt-24 bg-white">
       <Container className="py-20 sm:py-28">
         <Reveal>
-          <p className="font-display text-sm font-semibold uppercase tracking-[0.18em] text-teal-700">Try &amp; Watch</p>
-          <h2 className="mt-3 break-keep text-3xl font-extrabold leading-[1.2] tracking-tight text-ink sm:text-4xl">
+          <h2 className="break-keep text-3xl font-extrabold leading-[1.2] tracking-tight text-ink sm:text-4xl">
             읽지 말고 직접 해 보세요
           </h2>
           <p className="mt-4 max-w-2xl break-keep text-lg leading-relaxed text-ink-soft">
@@ -97,7 +96,7 @@ export default function PlayStrip() {
           </div>
           <div className="flex flex-wrap gap-x-5 text-sm font-semibold">
             <Link href="/videos" className="inline-flex min-h-11 items-center text-teal-700 transition hover:text-teal">
-              영상관 전체 보기 →
+              영상관 전체 보기
             </Link>
             <a
               href={site.youtube}
@@ -114,7 +113,7 @@ export default function PlayStrip() {
             <li key={v.id}>
               <LiteYouTube id={v.id} title={v.title} place="home" />
               <p className="mt-3 break-keep text-[15px] font-bold leading-snug text-ink">{v.title}</p>
-              <p className="mt-1 text-xs font-semibold uppercase tracking-[0.12em] text-teal-700">
+              <p className="mt-1 text-xs font-semibold tracking-normal text-teal-700">
                 {v.kind === "long" ? `설명영상 · ${v.series ?? v.category}` : `쇼츠 · ${v.category}`}
               </p>
             </li>

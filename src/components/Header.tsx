@@ -237,7 +237,7 @@ export default function Header() {
                 className="flex items-center justify-between rounded-xl px-3 py-3 text-base font-medium text-ink hover:bg-cloud"
               >
                 <span>{n.label}</span>
-                <span className="font-display text-xs uppercase tracking-wider text-ink-soft">
+                <span className="text-xs tracking-wider text-ink-soft">
                   {n.en}
                 </span>
               </Link>

@@ -135,9 +135,9 @@ function SearchPanel({ onClose }: { onClose: () => void }) {
             type="button"
             onClick={onClose}
             aria-label="검색 닫기"
-            className="inline-flex h-11 shrink-0 items-center rounded-md px-2 font-display text-[11px] font-semibold uppercase tracking-wider text-ink-soft transition hover:text-ink"
+            className="inline-flex h-11 shrink-0 items-center rounded-md px-2 text-xs font-semibold text-ink-soft transition hover:text-ink"
           >
-            esc
+            닫기
           </button>
         </div>
         <div ref={listRef} className="overflow-y-auto overscroll-contain p-2">
@@ -148,7 +148,7 @@ function SearchPanel({ onClose }: { onClose: () => void }) {
           )}
           {grouped.groups.map((g) => (
             <div key={g.group} className="mb-1">
-              <p className="px-3 pb-1 pt-3 font-display text-[11px] font-semibold uppercase tracking-[0.16em] text-teal-700">
+              <p className="px-3 pb-1 pt-3 text-[11px] font-semibold tracking-normal text-teal-700">
                 {g.group}
               </p>
               {g.items.map(({ entry, idx }) => (
@@ -170,9 +170,6 @@ function SearchPanel({ onClose }: { onClose: () => void }) {
                       )}
                     </span>
                     <span className="block truncate text-xs text-ink-soft">{entry.desc}</span>
-                  </span>
-                  <span aria-hidden className={`shrink-0 text-sm text-teal-700 transition ${idx === active ? "opacity-100" : "opacity-0"}`}>
-                    →
                   </span>
                 </button>
               ))}

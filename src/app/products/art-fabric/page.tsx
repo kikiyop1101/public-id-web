@@ -111,7 +111,7 @@ export default function ArtFabricPage() {
         }}
       />
       <PageHero
-        eyebrow="Fabric Art Print"
+        eyebrow="직물 명화 출력"
         title={
           <>
             벽면을 갤러리로,
@@ -132,7 +132,7 @@ export default function ArtFabricPage() {
             ['원본', '미술관 오픈액세스 고해상도'],
           ].map(([k, v]) => (
             <div key={k}>
-              <p className="font-display text-xs font-semibold uppercase tracking-[0.16em] text-teal-700">
+              <p className="text-xs font-semibold tracking-normal text-teal-700">
                 {k}
               </p>
               <p className="mt-1 font-semibold text-ink">{v}</p>
@@ -144,10 +144,7 @@ export default function ArtFabricPage() {
       {/* 대표작 A 컬렉션 */}
       <section className="bg-paper">
         <Container className="py-20 sm:py-28">
-          <p className="font-display text-sm font-semibold uppercase tracking-[0.18em] text-teal-700">
-            Signature 20
-          </p>
-          <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
+          <h2 className="text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
             대표 명화 20점
           </h2>
           <p className="mt-3 max-w-2xl text-ink-soft">
@@ -165,10 +162,7 @@ export default function ArtFabricPage() {
       {/* 민화 */}
       <section className="bg-white">
         <Container className="py-20 sm:py-28">
-          <p className="font-display text-sm font-semibold uppercase tracking-[0.18em] text-teal-700">
-            Korean Minhwa
-          </p>
-          <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
+          <h2 className="text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
             한국 민화 20점
           </h2>
           <p className="mt-3 max-w-2xl text-ink-soft">
@@ -186,10 +180,7 @@ export default function ArtFabricPage() {
       {/* 전체 컬렉션 */}
       <section className="bg-paper">
         <Container className="py-20 sm:py-28">
-          <p className="font-display text-sm font-semibold uppercase tracking-[0.18em] text-teal-700">
-            Full Collection
-          </p>
-          <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
+          <h2 className="text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
             컬렉션 {COLLECTION.length}점
           </h2>
           <p className="mt-3 max-w-2xl text-ink-soft">

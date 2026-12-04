@@ -37,7 +37,7 @@ export default function NewsPage() {
         }}
       />
       <PageHero
-        eyebrow="News"
+        eyebrow="소식"
         title={
           <>
             퍼블릭아이디

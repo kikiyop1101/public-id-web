@@ -26,7 +26,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
 
   return (
     <>
-      <PageHero eyebrow="Search" title={q ? <>‘{q}’ 검색 결과</> : "무엇을 찾으세요?"} />
+      <PageHero eyebrow="검색" title={q ? <>‘{q}’ 검색 결과</> : "무엇을 찾으세요?"} />
       <section className="py-16 sm:py-20">
         <Container>
           <form action="/search" role="search" className="mx-auto flex max-w-3xl gap-2">

@@ -30,7 +30,7 @@ export const SCENES: Scene[] = [
   {
     id: "school",
     name: "학교 앞 횡단보도",
-    eyebrow: "Scene 01 · 어린이보호구역",
+    eyebrow: "장면 1 · 어린이보호구역",
     intro: "등굣길 스쿨존 사거리입니다. 아이들이 매일 건너는 길에서 위험 8곳을 찾아보세요.",
     audience: "학교·교육청·지자체 담당자, 학부모",
     hazards: [
@@ -103,7 +103,7 @@ export const SCENES: Scene[] = [
   {
     id: "apartment",
     name: "아파트 단지 주차장",
-    eyebrow: "Scene 02 · 생활권 보행안전",
+    eyebrow: "장면 2 · 생활권 보행안전",
     intro: "놀이터와 주차장이 붙어 있는 단지 안길입니다. 어른 눈높이에서는 안 보이는 위험 8곳을 찾아보세요.",
     audience: "아파트 관리사무소·입주자대표회의, 지자체 주거복지 담당",
     hazards: [
@@ -176,7 +176,7 @@ export const SCENES: Scene[] = [
   {
     id: "factory",
     name: "산업단지 공장 마당",
-    eyebrow: "Scene 03 · 사업장 안전",
+    eyebrow: "장면 3 · 사업장 안전",
     intro: "물류 상하차가 이뤄지는 공장 마당입니다. 산업재해로 이어지는 위험 8곳을 찾아보세요.",
     audience: "제조·물류 사업장 안전관리자, 산업단지 관리기관",
     hazards: [

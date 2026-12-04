@@ -24,7 +24,7 @@ export default function Footer() {
           >
             {site.footerGroups.map((g) => (
               <div key={g.label}>
-                <h3 className="font-display text-xs font-semibold uppercase tracking-[0.16em] text-teal-100">
+                <h3 className="text-xs font-semibold tracking-normal text-teal-100">
                   {g.label}
                 </h3>
                 <ul className="mt-2 text-sm lg:mt-4 lg:space-y-2">
@@ -44,8 +44,8 @@ export default function Footer() {
 
         <div className="mt-12 grid gap-10 border-t border-white/10 pt-10 md:grid-cols-12">
           <div className="text-sm md:col-span-5">
-            <h3 className="font-display text-xs font-semibold uppercase tracking-[0.16em] text-teal-100">
-              Contact
+            <h3 className="text-xs font-semibold tracking-normal text-teal-100">
+              연락처
             </h3>
             <dl className="mt-4 space-y-2">
               <div className="flex gap-3">
@@ -70,8 +70,8 @@ export default function Footer() {
           </div>
 
           <div className="text-sm md:col-span-4">
-            <h3 className="font-display text-xs font-semibold uppercase tracking-[0.16em] text-teal-100">
-              Online Store
+            <h3 className="text-xs font-semibold tracking-normal text-teal-100">
+              온라인 스토어
             </h3>
             <ul className="mt-2 lg:mt-4 lg:space-y-2">
               {site.stores.map((s) => (
@@ -117,8 +117,8 @@ export default function Footer() {
           </div>
 
           <div className="text-sm md:col-span-3">
-            <h3 className="font-display text-xs font-semibold uppercase tracking-[0.16em] text-teal-100">
-              Family Site
+            <h3 className="text-xs font-semibold tracking-normal text-teal-100">
+              패밀리 사이트
             </h3>
             <ul className="mt-2 lg:mt-4 lg:space-y-2">
               <li>

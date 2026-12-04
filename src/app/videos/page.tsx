@@ -55,7 +55,7 @@ export default function VideosPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(videoJsonLd).replace(/</g, "\\u003c") }}
       />
       <PageHero
-        eyebrow="Videos"
+        eyebrow="영상관"
         title={
           <>
             보고 나면 이해되는

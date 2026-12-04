@@ -93,10 +93,7 @@ export default function Subscription({
     <section id="subscribe" className="py-20 sm:py-28">
       <Container>
         <Reveal className="mx-auto max-w-2xl text-center">
-          <p className="font-display text-sm font-semibold uppercase tracking-[0.18em] text-teal-700">
-            Subscription
-          </p>
-          <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
+          <h2 className="text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
             구독 한 번으로, 디자인과 안전을 동시에
           </h2>
           <p className="mt-4 text-lg text-ink-soft">
@@ -107,7 +104,7 @@ export default function Subscription({
               href={moreHref}
               className="link-underline mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-teal-700"
             >
-              구독 서비스 자세히 보기 <span aria-hidden>→</span>
+              구독 서비스 자세히 보기
             </Link>
           )}
         </Reveal>

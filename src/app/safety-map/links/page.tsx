@@ -30,7 +30,7 @@ export default async function LinksAdminPage() {
   return (
     <>
       <PageHero
-        eyebrow="Admin"
+        eyebrow="관리"
         title={
           <>
             발주처 전용

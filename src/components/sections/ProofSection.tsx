@@ -44,7 +44,7 @@ const lastProjects = c.cumulativeProjects[c.cumulativeProjects.length - 1];
 function Source({ href, children }: { href: string; children: React.ReactNode }) {
   return (
     <Link href={href} className="mt-6 inline-flex items-center gap-1 text-sm font-semibold text-teal-700 transition hover:text-teal">
-      {children} <span aria-hidden>→</span>
+      {children}
     </Link>
   );
 }
@@ -74,8 +74,7 @@ export default function ProofSection() {
   return (
     <section className="bg-paper">
       <Container className="py-20 sm:py-28">
-        <p className="font-display text-sm font-semibold uppercase tracking-[0.18em] text-teal-700">Evidence</p>
-        <h2 className="mt-3 max-w-3xl break-keep text-3xl font-extrabold leading-[1.2] tracking-tight text-ink sm:text-4xl">
+        <h2 className="max-w-3xl break-keep text-3xl font-extrabold leading-[1.2] tracking-tight text-ink sm:text-4xl">
           말보다 숫자와 근거로
           <br />
           보여 드립니다.
