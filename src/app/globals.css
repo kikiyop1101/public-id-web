@@ -152,12 +152,6 @@ p {
 .bg-arch {
   background-image: var(--arch);
 }
-.text-arch {
-  background-image: var(--arch);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
 .border-arch {
   border-image: var(--arch) 1;
 }

@@ -222,7 +222,7 @@ export default function AboutPage() {
             {history.map((h, i) => (
               <Reveal key={h.y} delay={i * 80}>
                 <div className="h-full rounded-2xl border border-line bg-white p-6">
-                  <p className="font-display text-2xl font-bold text-arch">{h.y}</p>
+                  <p className="font-display text-2xl font-bold text-teal-700">{h.y}</p>
                   <h3 className="mt-3 font-bold text-ink">{h.t}</h3>
                   <p className="mt-1 whitespace-pre-line text-sm leading-relaxed text-ink-soft">
                     {h.d}

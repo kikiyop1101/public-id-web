@@ -193,7 +193,7 @@ export default function DesignPage() {
             {steps.map((s, i) => (
               <Reveal key={s.n} delay={i * 80}>
                 <div className="h-full rounded-2xl border border-t-4 border-line border-t-teal bg-white p-6">
-                  <span className="font-display text-3xl font-bold text-arch">{s.n}</span>
+                  <span className="font-display text-3xl font-bold text-teal-700">{s.n}</span>
                   <h3 className="mt-3 font-bold text-ink">{s.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-ink-soft">{s.desc}</p>
                 </div>

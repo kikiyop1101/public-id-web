@@ -600,7 +600,7 @@ function SummaryCard({
       <h2 className="text-lg font-bold text-ink">자재 기준가 합계</h2>
 
       {empty ? (
-        <p className="mt-4 rounded-2xl bg-cloud/60 p-4 text-sm text-ink-soft">
+        <p className="mt-4 border-y border-line py-4 text-sm text-ink-soft">
           왼쪽에서 품목을 담으면 합계가 바로 계산됩니다.
         </p>
       ) : (
@@ -704,7 +704,7 @@ function SummaryCard({
           {copied ? '복사했습니다' : '구성 요약 복사'}
         </button>
       </div>
-      <p className="mt-2 text-center text-[11px] text-ink-soft">{rawTotal > 0 ? '요약을 붙여넣어 내부 보고에 쓰실 수 있습니다.' : ''}</p>
+      <p className="mt-2 text-center text-xs text-ink-soft">{rawTotal > 0 ? '요약을 붙여넣어 내부 보고에 쓰실 수 있습니다.' : ''}</p>
     </div>
   )
 }

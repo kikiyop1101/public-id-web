@@ -102,7 +102,7 @@ export default function Pricing() {
                 className={cn(
                   "relative flex h-full flex-col rounded-3xl border bg-white p-8",
                   t.highlight
-                    ? "border-teal shadow-xl shadow-teal/10"
+                    ? "border-teal"
                     : "border-line",
                 )}
               >
@@ -130,7 +130,7 @@ export default function Pricing() {
                   ))}
                 </ul>
                 {t.kit && (
-                  <details className="mt-6 rounded-xl border border-line bg-white p-4 [&_summary::-webkit-details-marker]:hidden">
+                  <details className="mt-6 border-t border-line pt-4 [&_summary::-webkit-details-marker]:hidden">
                     <summary className="-my-3 flex cursor-pointer items-center justify-between gap-2 py-3 text-sm font-semibold text-teal-700">
                       {t.kit.label}
                       <span aria-hidden className="text-xs text-ink-soft">자세히</span>
@@ -145,7 +145,7 @@ export default function Pricing() {
                     <p className="mt-3 text-xs leading-relaxed text-ink-soft">{t.kit.note}</p>
                   </details>
                 )}
-                <div className="mt-6 rounded-xl border border-line bg-cloud/70 p-4">
+                <div className="mt-6 border-t border-line pt-4">
                   <div className="flex items-center justify-between gap-2 text-sm">
                     <span className="font-semibold text-ink">1년 이후 월 연장</span>
                     <span className="font-bold text-teal-700">{t.renew}</span>

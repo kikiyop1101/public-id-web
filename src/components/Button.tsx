@@ -15,10 +15,10 @@ const sizes: Record<Size, string> = {
 };
 
 const variants: Record<Variant, string> = {
-  arch: "bg-arch text-white shadow-lg shadow-teal/20 hover:-translate-y-0.5 hover:brightness-105",
-  navy: "bg-navy text-white hover:bg-teal hover:-translate-y-0.5",
+  arch: "bg-arch text-white hover:brightness-105",
+  navy: "bg-navy text-white hover:bg-teal",
   // 보조 CTA — 네이비 반전 밴드가 있는 페이지에서 navy 대신(PI-DS design.md button-teal)
-  teal: "bg-teal-700 text-white hover:bg-teal hover:-translate-y-0.5",
+  teal: "bg-teal-700 text-white hover:bg-teal",
   // paper 표면 위에서 투명 배경은 버튼으로 읽히지 않는다 → 반투명 흰 배경 + 진한 보더
   // (배경/보더 실제 값은 globals.css의 a.border-line 규칙이 담당 — 여기선 호버 색만)
   outline: "border border-line text-ink hover:border-teal hover:text-teal-700",

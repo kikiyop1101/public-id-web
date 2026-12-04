@@ -272,7 +272,7 @@ export default function OsPage() {
             <h1 className="text-ink break-keep text-4xl font-extrabold leading-[1.15] tracking-[-0.025em] sm:text-5xl">
               견적·수금·마감을 AI에 맡기는 <span className="whitespace-nowrap">회사 자동화 키트</span>
             </h1>
-            <p className="text-arch font-display mt-3 text-3xl font-extrabold tracking-[-0.02em] sm:text-4xl">
+            <p className="text-teal-700 font-display mt-3 text-3xl font-extrabold tracking-[-0.02em] sm:text-4xl">
               우리회사OS
             </p>
             <p className="text-ink-soft mt-6 max-w-[34em] break-keep text-lg leading-relaxed">
@@ -282,7 +282,7 @@ export default function OsPage() {
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <a
                 href="#scan"
-                className="bg-arch inline-flex h-14 items-center justify-center rounded-full px-7 text-[15px] font-semibold text-white shadow-lg transition hover:-translate-y-0.5 hover:brightness-105"
+                className="bg-arch inline-flex h-14 items-center justify-center rounded-full px-7 text-[15px] font-semibold text-white transition hover:brightness-105"
               >
                 3분 무료 진단부터 하기
               </a>
@@ -652,7 +652,7 @@ export default function OsPage() {
                 href={`/contact?msg=${encodeURIComponent(
                   `[우리회사OS 올인원 키트 구매 상담] ${ALL_IN_ONE_MEMBERS.length}종 · ${formatPrice(ALL_IN_ONE.price)}원(부가세 포함)`,
                 )}`}
-                className="bg-arch mt-4 inline-flex h-12 items-center justify-center rounded-full px-6 text-[15px] font-semibold text-white shadow-lg transition hover:-translate-y-0.5 hover:brightness-105"
+                className="bg-arch mt-4 inline-flex h-12 items-center justify-center rounded-full px-6 text-[15px] font-semibold text-white transition hover:brightness-105"
               >
                 올인원 키트 구매 문의
               </a>
@@ -737,7 +737,7 @@ export default function OsPage() {
           <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
             <a
               href="#scan"
-              className="bg-arch inline-flex h-14 items-center justify-center rounded-full px-7 text-[15px] font-semibold text-white shadow-lg transition hover:-translate-y-0.5 hover:brightness-105"
+              className="bg-arch inline-flex h-14 items-center justify-center rounded-full px-7 text-[15px] font-semibold text-white transition hover:brightness-105"
             >
               무료 진단 시작하기
             </a>

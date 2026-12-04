@@ -143,13 +143,11 @@ export default function Hero() {
           {latest && (
             <Link
               href={`/news/${latest.slug}`}
-              className="hero-rise group mb-7 inline-flex max-w-full items-center gap-2.5 self-start rounded-full border border-line bg-white/80 py-1 pl-1 pr-3.5 text-sm text-ink-soft shadow-sm transition hover:border-teal"
+              className="hero-rise group mb-7 inline-flex max-w-full items-center gap-2 self-start py-1 text-sm text-ink-soft"
               style={{ animationDelay: "0s" }}
             >
-              <span className="shrink-0 rounded-full bg-navy px-2.5 py-0.5 text-[11px] font-semibold tracking-normal text-white">
-                새 소식
-              </span>
-              <span className="truncate group-hover:text-ink">{latest.title}</span>
+              <span className="shrink-0 font-semibold text-teal-700">새 소식</span>
+              <span className="truncate underline-offset-4 group-hover:text-ink group-hover:underline">{latest.title}</span>
             </Link>
           )}
           <h1 className="max-w-3xl break-keep text-4xl font-extrabold leading-[1.08] tracking-tight text-ink sm:text-6xl lg:text-[76px]">

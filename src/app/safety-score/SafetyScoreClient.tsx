@@ -411,7 +411,7 @@ export default function SafetyScoreClient() {
                     className={cn(
                       'group flex w-full items-start gap-4 rounded-2xl border bg-white px-5 py-4 text-left transition duration-200',
                       'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700 focus-visible:ring-offset-2',
-                      on ? 'border-teal-700 bg-teal-100/60 shadow-md' : 'border-line hover:border-teal hover:-translate-y-0.5 hover:shadow-md',
+                      on ? 'border-teal-700 bg-teal-100/60 shadow-md' : 'border-line hover:border-teal hover:shadow-md',
                     )}
                   >
                     <span

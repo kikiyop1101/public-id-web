@@ -87,7 +87,7 @@ export default async function SafetyReportPage() {
             <div className="mt-8 flex flex-wrap gap-3">
               <Link
                 href="/safety-report/new"
-                className="bg-arch shadow-teal/20 inline-flex h-12 items-center justify-center rounded-full px-6 text-[15px] font-semibold text-white shadow-lg transition duration-300 hover:-translate-y-0.5 hover:brightness-105"
+                className="bg-arch inline-flex h-12 items-center justify-center rounded-full px-6 text-[15px] font-semibold text-white transition duration-300 hover:brightness-105"
               >
                 위험 지점 제보하기
               </Link>
@@ -239,7 +239,7 @@ export default async function SafetyReportPage() {
           <div className="mt-7 flex flex-wrap justify-center gap-3">
             <Link
               href="/safety-report/new"
-              className="bg-arch shadow-teal/20 inline-flex h-12 items-center justify-center rounded-full px-6 text-[15px] font-semibold text-white shadow-lg transition duration-300 hover:-translate-y-0.5 hover:brightness-105"
+              className="bg-arch inline-flex h-12 items-center justify-center rounded-full px-6 text-[15px] font-semibold text-white transition duration-300 hover:brightness-105"
             >
               위험 지점 제보하기
             </Link>

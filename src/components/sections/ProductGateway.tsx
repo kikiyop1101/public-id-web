@@ -91,7 +91,7 @@ export default function ProductGateway() {
           <span className="mr-2 font-semibold text-navy">진행은 이렇게 —</span>
           {STEPS.map((s, i) => (
             <span key={s} className="flex items-center gap-2">
-              <span className="rounded-full border border-line bg-white/70 px-3 py-1 font-medium">
+              <span className="font-medium text-ink">
                 {s}
               </span>
               {i < STEPS.length - 1 && (

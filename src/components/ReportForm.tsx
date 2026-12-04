@@ -189,7 +189,7 @@ export default function ReportForm() {
       )}
       {state.ok && (
         <p role="status" className="text-teal-700 mt-2 text-sm font-medium">
-          제보가 접수됐습니다. 검토 후 지도에 공개됩니다 — 함께해 주셔서 감사합니다!
+          제보가 접수됐습니다. 검토 후 지도에 공개됩니다 — 함께해 주셔서 감사합니다.
         </p>
       )}
 

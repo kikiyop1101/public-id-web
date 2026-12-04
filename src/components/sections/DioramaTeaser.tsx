@@ -29,15 +29,13 @@ export default function DioramaTeaser() {
               그림에 표시한 건 5곳뿐입니다. 공원·계단·건물 안까지, 나머지 69가지는 어디 있을까요? 동네를 끌어서 돌려 보고, 번호를 누르면
               그 자리로 날아가 무엇인지 보여 드립니다.
             </p>
-            <ul className="mt-6 flex flex-wrap gap-2 text-sm font-semibold text-ink-soft">
-              <li className="rounded-full border border-line bg-white px-3.5 py-1.5">가입 없이</li>
-              <li className="rounded-full border border-line bg-white px-3.5 py-1.5">휴대폰에서도</li>
-              <li className="rounded-full border border-line bg-white px-3.5 py-1.5">실제 크기 · 실제 디자인</li>
-            </ul>
+            <p className="mt-4 break-keep text-sm font-semibold text-ink-soft">
+              가입 없이, 휴대폰에서도 열리고 제품은 실제 크기·실제 디자인 그대로입니다.
+            </p>
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <a
                 href={HREF}
-                className="inline-flex h-14 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-arch px-7 text-[15px] font-semibold text-white shadow-lg shadow-teal/20 transition duration-300 hover:-translate-y-0.5 hover:brightness-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700 focus-visible:ring-offset-2 motion-reduce:transition-none"
+                className="inline-flex h-14 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-arch px-7 text-[15px] font-semibold text-white transition duration-300 hover:brightness-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700 focus-visible:ring-offset-2 motion-reduce:transition-none"
               >
                 나머지 69가지 찾으러 가기
               </a>
@@ -49,7 +47,7 @@ export default function DioramaTeaser() {
             <a
               href={HREF}
               aria-label="3D 디지털 디오라마 열기 — 숨은 제품 74가지 찾기"
-              className="group relative block overflow-hidden rounded-3xl border border-line bg-[#c9d0cf] shadow-sm transition duration-300 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-teal/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700 focus-visible:ring-offset-2 motion-reduce:transition-none"
+              className="group relative block overflow-hidden rounded-3xl border border-line bg-[#c9d0cf] shadow-sm transition duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700 focus-visible:ring-offset-2 motion-reduce:transition-none"
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img

@@ -112,7 +112,7 @@ export default function ScanClient() {
               <button
                 type="button"
                 onClick={start}
-                className="bg-arch inline-flex h-14 items-center justify-center rounded-full px-7 text-[15px] font-semibold text-white shadow-lg transition hover:-translate-y-0.5 hover:brightness-105"
+                className="bg-arch inline-flex h-14 items-center justify-center rounded-full px-7 text-[15px] font-semibold text-white transition hover:brightness-105"
               >
                 3분 무료 진단 시작하기
               </button>
@@ -322,7 +322,7 @@ export default function ScanClient() {
                   href={LATPEED_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="bg-arch mt-7 inline-flex h-14 items-center justify-center rounded-full px-7 text-[15px] font-semibold text-white shadow-lg transition hover:-translate-y-0.5 hover:brightness-105"
+                  className="bg-arch mt-7 inline-flex h-14 items-center justify-center rounded-full px-7 text-[15px] font-semibold text-white transition hover:brightness-105"
                 >
                   래피드에서 무료로 받기
                 </a>

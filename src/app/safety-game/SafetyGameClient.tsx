@@ -278,7 +278,7 @@ export default function SafetyGameClient({ initialScene }: { initialScene?: stri
               onClick={() => setScene(s)}
               className={cn(
                 "group overflow-hidden rounded-3xl border bg-white text-left transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700 focus-visible:ring-offset-2",
-                scene.id === s.id ? "border-teal-700 shadow-lg shadow-teal/10" : "border-line hover:border-teal",
+                scene.id === s.id ? "border-teal-700" : "border-line hover:border-teal",
               )}
               aria-pressed={scene.id === s.id}
             >
@@ -336,7 +336,7 @@ export default function SafetyGameClient({ initialScene }: { initialScene?: stri
           <button
             type="button"
             onClick={() => start(scene, mode)}
-            className="inline-flex h-14 items-center justify-center rounded-full bg-arch px-8 text-[15px] font-semibold text-white shadow-lg shadow-teal/20 transition hover:-translate-y-0.5 hover:brightness-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700 focus-visible:ring-offset-2 motion-reduce:transition-none"
+            className="inline-flex h-14 items-center justify-center rounded-full bg-arch px-8 text-[15px] font-semibold text-white transition hover:brightness-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700 focus-visible:ring-offset-2 motion-reduce:transition-none"
           >
             {scene.name} 시작하기
           </button>
@@ -519,7 +519,7 @@ export default function SafetyGameClient({ initialScene }: { initialScene?: stri
             <HazardCard hazard={current} index={found.indexOf(current.id) + 1} onCta={cta} />
           )}
           {phase === "result" && (
-            <div className="rounded-3xl border border-teal-700 bg-white p-6 shadow-lg shadow-teal/10">
+            <div className="rounded-3xl border border-teal-700 bg-white p-6">
               <p className="text-xs font-semibold tracking-normal text-teal-700">결과</p>
               <p className="mt-2 font-display text-5xl font-extrabold tracking-tight text-ink">
                 {foundCount}
@@ -545,7 +545,7 @@ export default function SafetyGameClient({ initialScene }: { initialScene?: stri
                 <Link
                   href="/safety-report"
                   onClick={() => cta("safety-report")}
-                  className="inline-flex h-12 items-center justify-center rounded-full bg-arch px-5 text-[15px] font-semibold text-white shadow-lg shadow-teal/20 transition hover:brightness-105"
+                  className="inline-flex h-12 items-center justify-center rounded-full bg-arch px-5 text-[15px] font-semibold text-white transition hover:brightness-105"
                 >
                   우리 학교·동네 점검 요청
                 </Link>

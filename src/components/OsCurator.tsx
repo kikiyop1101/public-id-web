@@ -86,7 +86,7 @@ export default function OsCurator() {
           <button
             type="submit"
             disabled={loading || about.trim().length < 5}
-            className="bg-arch inline-flex h-12 items-center justify-center rounded-full px-6 text-[15px] font-semibold text-white shadow-lg transition hover:-translate-y-0.5 hover:brightness-105 disabled:cursor-not-allowed disabled:opacity-50"
+            className="bg-arch inline-flex h-12 items-center justify-center rounded-full px-6 text-[15px] font-semibold text-white transition hover:brightness-105 disabled:cursor-not-allowed disabled:opacity-50"
           >
             {loading ? '키트 고르는 중…' : '내게 맞는 키트 찾기'}
           </button>

@@ -29,7 +29,7 @@ export default function Error({
           <button
             type="button"
             onClick={() => retry()}
-            className="inline-flex h-12 items-center justify-center rounded-full bg-arch px-7 text-[15px] font-semibold text-white shadow-lg shadow-teal/20 transition hover:-translate-y-0.5 hover:brightness-105"
+            className="inline-flex h-12 items-center justify-center rounded-full bg-arch px-7 text-[15px] font-semibold text-white transition hover:brightness-105"
           >
             다시 시도
           </button>

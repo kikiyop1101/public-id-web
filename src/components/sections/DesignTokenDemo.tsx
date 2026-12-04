@@ -31,7 +31,7 @@ export default function DesignTokenDemo() {
             className={cn(
               "inline-flex h-11 items-center gap-2 rounded-full border bg-white px-5 text-sm font-semibold text-ink transition",
               active.key === p.key
-                ? "border-teal shadow-md shadow-teal/15"
+                ? "border-teal"
                 : "border-line hover:border-teal",
             )}
           >

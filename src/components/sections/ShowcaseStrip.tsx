@@ -77,7 +77,7 @@ export default function ShowcaseStrip() {
             <figcaption className="px-5 py-4">
               <span className="flex items-baseline justify-between gap-3">
                 <span className="break-keep font-bold text-ink">{wk.title}</span>
-                <span className="shrink-0 rounded-full border border-line bg-white/70 px-3 py-1 text-xs font-semibold text-ink-soft">
+                <span className="shrink-0 text-xs font-semibold text-ink-soft">
                   {wk.place}
                 </span>
               </span>

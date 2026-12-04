@@ -195,7 +195,7 @@ export default function ProductsPage() {
               className="group rounded-2xl border border-line bg-cloud/50 p-6 transition hover:border-teal"
             >
               <p className="text-ink text-lg font-bold group-hover:text-teal-700">
-                명화 컬렉션 →
+                명화 컬렉션
               </p>
               <p className="text-ink-soft mt-2 text-sm leading-relaxed">
                 반 고흐·모네·클림트와 한국 민화 — 퍼블릭도메인 명화 132점을
@@ -207,7 +207,7 @@ export default function ProductsPage() {
               className="group rounded-2xl border border-line bg-cloud/50 p-6 transition hover:border-teal"
             >
               <p className="text-ink text-lg font-bold group-hover:text-teal-700">
-                국내외 지도 컬렉션 →
+                국내외 지도 컬렉션
               </p>
               <p className="text-ink-soft mt-2 text-sm leading-relaxed">
                 2025년판 대한민국 전도·시군 행정지도부터 세계지도·대동여지도까지
@@ -249,7 +249,7 @@ export default function ProductsPage() {
                     width={480}
                     height={679}
                     sizes="(min-width: 1024px) 260px, 45vw"
-                    className="mx-auto w-full rounded-md shadow-sm transition duration-300 group-hover:-translate-y-1"
+                    className="mx-auto w-full rounded-md shadow-sm transition duration-300"
                   />
                 </ProposalLink>
                 <div className="flex flex-1 flex-col p-4 sm:p-5">
@@ -279,7 +279,7 @@ export default function ProductsPage() {
                     href={`/contact?msg=${encodeURIComponent(`[${c.code} ${c.title} 제안서] 이 제안서를 보고 상담을 요청드립니다.\n장소·예산(대략): `)}`}
                     className="mt-2 inline-flex w-fit items-center py-1 text-sm font-semibold text-ink hover:text-teal-700"
                   >
-                    이 제안서로 상담 요청 →
+                    이 제안서로 상담 요청
                   </ProposalLink>
                 </div>
               </li>
@@ -312,7 +312,7 @@ export default function ProductsPage() {
           <div className="mt-7 flex flex-wrap justify-center gap-3">
             <Link
               href="/quote"
-              className="bg-arch shadow-teal/20 inline-flex h-12 items-center justify-center rounded-full px-6 text-[15px] font-semibold text-white shadow-lg transition duration-300 hover:-translate-y-0.5 hover:brightness-105"
+              className="bg-arch inline-flex h-12 items-center justify-center rounded-full px-6 text-[15px] font-semibold text-white transition duration-300 hover:brightness-105"
             >
               맞춤 견적 받기
             </Link>

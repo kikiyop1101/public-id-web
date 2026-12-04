@@ -160,7 +160,7 @@ export default async function OsKitPage({ params }: { params: Promise<{ slug: st
                 kit={p.label}
                 place="detail"
                 href={kit.url}
-                className="bg-arch inline-flex h-14 items-center justify-center rounded-full px-7 text-[15px] font-semibold whitespace-nowrap text-white shadow-lg transition hover:-translate-y-0.5 hover:brightness-105"
+                className="bg-arch inline-flex h-14 items-center justify-center rounded-full px-7 text-[15px] font-semibold whitespace-nowrap text-white transition hover:brightness-105"
               >
                 {isFree ? '무료로 받기' : '구매하기'}
               </KitLink>

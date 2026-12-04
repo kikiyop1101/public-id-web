@@ -41,7 +41,7 @@ export default function HowItWorks() {
           {steps.map((s, i) => (
             <Reveal key={s.n} delay={i * 80}>
               <div className="h-full rounded-2xl border border-line bg-white p-6">
-                <span className="font-display text-3xl font-bold text-arch">
+                <span className="font-display text-3xl font-bold text-teal-700">
                   {s.n}
                 </span>
                 <h3 className="mt-3 font-bold text-ink">{s.title}</h3>

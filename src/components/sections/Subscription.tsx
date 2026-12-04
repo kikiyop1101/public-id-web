@@ -174,7 +174,7 @@ export default function Subscription({
               </ul>
 
               {pricing && (
-                <div className="mt-7 space-y-3 rounded-2xl border border-line bg-cloud/60 p-5 text-sm">
+                <div className="mt-7 space-y-3 border-t border-line pt-5 text-sm">
                   <div className="flex items-baseline justify-between gap-3">
                     <div className="min-w-0">
                       <p className="font-semibold text-ink">디자인 시스템 구축</p>
@@ -248,7 +248,7 @@ export default function Subscription({
               </ul>
 
               {pricing && (
-                <div className="mt-7 space-y-3 rounded-2xl border border-white/10 bg-white/[0.05] p-5 text-sm">
+                <div className="mt-7 space-y-3 border-t border-white/15 pt-5 text-sm">
                   <div className="flex items-baseline justify-between gap-3">
                     <p className="font-semibold text-white">친환경 그래픽 표시재 (노면)</p>
                     <p className="shrink-0 font-bold text-yellow">132,000원 / ㎡</p>

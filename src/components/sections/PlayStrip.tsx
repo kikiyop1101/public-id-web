@@ -14,25 +14,22 @@ import { homeVideos, LONG_COUNT_LABEL, SHORT_COUNT_LABEL } from "@/lib/videos";
 const items = [
   {
     href: "/safety-game",
-    eyebrow: "60초 게임",
     title: "숨은 위험 찾기",
-    desc: "학교 앞·아파트·공장 장면에서 위험 8곳을 찾고, 찾을 때마다 해결책을 봅니다.",
+    desc: "60초 동안 학교 앞·아파트·공장 장면에서 위험 8곳을 찾고, 찾을 때마다 해결책을 봅니다.",
     cta: "지금 도전",
     img: "/safety-game/scene-school-thumb.webp",
   },
   {
     href: "/campaign-game",
-    eyebrow: "3D 캠페인",
     title: "노란발자국 캠페인",
-    desc: "횡단보도 앞 인도를 쓸고, 고무망치로 두드려 노란발자국을 붙여 봅니다. 퍼이와 친구들이 함께합니다.",
+    desc: "3D 동네에서 횡단보도 앞 인도를 쓸고, 고무망치로 두드려 노란발자국을 붙여 봅니다. 퍼이와 친구들이 함께합니다.",
     cta: "함께 붙이기",
     img: "/games/yellow-footprint-thumb.webp",
   },
   {
     href: "/safety-score",
-    eyebrow: "2분 진단",
     title: "우리 동네 안전 점수",
-    desc: "통학로 8개 항목에 답하면 점수·등급과 항목별 처방이 바로 나옵니다.",
+    desc: "통학로 8개 항목에 2분이면 답하고, 점수·등급과 항목별 처방이 바로 나옵니다.",
     cta: "점수 보기",
     img: "/safety-game/scene-apartment-thumb.webp",
   },
@@ -55,7 +52,7 @@ export default function PlayStrip() {
             <Reveal key={it.href} delay={i * 80}>
               <Link
                 href={it.href}
-                className="group flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-white transition hover:-translate-y-0.5 hover:border-teal hover:shadow-lg hover:shadow-teal/10 motion-reduce:transition-none"
+                className="group flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-white transition hover:border-teal motion-reduce:transition-none"
               >
                 <div className="relative aspect-[16/9] overflow-hidden bg-cloud">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -68,15 +65,12 @@ export default function PlayStrip() {
                     decoding="async"
                     className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03] motion-reduce:transition-none"
                   />
-                  <span className="absolute left-4 top-4 rounded-full bg-navy/85 px-3 py-1 font-display text-xs font-semibold text-white">
-                    {it.eyebrow}
-                  </span>
                 </div>
                 <div className="flex flex-1 flex-col p-6">
                   <h3 className="text-xl font-bold text-ink">{it.title}</h3>
                   <p className="mt-2 flex-1 break-keep text-sm leading-relaxed text-ink-soft">{it.desc}</p>
                   <span className="mt-4 inline-flex items-center text-sm font-semibold text-teal-700 transition group-hover:text-teal">
-                    {it.cta} →
+                    {it.cta}
                   </span>
                 </div>
               </Link>

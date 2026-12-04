@@ -234,7 +234,7 @@ export default function MapBannerPage() {
           <div className="mt-7 flex flex-wrap justify-center gap-3">
             <Link
               href="/quote"
-              className="bg-arch inline-flex h-12 items-center justify-center rounded-full px-6 text-[15px] font-semibold text-white shadow-lg transition duration-300 hover:-translate-y-0.5 hover:brightness-105"
+              className="bg-arch inline-flex h-12 items-center justify-center rounded-full px-6 text-[15px] font-semibold text-white transition duration-300 hover:brightness-105"
             >
               견적 문의하기
             </Link>
