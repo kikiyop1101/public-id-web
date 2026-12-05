@@ -4,8 +4,8 @@
   var C = window.OSQ_CALC;
   var KEY = 'osq-demo-v1';
   var MAX_IMG = 300 * 1024;
-  // /os의 '구축 상담'과 같게 문의 내용을 미리 채운다(2026-12-04 정리)
-  var CONTACT_URL = 'https://www.public-id.co.kr/contact?msg=' + encodeURIComponent('[우리회사OS 구축 상담] ');
+  // /os 가격 칸의 '견적시스템 상담'과 같게 문의 내용을 미리 채운다(2026-12-04 정리 — 데모를 본 손님은 견적시스템 손님이다)
+  var CONTACT_URL = 'https://www.public-id.co.kr/contact?msg=' + encodeURIComponent('[우리회사OS 견적시스템 상담] ');
   var S; // 상태
 
   /* ---------- 유틸 ---------- */
@@ -139,7 +139,8 @@
     if (v === 'quote') refreshCalc();
   }
   function foot() {
-    return '<p class="foot">우리 회사 단가 규칙으로 맞춘 견적시스템을 만들어 드립니다. <a href="' + CONTACT_URL + '" target="_blank" rel="noopener">구축 상담</a></p>';
+    // 데모 안에서 홈페이지로 돌아가는 길이 없었다(12-04 검수) — 같은 창으로 /os
+    return '<p class="foot">우리 회사 단가 규칙으로 맞춘 견적시스템을 만들어 드립니다. <a href="' + CONTACT_URL + '" target="_blank" rel="noopener">견적시스템 상담</a> · <a href="/os">우리회사OS 안내로 돌아가기</a></p>';
   }
   function refreshBrand() { $('#brandName').textContent = S.company.name || '우리 회사'; document.title = (S.company.name || '우리 회사') + ' 견적시스템 써 보기(데모)'; }
 

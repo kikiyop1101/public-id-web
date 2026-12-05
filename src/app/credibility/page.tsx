@@ -274,7 +274,7 @@ export default function CredibilityPage() {
                   상담·견적 문의
                 </Link>
                 <Link href="/quote" className="rounded-full border border-white/25 px-6 py-3 text-sm font-semibold text-white/90 transition hover:bg-white/10">
-                  맞춤 견적
+                  맞춤 견적 받기
                 </Link>
               </div>
             </div>

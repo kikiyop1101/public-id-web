@@ -150,7 +150,7 @@ export default function ProductsPage() {
             다섯 가지 제품
           </>
         }
-        description="관련 특허받은 부착식 노면표시재부터 직물시트·홍보판촉물까지, 현장 사진과 기준가를 그대로 보여드립니다."
+        description="관련 특허받은 부착식 노면표시재부터 직물시트와 홍보판촉물까지, 현장 사진과 기준가를 그대로 보여드립니다."
       />
 
       <ProductTabs />

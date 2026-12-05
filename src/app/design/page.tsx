@@ -32,7 +32,7 @@ const problems = [
 
 const stats = [
   { v: "395", u: "개", l: "색·글꼴·간격 규칙" },
-  { v: "20", u: "종", l: "상태·접근성 규격을 포함한 컴포넌트" },
+  { v: "20", u: "종", l: "상태·접근성 규격을 포함한 화면 부품" },
   { v: "27", u: "페이지", l: "누구나 따라 쓸 수 있는 문서 사이트" },
   { v: "2", u: "중", l: "색 정본 일치·규격 위반 자동 검증" },
 ];
@@ -88,8 +88,8 @@ export default function DesignPage() {
               전부가 한 번에 바뀝니다
             </h2>
             <p className="mt-4 text-lg text-ink-soft">
-              이것이 디자인 시스템의 힘입니다. 귀사의 색을 정본 한 곳에 정하면 — 명함·현수막·
-              홈페이지·안내판이 같은 언어로 다시 태어납니다. 아래 버튼을 눌러 보세요.
+              이것이 디자인 시스템의 힘입니다. 귀사의 색을 정본 한 곳에 정하면 —
+              명함·현수막·홈페이지·안내판이 같은 언어로 다시 태어납니다. 아래 버튼을 눌러 보세요.
             </p>
           </Reveal>
           <Reveal className="mt-12" delay={120}>
@@ -107,7 +107,7 @@ export default function DesignPage() {
             </h2>
             <p className="mt-4 text-lg text-ink-soft">
               아래 숫자는 홍보 문구가 아니라, 지금 실제로 운영 중인 퍼블릭아이디
-              디자인 시스템(PI-DS)의 실측값입니다.
+              디자인 시스템의 실제 수치입니다.
             </p>
           </Reveal>
           <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">

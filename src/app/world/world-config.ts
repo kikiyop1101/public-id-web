@@ -48,8 +48,8 @@ export const WORLD_SECTIONS: WorldSection[] = [
     title: '도면이 그래픽이 되는 자리.',
     body: 'HP Latex 대형출력기가 그래픽을 인쇄하고, 저희가 직접 재단해 시공 단위로 포장합니다.',
     tags: [
-    { label: '친환경그래픽노면표시재', href: '/products#roadmark' },
-    { label: '친환경그래픽직물시트', href: '/products#fabric' },
+    { label: '친환경 그래픽 노면표시재', href: '/products#roadmark' },
+    { label: '친환경 그래픽 직물시트', href: '/products#fabric' },
   ],
     scroll: 2.0,
   },
@@ -66,7 +66,7 @@ export const WORLD_SECTIONS: WorldSection[] = [
     body: '인도의 대기공간에 친환경 그래픽 노면표시재를 부착해 아이가 설 자리를 만듭니다.',
     tags: [
     { label: '노란발자국', href: '/products#footprint' },
-    { label: '친환경그래픽노면표시재', href: '/products#roadmark' },
+    { label: '친환경 그래픽 노면표시재', href: '/products#roadmark' },
   ],
     scroll: 2.6,
     linger: 0.45,

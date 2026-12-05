@@ -205,7 +205,7 @@ export function verdict(total: number): { level: string; summary: string } {
     return {
       level: '위임 여지 큼',
       summary:
-        '몇 개 영역에 반복 업무가 뚜렷하게 몰려 있습니다. 전부 바꾸려 하지 말고, 아래 TOP3부터 순서대로 시작하세요.',
+        '몇 개 영역에 반복 업무가 뚜렷하게 몰려 있습니다. 전부 바꾸려 하지 말고, 아래 세 가지부터 순서대로 시작하세요.',
     }
   if (total >= 9)
     return {
@@ -228,3 +228,17 @@ export const AREA_JOBS: string[][] = [
   ['견적청구', '일감찾기'],
   ['돈관리', '재고발주'],
 ]
+
+/** 일 이름 → 상세페이지 주소(/os/jobs/<slug>). 큰 자료(os-jobs.ts)를 브라우저 번들로 끌어오지 않으려고 여기 작게 둔다. */
+export const JOB_SLUG: Record<string, string> = {
+  업무진단: 'scan',
+  견적청구: 'quote',
+  돈관리: 'money',
+  사람관리: 'people',
+  손님응대: 'customer',
+  홍보콘텐츠: 'content',
+  회사문서: 'docs',
+  재고발주: 'stock',
+  일감찾기: 'leads',
+  사장비서: 'assistant',
+}

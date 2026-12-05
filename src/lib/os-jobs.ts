@@ -32,6 +32,8 @@ export type OsJobDetail = {
   images: OsJobImage[]
   /** '사장님 확인' 도장을 찍는가 — 업무진단은 확인할 결과물이 아니라 진단 화면이라 찍지 않는다 */
   stamp: boolean
+  /** 이 일만 따로 사는 묶음의 구매 주소(판매 중일 때만) */
+  store: string | null
   paths: { free: string | null; quote: boolean; build: boolean }
   related: string[]
   faq: { q: string; a: string }[]
@@ -72,25 +74,33 @@ export const OS_JOB_DETAILS: OsJobDetail[] = [
       "out_label": "진단 결과",
       "out_kind": "화면",
       "out_text": "홈페이지 3분 진단의 결과 화면",
-      "check": "결과는 내 화면에만 나옵니다. 로그인이나 정보 입력이 없습니다"
+      "check": "결과는 내 화면에만 나옵니다. 로그인이나 정보 입력이 없습니다."
     },
     "images": [
       {
-        "src": "/os/scan-result-m.webp",
+        "src": "/os/scan-report-1.webp",
         "alt": "3분 무료 진단의 결과 화면 — 점수와 영역별 위임 여지",
         "w": 780,
-        "h": 1640,
+        "h": 1560,
         "kind": "phone"
       },
       {
-        "src": "/os/scan-result-m2.webp",
-        "alt": "3분 무료 진단의 결과 화면 — 먼저 맡길 순서와 그에 맞는 우리회사OS 일",
+        "src": "/os/scan-report-2.webp",
+        "alt": "3분 무료 진단의 결과 화면 — 먼저 맡길 세 가지",
         "w": 780,
-        "h": 1640,
+        "h": 1560,
+        "kind": "phone"
+      },
+      {
+        "src": "/os/scan-report-3.webp",
+        "alt": "3분 무료 진단의 결과 화면 — 그 순서에 맞는 우리회사OS 일",
+        "w": 780,
+        "h": 1560,
         "kind": "phone"
       }
     ],
     "stamp": false,
+    "store": "https://www.latpeed.com/products/8rhcp",
     "paths": {
       "free": "/os#scan",
       "quote": false,
@@ -115,8 +125,8 @@ export const OS_JOB_DETAILS: OsJobDetail[] = [
     "line": "견적 3안부터 명세서·계약서 확인·수금 문자까지",
     "title": "견적 3안에서 수금 문자까지\n한 흐름으로 이어집니다",
     "sub": "상담 내용을 적으시면 A·B·C 세 가지 견적이 나옵니다. 보내는 것은 사장님이 직접 하십니다.",
-    "ask": "OO고등학교 현수막 견적 3안 만들어 줘.",
-    "ask_detail": "현수막 3m × 1m 5장 · 배너 거치대 3개 · 설치 1식",
+    "ask": "하늘상사 상담실 바닥 시공 견적서 만들어 줘.",
+    "ask_detail": "친환경 바닥 필름 1,200×900mm · 야간 시공 · 부자재 3식",
     "pains": [
       "견적서 한 장에 반나절이 갑니다",
       "면적·옵션 계산을 손으로 합니다",
@@ -146,25 +156,26 @@ export const OS_JOB_DETAILS: OsJobDetail[] = [
       "out_label": "견적서와 수금 문자",
       "out_kind": "화면",
       "out_text": "견적시스템이 만든 견적서와 수금 문자 화면",
-      "check": "단가를 모르는 품목은 빈칸으로 두고, 견적서를 보내는 것은 사장님이 직접 하십니다"
+      "check": "단가를 모르는 품목은 빈칸으로 두고, 견적서를 보내는 것은 사장님이 직접 하십니다."
     },
     "images": [
       {
         "src": "/os/demo-sheet.webp",
         "alt": "견적시스템이 만든 견적서 A4 한 장(예시 데이터)",
-        "w": 794,
-        "h": 1123,
+        "w": 1200,
+        "h": 1697,
         "kind": "paper"
       },
       {
         "src": "/os/demo-m-sms.webp",
         "alt": "휴대폰에서 본 수금 문자 화면(예시 데이터)",
-        "w": 390,
-        "h": 664,
+        "w": 780,
+        "h": 1102,
         "kind": "phone"
       }
     ],
     "stamp": true,
+    "store": "https://www.latpeed.com/products/GWXB-",
     "paths": {
       "free": "/os/demo",
       "quote": true,
@@ -251,10 +262,11 @@ export const OS_JOB_DETAILS: OsJobDetail[] = [
           "양호"
         ]
       ],
-      "check": "가격은 자동으로 바꾸지 않습니다. 가격을 정하는 것은 사장님입니다"
+      "check": "가격은 자동으로 바꾸지 않습니다. 가격을 정하는 것은 사장님입니다."
     },
     "images": [],
     "stamp": true,
+    "store": "https://www.latpeed.com/products/1WlfB",
     "paths": {
       "free": null,
       "quote": true,
@@ -329,10 +341,11 @@ export const OS_JOB_DETAILS: OsJobDetail[] = [
           "37,152"
         ]
       ],
-      "check": "노무 자문이 아닙니다. 최종 지급액은 노무사나 고용노동부(1350)에서 확인하세요"
+      "check": "노무 자문이 아닙니다. 최종 지급액은 노무사나 고용노동부(1350)에서 확인하세요."
     },
     "images": [],
     "stamp": true,
+    "store": "https://www.latpeed.com/products/SJiMY",
     "paths": {
       "free": null,
       "quote": false,
@@ -386,11 +399,12 @@ export const OS_JOB_DETAILS: OsJobDetail[] = [
       "in_text": "별점 5 · 프리미엄 원두 세트 · 김민지\n\"배송도 빠르고 포장이 꼼꼼해서 좋았어요. 재구매 의사 있습니다.\"",
       "out_label": "답글 초안",
       "out_kind": "글",
-      "out_text": "김민지 고객님, 정성 어린 리뷰 남겨 주셔서 감사합니다. 「프리미엄 원두 세트」를 좋게 봐주셔서 기쁩니다. 다음에도 같은 마음으로 준비하겠습니다. 감사합니다.",
-      "check": "별점 1~2 리뷰는 자동으로 쓰지 않고 사장님께 넘깁니다"
+      "out_text": "김민지 고객님, 정성 어린 리뷰 남겨 주셔서 감사합니다. 「프리미엄 원두 세트」를 좋게 봐주셔서 기쁩니다. 다음에도 같은 마음으로 준비하겠습니다.",
+      "check": "별점 1~2 리뷰는 자동으로 쓰지 않고 사장님께 넘깁니다."
     },
     "images": [],
     "stamp": true,
+    "store": "https://www.latpeed.com/products/SwOwc",
     "paths": {
       "free": null,
       "quote": false,
@@ -443,44 +457,35 @@ export const OS_JOB_DETAILS: OsJobDetail[] = [
     "example": {
       "in_label": "주제 메모",
       "in_text": "주제: 매일 아침 소금빵\n대상: 근처 직장인\n핵심 메시지: 매일 아침 8시, 갓 구운 소금빵\n장면: 오븐에서 막 꺼낸 소금빵 · 겉은 바삭하고 속은 쫄깃한 단면 · 줄 서서 기다리는 손님들",
-      "out_label": "쇼츠 촬영 순서(30초)",
+      "out_label": "쇼츠 촬영 순서(본문과 끝말)",
       "out_kind": "표",
       "out_rows": [
         [
-          "컷",
           "시간",
           "대사·장면"
         ],
         [
-          "1",
-          "0:00~0:04",
-          "근처 직장인, 혹시 매일 아침 소금빵 때문에 고민이세요?"
-        ],
-        [
-          "2",
           "0:04~0:11",
           "오전 8시, 오븐에서 막 꺼낸 소금빵 클로즈업"
         ],
         [
-          "3",
           "0:11~0:18",
           "겉은 바삭하고 속은 쫄깃한 단면"
         ],
         [
-          "4",
           "0:18~0:25",
           "줄 서서 기다리는 손님들"
         ],
         [
-          "5",
           "0:25~0:30",
           "매일 아침 8시, 갓 구운 소금빵, 지금 바로 만나보세요."
         ]
       ],
-      "check": "촬영과 올리기는 사장님이 직접 하십니다. 만든 글은 확인한 뒤에만 나갑니다"
+      "check": "촬영과 올리기는 사장님이 직접 하십니다. 만든 글은 확인한 뒤에만 나갑니다."
     },
     "images": [],
     "stamp": true,
+    "store": null,
     "paths": {
       "free": null,
       "quote": false,
@@ -557,10 +562,11 @@ export const OS_JOB_DETAILS: OsJobDetail[] = [
           "미정"
         ]
       ],
-      "check": "후속 메일은 초안까지만 만듭니다. 보내는 것은 사장님이 합니다"
+      "check": "후속 메일은 초안까지만 만듭니다. 보내는 것은 사장님이 하십니다."
     },
     "images": [],
     "stamp": true,
+    "store": "https://www.latpeed.com/products/oq0UK",
     "paths": {
       "free": null,
       "quote": false,
@@ -642,10 +648,11 @@ export const OS_JOB_DETAILS: OsJobDetail[] = [
           "0"
         ]
       ],
-      "check": "발주는 하지 않습니다. 정하고 누르는 것은 사장님입니다"
+      "check": "발주는 하지 않습니다. 정하고 누르는 것은 사장님입니다."
     },
     "images": [],
     "stamp": true,
+    "store": "https://www.latpeed.com/products/RciCc",
     "paths": {
       "free": null,
       "quote": false,
@@ -670,7 +677,7 @@ export const OS_JOB_DETAILS: OsJobDetail[] = [
     "title": "영업할 곳을 모를 때\n일감이 될 곳부터 찾아 옵니다",
     "sub": "업종과 지역을 정해 두시면 입찰 공고와 지원사업을 모아 드립니다. 연락은 사장님이 직접 하십니다.",
     "ask": "학교 안전시설 소식에서 영업할 곳 찾아 줘.",
-    "ask_detail": "검색어 어린이보호구역 개선, 학교 안전시설 · 신호 낱말 추진·공모·예산·설치",
+    "ask_detail": "어린이보호구역 개선·학교 안전시설 소식 가운데 추진·공모·예산·설치가 든 것만",
     "pains": [
       "입찰 공고 찾는 데 시간이 듭니다",
       "우리도 지원사업 대상인지 모릅니다",
@@ -726,10 +733,11 @@ export const OS_JOB_DETAILS: OsJobDetail[] = [
           "0"
         ]
       ],
-      "check": "후보를 찾아 정리까지만 합니다. 연락은 사장님이 직접 합니다"
+      "check": "후보를 찾아 정리까지만 합니다. 연락은 사장님이 직접 하십니다."
     },
     "images": [],
     "stamp": true,
+    "store": "https://www.latpeed.com/products/Byfz-",
     "paths": {
       "free": null,
       "quote": false,
@@ -785,10 +793,11 @@ export const OS_JOB_DETAILS: OsJobDetail[] = [
       "out_label": "아침 브리핑",
       "out_kind": "글",
       "out_text": "우리 회사 아침 브리핑 — 2026-08-11(화)\n\n■ 오늘 일정 (2건)\n- 10:00 주간 회의\n- 15:00 거래처 미팅\n\n■ 오늘 마감 할일 (1건)\n- 홈페이지 배송문구 검토 (담당: 김민지)\n\n■ 지연 경보 (2건)\n- 재입고 발주서 작성 (담당: 박서준, 마감: 2026-08-08)\n- 리뷰 답글 작성 (담당: 이수현, 마감: 2026-08-10)",
-      "check": "메일은 답장 초안까지만 만들고, 보내는 것은 사장님이 합니다"
+      "check": "메일은 답장 초안까지만 만들고, 보내는 것은 사장님이 하십니다."
     },
     "images": [],
     "stamp": true,
+    "store": "https://www.latpeed.com/products/H0X2X",
     "paths": {
       "free": null,
       "quote": false,

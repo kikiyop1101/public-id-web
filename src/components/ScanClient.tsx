@@ -4,6 +4,7 @@ import { useRef, useState } from 'react'
 import {
   AREAS,
   AREA_JOBS,
+  JOB_SLUG,
   MAX_TOTAL,
   QUESTIONS,
   areaScores,
@@ -62,7 +63,7 @@ export default function ScanClient() {
       '',
       ...scores.map((v, i) => `· ${AREAS[i].name}: ${v}/9`),
       '',
-      'AI에 맡기면 좋은 우선순위 TOP3',
+      'AI에 먼저 맡길 세 가지',
       ...order.slice(0, 3).map((ai, r) => `${r + 1}. ${AREAS[ai].name}`),
       '',
       `예상 절감 시간: 주당 약 ${hours}시간 (추정치)`,
@@ -87,7 +88,7 @@ export default function ScanClient() {
         {/* ── 시작 패널 ── */}
         {view === 'intro' && (
           <>
-            <h2 className="text-ink max-w-[24ch] text-2xl font-extrabold tracking-[-0.025em] sm:text-3xl">
+            <h2 className="text-ink text-2xl font-extrabold tracking-[-0.025em] sm:text-3xl">
               우리 회사, 뭘 AI에 맡겨야 할까? — 3분 무료 진단
             </h2>
             <p className="text-ink-soft mt-5 max-w-[42em] text-lg leading-relaxed">
@@ -219,10 +220,10 @@ export default function ScanClient() {
               </p>
             </div>
 
-            {/* TOP3 */}
+            {/* 먼저 맡길 세 가지 */}
             <div className="mt-12">
               <h3 className="text-ink text-xl font-extrabold tracking-[-0.025em]">
-                AI에 맡기면 좋은 우선순위 TOP3
+                AI에 먼저 맡길 세 가지
               </h3>
               <ol className="mt-6 space-y-5">
                 {order.slice(0, 3).map((ai, rank) => (
@@ -293,7 +294,16 @@ export default function ScanClient() {
                     className="grid gap-1 border-b border-white/15 py-4 text-sm sm:grid-cols-[180px_1fr] sm:gap-6"
                   >
                     <span className="text-white/70">{AREAS[ai].name}</span>
-                    <b className="break-keep text-base text-white">{AREA_JOBS[ai].join(' · ')}</b>
+                    <b className="break-keep text-base text-white">
+                      {AREA_JOBS[ai].map((name, k) => (
+                        <span key={name}>
+                          {k > 0 && ' · '}
+                          <a href={`/os/jobs/${JOB_SLUG[name]}`} className="underline underline-offset-4 hover:no-underline">
+                            {name}
+                          </a>
+                        </span>
+                      ))}
+                    </b>
                   </li>
                 ))}
               </ul>

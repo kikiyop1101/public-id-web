@@ -229,18 +229,19 @@ export default function Header() {
       >
         {menuMounted && (
         <nav aria-label="모바일 메뉴" className="flex max-h-[calc(100dvh-68px)] flex-col gap-1 overflow-y-auto overscroll-contain px-5 py-4 pb-8">
-          {/* 2026-12-04 주종목·상담 버튼을 서랍 맨 위로 — 메뉴 20여 줄 맨 끝에 있어 휴대폰에서 안 보였다 */}
+          {/* 2026-12-04 주종목·상담 버튼을 서랍 맨 위로 — 메뉴 20여 줄 맨 끝에 있어 휴대폰에서 안 보였다.
+              shrink-0: 서랍(flex-col·max-h)이 화면보다 길면 두 버튼이 48px → 24px로 눌렸다(12-04 검수 실측) */}
           <Link
             href="/os"
             onClick={() => setOpen(false)}
-            className="inline-flex h-12 items-center justify-center rounded-full border border-teal bg-white px-5 font-semibold text-teal-700"
+            className="inline-flex h-12 shrink-0 items-center justify-center rounded-full border border-teal bg-white px-5 font-semibold text-teal-700"
           >
             우리회사OS (AI 업무 시스템)
           </Link>
           <Link
             href="/contact"
             onClick={() => setOpen(false)}
-            className="mb-2 inline-flex h-12 items-center justify-center rounded-full bg-navy px-5 font-semibold text-white"
+            className="mb-2 inline-flex h-12 shrink-0 items-center justify-center rounded-full bg-navy px-5 font-semibold text-white"
           >
             상담·견적 문의
           </Link>

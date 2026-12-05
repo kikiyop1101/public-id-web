@@ -224,7 +224,7 @@ export default function ArtFabricPage() {
           </p>
           <div className="mt-7 flex flex-wrap justify-center gap-3">
             <Link
-              href={`/quote?items=${encodeURIComponent('[명화 컬렉션 출력]\n작품·벽면 폭×높이: ')}`}
+              href={`/quote?items=${encodeURIComponent('[명화 컬렉션 출력]\n작품·벽면 폭×높이: ')}#apply`}
               className="bg-arch inline-flex h-12 items-center justify-center rounded-full px-6 text-[15px] font-semibold text-white transition duration-300 hover:brightness-105"
             >
               이 그림으로 견적 받기

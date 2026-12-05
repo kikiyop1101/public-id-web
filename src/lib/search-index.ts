@@ -29,10 +29,10 @@ export const SEARCH_INDEX: SearchEntry[] = [
   { label: "국내외 지도 컬렉션", href: "/products/map-banner", group: "제품", desc: "전도·행정지도·세계지도 — 직물시트·현수막 두 소재로 출력", keywords: "지도 현수막 직물시트 전도 행정지도 세계지도 대동여지도 대형 출력" },
   { label: "노면표시재 부착 가이드", href: "/guide", group: "제품", desc: "노면표시재 셀프 부착 방법 영상", keywords: "설치 부착 시공 방법 가이드 영상 diy" },
   { label: "맞춤 견적", href: "/quote", group: "제품", desc: "규격·수량 넣고 바로 받는 견적", keywords: "견적 가격 문의 계산 주문" },
-  { label: "맞춤 견적 · 기준가 계산", href: "/quote#simulator", group: "제품", desc: "규격·수량 슬라이더로 기준가 합계 즉시 확인 · 예산 역산 — 맞춤 견적 안", keywords: "견적 계산기 시뮬레이터 예산 단가 가격 계산 얼마" },
+  { label: "맞춤 견적 · 기준가 계산", href: "/quote#simulator", group: "제품", desc: "규격·수량 슬라이더로 기준가 합계 즉시 확인 · 예산으로 거꾸로 계산", keywords: "견적 계산기 시뮬레이터 예산 단가 가격 계산 얼마" },
   { label: "우리회사OS (AI 업무 시스템)", href: "/os", group: "우리회사OS", desc: "회사 일 10가지를 우리 회사 방식대로 — 무료 진단·견적시스템 써 보기부터", keywords: "os ai 자동화 업무 견적 수금 마감 돈관리 사람관리 손님응대 소상공인 진단 구축 챗gpt" },
-  { label: "견적시스템 써 보기", href: "/os/demo", group: "우리회사OS", desc: "가입 없이 바로 — 면적·옵션 계산, 견적 3안, 견적서 인쇄, 수금 문자", keywords: "견적 견적서 견적프로그램 견적시스템 데모 3안 거래명세서 수금 문자 면적 단가" },
-  { label: "3분 무료 진단", href: "/os#scan", group: "우리회사OS", desc: "우리 회사 업무 자동화 여지를 3분 만에 — 우리회사OS 안", keywords: "진단 무료진단 스캔 자가진단 진단테스트 업무진단 자동화 ai scan 3분" },
+  { label: "우리회사OS 견적시스템 써 보기", href: "/os/demo", group: "우리회사OS", desc: "가입 없이 바로 — 면적·옵션 계산, 견적 3안, 견적서 인쇄, 수금 문자", keywords: "견적 견적서 견적프로그램 견적시스템 데모 3안 거래명세서 수금 문자 면적 단가" },
+  { label: "우리회사OS 3분 무료 진단", href: "/os#scan", group: "우리회사OS", desc: "15문항으로 AI에 먼저 맡길 일 세 가지를 3분 만에", keywords: "진단 무료진단 스캔 자가진단 진단테스트 업무진단 자동화 ai scan 3분" },
   // 2026-12-04 우리회사OS 10가지 일 상세페이지 — 이름·한 줄·고민 문구는 os-jobs.ts 자료 그대로
   ...OS_JOB_DETAILS.map((j): SearchEntry => ({
     label: `우리회사OS ${j.name}`,

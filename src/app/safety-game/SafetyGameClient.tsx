@@ -554,7 +554,7 @@ export default function SafetyGameClient({ initialScene }: { initialScene?: stri
                   onClick={() => cta("estimate")}
                   className="inline-flex h-12 items-center justify-center rounded-full bg-navy px-5 text-[15px] font-semibold text-white transition hover:bg-teal"
                 >
-                  고치는 데 얼마? 견적 시뮬레이터
+                  고치는 데 얼마? 기준가 계산
                 </Link>
                 <button
                   type="button"

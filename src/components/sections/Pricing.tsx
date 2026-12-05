@@ -103,11 +103,6 @@ export default function Pricing() {
                     : "border-line",
                 )}
               >
-                {t.highlight && (
-                  <span className="absolute -top-3 left-8 rounded-full bg-arch px-3 py-1 text-xs font-semibold text-white">
-                    인기
-                  </span>
-                )}
                 <h3 className="font-display text-xl font-bold text-ink">
                   {t.name}
                 </h3>

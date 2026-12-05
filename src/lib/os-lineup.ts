@@ -31,7 +31,7 @@ export type OsTier = { name: string; price: string; vat: boolean; items: string[
 
 /** 가격 세 칸 — 전부 부가세 포함. */
 export const OS_TIERS: OsTier[] = [
-  { name: '무료로 써 보기', price: '0원', vat: false, items: ['3분 업무진단', '견적시스템 써 보기(가입 없음)'] },
+  { name: '무료로 써 보기', price: '0원', vat: false, items: ['3분 무료 진단', '견적시스템 써 보기(가입 없음)'] },
   {
     name: '우리회사OS 견적시스템',
     price: `${won(OS_PRICE.quote)}원`,
@@ -41,6 +41,7 @@ export const OS_TIERS: OsTier[] = [
       '회사 전용 견적 프로그램',
       '우리 회사 단가 규칙 1벌',
       '견적서·거래명세서(로고·도장)',
+      '견적청구·돈관리 일(우리 회사 양식)',
       '입금 확인·수금 문자',
       '교육 · 수정 3회 · 1년 이용',
       `2년차부터 연 ${won(OS_PRICE.quoteYearly)}원`,
@@ -82,7 +83,7 @@ export const OS_STEPS: [string, string][] = [
 export const OS_FAQ: { q: string; a: string }[] = [
   {
     q: '프로그램을 설치해야 하나요?',
-    a: '견적시스템은 브라우저에서 바로 씁니다. 전체 구축은 회사 PC에 AI 비서를 깔아 드립니다.',
+    a: '견적시스템은 브라우저에서 바로 씁니다. 구축은 회사 PC에 AI 비서를 깔아 드립니다.',
   },
   {
     q: 'AI 구독료가 따로 드나요?',
@@ -90,7 +91,7 @@ export const OS_FAQ: { q: string; a: string }[] = [
   },
   {
     q: '2년차부터는 얼마인가요?',
-    a: `견적시스템은 연 ${won(OS_PRICE.quoteYearly)}원, 전체 구축은 연 ${won(OS_PRICE.buildYearly)}원입니다(부가세 포함).`,
+    a: `견적시스템은 연 ${won(OS_PRICE.quoteYearly)}원, 구축은 연 ${won(OS_PRICE.buildYearly)}원입니다(부가세 포함).`,
   },
   {
     q: '우리 회사는 단가 계산이 복잡한데 되나요?',
@@ -107,4 +108,4 @@ export const OS_FAQ: { q: string; a: string }[] = [
 ]
 
 /** 한 문단 소개 — 메타 설명·홈 FAQ·에이전트용 글이 같이 쓴다. */
-export const OS_SUMMARY = `견적·수금·마감처럼 매주 돌아오는 회사 일 10가지를 우리 회사 양식과 단가 그대로 AI에 맡기는 업무 시스템입니다. 3분 무료 진단과 견적시스템 써 보기로 먼저 써 보고, 맞으면 회사에 맞춰 깔아 드립니다. 견적시스템 ${won(OS_PRICE.quote)}원, 전체 구축 ${won(OS_PRICE.build)}원(부가세 포함)입니다.`
+export const OS_SUMMARY = `견적·수금·마감처럼 매주 돌아오는 회사 일 10가지를 우리 회사 양식과 단가 그대로 AI에 맡기는 업무 시스템입니다. 3분 무료 진단과 견적시스템 써 보기로 먼저 써 보고, 맞으면 회사에 맞춰 깔아 드립니다. 견적시스템 ${won(OS_PRICE.quote)}원, 구축 ${won(OS_PRICE.build)}원(부가세 포함)입니다.`

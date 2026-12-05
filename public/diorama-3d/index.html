@@ -343,8 +343,11 @@ for (const s of data.spots) {
 
 // 카드
 const card = document.getElementById('card'), body = document.getElementById('cardBody');
+const quoteBtn = card.querySelector('a.btn-arch');
 let cur = -1;
 function renderCard(s) {
+  // '이 제품 견적 받기' — 지금 카드의 제품 이름을 견적 신청 칸에 미리 채운다(2026-12-05)
+  quoteBtn.href = '/quote?items=' + encodeURIComponent(`[${s.title}]\n설치 장소·수량: `) + '#apply';
   body.innerHTML = `
     <span class="eyebrow">${s.mat}</span>
     <h3>${s.title}</h3><p class="sub">${s.sub}</p>

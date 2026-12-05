@@ -251,7 +251,7 @@ export default function MapBannerPage() {
           </p>
           <div className="mt-7 flex flex-wrap justify-center gap-3">
             <Link
-              href={`/quote?items=${encodeURIComponent('[국내외 지도 컬렉션 출력]\n지역·벽면 폭×높이: ')}`}
+              href={`/quote?items=${encodeURIComponent('[국내외 지도 컬렉션 출력]\n지역·벽면 폭×높이: ')}#apply`}
               className="bg-arch inline-flex h-12 items-center justify-center rounded-full px-6 text-[15px] font-semibold text-white transition duration-300 hover:brightness-105"
             >
               이 지도로 견적 받기

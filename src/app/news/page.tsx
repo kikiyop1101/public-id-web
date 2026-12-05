@@ -41,7 +41,7 @@ export default function NewsPage() {
       <PageHero
         eyebrow="소식"
         title="보도자료"
-        description="퍼블릭아이디가 낸 보도자료입니다. 통학로·보호구역 안전 소식과 우리회사OS·회사 소식을 전합니다."
+        description="퍼블릭아이디가 낸 보도자료입니다. 통학로와 보호구역 안전 소식, 우리회사OS와 회사 소식을 전합니다."
       />
       <ReadingNav current="/news" />
       {/* 목록 카드는 제목·부제만 쓴다 — 본문까지 클라이언트로 넘기지 않게 필요한 칸만 추린다 */}

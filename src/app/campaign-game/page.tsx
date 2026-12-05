@@ -42,7 +42,7 @@ export default function CampaignGamePage() {
             <span className="text-teal-700">우리가 함께 붙여요</span>
           </>
         }
-        description="퍼블릭아이디가 학교·기관·기업과 실제로 하는 노란발자국 캠페인을 게임으로 해 봅니다. 순서는 현장 그대로예요."
+        description="퍼블릭아이디가 학교·기관·기업과 실제로 하는 노란발자국 캠페인을 게임으로 해 봅니다."
       />
       <section className="bg-paper">
         <Container className="py-10 sm:py-14">
@@ -91,8 +91,8 @@ export default function CampaignGamePage() {
               <p className="text-sm font-semibold tracking-normal text-teal-700">시공 뒤 1년 관리</p>
               <p className="mt-3 break-keep text-sm leading-relaxed text-ink-soft">
                 붙인 노란발자국·노란볼라드는 안전시설관리 구독으로 1년 동안 정기 점검·보수합니다.{" "}
-                <Link href="/subscribe" className="font-semibold text-teal-700 hover:text-teal">
-                  구독 보기
+                <Link href="/subscribe#safety" className="font-semibold text-teal-700 hover:text-teal">
+                  안전시설관리 구독 보기
                 </Link>
               </p>
             </div>

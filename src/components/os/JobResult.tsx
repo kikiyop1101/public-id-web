@@ -73,8 +73,11 @@ function Screens({ job }: { job: OsJobDetail }) {
   const paper = job.images.find((i) => i.kind === 'paper')
   const phones = job.images.filter((i) => i.kind === 'phone')
   const solo = job.slug === 'scan'
+  // 휴대폰 화면이 2장 이상이면 PC는 한 줄에 나란히, 휴대폰(640px 미만)은 그 줄만 가로로 넘겨 본다 — 틀은 1:2로 자르고 위쪽 맞춤
+  const multi = phones.length > 1
+  const three = phones.length > 2
   const phoneBox = (img: (typeof phones)[number], sizes: string) => (
-    <div className="relative w-full overflow-hidden rounded-[30px]" style={{ aspectRatio: String(Math.max(img.w / img.h, 0.5)) }}>
+    <div className="relative w-full overflow-hidden rounded-[30px]" style={{ aspectRatio: multi ? '1 / 2' : String(Math.max(img.w / img.h, 0.5)) }}>
       <Image src={img.src} alt={img.alt} width={img.w} height={img.h} sizes={sizes} className="h-full w-full object-cover object-top" />
     </div>
   )
@@ -99,15 +102,25 @@ function Screens({ job }: { job: OsJobDetail }) {
           <div className={`${PHONE_FRAME} w-[220px] flex-none sm:w-[36%]`}>{phoneBox(phones[0], '(min-width: 1024px) 280px, 220px')}</div>
         </div>
       ) : (
-        phones.length > 0 && (
-          <div className={`mt-6 flex items-start ${phones.length > 1 ? 'justify-between sm:justify-start sm:gap-[8%]' : ''}`}>
+        phones.length > 0 &&
+        (multi ? (
+          <div
+            role="region"
+            aria-label={`${ex.out_label ?? '결과'} 화면 ${phones.length}장`}
+            tabIndex={0}
+            className={`mt-6 flex snap-x snap-mandatory items-start gap-3 overflow-x-auto pb-2 sm:snap-none sm:overflow-visible sm:pb-0 ${three ? 'sm:gap-[3.5%]' : 'sm:gap-[8%]'}`}
+          >
             {phones.map((p) => (
-              <div key={p.src} className={`${PHONE_FRAME} ${phones.length > 1 ? 'w-[48%] sm:w-[46%]' : 'w-[260px] max-w-full sm:w-[280px]'}`}>
-                {phoneBox(p, '(min-width: 1024px) 300px, 180px')}
+              <div key={p.src} className={`${PHONE_FRAME} w-[62%] flex-none snap-start ${three ? 'sm:w-[31%]' : 'sm:w-[46%]'}`}>
+                {phoneBox(p, three ? '(min-width: 1024px) 220px, (min-width: 640px) 31vw, 62vw' : '(min-width: 1024px) 300px, (min-width: 640px) 46vw, 62vw')}
               </div>
             ))}
           </div>
-        )
+        ) : (
+          <div className="mt-6 flex items-start">
+            <div className={`${PHONE_FRAME} w-[260px] max-w-full sm:w-[280px]`}>{phoneBox(phones[0], '(min-width: 1024px) 300px, 180px')}</div>
+          </div>
+        ))
       )}
       <div className="mt-6 flex items-center justify-between gap-4">
         <p className="text-ink-soft text-[13px]">{solo ? '실제 진단 화면' : '예시 · 가상의 가게'}</p>

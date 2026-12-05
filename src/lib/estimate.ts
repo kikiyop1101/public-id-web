@@ -205,7 +205,7 @@ export function summaryText(r: EstimateResult, install: InstallMode = 'self'): s
       `· ${l.label}${l.detail ? `(${l.detail})` : ''} ${l.qty.toLocaleString('ko-KR')}${l.unit} — ${won(l.subtotal)}${l.from ? '~' : ''}`,
   )
   return [
-    '[견적 시뮬레이터 구성]',
+    '[기준가 계산 구성]',
     ...rows,
     `자재 기준가 합계(부가세 포함): ${won(r.total)}`,
     install === 'pro'

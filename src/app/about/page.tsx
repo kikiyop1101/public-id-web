@@ -46,7 +46,8 @@ const works: Work[] = [
     fit: "top",
   },
   {
-    img: "/mascot/pui-wave.png",
+    // 투명 배경 그림 — pui-wave.png는 바탕이 회색(233)이라 청록 칸 안에 회색 네모가 겹쳐 보였다(2026-12-05)
+    img: "/mascot/pui-greet-clear.png",
     alt: "디자인 구독의 얼굴, 마스코트 퍼이",
     title: "디자인 구독",
     desc: "홈페이지 제작 · 전용 마스코트 · 매월 웹툰 · 디자인 시스템.",

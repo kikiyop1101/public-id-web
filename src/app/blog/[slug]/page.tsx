@@ -17,12 +17,15 @@ const URL_IN_TEXT = /https?:\/\/[^\s<>"']+/g
 // "제품 더 보기: https://www.public-id.co.kr/products"처럼 '라벨: 우리 사이트 주소'만 있는 줄은
 // 주소 글자 대신 라벨을 사이트 안 링크로 보인다(2026-12-04 — 본문 글자는 그대로, 보이는 방식만).
 const SELF_LINK_LINE = /^([^:：]{1,30})[:：]\s*https?:\/\/(?:www\.)?public-id\.co\.kr(\/\S*)?$/
+// 닫은 화면 주소는 링크로 만들지 않고 글자로 둔다 — /board(소통 게시판)는 2026-11-17에 닫혀 /contact로 301된다(2026-12-05)
+const RETIRED_URL = /^https?:\/\/(?:www\.)?public-id\.co\.kr\/board\b/
 
 function linkify(text: string, keyPrefix: string): ReactNode[] {
   const out: ReactNode[] = []
   let last = 0
   for (const m of text.matchAll(URL_IN_TEXT)) {
     const url = m[0].replace(/[.,!?)\]]+$/, '')
+    if (RETIRED_URL.test(url)) continue
     const start = m.index
     if (start > last) out.push(text.slice(last, start))
     out.push(
@@ -81,7 +84,7 @@ function renderBody(body: string, title: string): ReactNode[] {
   }
   for (const line of body.split(/\r?\n/)) {
     const self = line.trim().match(SELF_LINK_LINE)
-    if (self) {
+    if (self && !/^\/board\b/.test(self[2] ?? '')) {
       flush()
       links.push({ label: self[1].trim(), href: (self[2] ?? '/').replace(/[.,!?)\]]+$/, '') || '/' })
       continue
@@ -188,12 +191,15 @@ export default async function BlogPostPage({
 
       <div className="text-ink mt-6 leading-relaxed">{renderBody(post.body, post.title)}</div>
 
-      {/* 꼬리 — 소식 글과 같은 틀: 다음 행동 하나 + 목록으로(2026-12-04 홈페이지 전체 정리) */}
+      {/* 꼬리 — 소식 글과 같은 틀: 다음 행동 하나 + 목록으로(2026-12-04 홈페이지 전체 정리).
+          본문 끝에 견적 링크가 이미 있으면 같은 링크가 잇달아 나오지 않게 꼬리 버튼은 뺀다(2026-12-05) */}
       <div className="border-line mt-12 border-t pt-8">
-        <Button href="/quote" variant="teal">
-          맞춤 견적 받기
-        </Button>
-        <p className="mt-6">
+        {!/public-id\.co\.kr\/quote/.test(post.body) && (
+          <Button href="/quote" variant="teal" className="mb-6">
+            맞춤 견적 받기
+          </Button>
+        )}
+        <p>
           <Link href="/blog" className="text-teal-700 text-sm hover:underline">
             ← 블로그 목록
           </Link>

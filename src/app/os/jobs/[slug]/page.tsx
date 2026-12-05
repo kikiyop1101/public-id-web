@@ -38,6 +38,13 @@ const TEXT_LINK =
 const LABEL = 'text-ink-soft text-sm'
 
 const OS_FREE_DEMO = '/os/demo'
+const SUBSCRIBE_PLAN: Record<string, string> = {
+  scan: 'Basic·Standard',
+  docs: 'Basic·Standard',
+  customer: 'Basic·Standard',
+  content: 'Standard',
+  assistant: 'Standard',
+}
 
 export default async function OsJobPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
@@ -66,6 +73,13 @@ export default async function OsJobPage({ params }: { params: Promise<{ slug: st
           links: [{ href: '/os#scan', label: '3분 무료 진단' }],
         },
   )
+  // 이 일만 따로 사기 — 판매처에 올린 내려받기 묶음(12-05, 판매 중인 것만 주소가 있다). 값은 이 쪽에 쓰지 않는다
+  if (job.store)
+    paths.push({ name: '따로 사기', text: '이 일만 따로 사서 내 PC에서 쓸 수 있습니다.', links: [{ href: job.store, label: '구매 페이지 보기' }] })
+  // 디자인 구독에 든 일(Basic 3가지 · Standard 5가지 — /subscribe Pricing과 같은 구성). 가장 싼 길이 빠져 있었다(12-04 검수)
+  const plan = SUBSCRIBE_PLAN[job.slug]
+  if (plan)
+    paths.push({ name: '디자인 구독', text: `디자인 구독 ${plan}에 들어 있습니다.`, links: [{ href: '/subscribe#pricing', label: '구독 플랜 보기' }] })
   if (job.paths.quote)
     paths.push({ name: '견적시스템', text: '견적시스템에 들어 있습니다.', links: [{ href: '/os#quote-system', label: '견적시스템 보기' }] })
   if (job.paths.build)
@@ -217,7 +231,12 @@ export default async function OsJobPage({ params }: { params: Promise<{ slug: st
                 <span className="text-ink-soft break-keep text-base">{p.text}</span>
                 <span className="flex gap-4">
                   {p.links.map((l) => (
-                    <a key={l.href} href={l.href} className={TEXT_LINK}>
+                    <a
+                      key={l.href}
+                      href={l.href}
+                      {...(l.href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                      className={TEXT_LINK}
+                    >
                       {l.label}
                     </a>
                   ))}

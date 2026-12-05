@@ -82,7 +82,7 @@ export default function SubscribePage() {
         <Container>
           <h2 className="text-2xl font-bold text-ink sm:text-3xl">어떤 구독이 맞을지 함께 정해요</h2>
           <p className="mx-auto mt-3 max-w-xl text-ink-soft">
-            필요한 업무를 알려주시면 맞는 구독을 안내해 드립니다. AI 업무 자동화가 필요하시면 우리회사OS도 살펴보세요.
+            필요한 업무를 알려주시면 맞는 구독을 안내해 드립니다. 회사 일을 AI에 맡기고 싶으시면 우리회사OS도 살펴보세요.
           </p>
           <div className="mt-7 flex flex-wrap justify-center gap-3">
             <Button href="/contact">상담 신청</Button>

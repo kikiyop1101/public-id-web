@@ -212,8 +212,9 @@ export default function SafetyMapApp({ token }: { token?: string }) {
         </div>
       )}
 
-      {/* 0인 상태 칸은 숨긴다(빈 칸이 줄지어 보이지 않게, 2026-12-04 정리) — 남은 칸이 한 줄을 채운다 */}
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-[repeat(auto-fit,minmax(150px,1fr))]">
+      {/* 0인 상태 칸은 숨긴다(빈 칸이 줄지어 보이지 않게, 2026-12-04 정리) — 남은 칸이 한 줄을 채운다.
+          휴대폰도 3열(2026-12-05) — 2열이면 세 칸일 때 셋째 칸 옆이 비었다 */}
+      <div className="grid grid-cols-3 gap-3 lg:grid-cols-[repeat(auto-fit,minmax(150px,1fr))]">
         {kpis.filter((k) => k.key === "all" || k.value > 0).map((k) => {
           const isActive = statusF === k.key && k.key !== "all";
           return (

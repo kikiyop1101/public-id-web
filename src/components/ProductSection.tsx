@@ -89,7 +89,7 @@ export default function ProductSection({
                 2026-12-04 정리: 보조 '문의하기'는 뺐다 — 일반 문의는 머리 메뉴 '상담·견적'과 페이지 끝이 맡는다. */}
             <div className="mt-7 flex flex-wrap gap-3">
               <Link
-                href={`/quote?items=${encodeURIComponent(`[${product.name}]\n설치 장소·규격·수량: `)}`}
+                href={`/quote?items=${encodeURIComponent(`[${product.name}]\n설치 장소·규격·수량: `)}#apply`}
                 className="bg-teal-700 hover:bg-teal inline-flex h-10 items-center justify-center rounded-full px-5 text-sm font-semibold text-white transition"
               >
                 이 제품 견적 받기

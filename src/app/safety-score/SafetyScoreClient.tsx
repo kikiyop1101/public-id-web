@@ -525,7 +525,7 @@ export default function SafetyScoreClient() {
                 <article key={q.id} className="flex flex-col rounded-3xl border border-line bg-white p-6 shadow-sm">
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-semibold tracking-normal text-teal-700">
-                      0{idx + 1} · {q.axis}
+                      {idx + 1}순위 · {q.axis}
                     </span>
                     <span className={cn('font-display text-sm font-bold', v < 50 ? 'text-danger-deep' : v < 80 ? 'text-warning-deep' : 'text-success-deep')}>
                       {v}점

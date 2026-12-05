@@ -130,7 +130,7 @@ export default async function QuotePage({
           <div id="apply" className="scroll-mt-24 lg:col-span-7">
             {items && (
               <p className="mb-4 break-keep rounded-xl bg-teal-100 px-4 py-3 text-sm font-medium text-teal-700">
-                계산기에서 고른 구성을 아래 &lsquo;요청 내용&rsquo;에 넣어 두었습니다. 성함과 이메일만 적으면 신청됩니다.
+                고르신 내용을 아래 &lsquo;요청 내용&rsquo;에 넣어 두었습니다. 빈칸을 채우고 성함과 이메일을 적으면 신청됩니다.
               </p>
             )}
             <LeadForm

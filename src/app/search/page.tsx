@@ -17,7 +17,7 @@ export const metadata: Metadata = pageMeta({
   robots: { index: false, follow: true },
 });
 
-const SUGGEST = ["스쿨존 노면표시", "노란발자국 가격", "AI 업무 자동화", "홈페이지 제작", "수의계약"];
+const SUGGEST = ["스쿨존 노면표시", "노란발자국 가격", "우리회사OS", "홈페이지 제작", "수의계약"];
 
 export default async function SearchPage({ searchParams }: { searchParams: Promise<{ q?: string | string[] }> }) {
   const raw = (await searchParams).q;
@@ -53,6 +53,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
                   <li key={h.href}>
                     <Link
                       href={h.href}
+                      prefetch={false} /* 정적 화면(/os/demo·/diorama)은 미리 받기 요청이 404가 된다 — 2026-12-04 */
                       {...(h.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                       className="group block rounded-2xl border border-line bg-white p-5 shadow-sm transition hover:border-teal sm:p-6"
                     >

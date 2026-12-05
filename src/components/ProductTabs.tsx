@@ -15,6 +15,11 @@ export default function ProductTabs() {
           </a>
         ))}
       </div>
+      {/* 휴대폰(390px)에서는 다섯 칸이 넘쳐 끝 칸이 가려진다 — 오른쪽 끝을 흐리게 해 옆으로 더 있다는 표시(2026-12-05) */}
+      <span
+        aria-hidden
+        className="pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-white to-transparent sm:hidden"
+      />
     </nav>
   )
 }

@@ -34,7 +34,7 @@ export default function WebtoonPage() {
             우산 도둑
           </>
         }
-        description="편의점 앞에서 자꾸 사라지는 우산 — 범인을 잡으러 잠복한 고등학생이 발견한 것은. 10컷 단편, 아래로 내리면서 읽습니다. 디자인 구독으로 매달 한 편씩 만들어 드리는 웹툰의 한 예입니다."
+        description="편의점 앞에서 자꾸 사라지는 우산 — 범인을 잡으러 잠복한 고등학생이 발견한 것은. 10컷 단편, 아래로 내리면서 읽습니다."
       />
       <section className="bg-white">
         <Container className="py-12 sm:py-16">

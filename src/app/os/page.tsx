@@ -22,6 +22,13 @@ export const metadata: Metadata = pageMeta({
 
 const DEMO_URL = '/os/demo'
 const CONTACT_URL = `/contact?msg=${encodeURIComponent('[우리회사OS 구축 상담] ')}`
+const QUOTE_CONTACT_URL = `/contact?msg=${encodeURIComponent('[우리회사OS 견적시스템 상담] ')}`
+// 가격 세 칸(OS_TIERS 순서: 무료 · 견적시스템 · 구축)의 버튼
+const TIER_CTA: { href: string; label: string }[] = [
+  { href: DEMO_URL, label: '견적시스템 써 보기' },
+  { href: QUOTE_CONTACT_URL, label: '견적시스템 상담' },
+  { href: CONTACT_URL, label: '구축 상담' },
+]
 
 const SECTION_H2 = 'text-ink break-keep text-3xl font-extrabold leading-[1.2] tracking-[-0.025em] sm:text-4xl'
 const WRAP = 'mx-auto max-w-[1200px] px-5 py-20 sm:px-8 sm:py-28'
@@ -68,7 +75,7 @@ const BUILD_SHOTS = [
 const ANATOMY_KEYS: [string, string][] = [
   ['들어오는 신호', '메일·입찰·톡톡·댓글·뉴스'],
   ['지식 서랍', '회사 사실·대표 판단 정본'],
-  ['AI 지휘실', '직원 6명이 나누고 짓고 검수'],
+  ['AI 지휘실', 'AI 직원 6명이 나누고 짓고 검수'],
   ['영업·입찰·견적', '영업 메일·입찰·견적 자동'],
   ['콘텐츠', '영상·카드·블로그 매일 발행'],
   ['고객 응대', '메일·톡톡·댓글 자동 답변'],
@@ -222,7 +229,7 @@ export default function OsPage() {
 
       {/* 견적시스템 — 그림과 글을 좌우로 번갈아 */}
       <section id="quote-system" className={`cv-defer scroll-mt-24 ${WRAP}`}>
-        <h2 className={`${SECTION_H2} max-w-[24ch]`}>견적부터 수금까지, 우리 회사 단가 규칙 그대로</h2>
+        <h2 className={SECTION_H2}>견적부터 수금까지, 우리 회사 단가 규칙 그대로</h2>
         <p className="text-ink-soft mt-5 max-w-[42em] break-keep text-lg leading-relaxed">
           견적서를 쓰는 회사에 맞습니다 — 시공·인테리어·간판·인쇄·제조·도소매.
         </p>
@@ -367,7 +374,7 @@ export default function OsPage() {
           {OS_TIERS.map((t, i) => (
             <div
               key={t.name}
-              className={`border-line py-8 md:px-8 ${i === 0 ? 'md:pl-0' : 'max-md:border-t md:border-l'} ${
+              className={`border-line flex flex-col py-8 md:px-8 ${i === 0 ? 'md:pl-0' : 'max-md:border-t md:border-l'} ${
                 t.mid ? 'md:-mt-px md:border-t-2 md:border-t-teal-700' : ''
               }`}
             >
@@ -383,15 +390,20 @@ export default function OsPage() {
                   </li>
                 ))}
               </ul>
+              {/* 칸마다 다음 할 일 하나 — 칸 높이가 달라도 버튼은 칸 맨 아래 줄에 맞춘다(12-04 검수: 견적시스템 손님도 '구축 상담'으로만 갔다) */}
+              {TIER_CTA[i] && (
+                <div className="mt-auto pt-8">
+                  <a href={TIER_CTA[i].href} className={t.mid ? BTN_MAIN : BTN_SUB}>
+                    {TIER_CTA[i].label}
+                  </a>
+                </div>
+              )}
             </div>
           ))}
         </div>
         <p className="text-ink-soft mt-8 break-keep text-[15px]">
           따로 드는 것은 AI 구독료뿐입니다(월 2~3만 원, 이미 쓰고 계시면 추가 비용 없음).
         </p>
-        <a href={CONTACT_URL} className={`${BTN_SUB} mt-6`}>
-          구축 상담
-        </a>
       </section>
 
       {/* 업종별 */}
@@ -462,7 +474,7 @@ export default function OsPage() {
             </a>
           </div>
           <p className="mt-6 break-keep text-sm text-white/70">
-            견적시스템 {won(OS_PRICE.quote)}원 · 전체 구축 {won(OS_PRICE.build)}원(부가세 포함)
+            견적시스템 {won(OS_PRICE.quote)}원 · 구축 {won(OS_PRICE.build)}원(부가세 포함)
           </p>
         </div>
       </section>

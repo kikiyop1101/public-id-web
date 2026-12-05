@@ -271,7 +271,7 @@ export default function GuidePage() {
             </p>
             <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
               <Button
-                href={`/quote?items=${encodeURIComponent('[친환경 그래픽 노면표시재 시공]\n설치 장소·면적: ')}`}
+                href={`/quote?items=${encodeURIComponent('[친환경 그래픽 노면표시재 시공]\n설치 장소·면적: ')}#apply`}
                 variant="arch"
                 size="lg"
               >
