@@ -94,7 +94,7 @@ export default function JobFilm({ film }: { film: OsJobFilm | null }) {
           )}
         </button>
       </div>
-      <figcaption className="text-ink-soft mt-3 text-[13px]">연출 장면 · AI로 만든 영상</figcaption>
+      <figcaption className="text-ink-soft mt-3 text-[13px]">연출 장면 · AI로 만든 가상 인물</figcaption>
     </figure>
   )
 }

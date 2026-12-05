@@ -104,9 +104,9 @@ export const OS_JOB_DETAILS: OsJobDetail[] = [
       }
     ],
     "film": {
-      "src": "/os/film/scan-v1.mp4",
-      "poster": "/os/film/scan-v1.webp",
-      "alt": "아침 사무실 책상에 서류철과 택배 상자, 공책이 나란히 놓여 있고 청록 머그잔에서 김이 오른다"
+      "src": "/os/film/scan-v2.mp4",
+      "poster": "/os/film/scan-v2.webp",
+      "alt": "책상 앞에 앉은 사장님이 휴대폰에 대고 묻고, 답을 읽으며 고개를 끄덕인다"
     },
     "stamp": false,
     "store": "https://www.latpeed.com/products/8rhcp",
@@ -184,9 +184,9 @@ export const OS_JOB_DETAILS: OsJobDetail[] = [
       }
     ],
     "film": {
-      "src": "/os/film/quote-v1.mp4",
-      "poster": "/os/film/quote-v1.webp",
-      "alt": "바닥재 견본과 빈 견적 양식이 놓인 시공 사무실 책상, 청록 머그잔에서 김이 오른다"
+      "src": "/os/film/quote-v2.mp4",
+      "poster": "/os/film/quote-v2.webp",
+      "alt": "바닥재 견본을 펼쳐 둔 시공 사장님이 휴대폰에 견적을 부탁하고, 답을 보며 웃는다"
     },
     "stamp": true,
     "store": "https://www.latpeed.com/products/GWXB-",
@@ -280,9 +280,9 @@ export const OS_JOB_DETAILS: OsJobDetail[] = [
     },
     "images": [],
     "film": {
-      "src": "/os/film/money-v1.mp4",
-      "poster": "/os/film/money-v1.webp",
-      "alt": "영수증이 꽂힌 꽂이와 펼친 장부가 놓인 가게 책상에 늦은 오후 햇살이 든다"
+      "src": "/os/film/money-v2.mp4",
+      "poster": "/os/film/money-v2.webp",
+      "alt": "가게 카운터에서 장부를 편 사장님이 휴대폰에 묻고, 답을 읽으며 안도한다"
     },
     "stamp": true,
     "store": "https://www.latpeed.com/products/1WlfB",
@@ -364,9 +364,9 @@ export const OS_JOB_DETAILS: OsJobDetail[] = [
     },
     "images": [],
     "film": {
-      "src": "/os/film/people-v1.mp4",
-      "poster": "/os/film/people-v1.webp",
-      "alt": "앞치마 석 장이 걸린 카페 벽과 비어 있는 주간 근무표"
+      "src": "/os/film/people-v2.mp4",
+      "poster": "/os/film/people-v2.webp",
+      "alt": "카페 사장님이 빈 근무표를 보며 휴대폰에 말하고, 답을 확인하며 고개를 끄덕인다"
     },
     "stamp": true,
     "store": "https://www.latpeed.com/products/SJiMY",
@@ -428,9 +428,9 @@ export const OS_JOB_DETAILS: OsJobDetail[] = [
     },
     "images": [],
     "film": {
-      "src": "/os/film/customer-v1.mp4",
-      "poster": "/os/film/customer-v1.webp",
-      "alt": "포장을 마친 종이봉투와 택배 상자가 놓인 원두 가게 포장대"
+      "src": "/os/film/customer-v2.mp4",
+      "poster": "/os/film/customer-v2.webp",
+      "alt": "원두 가게 포장대에서 사장님이 휴대폰에 말하고, 답을 읽으며 웃는다"
     },
     "stamp": true,
     "store": "https://www.latpeed.com/products/SwOwc",
@@ -514,9 +514,9 @@ export const OS_JOB_DETAILS: OsJobDetail[] = [
     },
     "images": [],
     "film": {
-      "src": "/os/film/content-v1.mp4",
-      "poster": "/os/film/content-v1.webp",
-      "alt": "갓 구운 소금빵 한 판과 그 앞에 세워 둔 휴대폰 삼각대"
+      "src": "/os/film/content-v2.mp4",
+      "poster": "/os/film/content-v2.webp",
+      "alt": "빵집 사장님이 갓 구운 소금빵 앞에서 휴대폰에 말하고, 답을 보며 웃는다"
     },
     "stamp": true,
     "store": null,
@@ -600,9 +600,9 @@ export const OS_JOB_DETAILS: OsJobDetail[] = [
     },
     "images": [],
     "film": {
-      "src": "/os/film/docs-v1.mp4",
-      "poster": "/os/film/docs-v1.webp",
-      "alt": "회의가 끝난 탁자에 펼쳐진 공책 세 권과 빈 화이트보드"
+      "src": "/os/film/docs-v2.mp4",
+      "poster": "/os/film/docs-v2.webp",
+      "alt": "회의를 마친 대표가 공책을 보며 휴대폰에 말하고, 답을 확인한다"
     },
     "stamp": true,
     "store": "https://www.latpeed.com/products/oq0UK",
@@ -691,9 +691,9 @@ export const OS_JOB_DETAILS: OsJobDetail[] = [
     },
     "images": [],
     "film": {
-      "src": "/os/film/stock-v1.mp4",
-      "poster": "/os/film/stock-v1.webp",
-      "alt": "상자가 줄지어 놓인 창고 선반 한가운데의 빈 칸"
+      "src": "/os/film/stock-v2.mp4",
+      "poster": "/os/film/stock-v2.webp",
+      "alt": "창고 선반의 빈 칸 앞에서 사장님이 휴대폰에 묻고, 답을 보며 고개를 끄덕인다"
     },
     "stamp": true,
     "store": "https://www.latpeed.com/products/RciCc",
@@ -781,9 +781,9 @@ export const OS_JOB_DETAILS: OsJobDetail[] = [
     },
     "images": [],
     "film": {
-      "src": "/os/film/leads-v1.mp4",
-      "poster": "/os/film/leads-v1.webp",
-      "alt": "창밖으로 동네 거리가 보이는 사무실 창가 책상과 빈 명함 꽂이"
+      "src": "/os/film/leads-v2.mp4",
+      "poster": "/os/film/leads-v2.webp",
+      "alt": "창밖 동네를 바라보던 사장님이 휴대폰에 말하고, 답을 읽는다"
     },
     "stamp": true,
     "store": "https://www.latpeed.com/products/Byfz-",
@@ -846,9 +846,9 @@ export const OS_JOB_DETAILS: OsJobDetail[] = [
     },
     "images": [],
     "film": {
-      "src": "/os/film/assistant-v1.mp4",
-      "poster": "/os/film/assistant-v1.webp",
-      "alt": "이른 아침 햇살이 드는 책상에 닫힌 노트북과 공책, 김이 오르는 청록 머그잔"
+      "src": "/os/film/assistant-v2.mp4",
+      "poster": "/os/film/assistant-v2.webp",
+      "alt": "아침 책상에서 커피를 든 사장님이 휴대폰에 묻고, 답을 보며 웃는다"
     },
     "stamp": true,
     "store": "https://www.latpeed.com/products/H0X2X",
