@@ -20,7 +20,7 @@ export const metadata: Metadata = pageMeta({
 const SUBSCRIBE_FAQ: FaqItem[] = [
   {
     q: "디자인 구독 가격은 얼마인가요?",
-    a: "Basic은 연 1,100,000원, Standard는 연 4,000,000원이며 모두 기준가입니다. Premium은 Standard 전체에 전담 디자이너와 노면표시·안전시설 정기 관리를 더한 맞춤 견적입니다. 정확한 구성과 금액은 문의로 안내해 드립니다.",
+    a: "Basic은 연 1,100,000원, Standard는 연 4,000,000원이며 모두 부가세 포함 기준가입니다. Premium은 Standard 전체에 전담 디자이너와 노면표시·안전시설 정기 관리를 더한 맞춤 견적입니다. 정확한 구성과 금액은 문의로 안내해 드립니다.",
   },
   {
     q: "디자인 구독 Basic과 Standard는 무엇이 다른가요?",

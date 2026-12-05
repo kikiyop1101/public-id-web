@@ -21,14 +21,25 @@ export const site = {
   kakao: "https://pf.kakao.com/_jxoGrX", // 카카오톡 채널 '퍼블릭아이디'(2026-09-12 개설, 09-30 공개 설정)
   boim: "https://boim.io", // 보임 — 퍼블릭아이디가 운영하는 AI 에이전트용 업체 찾기(2026-10-07 대표 "1,2 해" — 외부 언급)
   designShare: "https://public-greensign.com", // 디자인 시안 사이트 — 보낸 시안이 레퍼런스로 쌓이는 곳(2026-11-18 대표 "우리 홈페이지에도 이 페이지 연결될 수 있게")
-  // GNB는 5개(대표 지시 2026-08-25 "메뉴 4~5개"), 순서 = 회사소개→제품→구독 서비스→실적·인증→소식(대표 지시 2026-08-26).
+  // GNB 순서 = 우리회사OS(12-05)→회사소개→제품→구독 서비스→실적·인증→소식(뒤 다섯 칸 = 대표 지시 2026-08-26, 그때 "메뉴 4~5개").
   // 2026-11-17 다이어트(대표 "페이지가 너무 많은 느낌 — 필요 없는 부분은 삭제해도"): 하위 27줄 → 19줄.
   //  · 합친 쪽은 그 쪽 안의 자리(#)로 잇는다 — 사업영역 = /about#work, 인증·특허 = /credibility#credentials,
   //    견적 시뮬레이터 = /quote#simulator, 보도자료 = /news. 옛 주소는 next.config.ts 301.
   //  · 게임·진단·웹툰·제보는 헤더에서 내리고 푸터 '체험·참여' 묶음과 홈 PlayStrip에서 닿는다(방문 기록상 헤더가 아니라 홈·영상 댓글에서 들어온다).
   //  · 2026-12-04 이름 맞추기(홈페이지 전체 정리): 칸 5개·순서는 그대로, 우리회사OS 풀이 = 'AI 업무 시스템' 하나,
   //    3D 월드는 헤더에서 내림(푸터·/about 맨 아래 링크만), 휴대폰 서랍의 영어 꼬리(en) 삭제.
+  //  · 2026-12-05 주종목 우리회사OS를 맨 앞 칸으로(대표 "머리 메뉴 맨 앞에 '우리회사OS'를 둘까요" → "응") — 칸 6개가 되므로
+  //    오른쪽의 '우리회사OS' 버튼은 없앴다(머리의 누를 것 수는 그대로). '구독 서비스' 안에 있던 줄(09-17)은 이 칸으로 옮김.
   nav: [
+    {
+      label: "우리회사OS", href: "/os",
+      children: [
+        { label: "10가지 일", href: "/os#kits" },
+        { label: "견적시스템 써 보기", href: "/os/demo" },
+        { label: "3분 무료 진단", href: "/os#scan" },
+        { label: "값 보기", href: "/os#price" },
+      ],
+    },
     {
       label: "회사소개", href: "/about",
       children: [
@@ -56,7 +67,6 @@ export const site = {
     {
       label: "구독 서비스", href: "/subscribe",
       children: [
-        { label: "우리회사OS (AI 업무 시스템)", href: "/os" }, // 2026-09-17 대표 지시 — 제품 메뉴에서 구독 메뉴로 이동 · 09-19 주종목이라 맨 위로
         { label: "디자인 구독", href: "/subscribe" },
         { label: "디자인 시스템", href: "/design" },
         { label: "안전관리 지도", href: "/safety-map" },
@@ -78,6 +88,17 @@ export const site = {
   ],
   // 푸터 전체 지도 — 헤더에 없는 쪽도 여기서 전부 닿는다(검색 = src/lib/search-index.ts).
   footerGroups: [
+    {
+      label: "우리회사OS · 구독 서비스", // 2026-12-05 머리 메뉴와 같이 주종목을 맨 앞으로
+      links: [
+        { label: "우리회사OS (AI 업무 시스템)", href: "/os" },
+        { label: "견적시스템 써 보기", href: "/os/demo" },
+        { label: "3분 무료 진단", href: "/os#scan" },
+        { label: "디자인 구독", href: "/subscribe" },
+        { label: "디자인 시스템", href: "/design" },
+        { label: "안전관리 지도", href: "/safety-map" },
+      ],
+    },
     {
       label: "회사소개",
       links: [
@@ -104,16 +125,6 @@ export const site = {
         { label: "콘텐츠별 제안서", href: "/products#contents" },
         { label: "노면표시재 부착 가이드", href: "/guide" },
         { label: "맞춤 견적 · 기준가 계산", href: "/quote" },
-      ],
-    },
-    {
-      label: "구독 서비스",
-      links: [
-        { label: "우리회사OS (AI 업무 시스템)", href: "/os" },
-        { label: "3분 무료 진단", href: "/os#scan" },
-        { label: "디자인 구독", href: "/subscribe" },
-        { label: "디자인 시스템", href: "/design" },
-        { label: "안전관리 지도", href: "/safety-map" },
       ],
     },
     {

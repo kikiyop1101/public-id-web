@@ -113,6 +113,8 @@ export default function Pricing() {
                     {t.period}
                   </span>
                 </p>
+                {/* 값은 따로 말하지 않는 한 부가세 포함(대표 12-05) — 맞춤 견적 칸은 금액이 없어 붙이지 않는다 */}
+                {t.price !== "맞춤 견적" && <p className="mt-1 text-xs text-ink-soft">부가세 포함</p>}
                 <ul className="mt-6 flex-1 space-y-3">
                   {t.features.map((f) => (
                     <li key={f} className="flex gap-2.5 text-sm text-ink">
@@ -150,7 +152,7 @@ export default function Pricing() {
                     <span className="font-bold text-teal-700">{t.renew}</span>
                   </div>
                   <p className="mt-1 text-xs leading-relaxed text-ink-soft">
-                    최초 1년 구독이 끝난 다음 달부터 적용됩니다.
+                    최초 1년 구독이 끝난 다음 달부터 적용됩니다(부가세 포함).
                   </p>
                 </div>
                 <div className="mt-6">

@@ -117,7 +117,11 @@ export default function Header() {
             <div key={n.href} className="group relative">
               <Link
                 href={n.href}
-                className="link-underline text-[15px] font-medium text-ink-soft transition-colors hover:text-ink"
+                className={cn(
+                  "link-underline text-[15px] transition-colors",
+                  // 주종목(12-05 맨 앞 칸) — 오른쪽 버튼을 없앤 대신 글자색으로 구분한다
+                  n.href === "/os" ? "font-semibold text-teal-700 hover:text-teal" : "font-medium text-ink-soft hover:text-ink",
+                )}
               >
                 {n.label}
               </Link>
@@ -128,7 +132,7 @@ export default function Header() {
                     <Link
                       key={c.href}
                       href={c.href}
-                      prefetch={c.href === "/diorama" ? false : undefined}
+                      prefetch={c.href === "/diorama" || c.href === "/os/demo" ? false : undefined}
                       className="block whitespace-nowrap rounded-lg px-3 py-2 text-sm text-ink-soft transition-colors hover:bg-cloud hover:text-ink"
                     >
                       {c.label}
@@ -155,13 +159,7 @@ export default function Header() {
           </button>
           {/* 2026-11-17 버튼 4개 → 2개(design.md §7 nav-bar "주 액션 navy + 보조 1개"). 첫 화면에서 누를 것이 9개(헤더 4·히어로 2·질문창·칩·도우미)라
               어느 것도 주 행동으로 읽히지 않았다. 3D 월드 = 푸터·/about 맨 아래 링크(12-04 헤더에서 내림), 견적 = 제품 메뉴 끝·히어로 칩·도우미, 상담·견적 문의 = 이 버튼 하나. */}
-          {/* 주종목 우리회사OS 상시 노출 — 2026-09-19 어사이드 점검 "상단에서 /os가 안 보인다" */}
-          <Link
-            href="/os"
-            className="inline-flex h-10 items-center justify-center rounded-full border border-teal bg-white/70 px-4 text-sm font-semibold text-teal-700 transition hover:bg-teal hover:text-white"
-          >
-            우리회사OS
-          </Link>
+          {/* 2026-12-05 주종목 우리회사OS는 메뉴 맨 앞 칸으로 옮겼다(대표 "응") — 여기 있던 버튼은 같은 길이 둘이 되어 없앰 */}
           <Link
             href="/contact"
             className="inline-flex h-10 items-center justify-center rounded-full bg-navy px-5 text-sm font-semibold text-white transition hover:bg-teal"
@@ -232,13 +230,6 @@ export default function Header() {
           {/* 2026-12-04 주종목·상담 버튼을 서랍 맨 위로 — 메뉴 20여 줄 맨 끝에 있어 휴대폰에서 안 보였다.
               shrink-0: 서랍(flex-col·max-h)이 화면보다 길면 두 버튼이 48px → 24px로 눌렸다(12-04 검수 실측) */}
           <Link
-            href="/os"
-            onClick={() => setOpen(false)}
-            className="inline-flex h-12 shrink-0 items-center justify-center rounded-full border border-teal bg-white px-5 font-semibold text-teal-700"
-          >
-            우리회사OS (AI 업무 시스템)
-          </Link>
-          <Link
             href="/contact"
             onClick={() => setOpen(false)}
             className="mb-2 inline-flex h-12 shrink-0 items-center justify-center rounded-full bg-navy px-5 font-semibold text-white"
@@ -250,16 +241,19 @@ export default function Header() {
               <Link
                 href={n.href}
                 onClick={() => setOpen(false)}
-                className="flex items-center rounded-xl px-3 py-3 text-base font-medium text-ink hover:bg-cloud"
+                className={cn(
+                  "flex items-center rounded-xl px-3 py-3 text-base hover:bg-cloud",
+                  n.href === "/os" ? "font-bold text-teal-700" : "font-medium text-ink",
+                )}
               >
-                {n.label}
+                {n.href === "/os" ? "우리회사OS (AI 업무 시스템)" : n.label}
               </Link>
               <div className="grid grid-cols-2 gap-x-1 pb-1 pl-3">
                 {n.children.map((c) => (
                   <Link
                     key={c.href}
                     href={c.href}
-                    prefetch={c.href === "/diorama" ? false : undefined}
+                    prefetch={c.href === "/diorama" || c.href === "/os/demo" ? false : undefined}
                     onClick={() => setOpen(false)}
                     className="flex min-h-11 items-center break-keep rounded-lg px-3 py-2 text-sm text-ink-soft hover:bg-cloud hover:text-ink"
                   >
