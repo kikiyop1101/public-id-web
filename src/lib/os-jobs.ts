@@ -104,8 +104,8 @@ export const OS_JOB_DETAILS: OsJobDetail[] = [
       }
     ],
     "film": {
-      "src": "/os/film/scan-v2.mp4",
-      "poster": "/os/film/scan-v2.webp",
+      "src": "/os/film/scan-v3.mp4",
+      "poster": "/os/film/scan-v3.webp",
       "alt": "책상 앞에 앉은 사장님이 휴대폰에 대고 묻고, 답을 읽으며 고개를 끄덕인다"
     },
     "stamp": false,
@@ -184,8 +184,8 @@ export const OS_JOB_DETAILS: OsJobDetail[] = [
       }
     ],
     "film": {
-      "src": "/os/film/quote-v2.mp4",
-      "poster": "/os/film/quote-v2.webp",
+      "src": "/os/film/quote-v3.mp4",
+      "poster": "/os/film/quote-v3.webp",
       "alt": "바닥재 견본을 펼쳐 둔 시공 사장님이 휴대폰에 견적을 부탁하고, 답을 보며 웃는다"
     },
     "stamp": true,
@@ -280,8 +280,8 @@ export const OS_JOB_DETAILS: OsJobDetail[] = [
     },
     "images": [],
     "film": {
-      "src": "/os/film/money-v2.mp4",
-      "poster": "/os/film/money-v2.webp",
+      "src": "/os/film/money-v3.mp4",
+      "poster": "/os/film/money-v3.webp",
       "alt": "가게 카운터에서 장부를 편 사장님이 휴대폰에 묻고, 답을 읽으며 안도한다"
     },
     "stamp": true,
@@ -364,8 +364,8 @@ export const OS_JOB_DETAILS: OsJobDetail[] = [
     },
     "images": [],
     "film": {
-      "src": "/os/film/people-v2.mp4",
-      "poster": "/os/film/people-v2.webp",
+      "src": "/os/film/people-v3.mp4",
+      "poster": "/os/film/people-v3.webp",
       "alt": "카페 사장님이 빈 근무표를 보며 휴대폰에 말하고, 답을 확인하며 고개를 끄덕인다"
     },
     "stamp": true,
@@ -428,8 +428,8 @@ export const OS_JOB_DETAILS: OsJobDetail[] = [
     },
     "images": [],
     "film": {
-      "src": "/os/film/customer-v2.mp4",
-      "poster": "/os/film/customer-v2.webp",
+      "src": "/os/film/customer-v3.mp4",
+      "poster": "/os/film/customer-v3.webp",
       "alt": "원두 가게 포장대에서 사장님이 휴대폰에 말하고, 답을 읽으며 웃는다"
     },
     "stamp": true,
@@ -514,8 +514,8 @@ export const OS_JOB_DETAILS: OsJobDetail[] = [
     },
     "images": [],
     "film": {
-      "src": "/os/film/content-v2.mp4",
-      "poster": "/os/film/content-v2.webp",
+      "src": "/os/film/content-v3.mp4",
+      "poster": "/os/film/content-v3.webp",
       "alt": "빵집 사장님이 갓 구운 소금빵 앞에서 휴대폰에 말하고, 답을 보며 웃는다"
     },
     "stamp": true,
@@ -600,8 +600,8 @@ export const OS_JOB_DETAILS: OsJobDetail[] = [
     },
     "images": [],
     "film": {
-      "src": "/os/film/docs-v2.mp4",
-      "poster": "/os/film/docs-v2.webp",
+      "src": "/os/film/docs-v3.mp4",
+      "poster": "/os/film/docs-v3.webp",
       "alt": "회의를 마친 대표가 공책을 보며 휴대폰에 말하고, 답을 확인한다"
     },
     "stamp": true,
@@ -691,8 +691,8 @@ export const OS_JOB_DETAILS: OsJobDetail[] = [
     },
     "images": [],
     "film": {
-      "src": "/os/film/stock-v2.mp4",
-      "poster": "/os/film/stock-v2.webp",
+      "src": "/os/film/stock-v3.mp4",
+      "poster": "/os/film/stock-v3.webp",
       "alt": "창고 선반의 빈 칸 앞에서 사장님이 휴대폰에 묻고, 답을 보며 고개를 끄덕인다"
     },
     "stamp": true,
@@ -781,8 +781,8 @@ export const OS_JOB_DETAILS: OsJobDetail[] = [
     },
     "images": [],
     "film": {
-      "src": "/os/film/leads-v2.mp4",
-      "poster": "/os/film/leads-v2.webp",
+      "src": "/os/film/leads-v3.mp4",
+      "poster": "/os/film/leads-v3.webp",
       "alt": "창밖 동네를 바라보던 사장님이 휴대폰에 말하고, 답을 읽는다"
     },
     "stamp": true,
@@ -846,8 +846,8 @@ export const OS_JOB_DETAILS: OsJobDetail[] = [
     },
     "images": [],
     "film": {
-      "src": "/os/film/assistant-v2.mp4",
-      "poster": "/os/film/assistant-v2.webp",
+      "src": "/os/film/assistant-v3.mp4",
+      "poster": "/os/film/assistant-v3.webp",
       "alt": "아침 책상에서 커피를 든 사장님이 휴대폰에 묻고, 답을 보며 웃는다"
     },
     "stamp": true,
