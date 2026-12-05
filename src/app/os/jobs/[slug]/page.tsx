@@ -6,6 +6,7 @@ import { OS_JOB_DETAILS, osJobBySlug } from '@/lib/os-jobs'
 import BreadcrumbLd from '@/components/BreadcrumbLd'
 import JobResult from '@/components/os/JobResult'
 import JobRail from '@/components/os/JobRail'
+import JobFilm from '@/components/os/JobFilm'
 
 // 우리회사OS 10가지 일 상세페이지 — 2026-12-04 대표 "상세페이지를 좀 더 보기 좋게 … 설명도 더욱 간결하게".
 // 고른 배치 = "사장님 한마디 → 돌아오는 것". 문구는 전부 src/lib/os-jobs.ts. 한 쪽 = 다섯 구역(첫 화면 · 이런 날 · 쓰는 길 · 함께 · 끝 행동).
@@ -85,6 +86,24 @@ export default async function OsJobPage({ params }: { params: Promise<{ slug: st
   if (job.paths.build)
     paths.push({ name: '구축', text: '우리회사OS 구축에 10가지 일이 모두 들어 있습니다.', links: [{ href: '/os#build', label: '구축 보기' }, { href: '/os#price', label: '값 보기' }] })
 
+  const sub = <p className={`text-ink-soft break-keep text-base leading-[1.7] sm:text-lg ${job.film ? 'max-w-[34em]' : ''}`}>{job.sub}</p>
+  const buttons = (
+    <div className="mt-7 flex flex-wrap items-center gap-3">
+      {demo ? (
+        <a href={OS_FREE_DEMO} className={BTN_MAIN}>
+          견적시스템 써 보기
+        </a>
+      ) : (
+        <a href="/os#scan" className={BTN_MAIN}>
+          3분 무료 진단
+        </a>
+      )}
+      <a href={contact} className={BTN_SUB}>
+        구축 상담
+      </a>
+    </div>
+  )
+
   return (
     <>
       <BreadcrumbLd
@@ -97,7 +116,7 @@ export default async function OsJobPage({ params }: { params: Promise<{ slug: st
       {/* 1 첫 화면 — 위층: 약속 한 문장 */}
       <section className="bg-white">
         <div className="mx-auto max-w-[1200px] px-5 pb-11 pt-10 sm:px-8 sm:pb-16 sm:pt-14">
-          <div className="grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-x-8">
+          <div className={`grid gap-8 lg:grid-cols-12 lg:gap-x-8 ${job.film ? 'lg:items-center' : 'lg:items-end'}`}>
             <div className="lg:col-span-7">
               <p className="text-teal-700 text-[15px] font-bold">
                 <Link href="/os" className="hover:underline">
@@ -113,24 +132,23 @@ export default async function OsJobPage({ params }: { params: Promise<{ slug: st
                   </span>
                 ))}
               </h1>
+              {job.film && (
+                <div className="mt-8">
+                  {sub}
+                  {buttons}
+                </div>
+              )}
             </div>
-            <div className="lg:col-span-5">
-              <p className="text-ink-soft break-keep text-base leading-[1.7] sm:text-lg">{job.sub}</p>
-              <div className="mt-7 flex flex-wrap items-center gap-3">
-                {demo ? (
-                  <a href={OS_FREE_DEMO} className={BTN_MAIN}>
-                    견적시스템 써 보기
-                  </a>
-                ) : (
-                  <a href="/os#scan" className={BTN_MAIN}>
-                    3분 무료 진단
-                  </a>
-                )}
-                <a href={contact} className={BTN_SUB}>
-                  구축 상담
-                </a>
+            {job.film ? (
+              <div className="lg:col-span-5">
+                <JobFilm film={job.film} />
               </div>
-            </div>
+            ) : (
+              <div className="lg:col-span-5">
+                {sub}
+                {buttons}
+              </div>
+            )}
           </div>
         </div>
       </section>

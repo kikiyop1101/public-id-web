@@ -76,6 +76,11 @@ const nextConfig: NextConfig = {
         source: "/:file(.*\\.(?:webp|png|jpg|jpeg|gif|svg|mp4|webm))",
         headers: [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" }],
       },
+      // 2026-12-06 일 상세페이지 첫 화면 영상·포스터(public/os/film) — 파일 이름에 -v1이 들어 있어 바뀌면 이름이 바뀐다. 위 확장자 규칙보다 뒤에 둬 이 경로만 1년 immutable로 덮는다.
+      {
+        source: "/os/film/:path*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
+      },
     ];
   },
   async rewrites() {

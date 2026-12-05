@@ -14,6 +14,8 @@ export type OsJobExample = {
 
 export type OsJobImage = { src: string; alt: string; w: number; h: number; kind: 'paper' | 'phone' | 'wide' }
 
+export type OsJobFilm = { src: string; poster: string; alt: string }
+
 export type OsJobDetail = {
   slug: string
   name: string
@@ -30,6 +32,8 @@ export type OsJobDetail = {
   example: Partial<OsJobExample>
   /** 실제 화면이 있는 일만 */
   images: OsJobImage[]
+  /** 첫 화면의 짧은 루프 영상(연출 장면 · AI 생성) — 없으면 null */
+  film: OsJobFilm | null
   /** '사장님 확인' 도장을 찍는가 — 업무진단은 확인할 결과물이 아니라 진단 화면이라 찍지 않는다 */
   stamp: boolean
   /** 이 일만 따로 사는 묶음의 구매 주소(판매 중일 때만) */
@@ -99,6 +103,11 @@ export const OS_JOB_DETAILS: OsJobDetail[] = [
         "kind": "phone"
       }
     ],
+    "film": {
+      "src": "/os/film/scan-v1.mp4",
+      "poster": "/os/film/scan-v1.webp",
+      "alt": "아침 사무실 책상에 서류철과 택배 상자, 공책이 나란히 놓여 있고 청록 머그잔에서 김이 오른다"
+    },
     "stamp": false,
     "store": "https://www.latpeed.com/products/8rhcp",
     "paths": {
@@ -174,6 +183,11 @@ export const OS_JOB_DETAILS: OsJobDetail[] = [
         "kind": "phone"
       }
     ],
+    "film": {
+      "src": "/os/film/quote-v1.mp4",
+      "poster": "/os/film/quote-v1.webp",
+      "alt": "바닥재 견본과 빈 견적 양식이 놓인 시공 사무실 책상, 청록 머그잔에서 김이 오른다"
+    },
     "stamp": true,
     "store": "https://www.latpeed.com/products/GWXB-",
     "paths": {
@@ -265,6 +279,11 @@ export const OS_JOB_DETAILS: OsJobDetail[] = [
       "check": "가격은 자동으로 바꾸지 않습니다. 가격을 정하는 것은 사장님입니다."
     },
     "images": [],
+    "film": {
+      "src": "/os/film/money-v1.mp4",
+      "poster": "/os/film/money-v1.webp",
+      "alt": "영수증이 꽂힌 꽂이와 펼친 장부가 놓인 가게 책상에 늦은 오후 햇살이 든다"
+    },
     "stamp": true,
     "store": "https://www.latpeed.com/products/1WlfB",
     "paths": {
@@ -344,6 +363,11 @@ export const OS_JOB_DETAILS: OsJobDetail[] = [
       "check": "노무 자문이 아닙니다. 최종 지급액은 노무사나 고용노동부(1350)에서 확인하세요."
     },
     "images": [],
+    "film": {
+      "src": "/os/film/people-v1.mp4",
+      "poster": "/os/film/people-v1.webp",
+      "alt": "앞치마 석 장이 걸린 카페 벽과 비어 있는 주간 근무표"
+    },
     "stamp": true,
     "store": "https://www.latpeed.com/products/SJiMY",
     "paths": {
@@ -403,6 +427,11 @@ export const OS_JOB_DETAILS: OsJobDetail[] = [
       "check": "별점 1~2 리뷰는 자동으로 쓰지 않고 사장님께 넘깁니다."
     },
     "images": [],
+    "film": {
+      "src": "/os/film/customer-v1.mp4",
+      "poster": "/os/film/customer-v1.webp",
+      "alt": "포장을 마친 종이봉투와 택배 상자가 놓인 원두 가게 포장대"
+    },
     "stamp": true,
     "store": "https://www.latpeed.com/products/SwOwc",
     "paths": {
@@ -484,6 +513,11 @@ export const OS_JOB_DETAILS: OsJobDetail[] = [
       "check": "촬영과 올리기는 사장님이 직접 하십니다. 만든 글은 확인한 뒤에만 나갑니다."
     },
     "images": [],
+    "film": {
+      "src": "/os/film/content-v1.mp4",
+      "poster": "/os/film/content-v1.webp",
+      "alt": "갓 구운 소금빵 한 판과 그 앞에 세워 둔 휴대폰 삼각대"
+    },
     "stamp": true,
     "store": null,
     "paths": {
@@ -565,6 +599,11 @@ export const OS_JOB_DETAILS: OsJobDetail[] = [
       "check": "후속 메일은 초안까지만 만듭니다. 보내는 것은 사장님이 하십니다."
     },
     "images": [],
+    "film": {
+      "src": "/os/film/docs-v1.mp4",
+      "poster": "/os/film/docs-v1.webp",
+      "alt": "회의가 끝난 탁자에 펼쳐진 공책 세 권과 빈 화이트보드"
+    },
     "stamp": true,
     "store": "https://www.latpeed.com/products/oq0UK",
     "paths": {
@@ -651,6 +690,11 @@ export const OS_JOB_DETAILS: OsJobDetail[] = [
       "check": "발주는 하지 않습니다. 정하고 누르는 것은 사장님입니다."
     },
     "images": [],
+    "film": {
+      "src": "/os/film/stock-v1.mp4",
+      "poster": "/os/film/stock-v1.webp",
+      "alt": "상자가 줄지어 놓인 창고 선반 한가운데의 빈 칸"
+    },
     "stamp": true,
     "store": "https://www.latpeed.com/products/RciCc",
     "paths": {
@@ -736,6 +780,11 @@ export const OS_JOB_DETAILS: OsJobDetail[] = [
       "check": "후보를 찾아 정리까지만 합니다. 연락은 사장님이 직접 하십니다."
     },
     "images": [],
+    "film": {
+      "src": "/os/film/leads-v1.mp4",
+      "poster": "/os/film/leads-v1.webp",
+      "alt": "창밖으로 동네 거리가 보이는 사무실 창가 책상과 빈 명함 꽂이"
+    },
     "stamp": true,
     "store": "https://www.latpeed.com/products/Byfz-",
     "paths": {
@@ -796,6 +845,11 @@ export const OS_JOB_DETAILS: OsJobDetail[] = [
       "check": "메일은 답장 초안까지만 만들고, 보내는 것은 사장님이 하십니다."
     },
     "images": [],
+    "film": {
+      "src": "/os/film/assistant-v1.mp4",
+      "poster": "/os/film/assistant-v1.webp",
+      "alt": "이른 아침 햇살이 드는 책상에 닫힌 노트북과 공책, 김이 오르는 청록 머그잔"
+    },
     "stamp": true,
     "store": "https://www.latpeed.com/products/H0X2X",
     "paths": {
