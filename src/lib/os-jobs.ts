@@ -1,6 +1,6 @@
 // 우리회사OS 10가지 일 — 상세페이지(/os/jobs/<slug>) 자료. 2026-12-04 대표 "상세페이지를 좀 더 보기 좋게 … 설명도 더욱 간결하면서 보는사람이 이해하기 쉽게".
 // 이름·한 줄은 src/lib/os-lineup.ts(OS_JOBS)와 같다. 사실 출처 = 볼트 Agent/관리본부/PI-OS/배포판/우리회사OS-10종-정본.json · 홍보 정본 os-promo-canon.md.
-// 예시(example)는 실제로 나온 결과물만 쓴다(가상의 가게 자료) — 지어서 채우지 않는다. 이 파일은 작업 폴더의 gen_os_jobs_ts.py가 만든다.
+// 예시(example)는 실제로 나온 결과물만 쓴다(가상의 가게 자료) — 지어서 채우지 않는다. 이 파일은 볼트 Agent/관리본부/우리회사OS/_만드는-도구/홈페이지-일-상세/gen_os_jobs_ts.py가 만든다(글 원본 = 같은 폴더 jobs.json).
 
 export type OsJobExample = {
   in_label: string
