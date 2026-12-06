@@ -410,7 +410,7 @@ export default function OsPage() {
           ))}
         </div>
         <p className="text-ink-soft mt-8 break-keep text-[15px]">
-          따로 드는 것은 AI 구독료뿐입니다(월 2~3만 원, 이미 쓰고 계시면 추가 비용 없음).
+          따로 드는 것은 AI 구독료뿐입니다(구축의 비서는 Claude로 돌아가 귀사 이름의 Claude 구독이 필요합니다. 월 2~3만 원 요금제부터, 이미 쓰고 계시면 추가 비용 없음).
         </p>
       </section>
 
