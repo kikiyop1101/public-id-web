@@ -66,8 +66,8 @@ const QUOTE_SHOTS = [
 ]
 
 const BUILD_SHOTS = [
-  { src: '/os/layer1-sheet.webp', w: 1600, h: 1146, alt: '회사 기록을 한곳에 모은 화면 — 오늘의 브리핑과 업무 상태(예시 데이터)', cap: '회사 기록을 한곳에 모은 화면' },
-  { src: '/os/layer3-board.webp', w: 1600, h: 956, alt: 'AI 직원이 일을 올리고 처리하는 작업보드(카드 내용은 가림)', cap: 'AI 직원이 일을 올리고 처리하는 작업보드' },
+  { src: '/os/layer1-sheet.webp', w: 1600, h: 1146, alt: '퍼블릭아이디 자체 운영의 기록 화면 — 오늘의 브리핑과 업무 상태(예시 데이터)', cap: '퍼블릭아이디 자체 운영의 기록 화면(예시)' },
+  { src: '/os/layer3-board.webp', w: 1600, h: 956, alt: '퍼블릭아이디 자체 운영의 작업보드(카드 내용은 가림)', cap: '퍼블릭아이디 자체 운영의 작업보드(예시, 구축 기본 구성에는 들어 있지 않음)' },
   { src: '/os/layer2-brief.webp', w: 1200, h: 682, alt: '아침에 받는 브리핑 — 오늘의 경보와 할 일(예시 데이터)', cap: '아침에 받는 브리핑' },
 ]
 
@@ -317,7 +317,7 @@ export default function OsPage() {
             반복 업무를 하나씩 AI에 넘겼고, 그때 만든 것을 다듬어 우리회사OS로 냅니다.
           </p>
           <p className="text-ink mt-4 break-keep text-base font-semibold">
-            하루 178번 AI가 스스로 일하고, 자동 작업 152개가 시간표대로 돕니다(2026년 10월 25일 기준).
+            퍼블릭아이디 자체 운영 기록입니다. 하루 178번 AI가 스스로 일하고, 자동 작업 152개가 시간표대로 돕니다(2026년 10월 25일 기준).
           </p>
 
           <figure className="border-line mt-10 overflow-hidden rounded-3xl border bg-white">
@@ -362,7 +362,7 @@ export default function OsPage() {
             ))}
           </div>
           <p className="text-ink border-line mt-10 break-keep border-t pt-6 text-base">
-            들어 있는 것: 회사 PC의 AI 비서 · 10가지 일 · 회사 기록 한곳 · AI 직원 · 교육
+            들어 있는 것: 회사 PC의 Claude 비서 · 회사 규약과 사업 정본 · 10가지 일 · 예약 실행 · 교육 · 1년 이용
           </p>
         </div>
       </section>

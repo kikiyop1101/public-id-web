@@ -54,8 +54,8 @@ export const OS_TIERS: OsTier[] = [
     vat: true,
     items: [
       '퍼블릭아이디가 쓰는 구조 그대로',
-      '회사 PC의 AI 비서 + 10가지 일',
-      '회사 기록 한곳 + AI 직원',
+      '회사 PC의 Claude 비서 + 10가지 일',
+      '회사 규약과 사업 정본 + 예약 실행',
       '교육 · 1년 이용',
       `2년차부터 연 ${won(OS_PRICE.buildYearly)}원`,
     ],
