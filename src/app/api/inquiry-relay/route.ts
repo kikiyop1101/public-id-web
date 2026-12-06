@@ -70,8 +70,6 @@ export async function POST(request: Request) {
     "sha256=" + createHmac("sha256", secret).update(payload, "utf8").digest("hex");
 
   try {
-    const ac = new AbortController();
-    const timer = setTimeout(() => ac.abort(), 4000);
     await fetch(WEBHOOK_URL, {
       method: "POST",
       headers: {
@@ -79,9 +77,8 @@ export async function POST(request: Request) {
         "X-Hub-Signature-256": sig,
       },
       body: payload,
-      signal: ac.signal,
+      signal: AbortSignal.timeout(4000),
     });
-    clearTimeout(timer);
   } catch (err) {
     // 릴레이 실패는 이메일 경로가 있으므로 치명적이지 않다 — 기록만 남긴다.
     console.error("inquiry-relay failed:", err);

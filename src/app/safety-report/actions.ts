@@ -104,15 +104,12 @@ async function notifyReportTelegram(
   })
   const sig = 'sha256=' + createHmac('sha256', secret).update(payload, 'utf8').digest('hex')
   try {
-    const ac = new AbortController()
-    const timer = setTimeout(() => ac.abort(), 4000)
     await fetch(url, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'X-Hub-Signature-256': sig },
       body: payload,
-      signal: ac.signal,
+      signal: AbortSignal.timeout(4000),
     })
-    clearTimeout(timer)
   } catch (err) {
     console.error('report notify failed:', err)
   }

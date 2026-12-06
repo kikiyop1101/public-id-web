@@ -52,8 +52,8 @@ export default async function SafetyReportPage() {
   ]
 
   // 스토리 카드: 사진 있는 승인 건(시공 사례 우선) 최대 6건, 서명 URL 1시간
-  const storySource = [...reports]
-    .sort((a, b) => (a.kind === 'showcase' ? -1 : 0) - (b.kind === 'showcase' ? -1 : 0))
+  const storySource = reports
+    .toSorted((a, b) => (a.kind === 'showcase' ? -1 : 0) - (b.kind === 'showcase' ? -1 : 0))
     .filter((report) => report.photos.length > 0)
     .slice(0, 6)
   const stories = await Promise.all(
