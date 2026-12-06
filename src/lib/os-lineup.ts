@@ -6,15 +6,15 @@ export type OsJob = { name: string; line: string; href?: string; linkLabel?: str
 
 /** 맡길 수 있는 일 10가지 — 지금 바로 써 볼 수 있는 두 가지에만 링크가 있다(나머지는 써 보기가 열리면 붙인다). */
 export const OS_JOBS: OsJob[] = [
-  { name: '업무진단', line: '우리 회사에서 AI에 먼저 맡길 일 3가지와 순서', href: '#scan', linkLabel: '지금 진단하기' },
+  { name: '업무진단', line: '우리 회사에서 AI에 맡길 일의 순서', href: '#scan', linkLabel: '지금 진단하기' },
   { name: '견적청구', line: '견적 3안부터 명세서·계약서 확인·수금 문자까지', href: '/os/demo', linkLabel: '견적시스템에서 써 보기' },
   { name: '돈관리', line: '이번 달 마감, 90일 잔액, 새는 고정비, 남는 장사인지' },
   { name: '사람관리', line: '채용 공고, 알바 근태·주휴수당, 인수인계' },
   { name: '손님응대', line: '리뷰 답글·문의 답변·예약 문자를 가게 말투로' },
-  { name: '홍보콘텐츠', line: '주제 하나로 블로그·쇼츠 대본·SNS 글을 한꺼번에' },
+  { name: '홍보콘텐츠', line: '블로그·쇼츠 대본·SNS 글·상세페이지를 도구별로' },
   { name: '회사문서', line: '회사 소개서·공지문·가격표·회의록' },
   { name: '재고발주', line: '지금 재고, 발주할 때, 반품이 느는 이유' },
-  { name: '일감찾기', line: '입찰 공고·새 거래처·지원사업을 업종·지역으로' },
+  { name: '일감찾기', line: '뉴스에서 영업할 곳 후보, 지원사업 신청 자격 판정' },
   { name: '사장비서', line: '아침 3분 브리핑과 메일 정리' },
 ]
 
