@@ -41,6 +41,8 @@ const RUNTIME_ONLY = [
 ];
 // 이 서버가 아니라 외부로 넘어가는 주소(rewrite) — 링크 검사에서 뺀다.
 const EXTERNAL_PREFIX = [/^\/pis(\/|$)/];
+// 주소의 #가 id가 아니라 화면 전환(app.js hashchange)인 쪽 — 앵커 검사에서 뺀다
+const HASH_ROUTED = ["/os/demo"];
 
 const args = process.argv.slice(2);
 const argVal = (name) => {
@@ -338,6 +340,7 @@ async function main() {
       }
     }
     for (const [from, target, anchor] of anchorRefs) {
+      if (HASH_ROUTED.includes(target)) continue;
       const f = await finalOf(target);
       if (f.status === 200 && f.info?.ids && !f.info.ids.has(anchor)) {
         problems.push({ kind: "link-anchor", page: from, detail: `${target}#${anchor} — 대상 쪽에 id="${anchor}" 없음` });
