@@ -43,6 +43,19 @@ const BTN_SUB =
 // 해부도 두 버튼은 아치 그라데이션으로 눈에 띄게(대표 12-08 — '구축 상담' 옆·구조 칸)
 const BTN_ARCH =
   'bg-arch inline-flex h-14 items-center justify-center rounded-full px-7 text-[15px] font-semibold text-white transition hover:brightness-105'
+// 10가지 일 줄의 '눌러서 보게 될 것'(대표 12-08 "자세히 < 이걸 누를 생각이 잘 안들거든") — 상세 쪽의 실제 예시 결과 이름(os-jobs.ts example.out_label)을 짧게
+const JOB_PEEK: Record<string, string> = {
+  scan: '진단 결과',
+  quote: '견적서와 수금 문자',
+  money: '마진 리포트',
+  people: '주휴수당 표',
+  customer: '리뷰 답글',
+  content: '쇼츠 촬영 순서',
+  docs: '회의 실행 항목',
+  stock: '발주 리포트',
+  leads: '영업할 곳 후보',
+  assistant: '아침 브리핑',
+}
 // 가격 칸 버튼 — 두 개가 칸 폭(약 315px) 안에 가로 한 줄로 들어가게 작게(대표 12-08 "크기를 줄여서라도 가로로")
 const TIER_BTN = 'inline-flex h-12 items-center justify-center whitespace-nowrap rounded-full px-3 text-[13px] font-semibold transition xl:px-4 xl:text-[14px]'
 const TIER_MAIN = `bg-teal-700 text-white hover:brightness-110 ${TIER_BTN}`
@@ -212,9 +225,24 @@ export default function OsPage() {
             return (
               <li key={j.name} className="border-line border-b py-3">
                 {slug ? (
-                  <Link href={`/os/jobs/${slug}`} className="group flex min-h-12 items-baseline justify-between gap-4 py-2">
-                    {text}
-                    <span className="text-ink-soft flex-none text-sm">자세히</span>
+                  <Link
+                    href={`/os/jobs/${slug}`}
+                    className="group -mx-3 flex items-start gap-4 rounded-2xl px-3 py-3 transition-colors hover:bg-white focus-visible:bg-white"
+                  >
+                    <Image
+                      src={`/os/film/${slug}-v4.webp`}
+                      width={960}
+                      height={720}
+                      sizes="88px"
+                      alt=""
+                      className="border-line mt-0.5 h-[60px] w-[80px] flex-none rounded-xl border object-cover sm:h-[66px] sm:w-[88px]"
+                    />
+                    <div className="min-w-0 flex-1">
+                      {text}
+                      <span className="border-teal-700 text-teal-700 group-hover:bg-teal-700 group-focus-visible:bg-teal-700 group-hover:text-white group-focus-visible:text-white mt-3 inline-flex h-9 items-center rounded-full border px-4 text-[13.5px] font-semibold transition-colors">
+                        {(JOB_PEEK[slug] || j.name) + ' 예시 보기'}
+                      </span>
+                    </div>
                   </Link>
                 ) : (
                   <div className="py-2">{text}</div>
@@ -222,7 +250,7 @@ export default function OsPage() {
                 {j.href && (
                   <a
                     href={j.href}
-                    className="text-teal-700 inline-flex min-h-10 items-center text-sm font-semibold underline underline-offset-4 hover:no-underline"
+                    className="text-teal-700 ml-[96px] inline-flex min-h-10 items-center text-sm font-semibold underline underline-offset-4 hover:no-underline sm:ml-[104px]"
                   >
                     {j.linkLabel}
                   </a>
