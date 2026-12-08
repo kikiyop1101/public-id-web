@@ -4,7 +4,6 @@ import Link from 'next/link'
 import { pageMeta } from '@/lib/seo'
 import { OS_FAQ, OS_INDUSTRY, OS_JOBS, OS_PRICE, OS_STEPS, OS_SUMMARY, OS_TIERS, won } from '@/lib/os-lineup'
 import ScanClient from '@/components/ScanClient'
-import LazyIframe from '@/components/LazyIframe'
 import BreadcrumbLd from '@/components/BreadcrumbLd'
 import { OS_JOB_DETAILS } from '@/lib/os-jobs'
 
@@ -25,6 +24,7 @@ const CONTACT_URL = `/contact?msg=${encodeURIComponent('[우리회사OS 구축 �
 const QUOTE_CONTACT_URL = `/contact?msg=${encodeURIComponent('[우리회사OS 견적시스템 상담] ')}`
 // 2026-12-08 대표 지시 — 우리회사OS 해부도(정적 쪽, 볼트 Agent/관리본부/윤결-시스템-소개/build-os.mjs가 만든다)를 '구축 상담' 옆 버튼으로
 const ANATOMY_URL = '/os-anatomy/index.html'
+const SYSTEM_ANATOMY_URL = '/system-anatomy/index.html'
 // 가격 세 칸(OS_TIERS 순서: 무료 · 견적시스템 · 구축)의 버튼
 const TIER_CTA: { href: string; label: string }[] = [
   { href: DEMO_URL, label: '견적시스템 써 보기' },
@@ -38,6 +38,9 @@ const BTN_MAIN =
   'bg-teal-700 inline-flex h-14 items-center justify-center rounded-full px-7 text-[15px] font-semibold text-white transition hover:brightness-110'
 const BTN_SUB =
   'border-line-strong text-ink inline-flex h-14 items-center justify-center rounded-full border bg-white px-7 text-[15px] font-semibold transition hover:border-teal-700'
+// 해부도 두 버튼은 아치 그라데이션으로 눈에 띄게(대표 12-08 — '구축 상담' 옆·구조 칸)
+const BTN_ARCH =
+  'bg-arch inline-flex h-14 items-center justify-center rounded-full px-7 text-[15px] font-semibold text-white transition hover:brightness-105'
 const SHOT_FRAME = 'border-line overflow-hidden rounded-2xl border bg-white'
 const PHONE_FRAME = 'border-line-strong rounded-[40px] border bg-white p-2.5'
 
@@ -73,18 +76,27 @@ const BUILD_SHOTS = [
   { src: '/os/layer2-brief.webp', w: 1200, h: 682, alt: '아침에 받는 브리핑 — 오늘의 경보와 할 일(예시 데이터)', cap: '아침에 받는 브리핑' },
 ]
 
-// 입체도 번호 설명 — 그림(/embed/ai-anatomy.html) 안 이름표와 같은 문구(빌드 정본 = 볼트 html-작업\2026-10-25-입체도-src\build.mjs LABELS)
-const ANATOMY_KEYS: [string, string][] = [
-  ['들어오는 신호', '메일·입찰·톡톡·댓글·뉴스'],
-  ['지식 서랍', '회사 사실·대표 판단 정본'],
-  ['AI 지휘실', 'AI 직원 6명이 나누고 짓고 검수'],
-  ['영업·입찰·견적', '영업 메일·입찰·견적 자동'],
-  ['콘텐츠', '영상·카드·블로그 매일 발행'],
-  ['고객 응대', '메일·톡톡·댓글 자동 답변'],
-  ['대표 — 승인만', '돈·계약만 사람에게 갑니다'],
-  ['결과로 재기', '성과가 다음 일로 되돌아감'],
-  ['안전망', '밤새 감시, 아침에 수리'],
+// 2026-12-08 구조 칸 — 퍼블릭아이디 전체와 우리회사OS로 옮긴 것을 해부도 두 장으로(옛 10-25 입체도 /embed/ai-anatomy.html 대신).
+// 두 쪽의 원본 = 볼트 Agent/관리본부/윤결-시스템-소개(build.mjs·build-os.mjs), 숫자 = 2026-12-08 실측·설치 묶음 0.9.4.
+const ANATOMY_CARDS = [
+  {
+    href: SYSTEM_ANATOMY_URL,
+    img: '/system-anatomy/og.jpg',
+    alt: '퍼블릭아이디 AI 작업 시스템 해부도 첫 화면 — 바탕·기억과 정본·장치·봇 다섯·윤결·대표 여섯 층이 벌어진 입체 그림',
+    title: '퍼블릭아이디가 쓰는 전체',
+    desc: 'AI 작업 파트너와 봇 다섯, 자동 작업 188건, 기억과 지킴 장치까지 — 우리 회사가 일하는 구조 전부입니다.',
+    cta: '퍼블릭아이디 해부도',
+  },
+  {
+    href: ANATOMY_URL,
+    img: '/os-anatomy/og.jpg',
+    alt: '우리회사OS 해부도 첫 화면 — 사장님 PC·회사 정보와 기억·지킴 장치·기능 16가지·비서·사장님 여섯 층이 벌어진 입체 그림',
+    title: '우리회사OS로 옮긴 것',
+    desc: 'Claude 계정 하나로 도는 비서와 기능 16가지, 정해진 시간 일 43가지 — 회사 PC 한 대에 들어가는 만큼입니다.',
+    cta: '우리회사OS 해부도',
+  },
 ]
+
 
 export default function OsPage() {
   const jsonLd = {
@@ -313,38 +325,46 @@ export default function OsPage() {
       {/* 전체 구축 — 우리 회사가 매일 쓰는 AI 운영 구조(입체도는 2026-10-25 대표 "홈페이지에 걸고" 그대로 둔다) */}
       <section id="build" className="cv-defer bg-cloud border-line scroll-mt-24 border-y">
         <div className={WRAP}>
-          <h2 className={`${SECTION_H2} max-w-[24ch]`}>퍼블릭아이디가 매일 쓰는 구조 그대로 깔아 드립니다</h2>
+          <h2 className={`${SECTION_H2} max-w-[26ch]`}>퍼블릭아이디가 매일 쓰는 구조에서, 회사 PC 한 대로 도는 것을 옮겨 드립니다</h2>
           <p className="text-ink-soft mt-6 max-w-[44em] break-keep text-lg leading-relaxed">
             퍼블릭아이디는 직원 몇 명이 B2G 입찰부터 시공·콘텐츠 발행까지 굴리는 회사입니다. 사람을 늘리는 대신
-            반복 업무를 하나씩 AI에 넘겼고, 그때 만든 것을 다듬어 우리회사OS로 냅니다.
+            반복 업무를 하나씩 AI에 넘겼고, 그 구조를 하나씩 따져 다른 회사 PC 한 대에서도 그대로 도는 것을 다듬어
+            우리회사OS로 냅니다.
           </p>
           <p className="text-ink mt-4 break-keep text-base font-semibold">
-            퍼블릭아이디 자체 운영 기록입니다. 하루 178번 AI가 스스로 일하고, 자동 작업 152개가 시간표대로 돕니다(2026년 10월 25일 기준).
+            퍼블릭아이디 자체 운영 기록입니다. 자동 작업 188건이 시간표대로 돌고, 봇 다섯이 메일·조달 소식·공식
+            계정·리드·보고를 나눠 맡습니다(2026년 12월 8일 기준).
           </p>
 
-          <figure className="border-line mt-10 overflow-hidden rounded-3xl border bg-white">
-            {/* 화면 400px 앞에서 붙인다(LazyIframe 주석 — 기본 lazy는 휴대폰 첫 로드에 입체도를 실었다, 2026-11-04) */}
-            <LazyIframe
-              src="/embed/ai-anatomy.html"
-              title="퍼블릭아이디 AI 운영 구조 입체도 — 신호가 지휘실을 거쳐 영업·콘텐츠·고객 응대로 나뉘고, 돈·계약만 대표 승인"
-              className="block aspect-[1000/600] w-full max-sm:aspect-[700/500]"
-            />
-          </figure>
-          <ol className="mt-8 grid gap-x-8 gap-y-3 sm:grid-cols-2 lg:grid-cols-3">
-            {ANATOMY_KEYS.map(([t, s], i) => (
-              <li key={t} className="flex items-baseline gap-3 break-keep">
-                <span
-                  className={`${i === 2 || i === 6 ? 'bg-teal-700' : 'bg-navy'} inline-flex size-6 flex-none translate-y-1 items-center justify-center rounded-full text-xs font-extrabold text-white`}
-                >
-                  {i + 1}
-                </span>
-                <span>
-                  <b className="text-ink">{t}</b> <span className="text-ink-soft">— {s}</span>
-                </span>
-              </li>
+          <div className="mt-10 grid gap-6 md:grid-cols-2">
+            {ANATOMY_CARDS.map((c) => (
+              <article key={c.href} className="border-line flex flex-col overflow-hidden rounded-3xl border bg-white">
+                <a href={c.href} tabIndex={-1} aria-hidden="true" className="border-line block border-b">
+                  <Image
+                    src={c.img}
+                    width={1200}
+                    height={630}
+                    sizes="(min-width: 768px) 560px, 100vw"
+                    alt={c.alt}
+                    className="h-auto w-full"
+                  />
+                </a>
+                <div className="flex flex-1 flex-col p-6 sm:p-8">
+                  <h3 className="text-ink text-xl font-bold tracking-[-0.011em]">{c.title}</h3>
+                  <p className="text-ink-soft mt-2 break-keep text-[15px] leading-relaxed">{c.desc}</p>
+                  <div className="mt-auto pt-6">
+                    <a href={c.href} className={BTN_ARCH}>
+                      {c.cta}
+                    </a>
+                  </div>
+                </div>
+              </article>
             ))}
-          </ol>
-          <p className="text-ink-soft mt-6 break-keep text-sm">그림의 움직임은 하루 일의 흐름을 보여 주는 예시입니다.</p>
+          </div>
+          <p className="text-ink-soft mt-6 break-keep text-[15px]">
+            퍼블릭아이디가 쓰는 할 일 88가지 가운데 42가지는 그대로, 16가지는 일부만 옮겼습니다. 이 회사에만 맞는 것,
+            특정 사이트·계정에 묶인 것, 봇 다섯은 옮기지 않았습니다(2026년 12월 7일 설치 묶음 0.9.4 기준).
+          </p>
 
           <div className="mt-14 grid gap-6 md:grid-cols-3">
             {BUILD_SHOTS.map((s) => (
@@ -407,7 +427,7 @@ export default function OsPage() {
                     {TIER_CTA[i].label}
                   </a>
                   {TIER_CTA[i].href === CONTACT_URL && (
-                    <a href={ANATOMY_URL} className={BTN_SUB}>
+                    <a href={ANATOMY_URL} className={BTN_ARCH}>
                       우리회사OS 해부도
                     </a>
                   )}
@@ -487,11 +507,11 @@ export default function OsPage() {
             >
               구축 상담
             </a>
-            <a
-              href={ANATOMY_URL}
-              className="inline-flex h-14 items-center justify-center rounded-full border border-white/40 px-7 text-[15px] font-semibold text-white transition hover:border-white"
-            >
+            <a href={ANATOMY_URL} className={BTN_ARCH}>
               우리회사OS 해부도
+            </a>
+            <a href={SYSTEM_ANATOMY_URL} className={BTN_ARCH}>
+              퍼블릭아이디 해부도
             </a>
           </div>
           <p className="mt-6 break-keep text-sm text-white/70">
