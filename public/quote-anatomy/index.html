@@ -381,6 +381,7 @@ table.tbl{width:100%;border-collapse:collapse;font-size:14px;min-width:720px}
 .steps5 b{display:block;color:var(--ink);font-size:16px;margin-bottom:4px}
 .text-link{color:var(--ps);font-weight:700;text-decoration:underline;text-underline-offset:4px}
 .text-link:hover{text-decoration:none}
+.crop.tall{max-width:460px;justify-self:center;width:100%}
 
 </style>
 </head>
@@ -409,6 +410,8 @@ table.tbl{width:100%;border-collapse:collapse;font-size:14px;min-width:720px}
       <ul class="qpoints" aria-label="한눈에">
         <li><b>설치 없이</b>브라우저에서 바로, 휴대폰에서도</li>
         <li><b>우리 회사 단가로</b>면적·구간·재단비·최저가까지 계산</li>
+        <li><b>견적 3안</b>실속·기본·추천 세 금액을 나란히</li>
+        <li><b>수금 문자</b>입금이 늦으면 날수에 맞는 문구까지</li>
         <li><b>서류 네 가지</b>견적서·거래명세서·산출내역서·작업지시서</li>
       </ul>
       <p class="note">이 쪽의 화면은 모두 실제 시스템에 가상 회사 '가나다인테리어'의 자료를 넣어 찍었습니다.</p>
@@ -428,7 +431,8 @@ table.tbl{width:100%;border-collapse:collapse;font-size:14px;min-width:720px}
       <div class="vs-row"><p class="vs-a">단가표 파일을 열어 품목 값을 찾아 옮겨 적는다</p><p class="vs-b">품명을 치면 단가표에서 규격·단위·단가가 함께 들어옵니다</p></div>
       <div class="vs-row"><p class="vs-a">가로·세로로 면적을 셈하고 재단비·최저가를 따로 따진다</p><p class="vs-b">가로·세로(mm)만 넣으면 우리 회사 단가 규칙이 한 장 값을 냅니다</p></div>
       <div class="vs-row"><p class="vs-a">지난 견적서를 복사해 회사 이름·날짜를 고친다</p><p class="vs-b">입력하는 대로 옆에 A4 견적서가 그려지고, 한 번에 인쇄·PDF로 저장합니다</p></div>
-      <div class="vs-row"><p class="vs-a">보낸 견적이 어떻게 됐는지, 입금됐는지 다시 확인한다</p><p class="vs-b">제출·수주·실주와 세금계산서·수금일이 목록과 칸반에 남습니다</p></div>
+      <div class="vs-row"><p class="vs-a">금액 하나만 보내고 손님 답을 기다린다</p><p class="vs-b">실속·기본·추천 세 금액을 나란히 만들어 손님이 고르게 합니다</p></div>
+      <div class="vs-row"><p class="vs-a">보낸 견적이 어떻게 됐는지, 입금됐는지 다시 확인한다</p><p class="vs-b">제출·수주·수금이 목록에 남고, 입금이 늦으면 날수에 맞는 수금 문자 문구가 나옵니다</p></div>
     </div>
   </div>
 </section>
@@ -460,7 +464,7 @@ table.tbl{width:100%;border-collapse:collapse;font-size:14px;min-width:720px}
         </div>
         <div class="tour-panel" role="tabpanel" id="tp-quote" aria-labelledby="tb-quote" hidden>
           <figure class="bw"><div class="bw-bar" aria-hidden="true"><i></i><i></i><i></i><span>영업 · 견적</span></div><img src="img/screen-quote.webp" width="1600" height="1000" loading="lazy" alt="견적 목록 — 견적번호·고객사·견적명·상태·견적일과 제출일·합계"></figure>
-          <ul class="tour-pts"><li>견적번호는 저절로 매겨지고, 상태와 합계가 한 줄에 보입니다.</li><li>수금한 견적에는 수금 날짜 표가 붙습니다.</li><li>위쪽 칸에 제출하고 기다리는 견적의 건수와 금액이 나옵니다.</li></ul>
+          <ul class="tour-pts"><li>견적번호는 저절로 매겨지고, 상태와 합계가 한 줄에 보입니다.</li><li>수주했는데 입금 전인 견적에는 '입금 전 며칠' 표가 붙고, 위쪽 '수금 대기' 칸에 모입니다.</li><li>제출하고 답을 기다리는 견적의 건수와 금액도 위쪽 칸에 나옵니다.</li></ul>
         </div>
         <div class="tour-panel" role="tabpanel" id="tp-kanban" aria-labelledby="tb-kanban" hidden>
           <figure class="bw"><div class="bw-bar" aria-hidden="true"><i></i><i></i><i></i><span>영업 · 견적 · 칸반 보기</span></div><img src="img/screen-kanban.webp" width="1600" height="1000" loading="lazy" alt="견적 칸반 — 작성 중·제출·수주·실주 네 줄과 줄마다 금액 합계, 유효기간 남은 날, 실주 사유"></figure>
@@ -500,14 +504,18 @@ table.tbl{width:100%;border-collapse:collapse;font-size:14px;min-width:720px}
         <figure class="crop"><img src="img/editor-lines.webp" width="1150" height="600" loading="lazy" alt="견적 작성 화면의 품목 줄 — 가로 4200·세로 3100을 넣자 단가와 계산 과정이 나온 모습"></figure>
       </div>
       <div class="flow-row rev">
+        <div class="flow-text"><h3>세 가지 안을 나란히 만듭니다</h3><p>품목 줄마다 '세 안 모두', '기본·추천 안에만', '추천 안에만'을 고르면 아래에 실속·기본·추천 세 금액이 나란히 나옵니다. '세 안 인쇄'를 누르면 견적서 세 장이 한 번에 나오고, 손님이 고르면 '이 안으로 확정'으로 정합니다.</p><p class="sub">예: 로비 바닥(가상) — 필름·부자재·실측은 세 안 모두, 철거는 기본 안부터, 3D 시안은 추천 안에만 넣어 1,208,350원 · 1,322,750원 · 1,487,750원.</p></div>
+        <figure class="crop tall"><img src="img/editor-3an.webp" width="1100" height="1730" loading="lazy" alt="견적 작성 화면 — 품목 줄마다 3안 선택, 아래에 실속·기본·추천 세 금액과 세 안 인쇄·이 안으로 확정 단추"></figure>
+      </div>
+      <div class="flow-row">
         <div class="flow-text"><h3>입력하는 대로 A4 견적서가 그려집니다</h3><p>왼쪽 칸을 채우는 동안 오른쪽에 실제로 뽑힐 견적서가 그려집니다. 합계는 한글 금액으로도 적히고, 회사 정보·도장·입금 계좌가 아래 띠에 들어갑니다. 조금 넘치면 줄여서 한 쪽에 맞추고, 길면 두 쪽으로 나눕니다.</p><p class="sub">'저장하고 인쇄'를 누르면 인쇄 창이 열리고, 대상을 PDF로 고르면 파일로 저장됩니다.</p></div>
         <figure class="crop paper"><img src="img/editor-doc.webp" width="1000" height="1509" loading="lazy" alt="견적 작성 화면 오른쪽의 견적서 미리보기와 인쇄 맞춤 설정"></figure>
       </div>
-      <div class="flow-row">
-        <div class="flow-text"><h3>보내고, 수주하고, 입금까지 적습니다</h3><p>견적마다 제출일, 세금계산서 발행일, 수금일을 적습니다. 세금계산서 발행일을 넣으면 저절로 수주가 되고, 놓친 견적은 실주 사유를 남깁니다. 견적 목록과 칸반, 통계가 이 기록으로 움직입니다.</p></div>
-        <figure class="crop bw"><div class="bw-bar" aria-hidden="true"><i></i><i></i><i></i><span>견적 칸반</span></div><img src="img/screen-kanban.webp" width="1600" height="1000" loading="lazy" alt="견적 칸반 — 작성 중·제출·수주·실주"></figure>
-      </div>
       <div class="flow-row rev">
+        <div class="flow-text"><h3>입금이 늦으면 수금 문자 문구가 나옵니다</h3><p>견적마다 제출일, 세금계산서 발행일, 수금일을 적습니다. 세금계산서를 발행하면 수주가 되고, 수금일이 비어 있는 동안 지난 날수에 맞는 문자 문구가 견적 창에 나옵니다. 15일까지는 정중한 안내, 45일까지는 명확한 요청, 그 뒤는 최후 안내입니다.</p><p class="sub">'문구 복사'를 눌러 문자로 붙여 보내면 됩니다. 시스템이 직접 보내지는 않고, 수금일을 넣으면 사라집니다.</p></div>
+        <figure class="crop"><img src="img/editor-dun.webp" width="1100" height="471" loading="lazy" alt="견적 창의 수금 문자 — 기준일부터 30일, 2단계 명확한 요청 문구와 문구 복사 단추"></figure>
+      </div>
+      <div class="flow-row">
         <div class="flow-text"><h3>수주한 일은 작업지시와 일정으로 이어집니다</h3><p>수주한 견적에서 할 일을 나눠 담당자와 마감을 정합니다. 마감은 일정과 관제탑 홈에 저절로 올라오고, 작업지시서는 품목과 준비물 체크칸이 든 A4로 뽑습니다.</p></div>
         <figure class="crop bw"><div class="bw-bar" aria-hidden="true"><i></i><i></i><i></i><span>작업지시</span></div><img src="img/screen-wo.webp" width="1600" height="1000" loading="lazy" alt="작업지시 목록 — 우선순위·할 일·요청한 사람과 담당·마감·상태"></figure>
       </div>
@@ -533,7 +541,7 @@ table.tbl{width:100%;border-collapse:collapse;font-size:14px;min-width:720px}
     <h2 id="fill-title">틀은 저희가, 단가와 자재는 우리 회사 것으로</h2>
     <p class="intro">화면과 계산 방식, 서류 양식은 퍼블릭아이디가 매일 쓰며 다듬어 온 것을 그대로 드립니다. 그 안에 들어가는 값은 회사마다 다르니 사시는 회사의 것으로 채웁니다. 처음 넣는 일은 받은 자료로 저희가 해 드립니다.</p>
     <div class="bounds gap-m">
-      <div class="b-ceo"><h3>퍼블릭아이디가 넣는 것</h3><ul><li>실제로 쓰는 화면 틀 — 관제탑 홈·거래처·견적·작업지시·품목과 단가표·일정·통계·기록</li><li>견적 계산 방식 — 수량형과 면적형, 도매 구간·재단비·최저가·올림, 부가세 별도·포함·면세</li><li>서류 네 가지의 A4 양식과 한 쪽 맞춤</li><li>대표·팀장·직원 권한 나눔과 휴대폰 화면</li></ul></div>
+      <div class="b-ceo"><h3>퍼블릭아이디가 넣는 것</h3><ul><li>실제로 쓰는 화면 틀 — 관제탑 홈·거래처·견적·작업지시·품목과 단가표·일정·통계·기록</li><li>견적 계산 방식 — 수량형과 면적형, 도매 구간·재단비·최저가·올림, 부가세 별도·포함·면세</li><li>견적 3안 비교와 세 안 인쇄, 늦은 입금의 수금 문자 문구</li><li>서류 네 가지의 A4 양식과 한 쪽 맞춤</li><li>대표·팀장·직원 권한 나눔과 휴대폰 화면</li></ul></div>
       <div><h3>사시는 회사가 채우는 것</h3><ul><li>단가표 — 품목·규격·단위·단가, 원가</li><li>자재와 작업 항목 — 우리 회사가 실제로 파는 것</li><li>거래처 — 이름·담당자·연락처</li><li>회사 정보 — 상호·사업자번호·주소·연락처·입금 계좌</li><li>로고와 도장, 쓰는 사람의 계정</li></ul></div>
       <div><h3>함께 맞추는 것</h3><ul><li>단가 규칙 한 벌 — 어떤 품목을 면적으로 셀지, 구간·최저가·재단비는 얼마로 할지</li><li>견적서의 조건·비고 문구와 쓰시던 양식의 짜임</li><li>메뉴 이름과 우리 회사에 필요 없는 칸</li></ul></div>
     </div>
