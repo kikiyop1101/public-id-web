@@ -33,6 +33,7 @@ export const SEARCH_INDEX: SearchEntry[] = [
   { label: "우리회사OS (AI 업무 시스템)", href: "/os", group: "우리회사OS", desc: "회사 일 10가지를 우리 회사 방식대로 — 무료 진단·견적시스템 써 보기부터", keywords: "os ai 자동화 업무 견적 수금 마감 돈관리 사람관리 손님응대 소상공인 진단 구축 챗gpt" },
   { label: "우리회사OS 견적시스템 써 보기", href: "/os/demo", group: "우리회사OS", desc: "가입 없이 바로 — 면적·옵션 계산, 견적 3안, 견적서 인쇄, 수금 문자", keywords: "견적 견적서 견적프로그램 견적시스템 데모 3안 거래명세서 수금 문자 면적 단가" },
   { label: "우리회사OS 3분 무료 진단", href: "/os#scan", group: "우리회사OS", desc: "15문항으로 AI에 먼저 맡길 일 세 가지를 3분 만에", keywords: "진단 무료진단 스캔 자가진단 진단테스트 업무진단 자동화 ai scan 3분" },
+  { label: "우리회사OS 해부도", href: "/os-anatomy/index.html", group: "우리회사OS", desc: "구축본을 입체 그림으로 — 기능 16가지·바탕화면 폴더·기억·보내기 잠금·정해진 시간 일", keywords: "해부도 구조 입체 3d 구축 구축본 기능 비서 든든 캐릭터 설치 바탕화면 폴더 기억 예약" },
   // 2026-12-04 우리회사OS 10가지 일 상세페이지 — 이름·한 줄·고민 문구는 os-jobs.ts 자료 그대로
   ...OS_JOB_DETAILS.map((j): SearchEntry => ({
     label: `우리회사OS ${j.name}`,

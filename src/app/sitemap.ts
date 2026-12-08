@@ -89,5 +89,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }));
   // 2026-11-26 세이프타운 디지털 디오라마(정적 3D 페이지 — /diorama는 이 주소로 넘기는 짧은 주소)
   const dioramaEntry: MetadataRoute.Sitemap = [{ url: `${base}/diorama-3d/index.html`, priority: 0.7 }];
-  return [...staticEntries, ...dioramaEntry, ...newsEntries, ...answerEntries, ...designDocEntries, ...(await blogEntries())];
+  // 2026-12-08 우리회사OS 해부도(정적 쪽 — /os-anatomy는 이 주소로 넘기는 짧은 주소)
+  const osAnatomyEntry: MetadataRoute.Sitemap = [{ url: `${base}/os-anatomy/index.html`, priority: 0.7 }];
+  return [...staticEntries, ...dioramaEntry, ...osAnatomyEntry, ...newsEntries, ...answerEntries, ...designDocEntries, ...(await blogEntries())];
 }

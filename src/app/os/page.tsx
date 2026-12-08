@@ -23,6 +23,8 @@ export const metadata: Metadata = pageMeta({
 const DEMO_URL = '/os/demo'
 const CONTACT_URL = `/contact?msg=${encodeURIComponent('[우리회사OS 구축 상담] ')}`
 const QUOTE_CONTACT_URL = `/contact?msg=${encodeURIComponent('[우리회사OS 견적시스템 상담] ')}`
+// 2026-12-08 대표 지시 — 우리회사OS 해부도(정적 쪽, 볼트 Agent/관리본부/윤결-시스템-소개/build-os.mjs가 만든다)를 '구축 상담' 옆 버튼으로
+const ANATOMY_URL = '/os-anatomy/index.html'
 // 가격 세 칸(OS_TIERS 순서: 무료 · 견적시스템 · 구축)의 버튼
 const TIER_CTA: { href: string; label: string }[] = [
   { href: DEMO_URL, label: '견적시스템 써 보기' },
@@ -400,10 +402,15 @@ export default function OsPage() {
               </ul>
               {/* 칸마다 다음 할 일 하나 — 칸 높이가 달라도 버튼은 칸 맨 아래 줄에 맞춘다(12-04 검수: 견적시스템 손님도 '구축 상담'으로만 갔다) */}
               {TIER_CTA[i] && (
-                <div className="mt-auto pt-8">
+                <div className="mt-auto flex flex-wrap gap-3 pt-8">
                   <a href={TIER_CTA[i].href} className={t.mid ? BTN_MAIN : BTN_SUB}>
                     {TIER_CTA[i].label}
                   </a>
+                  {TIER_CTA[i].href === CONTACT_URL && (
+                    <a href={ANATOMY_URL} className={BTN_SUB}>
+                      우리회사OS 해부도
+                    </a>
+                  )}
                 </div>
               )}
             </div>
@@ -479,6 +486,12 @@ export default function OsPage() {
               className="inline-flex h-14 items-center justify-center rounded-full border border-white/40 px-7 text-[15px] font-semibold text-white transition hover:border-white"
             >
               구축 상담
+            </a>
+            <a
+              href={ANATOMY_URL}
+              className="inline-flex h-14 items-center justify-center rounded-full border border-white/40 px-7 text-[15px] font-semibold text-white transition hover:border-white"
+            >
+              우리회사OS 해부도
             </a>
           </div>
           <p className="mt-6 break-keep text-sm text-white/70">

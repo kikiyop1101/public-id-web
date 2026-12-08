@@ -103,6 +103,8 @@ const nextConfig: NextConfig = {
     return [
       // 2026-11-26 세이프타운 디지털 디오라마(정적 3D 페이지, public/diorama-3d) — 짧은 주소.
       { source: "/diorama", destination: "/diorama-3d/index.html", permanent: false },
+      // 2026-12-08 우리회사OS 해부도(정적 쪽, public/os-anatomy) — 짧은 주소. /os/<이름>은 위 301에 걸리므로 /os-anatomy로 둔다.
+      { source: "/os-anatomy", destination: "/os-anatomy/index.html", permanent: false },
       // 2026-12-04 우리회사OS 10가지 개편 — 키트별 쪽(/os/<킷>) 47개를 없애고 /os로 잇는다. /os/demo(견적시스템 써 보기)와 점이 든 주소(public/os 그림 파일)는 뺀다 — redirects가 rewrites·정적 파일보다 먼저 돈다.
       { source: "/os/:slug((?!demo$)[^/.]+)", destination: "/os", permanent: true },
       // 2026-08-26 대표 지시 — /design 전용 페이지 복원("눌러서 다 볼 수 있던 게 없어졌다").

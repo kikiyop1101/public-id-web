@@ -47,6 +47,7 @@
 - 기준가 계산(규격·수량 슬라이더로 기준가 합계·예산 역산, 맞춤 견적 페이지 안): https://www.public-id.co.kr/quote#simulator
 - 우리회사OS(회사 일 10가지·가격·3분 무료 진단·자주 묻는 질문): https://www.public-id.co.kr/os
   - 견적시스템 써 보기(가입 없음 — 면적·옵션 계산, 견적 3안, 견적서 인쇄, 수금 문자): https://www.public-id.co.kr/os/demo
+  - 우리회사OS 해부도(구축본의 기능 16가지·바탕화면 폴더·회사 정보와 기억·보내기 잠금·정해진 시간 일·설치·시험 기록을 입체 그림으로): https://www.public-id.co.kr/os-anatomy/index.html
   - 우리회사OS 업무진단 상세: https://www.public-id.co.kr/os/jobs/scan
   - 우리회사OS 견적청구 상세: https://www.public-id.co.kr/os/jobs/quote
   - 우리회사OS 돈관리 상세: https://www.public-id.co.kr/os/jobs/money
