@@ -48,7 +48,7 @@
 - 우리회사OS(회사 일 10가지·가격·3분 무료 진단·자주 묻는 질문): https://www.public-id.co.kr/os
   - 견적시스템 써 보기(가입 없음 — 면적·옵션 계산, 견적 3안, 견적서 인쇄, 수금 문자): https://www.public-id.co.kr/os/demo
   - 우리회사OS 해부도(구축본의 기능 16가지·바탕화면 폴더·회사 정보와 기억·보내기 잠금·정해진 시간 일·설치·시험 기록을 입체 그림으로): https://www.public-id.co.kr/os-anatomy/index.html
-  - 우리회사OS 견적시스템 해부도(단가 규칙·견적 3안·로고와 도장이 찍힌 견적서·입금 확인과 수금 문자·맞춰 만드는 순서를 입체 그림으로): https://www.public-id.co.kr/quote-anatomy/index.html
+  - 우리회사OS 견적시스템 해부도(퍼블릭아이디가 쓰는 견적·업무 시스템의 실제 화면을 가상 회사 자료로 — 관제탑 홈·거래처·견적·품목과 단가표·작업지시·일정·통계·기록, 서류 네 가지, 회사 로고와 색, 누가 무엇을 채우는지): https://www.public-id.co.kr/quote-anatomy/index.html
   - 퍼블릭아이디 AI 작업 시스템 해부도(우리 회사가 AI 작업 파트너·봇 다섯·자동 작업 188건과 일하는 구조 전체 — 우리회사OS는 이 가운데 PC 한 대로 도는 것을 옮긴 것): https://www.public-id.co.kr/system-anatomy/index.html
   - 우리회사OS 업무진단 상세: https://www.public-id.co.kr/os/jobs/scan
   - 우리회사OS 견적청구 상세: https://www.public-id.co.kr/os/jobs/quote
