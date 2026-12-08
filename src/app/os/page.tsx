@@ -25,6 +25,8 @@ const QUOTE_CONTACT_URL = `/contact?msg=${encodeURIComponent('[우리회사OS �
 // 2026-12-08 대표 지시 — 우리회사OS 해부도(정적 쪽, 볼트 Agent/관리본부/윤결-시스템-소개/build-os.mjs가 만든다)를 '구축 상담' 옆 버튼으로
 const ANATOMY_URL = '/os-anatomy/index.html'
 const SYSTEM_ANATOMY_URL = '/system-anatomy/index.html'
+// 2026-12-08 대표 "우리회사OS견적시스템 198만원짜리도 해부도 형태로" — 견적시스템 자리(가격 칸·견적시스템 칸)에 같은 그라데이션 버튼
+const QUOTE_ANATOMY_URL = '/quote-anatomy/index.html'
 // 가격 세 칸(OS_TIERS 순서: 무료 · 견적시스템 · 구축)의 버튼
 const TIER_CTA: { href: string; label: string }[] = [
   { href: DEMO_URL, label: '견적시스템 써 보기' },
@@ -316,6 +318,9 @@ export default function OsPage() {
           <a href={DEMO_URL} className={BTN_MAIN}>
             견적시스템 써 보기
           </a>
+          <a href={QUOTE_ANATOMY_URL} className={BTN_ARCH}>
+            견적시스템 해부도
+          </a>
           <p className="text-ink-soft break-keep text-sm">
             휴대폰에서도 같은 화면으로 됩니다. 화면의 회사와 금액은 예시입니다.
           </p>
@@ -429,6 +434,11 @@ export default function OsPage() {
                   {TIER_CTA[i].href === CONTACT_URL && (
                     <a href={ANATOMY_URL} className={BTN_ARCH}>
                       우리회사OS 해부도
+                    </a>
+                  )}
+                  {TIER_CTA[i].href === QUOTE_CONTACT_URL && (
+                    <a href={QUOTE_ANATOMY_URL} className={BTN_ARCH}>
+                      견적시스템 해부도
                     </a>
                   )}
                 </div>
