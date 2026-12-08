@@ -91,7 +91,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const dioramaEntry: MetadataRoute.Sitemap = [{ url: `${base}/diorama-3d/index.html`, priority: 0.7 }];
   // 2026-12-08 우리회사OS 해부도(정적 쪽 — /os-anatomy는 이 주소로 넘기는 짧은 주소)
   const osAnatomyEntry: MetadataRoute.Sitemap = [{ url: `${base}/os-anatomy/index.html`, priority: 0.7 }];
-  // 2026-12-08 퍼블릭아이디 AI 작업 시스템 해부도(정적 쪽 — /system-anatomy는 이 주소로 넘기는 짧은 주소)
+  // 2026-12-08 퍼블릭아이디OS 해부도(정적 쪽 — /system-anatomy는 이 주소로 넘기는 짧은 주소)
   const systemAnatomyEntry: MetadataRoute.Sitemap = [{ url: `${base}/system-anatomy/index.html`, priority: 0.6 }];
   // 2026-12-08 우리회사OS 견적시스템 해부도(정적 쪽 — /quote-anatomy는 이 주소로 넘기는 짧은 주소)
   const quoteAnatomyEntry: MetadataRoute.Sitemap = [{ url: `${base}/quote-anatomy/index.html`, priority: 0.7 }];

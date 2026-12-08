@@ -43,6 +43,11 @@ const BTN_SUB =
 // 해부도 두 버튼은 아치 그라데이션으로 눈에 띄게(대표 12-08 — '구축 상담' 옆·구조 칸)
 const BTN_ARCH =
   'bg-arch inline-flex h-14 items-center justify-center rounded-full px-7 text-[15px] font-semibold text-white transition hover:brightness-105'
+// 가격 칸 버튼 — 두 개가 칸 폭(약 315px) 안에 가로 한 줄로 들어가게 작게(대표 12-08 "크기를 줄여서라도 가로로")
+const TIER_BTN = 'inline-flex h-12 items-center justify-center whitespace-nowrap rounded-full px-3 text-[13px] font-semibold transition xl:px-4 xl:text-[14px]'
+const TIER_MAIN = `bg-teal-700 text-white hover:brightness-110 ${TIER_BTN}`
+const TIER_SUB = `border-line-strong text-ink border bg-white hover:border-teal-700 ${TIER_BTN}`
+const TIER_ARCH = `bg-arch text-white hover:brightness-105 ${TIER_BTN}`
 const SHOT_FRAME = 'border-line overflow-hidden rounded-2xl border bg-white'
 const PHONE_FRAME = 'border-line-strong rounded-[40px] border bg-white p-2.5'
 
@@ -84,10 +89,10 @@ const ANATOMY_CARDS = [
   {
     href: SYSTEM_ANATOMY_URL,
     img: '/system-anatomy/og.jpg',
-    alt: '퍼블릭아이디 AI 작업 시스템 해부도 첫 화면 — 바탕·기억과 정본·장치·봇 다섯·윤결·대표 여섯 층이 벌어진 입체 그림',
+    alt: '퍼블릭아이디OS 해부도 첫 화면 — 바탕·기억과 정본·장치·봇 다섯·윤결·대표 여섯 층이 벌어진 입체 그림',
     title: '퍼블릭아이디가 쓰는 전체',
     desc: 'AI 작업 파트너와 봇 다섯, 자동 작업 188건, 기억과 지킴 장치까지 — 우리 회사가 일하는 구조 전부입니다.',
-    cta: '퍼블릭아이디 해부도',
+    cta: '퍼블릭아이디OS 해부도',
   },
   {
     href: ANATOMY_URL,
@@ -427,17 +432,17 @@ export default function OsPage() {
               </ul>
               {/* 칸마다 다음 할 일 하나 — 칸 높이가 달라도 버튼은 칸 맨 아래 줄에 맞춘다(12-04 검수: 견적시스템 손님도 '구축 상담'으로만 갔다) */}
               {TIER_CTA[i] && (
-                <div className="mt-auto flex flex-wrap gap-3 pt-8">
-                  <a href={TIER_CTA[i].href} className={t.mid ? BTN_MAIN : BTN_SUB}>
+                <div className="mt-auto flex flex-wrap gap-1.5 pt-8 xl:gap-2">
+                  <a href={TIER_CTA[i].href} className={t.mid ? TIER_MAIN : TIER_SUB}>
                     {TIER_CTA[i].label}
                   </a>
                   {TIER_CTA[i].href === CONTACT_URL && (
-                    <a href={ANATOMY_URL} className={BTN_ARCH}>
+                    <a href={ANATOMY_URL} className={TIER_ARCH}>
                       우리회사OS 해부도
                     </a>
                   )}
                   {TIER_CTA[i].href === QUOTE_CONTACT_URL && (
-                    <a href={QUOTE_ANATOMY_URL} className={BTN_ARCH}>
+                    <a href={QUOTE_ANATOMY_URL} className={TIER_ARCH}>
                       견적시스템 해부도
                     </a>
                   )}
@@ -521,7 +526,7 @@ export default function OsPage() {
               우리회사OS 해부도
             </a>
             <a href={SYSTEM_ANATOMY_URL} className={BTN_ARCH}>
-              퍼블릭아이디 해부도
+              퍼블릭아이디OS 해부도
             </a>
           </div>
           <p className="mt-6 break-keep text-sm text-white/70">

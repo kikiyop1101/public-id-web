@@ -35,7 +35,7 @@ export const SEARCH_INDEX: SearchEntry[] = [
   { label: "우리회사OS 3분 무료 진단", href: "/os#scan", group: "우리회사OS", desc: "15문항으로 AI에 먼저 맡길 일 세 가지를 3분 만에", keywords: "진단 무료진단 스캔 자가진단 진단테스트 업무진단 자동화 ai scan 3분" },
   { label: "우리회사OS 해부도", href: "/os-anatomy/index.html", group: "우리회사OS", desc: "구축본을 입체 그림으로 — 기능 16가지·바탕화면 폴더·기억·보내기 잠금·정해진 시간 일", keywords: "해부도 구조 입체 3d 구축 구축본 기능 비서 든든 캐릭터 설치 바탕화면 폴더 기억 예약" },
   { label: "우리회사OS 견적시스템 해부도", href: "/quote-anatomy/index.html", group: "우리회사OS", desc: "견적시스템을 실제 화면으로 — 관제탑 홈·거래처·견적·품목과 단가표·작업지시·일정·통계, 서류 네 가지, 회사 로고와 색", keywords: "해부도 견적 견적서 견적시스템 화면 단가 단가표 면적 거래명세서 산출내역서 작업지시서 거래처 칸반 수주 로고 색" },
-  { label: "퍼블릭아이디 AI 작업 시스템 해부도", href: "/system-anatomy/index.html", group: "우리회사OS", desc: "우리 회사가 AI 작업 파트너·봇 다섯·자동 작업 188건과 일하는 구조 전체", keywords: "해부도 ai 시스템 자동화 봇 에이전트 관제탑 클로드 claude 구조 입체 3d 일하는 방식" },
+  { label: "퍼블릭아이디OS 해부도", href: "/system-anatomy/index.html", group: "우리회사OS", desc: "우리 회사가 AI 작업 파트너·봇 다섯·자동 작업 188건과 일하는 구조 전체", keywords: "퍼블릭아이디os 퍼블릭아이디 os 해부도 ai 시스템 자동화 봇 에이전트 관제탑 클로드 claude 구조 입체 3d 일하는 방식" },
   // 2026-12-04 우리회사OS 10가지 일 상세페이지 — 이름·한 줄·고민 문구는 os-jobs.ts 자료 그대로
   ...OS_JOB_DETAILS.map((j): SearchEntry => ({
     label: `우리회사OS ${j.name}`,
