@@ -48,3 +48,51 @@ _검수/
 
 .vercel
 .env*
+
+# secrets guard (2026-12-09 audit): key/token copies, cookies, browser profiles, certificates, local credentials
+.env
+.env.*
+!.env.example
+*.env
+*.key
+*.pem
+*token*.txt
+*token*.txt.bak*
+token*.json
+*-token.json
+*_token.json
+*api-key*.txt
+*apikey*.txt
+credentials*.json
+client_secret*.json
+service-account*.json
+sa-*.json
+auth.json
+storage_state.json
+storageState.json
+cookies.json
+cookies.txt
+**/Cookies
+**/Login Data
+**/Local State
+**/User Data/
+id_rsa*
+id_ed25519*
+id_ecdsa*
+*.p12
+*.pfx
+*.keystore
+*.jks
+*.kdbx
+.netrc
+.npmrc
+.pypirc
+.dev.vars
+secrets.toml
+**/secrets/
+**/.ssh/
+**/.aws/
+.vercel/
+config.local.json
+*password*.txt
+*passwords*.csv
