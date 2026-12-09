@@ -238,7 +238,7 @@ export default function CredibilityPage() {
               검증된 전문성
             </h2>
             <p className="mt-5 text-lg leading-relaxed text-ink-soft">
-              자체 특허 기술과 친환경 인증·공인 시험성적으로, 공공기관·지자체가 안심하고 함께합니다.
+              자체 특허 기술과 인증 잉크·공인 시험성적으로, 공공기관·지자체가 안심하고 함께합니다.
             </p>
           </Reveal>
           <div className="mt-12 grid gap-x-10 gap-y-12 md:grid-cols-3">
