@@ -10,7 +10,7 @@ import BreadcrumbLd from "@/components/BreadcrumbLd";
 export const metadata: Metadata = pageMeta({
   title: "실적·인증 — 시공실적·고객사와 특허·인증",
   description:
-    "누적 960여 건의 프로젝트와 278개 거래처, 그중 공공기관·지자체가 63%입니다. 자체 특허(제10-1974029호)·국제특허(EP 1 677 974), GREENGUARD GOLD, 인증 사회적기업까지 실적과 인증을 한곳에서 확인하세요.",
+    "누적 960여 건의 프로젝트와 278개 거래처, 그중 공공기관·지자체가 63%입니다. 자체 특허(제10-1974029호)·국제특허(EP 1 677 974), GREENGUARD GOLD 인증 잉크, 인증 사회적기업까지 실적과 인증을 한곳에서 확인하세요.",
   path: "/credibility",
 });
 
