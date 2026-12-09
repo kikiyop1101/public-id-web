@@ -3,13 +3,14 @@ import { site } from "@/lib/site";
 
 type DesignRef = { title: string; kind?: string; date: string; url: string; thumb: string };
 
-// 디자인 시안 레퍼런스 최근 4건 — 시안 사이트(public-greensign.com)의 레퍼런스에 올린 것이 1시간 안에 여기에도 따라온다
+// 디자인 시안 레퍼런스 최근 4건 — 시안 사이트(public-greensign.com)의 레퍼런스에 올린 것이 10분 안에 여기에도 따라온다
 // (2026-11-19 대표 "홈페이지 첫 화면에 디자인 결과물을 그림으로"). 작품 줄(ShowcaseStrip) 바로 아래 같은 흰 면에 이어 붙는다.
+// 2026-12-09 1시간 → 10분: 시안 사이트에서 날짜를 바꿔 다시 올린 카드(옛 주소는 지움)가 1시간 동안 깨진 그림·404 주소로 남았다.
 // 불러오기 실패·0건이면 아무것도 그리지 않는다(NaverBlogFeed와 같은 방식).
 export default async function DesignRefStrip() {
   let refs: DesignRef[];
   try {
-    const res = await fetch(`${site.designShare}/refs.json`, { next: { revalidate: 3600 } });
+    const res = await fetch(`${site.designShare}/refs.json`, { next: { revalidate: 600 } });
     if (!res.ok) return null;
     refs = ((await res.json()) as DesignRef[]).slice(0, 4);
   } catch {

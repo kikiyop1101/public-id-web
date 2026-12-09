@@ -289,10 +289,6 @@ button.border-line:not([class*="bg-"]):hover {
   background-color: rgb(255 255 255 / 0.95);
 }
 
-h1, h2, h3 {
-  text-wrap: balance;
-}
-
 /* 이미지 무단 사용 억제(CCL 고지와 함께) — 드래그로 끌어가기 방지 */
 img, video {
   -webkit-user-drag: none;
