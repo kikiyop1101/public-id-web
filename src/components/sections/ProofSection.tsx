@@ -3,7 +3,7 @@ import Container from "@/components/Container";
 
 // 근거 섹션(2026-10-08) — 엑사 홈의 "BENCHMARKS"(탭 + 막대 + 출처 링크) 구조를 우리 사실로.
 // 경쟁사 비교는 하지 않는다 — 우리 수치를 공인 기준·시험기관과 나란히 놓고, 탭마다 근거 페이지로 잇는다.
-// 수치 정본: BRAND_CONSTANTS(72 BPN FITI 2016·R10 MPI·야간반사 KCL 2016 — 기관·연도 병기) · assistant-knowledge.ts
+// 수치 정본: BRAND_CONSTANTS(72 BPN FITI·R10 MPI·야간반사 KCL — 기관명만, 연도는 쓰지 않음(대표 11-28)) · assistant-knowledge.ts
 // (서울시 보도포장 기준 평지 40·완경사 45 "충족"만 말한다, 급경사 50은 말하지 않는다) · credibility.ts(매출장 실거래, 금액 없음).
 // 탭 내용은 전부 HTML에 그려 두고 CSS로만 가린다 — 검색·AI가 숨은 탭까지 읽는다.
 // 탭 전환은 자바스크립트 없이 라디오 + :has()로 한다(첫 배포의 클라이언트 탭이 휴대폰 TBT를 약 110ms 늘려 10-08 같은 날 교체).
@@ -15,7 +15,7 @@ const TABS = [
 ] as const;
 
 const SLIP = [
-  { name: "퍼블릭아이디 노면표시재", value: 72, note: "FITI 2016 시험", ours: true },
+  { name: "퍼블릭아이디 노면표시재", value: 72, note: "FITI 시험", ours: true },
   { name: "서울시 보도포장 기준 · 완경사", value: 45, note: "충족" },
   { name: "서울시 보도포장 기준 · 평지", value: 40, note: "충족" },
 ];
@@ -24,7 +24,7 @@ const ECO = [
   { k: "GREENGUARD GOLD", v: "UL 2818 인증 친환경 라텍스 잉크로 인쇄" },
   { k: "유해물질 불검출", v: "공인기관 시험성적 보유(SGS 등)" },
   { k: "방염 기준 충족", v: "공인기관 시험(KFI) — 노면표시재" },
-  { k: "야간 반사", v: "574~685 mcd/(lx·m²) — KCL 2016 시험" },
+  { k: "야간 반사", v: "574~685 mcd/(lx·m²) — KCL 시험" },
   { k: "철거 후 끈적임 없음", v: "도색이 아니라 붙이는 점착식 표시재" },
 ];
 
