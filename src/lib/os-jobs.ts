@@ -519,7 +519,7 @@ export const OS_JOB_DETAILS: OsJobDetail[] = [
       "alt": "빵집 사장님이 갓 구운 소금빵 앞에서 휴대폰에 말하고, 답을 보며 웃는다"
     },
     "stamp": true,
-    "store": null,
+    "store": "https://www.latpeed.com/products/DW3Ph",
     "paths": {
       "free": null,
       "quote": false,
