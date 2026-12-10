@@ -178,6 +178,18 @@ export default function ProductsPage() {
             </span>
           </span>
         </a>
+        {/* 2026-12-10 조달청 벤처나라제품 지정(실사출력인쇄스티커 30종·현수막 2종) */}
+        <Link
+          href="/products/venture-nara"
+          className="group mt-4 flex items-center justify-between gap-4 rounded-2xl border border-line bg-white px-6 py-5 transition hover:border-teal"
+        >
+          <span>
+            <span className="block text-sm font-semibold text-teal-700">조달청 벤처나라제품 지정</span>
+            <span className="mt-1 block text-base font-bold text-ink group-hover:text-teal-700 sm:text-lg">
+              실사출력인쇄스티커 30종과 현수막 2종, 지정된 32개 모델의 이름과 규격을 확인하세요
+            </span>
+          </span>
+        </Link>
       </div>
 
       {/* 출력 라인업 2종 — 보관고 기반 (2026-08-25 신설) */}

@@ -59,6 +59,7 @@ export const site = {
         { label: "친환경 홍보판촉물", href: "/products#promo" },
         { label: "명화 컬렉션", href: "/products/art-fabric" },
         { label: "국내외 지도 컬렉션", href: "/products/map-banner" },
+        { label: "벤처나라 지정 상품 32종", href: "/products/venture-nara" }, // 2026-12-10 조달청 벤처나라 지정
         { label: "콘텐츠별 제안서 내려받기", href: "/products#contents" }, // 2026-12-02 C00~C07
         { label: "노면표시재 부착 가이드", href: "/guide" },
         { label: "맞춤 견적 · 기준가 계산", href: "/quote" },
@@ -122,6 +123,7 @@ export const site = {
         { label: "친환경 홍보판촉물", href: "/products#promo" },
         { label: "명화 컬렉션", href: "/products/art-fabric" },
         { label: "국내외 지도 컬렉션", href: "/products/map-banner" },
+        { label: "벤처나라 지정 상품 32종", href: "/products/venture-nara" },
         { label: "콘텐츠별 제안서", href: "/products#contents" },
         { label: "노면표시재 부착 가이드", href: "/guide" },
         { label: "맞춤 견적 · 기준가 계산", href: "/quote" },

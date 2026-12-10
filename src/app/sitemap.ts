@@ -21,6 +21,8 @@ const routes = ["", "/subscribe", "/design", "/guide", "/about", "/credibility",
   "/products", "/quote", "/os", ...OS_JOB_DETAILS.map((j) => `/os/jobs/${j.slug}`), "/blog", "/safety-report", "/safety-report/new", "/world",
   // 2026-08-25 보관고 상품 라인
   "/products/art-fabric", "/products/map-banner",
+  // 2026-12-10 조달청 벤처나라 지정 상품
+  "/products/venture-nara",
   // 2026-08-27 축제·행사 콜라보 랜딩(store 루트가 이 페이지를 서빙)
   "/festival",
   // 2026-09-08 체류시간 기획안 — 위험 찾기 게임·안전 점수 진단·영상관·웹툰

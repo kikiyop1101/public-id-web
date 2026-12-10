@@ -27,6 +27,7 @@ export const SEARCH_INDEX: SearchEntry[] = [
   { label: "콘텐츠별 제안서 내려받기", href: "/products#contents", group: "제품", desc: "C00 안내서 + 어린이 교통안전·놀이와 건강·안심 거리·공원·행사 공간·건물 안·트릭아트 제안서 PDF", keywords: "제안서 다운로드 내려받기 PDF 자료 콘텐츠 트릭아트 착시 포토존 사회공헌 예산" },
   { label: "명화 컬렉션", href: "/products/art-fabric", group: "제품", desc: "명화 132점 — 직물시트·현수막 두 소재로 출력", keywords: "명화 그림 아트 반고흐 모네 클림트 민화 갤러리 직물시트 현수막" },
   { label: "국내외 지도 컬렉션", href: "/products/map-banner", group: "제품", desc: "전도·행정지도·세계지도 — 직물시트·현수막 두 소재로 출력", keywords: "지도 현수막 직물시트 전도 행정지도 세계지도 대동여지도 대형 출력" },
+  { label: "벤처나라 지정 상품 32종", href: "/products/venture-nara", group: "제품", desc: "조달청 벤처나라제품 지정 — 실사출력인쇄스티커 30종·현수막 2종 모델명과 규격", keywords: "벤처나라 조달청 조달 지정 공공구매 실사출력인쇄스티커 현수막 노란발자국 안전놀이표지 금연구역 이미지월 타이벡" },
   { label: "노면표시재 부착 가이드", href: "/guide", group: "제품", desc: "노면표시재 셀프 부착 방법 영상", keywords: "설치 부착 시공 방법 가이드 영상 diy" },
   { label: "맞춤 견적", href: "/quote", group: "제품", desc: "규격·수량 넣고 바로 받는 견적", keywords: "견적 가격 문의 계산 주문" },
   { label: "맞춤 견적 · 기준가 계산", href: "/quote#simulator", group: "제품", desc: "규격·수량 슬라이더로 기준가 합계 즉시 확인 · 예산으로 거꾸로 계산", keywords: "견적 계산기 시뮬레이터 예산 단가 가격 계산 얼마" },
