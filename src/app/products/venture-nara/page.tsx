@@ -137,7 +137,7 @@ function Group({ g }: { g: VnGroup }) {
         <div>
           <GroupHead g={g} />
           <p className="mt-3 text-sm text-ink-soft">
-            {it.size} <span className="whitespace-nowrap text-teal-700">{it.code}</span>
+            {it.size} <span className="block whitespace-nowrap text-teal-700 sm:inline">{it.code}</span>
           </p>
         </div>
       </div>
