@@ -84,9 +84,9 @@ export const OS_STEPS: [string, string][] = [
   ['교육과 수정', '쓰는 법을 알려 드리고 세 번까지 고쳐 드립니다'],
 ]
 
-// 강의 자료 PDF(34쪽)는 사이트에 싣지 않고 구글 드라이브에서 받는다(대표 12-10 "홈페이지는 안무거워야하니").
-// 파일 id 정본 = 볼트 Agent/영업본부/AI컨설팅-강의/drive-공개.json — PT를 고치면 drive_publish.py가 같은 id에 덮어써 주소가 그대로다.
-export const LECTURE_PDF_URL = 'https://drive.google.com/uc?export=download&id=1oELK0hqWA5vjHZ2sWwDdD4ZoY_MbeZQ_'
+// 강의 자료(34장)는 내려받기 대신 HTML 발표 화면으로 — 누르면 /os 위에 화면 가득 뜬다(대표 12-10 "다운받는구조보다 그걸 html로 … 전체창으로").
+// 정적 사본 = public/ai-note/(어른용 index · 중학생 mid · 그림책 kids), 만드는 곳 = 볼트 Agent/영업본부/AI컨설팅-강의/web_publish.py — PT를 고치면 그 스크립트를 다시 돌린다.
+export const LECTURE_URL = '/ai-note/index.html#s1'
 
 export const OS_FAQ: { q: string; a: string; link?: { href: string; label: string } }[] = [
   {
@@ -120,7 +120,7 @@ export const OS_FAQ: { q: string; a: string; link?: { href: string; label: strin
   {
     q: '퍼블릭아이디는 회사 일에 AI를 실제로 어떻게 쓰나요?',
     a: '개발자 없이 Claude Code와 옵시디언으로 회사 운영 체계를 다시 지은 8개월의 기록을 강의 자료로 정리했습니다. 폴더 구성, 규칙 파일, 스킬과 자동화, 겪은 실패 14건과 고친 방법까지 숫자 그대로 담았습니다. 우리회사OS는 이 방식을 다른 회사가 쓰도록 묶은 것입니다.',
-    link: { href: LECTURE_PDF_URL, label: '강의 자료 PDF 받기(34쪽, 2.7MB)' },
+    link: { href: LECTURE_URL, label: '강의 자료 보기(34장)' },
   },
 ]
 

@@ -80,7 +80,7 @@ ${industry}
 
 ## 자주 묻는 질문
 
-${OS_FAQ.flatMap((f) => [`### ${f.q}`, f.link ? `${f.a} [${f.link.label}](${f.link.href})` : f.a]).join("\n")}
+${OS_FAQ.flatMap((f) => [`### ${f.q}`, f.link ? `${f.a} [${f.link.label}](${f.link.href.startsWith("/") ? url(f.link.href) : f.link.href})` : f.a]).join("\n")}
 `;
 }
 

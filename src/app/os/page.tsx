@@ -5,6 +5,7 @@ import { pageMeta } from '@/lib/seo'
 import { OS_FAQ, OS_INDUSTRY, OS_JOBS, OS_PRICE, OS_STEPS, OS_SUMMARY, OS_TIERS, won } from '@/lib/os-lineup'
 import ScanClient from '@/components/ScanClient'
 import BreadcrumbLd from '@/components/BreadcrumbLd'
+import FullViewLink from '@/components/FullViewLink'
 import { OS_JOB_DETAILS } from '@/lib/os-jobs'
 
 // 2026-12-04 대표 확정 — 키트 47종 목록을 10가지 일 + 가격 세 단(무료 · 견적시스템 · 전체 구축)으로.
@@ -527,12 +528,12 @@ export default function OsPage() {
                 <dd className="text-ink-soft mt-2 break-keep text-[15px] leading-relaxed">{f.a}</dd>
                 {f.link ? (
                   <dd className="mt-3">
-                    <a
+                    <FullViewLink
                       href={f.link.href}
+                      label={f.link.label}
+                      title="퍼블릭아이디 AI 노트 강의 자료"
                       className="text-teal-700 inline-flex min-h-10 items-center text-[15px] font-semibold underline underline-offset-4 hover:no-underline"
-                    >
-                      {f.link.label}
-                    </a>
+                    />
                   </dd>
                 ) : null}
               </div>

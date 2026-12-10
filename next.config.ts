@@ -55,6 +55,14 @@ const nextConfig: NextConfig = {
           { key: "Content-Security-Policy", value: "frame-ancestors 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" },
         ],
       },
+      // 2026-12-10 /os 자주 묻는 질문의 강의 자료(public/ai-note)를 같은 사이트 iframe으로 화면 가득 띄운다(FullViewLink) — /games 와 같은 방식.
+      {
+        source: "/ai-note/:path*",
+        headers: [
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+          { key: "Content-Security-Policy", value: "frame-ancestors 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" },
+        ],
+      },
       // 2026-09-30 public 정적 자산 캐시 — 종전엔 전부 max-age=0(재방문마다 재검증).
       // 폰트는 파일이 바뀌지 않아 immutable, 이미지·영상은 파일명에 해시가 없어 1일(+7일 swr)만.
       // ⚠️ 경로가 아니라 확장자로만 거른다 — /os·/news·/products 같은 경로 패턴은 페이지(HTML)까지 캐시한다. PDF(/proposals)는 제외.
@@ -100,6 +108,8 @@ const nextConfig: NextConfig = {
       { source: "/system-anatomy", destination: "/system-anatomy/index.html", permanent: false },
       // 2026-12-08 우리회사OS 견적시스템 해부도(정적 쪽, public/quote-anatomy) — 짧은 주소.
       { source: "/quote-anatomy", destination: "/quote-anatomy/index.html", permanent: false },
+      // 2026-12-10 AI 노트 강의 자료(정적 발표 화면, public/ai-note) — 짧은 주소.
+      { source: "/ai-note", destination: "/ai-note/index.html", permanent: false },
       // 2026-12-04 우리회사OS 10가지 개편 — 키트별 쪽(/os/<킷>) 47개를 없애고 /os로 잇는다. /os/demo(견적시스템 써 보기)와 점이 든 주소(public/os 그림 파일)는 뺀다 — redirects가 rewrites·정적 파일보다 먼저 돈다.
       { source: "/os/:slug((?!demo$)[^/.]+)", destination: "/os", permanent: true },
       // 2026-08-26 대표 지시 — /design 전용 페이지 복원("눌러서 다 볼 수 있던 게 없어졌다").
