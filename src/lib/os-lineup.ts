@@ -84,7 +84,11 @@ export const OS_STEPS: [string, string][] = [
   ['교육과 수정', '쓰는 법을 알려 드리고 세 번까지 고쳐 드립니다'],
 ]
 
-export const OS_FAQ: { q: string; a: string }[] = [
+// 강의 자료 PDF(34쪽)는 사이트에 싣지 않고 구글 드라이브에서 받는다(대표 12-10 "홈페이지는 안무거워야하니").
+// 파일 id 정본 = 볼트 Agent/영업본부/AI컨설팅-강의/drive-공개.json — PT를 고치면 drive_publish.py가 같은 id에 덮어써 주소가 그대로다.
+export const LECTURE_PDF_URL = 'https://drive.google.com/uc?export=download&id=1oELK0hqWA5vjHZ2sWwDdD4ZoY_MbeZQ_'
+
+export const OS_FAQ: { q: string; a: string; link?: { href: string; label: string } }[] = [
   {
     q: '프로그램을 설치해야 하나요?',
     a: '견적시스템은 브라우저에서 바로 씁니다. 구축은 회사 PC에 우리회사OS 비서를 깔아 드리고, 처음 설정도 함께합니다.',
@@ -112,6 +116,11 @@ export const OS_FAQ: { q: string; a: string }[] = [
   {
     q: '무엇부터 맡겨야 할지 모르겠습니다.',
     a: '이 페이지의 3분 무료 진단으로 업무 5개 영역을 점검하면, AI에 맡기면 좋은 일 세 가지가 나옵니다. 로그인이나 정보 입력이 없습니다.',
+  },
+  {
+    q: '퍼블릭아이디는 회사 일에 AI를 실제로 어떻게 쓰나요?',
+    a: '개발자 없이 Claude Code와 옵시디언으로 회사 운영 체계를 다시 지은 8개월의 기록을 강의 자료로 정리했습니다. 폴더 구성, 규칙 파일, 스킬과 자동화, 겪은 실패 14건과 고친 방법까지 숫자 그대로 담았습니다. 우리회사OS는 이 방식을 다른 회사가 쓰도록 묶은 것입니다.',
+    link: { href: LECTURE_PDF_URL, label: '강의 자료 PDF 받기(34쪽, 2.7MB)' },
   },
 ]
 

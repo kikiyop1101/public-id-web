@@ -525,6 +525,16 @@ export default function OsPage() {
               <div key={f.q} className="border-line border-b py-6">
                 <dt className="text-ink break-keep text-base font-bold">{f.q}</dt>
                 <dd className="text-ink-soft mt-2 break-keep text-[15px] leading-relaxed">{f.a}</dd>
+                {f.link ? (
+                  <dd className="mt-3">
+                    <a
+                      href={f.link.href}
+                      className="text-teal-700 inline-flex min-h-10 items-center text-[15px] font-semibold underline underline-offset-4 hover:no-underline"
+                    >
+                      {f.link.label}
+                    </a>
+                  </dd>
+                ) : null}
               </div>
             ))}
           </dl>

@@ -51,6 +51,7 @@
   - 우리회사OS 해부도(구축본의 기능 16가지·바탕화면 폴더·회사 정보와 기억·보내기 잠금·정해진 시간 일·설치·시험 기록을 입체 그림으로): https://www.public-id.co.kr/os-anatomy/index.html
   - 우리회사OS 견적시스템 해부도(퍼블릭아이디가 쓰는 견적·업무 시스템의 실제 화면을 가상 회사 자료로 — 관제탑 홈·거래처·견적·품목과 단가표·작업지시·일정·통계·기록, 서류 네 가지, 회사 로고와 색, 누가 무엇을 채우는지): https://www.public-id.co.kr/quote-anatomy/index.html
   - 퍼블릭아이디OS 해부도(우리 회사가 AI 작업 파트너·봇 다섯·자동 작업 188건과 일하는 구조 전체 — 우리회사OS는 이 가운데 PC 한 대로 도는 것을 옮긴 것): https://www.public-id.co.kr/system-anatomy/index.html
+  - 퍼블릭아이디 AI 노트 강의 자료(개발자 없이 Claude Code와 옵시디언으로 회사 운영 체계를 다시 지은 8개월의 기록 — 폴더 구성·규칙 파일·스킬·자동화·실패 14건, PDF 34쪽, 구글 드라이브에서 받기): https://drive.google.com/uc?export=download&id=1oELK0hqWA5vjHZ2sWwDdD4ZoY_MbeZQ_
   - 우리회사OS 업무진단 상세: https://www.public-id.co.kr/os/jobs/scan
   - 우리회사OS 견적청구 상세: https://www.public-id.co.kr/os/jobs/quote
   - 우리회사OS 돈관리 상세: https://www.public-id.co.kr/os/jobs/money
