@@ -97,5 +97,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const systemAnatomyEntry: MetadataRoute.Sitemap = [{ url: `${base}/system-anatomy/index.html`, priority: 0.6 }];
   // 2026-12-08 우리회사OS 견적시스템 해부도(정적 쪽 — /quote-anatomy는 이 주소로 넘기는 짧은 주소)
   const quoteAnatomyEntry: MetadataRoute.Sitemap = [{ url: `${base}/quote-anatomy/index.html`, priority: 0.7 }];
-  return [...staticEntries, ...dioramaEntry, ...osAnatomyEntry, ...systemAnatomyEntry, ...quoteAnatomyEntry, ...newsEntries, ...answerEntries, ...designDocEntries, ...(await blogEntries())];
+  // 2026-12-13 AI 노트 강의 발표 화면(정적 쪽 — /os에서 화면 가득 띄움, 만드는 곳 = 볼트 Agent/영업본부/AI컨설팅-강의/web_publish.py)
+  const aiNoteEntries: MetadataRoute.Sitemap = ["index.html", "mid.html", "kids.html"].map((f) => ({ url: `${base}/ai-note/${f}`, priority: 0.6 }));
+  return [...staticEntries, ...dioramaEntry, ...osAnatomyEntry, ...systemAnatomyEntry, ...quoteAnatomyEntry, ...aiNoteEntries, ...newsEntries, ...answerEntries, ...designDocEntries, ...(await blogEntries())];
 }

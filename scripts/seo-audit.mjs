@@ -42,7 +42,7 @@ const RUNTIME_ONLY = [
 // 이 서버가 아니라 외부로 넘어가는 주소(rewrite) — 링크 검사에서 뺀다.
 const EXTERNAL_PREFIX = [/^\/pis(\/|$)/];
 // 주소의 #가 id가 아니라 화면 전환(app.js hashchange)인 쪽 — 앵커 검사에서 뺀다
-const HASH_ROUTED = ["/os/demo"];
+const HASH_ROUTED = ["/os/demo", "/ai-note/index.html", "/ai-note/mid.html", "/ai-note/kids.html"];  // 12-13 AI 노트 발표 화면 — #s1·#s2가 슬라이드 번호
 
 const args = process.argv.slice(2);
 const argVal = (name) => {
