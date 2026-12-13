@@ -72,10 +72,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }));
   // 2026-09-08 소식 개별 페이지(/news/[slug]) — 정적 JSON이라 실패 지점 없음.
   // 2026-09-12 datePublished(기계 메타, 화면 비표시)가 있으면 lastModified로 낸다.
+  // 2026-12-13 고친 글은 dateModified가 먼저 — 정정판을 검색기가 다시 읽게(indexnow.mjs와 같은 규칙).
   const newsEntries: MetadataRoute.Sitemap = news.map((n) => ({
     url: `${base}/news/${n.slug}`,
     priority: 0.7,
-    ...(n.datePublished ? { lastModified: new Date(n.datePublished) } : {}),
+    ...(n.datePublished ? { lastModified: new Date(n.dateModified ?? n.datePublished) } : {}),
   }));
   // 2026-09-27 질문 답변 개별 페이지 — dateModified(기계 메타, 화면 비표시)를 lastModified로.
   const answerEntries: MetadataRoute.Sitemap = answers.map((a) => ({
