@@ -15,6 +15,13 @@ const DOCS = {
   b: { file: "/proposals/design-subscription.pdf", label: "디자인구독 제안서" },
   e: { file: "/proposals/festival.pdf", label: "축제·행사 공간 브랜딩 제안서" }, // 09-15 아웃리치 행사·축제 세그먼트(문안 E)
   c1: { file: "/proposals/contents/c01-school-zone.pdf", label: "어린이 교통안전 콘텐츠 제안서" }, // 12-03 예전 고객 재접촉(문안 R)
+  // 12-13 아웃리치가 기관 상황에 맞춰 두 번째 첨부를 고른다(send_batch.pick_attach) — 링크도 같은 문서로. 이름은 send_batch.ATTACH_LABEL과 같게.
+  c2: { file: "/proposals/contents/c02-play-health.pdf", label: "놀이와 건강 콘텐츠 제안서" },
+  c3: { file: "/proposals/contents/c03-safe-street.pdf", label: "안심 거리 콘텐츠 제안서" },
+  c4: { file: "/proposals/contents/c04-park-trail.pdf", label: "공원·산책길 콘텐츠 제안서" },
+  c5: { file: "/proposals/contents/c05-event-space.pdf", label: "행사·문화 공간 콘텐츠 제안서" },
+  c6: { file: "/proposals/contents/c06-indoor-stairs.pdf", label: "건물 안·계단 콘텐츠 제안서" },
+  c7: { file: "/proposals/contents/c07-trick-art.pdf", label: "트릭아트 콘텐츠 제안서" },
 } as const;
 
 export default async function ProposalPage({
@@ -35,7 +42,7 @@ export default async function ProposalPage({
       .insert({ token: token.slice(0, 64), kind: "click", ua: (h.get("user-agent") ?? "").slice(0, 300) });
   }
 
-  const doc = d === "b" ? DOCS.b : d === "e" ? DOCS.e : d === "c1" ? DOCS.c1 : DOCS.a;
+  const doc = d && Object.hasOwn(DOCS, d) ? DOCS[d as keyof typeof DOCS] : DOCS.a;
   return (
     <main className="mx-auto max-w-4xl px-4 py-10">
       <p className="text-sm font-semibold text-[#069CBB]">제안서</p>
