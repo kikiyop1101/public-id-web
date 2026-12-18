@@ -156,7 +156,7 @@ export default function RootLayout({
       "@type": "Brand",
       name: "보임 (BOIM)",
       url: site.boim,
-      description: "AI 에이전트와 봇이 날마다 들르는 한국 업체 정보 통로(전 업종 업체·공공 조달 실적 업체·공공기관 입찰 공고·전통시장, MCP 연결)",
+      description: "AI 에이전트와 봇이 날마다 들르는 한국 업체 정보 통로(전 업종 업체·가게·기업이 직접 등록한 업체 카드·전통시장, MCP 연결)",
     },
     sameAs: [
       site.blog,
