@@ -6,12 +6,15 @@ import Container from "@/components/Container";
 import { paymentsEnabled, productFromOrderId } from "@/lib/pay-products";
 import { site } from "@/lib/site";
 
-export const metadata: Metadata = pageMeta({
-  title: "결제 실패",
-  description: "우리회사OS 결제가 끝나지 않았습니다. 다시 시도하거나 문의해 주세요.",
-  path: "/os/pay/fail",
-  robots: { index: false, follow: false },
-});
+export async function generateMetadata(): Promise<Metadata> {
+  if (!paymentsEnabled()) notFound();
+  return pageMeta({
+    title: "결제 실패",
+    description: "우리회사OS 결제가 끝나지 않았습니다. 다시 시도하거나 문의해 주세요.",
+    path: "/os/pay/fail",
+    robots: { index: false, follow: false },
+  });
+}
 
 const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v) ?? "";
 
