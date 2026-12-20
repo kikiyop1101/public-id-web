@@ -15,7 +15,7 @@ export const revalidate = 3600;
 const base = "https://www.public-id.co.kr";
 // 2026-11-17 다이어트 — /work(→/about#work)·/credentials(→/credibility#credentials)·/press(→/news)·/estimate(→/quote#simulator)·/board(→/contact)는
 // 합치거나 없애 301로 잇는다(next.config.ts). 사이트맵에는 살아 있는 쪽만.
-const routes = ["", "/subscribe", "/design", "/guide", "/about", "/credibility", "/contact", "/news", "/safety-map", "/privacy",
+const routes = ["", "/subscribe", "/design", "/guide", "/about", "/credibility", "/contact", "/news", "/safety-map", "/privacy", "/terms",
   // 2026-08-25 스토어 통합으로 편입된 경로
   // /scan은 2026-08-26 /os#scan으로 통합(301)
   "/products", "/quote", "/os", ...OS_JOB_DETAILS.map((j) => `/os/jobs/${j.slug}`), "/blog", "/safety-report", "/safety-report/new", "/world",

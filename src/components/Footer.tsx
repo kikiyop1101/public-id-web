@@ -156,6 +156,14 @@ export default function Footer() {
             <Link href="/privacy" className="hover:text-white">
               개인정보처리방침
             </Link>
+            {" · "}
+            <Link href="/terms" className="hover:text-white">
+              이용약관
+            </Link>
+            {" · "}
+            <Link href="/terms#refund" className="hover:text-white">
+              환불정책
+            </Link>
           </p>
         </div>
       </div>
