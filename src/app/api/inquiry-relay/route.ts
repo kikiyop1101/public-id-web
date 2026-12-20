@@ -1,14 +1,11 @@
-import { createHmac } from "node:crypto";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { validateLead } from "@/lib/leads";
 import { clientIp, rateLimited } from "@/lib/rate-limit";
+import { relayToHermes } from "@/lib/hermes-relay";
 
 // 문의 실시간 릴레이 — 문의폼 제출을 헤르메스 영업봇(라온) 웹훅으로 중계(서버 전용).
 // 이메일(Web3Forms)이 정본 수신 경로이고, 이 릴레이는 실시간 알림용 보조 채널이라
 // 어떤 실패에도 폼 UX를 깨지 않는다(항상 200). 시크릿은 서버 env에만 둔다.
-
-const WEBHOOK_URL =
-  process.env.HERMES_WEBHOOK_URL ?? "https://kanban.public-id.co.kr/webhooks/inquiry";
 
 // IP당 분당 제한 — assistant와 동일한 인스턴스 단위 best-effort 패턴(공용 = src/lib/rate-limit.ts).
 const RATE_MAX = 5;
@@ -55,33 +52,14 @@ export async function POST(request: Request) {
 
   const saved = await saveContactLead(b);
 
-  const secret = process.env.HERMES_WEBHOOK_SECRET;
-  if (!secret) return Response.json({ ok: false, saved }); // 미설정이면 조용히 통과(사이트 무영향)
+  if (!process.env.HERMES_WEBHOOK_SECRET) return Response.json({ ok: false, saved }); // 미설정이면 조용히 통과(사이트 무영향)
 
-  const payload = JSON.stringify({
-    event: "inquiry",
+  // 릴레이 실패는 이메일 경로가 있으므로 치명적이지 않다 — 실패 기록은 relayToHermes가 남긴다.
+  await relayToHermes({
     name: clip(b.name, 100),
     contact: clip(b.contact, 250),
     message: clip(b.message, 4000),
     source: "public-id.co.kr 문의폼",
   });
-
-  const sig =
-    "sha256=" + createHmac("sha256", secret).update(payload, "utf8").digest("hex");
-
-  try {
-    await fetch(WEBHOOK_URL, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "X-Hub-Signature-256": sig,
-      },
-      body: payload,
-      signal: AbortSignal.timeout(4000),
-    });
-  } catch (err) {
-    // 릴레이 실패는 이메일 경로가 있으므로 치명적이지 않다 — 기록만 남긴다.
-    console.error("inquiry-relay failed:", err);
-  }
   return Response.json({ ok: true, saved });
 }

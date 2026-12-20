@@ -1,0 +1,154 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { won } from "@/lib/os-lineup";
+import { site } from "@/lib/site";
+
+// 결제 인증 뒤 도착하는 화면 — 쿼리의 paymentKey·orderId·amount를 서버 승인(/api/payments/confirm)에 넘기고,
+// 서버가 확인해 준 결과(status·금액·주문번호)만 보여 준다. 쿼리 값을 그대로 믿고 '완료'라고 쓰지 않는다.
+
+type Payment = {
+  status: string;
+  orderId: string;
+  orderName: string;
+  method: string;
+  totalAmount: number;
+  approvedAt: string;
+  receiptUrl: string;
+  virtualAccount: { bankCode: string; accountNumber: string; dueDate: string } | null;
+};
+type State =
+  | { kind: "loading" }
+  | { kind: "ok"; payment: Payment }
+  | { kind: "error"; message: string; code?: string };
+
+const fmtDate = (iso: string) => {
+  const d = new Date(iso);
+  return Number.isNaN(d.getTime()) ? iso : d.toLocaleString("ko-KR", { dateStyle: "long", timeStyle: "short" });
+};
+
+export default function PaySuccessClient({ paymentKey, orderId, amount: amountRaw }: { paymentKey: string; orderId: string; amount: string }) {
+  const [state, setState] = useState<State>({ kind: "loading" });
+  const started = useRef(false);
+  const missing = !paymentKey || !orderId || !amountRaw || !Number.isFinite(Number(amountRaw));
+
+  useEffect(() => {
+    if (started.current) return;
+    started.current = true;
+    if (missing) return;
+    const amount = Number(amountRaw);
+    fetch("/api/payments/confirm", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ paymentKey, orderId, amount }),
+    })
+      .then(async (r) => {
+        const j = (await r.json().catch(() => ({}))) as { ok?: boolean; payment?: Payment; message?: string; code?: string };
+        if (r.ok && j.ok && j.payment) setState({ kind: "ok", payment: j.payment });
+        else setState({ kind: "error", message: j.message || "결제 승인에 실패했습니다.", code: j.code });
+      })
+      .catch(() => setState({ kind: "error", message: "결제 승인 결과를 받지 못했습니다. 이 화면을 새로 고쳐 주세요." }));
+  }, [missing, paymentKey, orderId, amountRaw]);
+
+  const view: State = missing
+    ? { kind: "error", message: "결제 정보가 없습니다. 결제 화면에서 다시 시작해 주세요." }
+    : state;
+
+  if (view.kind === "loading") {
+    return (
+      <div role="status">
+        <h1 className="text-ink text-3xl font-extrabold tracking-[-0.025em] sm:text-4xl">결제를 확인하고 있습니다</h1>
+        <p className="text-ink-soft mt-4 text-[15px]">창을 닫지 말고 잠시만 기다려 주세요.</p>
+      </div>
+    );
+  }
+
+  if (view.kind === "error") {
+    return (
+      <div>
+        <h1 className="text-ink break-keep text-3xl font-extrabold leading-[1.15] tracking-[-0.025em] sm:text-4xl">
+          결제를 승인하지 못했습니다
+        </h1>
+        <p role="alert" className="text-ink-soft mt-4 break-keep text-[15px] leading-relaxed">
+          {view.message}
+        </p>
+        {view.code && <p className="text-ink-soft mt-2 text-sm">오류 코드 {view.code}</p>}
+        <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+          <Link
+            href="/os/pay"
+            className="bg-teal-700 inline-flex h-14 items-center justify-center whitespace-nowrap rounded-full px-8 text-[15px] font-semibold text-white transition hover:brightness-110"
+          >
+            결제 화면으로
+          </Link>
+        </div>
+        <p className="text-ink-soft mt-8 break-keep text-sm leading-relaxed">
+          결제 금액이 빠져나간 것 같다면 전화 {site.tel} 또는 메일 {site.email}로 주문번호와 함께 알려 주세요.
+        </p>
+      </div>
+    );
+  }
+
+  const p = view.payment;
+  const waiting = p.status === "WAITING_FOR_DEPOSIT";
+  const done = p.status === "DONE";
+  const rows: [string, string][] = [
+    ["상품", p.orderName],
+    ["결제 금액", `${won(p.totalAmount)}원(부가세 포함)`],
+    ["결제 수단", p.method],
+    ["주문번호", p.orderId],
+    ["결제 상태", p.status],
+    ...(p.approvedAt ? ([["승인 시각", fmtDate(p.approvedAt)]] as [string, string][]) : []),
+    ...(p.virtualAccount
+      ? ([
+          ["입금 계좌", `${p.virtualAccount.accountNumber} (은행 코드 ${p.virtualAccount.bankCode})`],
+          ["입금 기한", fmtDate(p.virtualAccount.dueDate)],
+        ] as [string, string][])
+      : []),
+  ];
+
+  return (
+    <div>
+      <h1 className="text-ink break-keep text-3xl font-extrabold leading-[1.15] tracking-[-0.025em] sm:text-4xl">
+        {done ? "결제가 완료되었습니다" : waiting ? "입금을 기다리고 있습니다" : "결제 상태를 확인해 주세요"}
+      </h1>
+      <p className="text-ink-soft mt-4 break-keep text-[15px] leading-relaxed">
+        {waiting
+          ? "가상계좌로 입금하시면 결제가 끝납니다. 입금이 확인되면 담당자가 연락드립니다."
+          : "담당자가 연락해 회사 자료를 받고 설치·교육 일정을 정합니다. 이용 기간은 설치를 마친 날부터 1년입니다."}
+      </p>
+      <dl className="border-line mt-8 border-t">
+        {rows.map(([k, v]) => (
+          <div key={k} className="border-line grid grid-cols-[6.5rem_1fr] gap-x-4 border-b py-3 text-[15px] sm:grid-cols-[8rem_1fr]">
+            <dt className="text-ink-soft">{k}</dt>
+            <dd className="text-ink break-all font-medium" data-testid={`pay-${k}`}>
+              {v}
+            </dd>
+          </div>
+        ))}
+      </dl>
+      <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+        {p.receiptUrl && (
+          <a
+            href={p.receiptUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="bg-teal-700 inline-flex h-14 items-center justify-center whitespace-nowrap rounded-full px-8 text-[15px] font-semibold text-white transition hover:brightness-110"
+          >
+            매출전표 보기
+          </a>
+        )}
+        <Link href="/os" className="text-ink hover:text-teal-700 text-[15px] font-semibold underline underline-offset-4">
+          우리회사OS로 돌아가기
+        </Link>
+      </div>
+      <p className="text-ink-soft mt-8 break-keep text-sm leading-relaxed">
+        취소·환불은{" "}
+        <Link href="/terms#refund" className="text-teal-700 underline underline-offset-2">
+          환불 규정
+        </Link>
+        대로 처리합니다. 문의 {site.tel} · {site.email}
+      </p>
+    </div>
+  );
+}

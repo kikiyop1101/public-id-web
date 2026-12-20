@@ -32,6 +32,7 @@ const SITEMAP_EXCLUDED = [
   [/^\/safety-map\/c\/[^/]+$/, "발주처 전용 링크(토큰 주소) — noindex·비공개"],
   [/^\/safety-map\/links$/, "발주처 링크 관리 화면 — noindex"],
   [/^\/pis(\/|$)/, "사내 업무 웹앱 PI-System(외부 프로젝트 rewrite) — X-Robots-Tag noindex"],
+  [/^\/os\/pay(\/|$)/, "우리회사OS 온라인 결제(토스페이먼츠) — 결제·결과 화면이라 noindex, 결제 키가 있을 때만 열림(없으면 404)"],
 ];
 // 동적 경로 중 빌드 때 목록을 알 수 없는 것 — 사이트맵은 런타임에 DB에서 채운다(검사 대상 아님).
 const RUNTIME_ONLY = [
@@ -411,7 +412,7 @@ async function main() {
       "/",
       "/products",
       "/os",
-      ...inv.pages.filter((p) => /^\/(os|news|answers)\/[^/]+$/.test(p)),
+      ...inv.pages.filter((p) => /^\/(os|news|answers)\/[^/]+$/.test(p) && !SITEMAP_EXCLUDED.some(([re]) => re.test(p))),  // 12-21 /os/pay* 같은 결제 화면은 킷·마크다운 대상이 아니다
     ];
     const mdSet = new Set(inv.mdPrerendered);
     for (const p of expectedMd) if (!mdSet.has(p)) problems.push({ kind: "md-missing", page: p, detail: "마크다운 판(/md) 없음" });
@@ -438,7 +439,7 @@ async function main() {
       const f = await finalOf(u.pathname + u.search);
       if (f.status !== 200) problems.push({ kind: "llms-txt-link", page: "public/llms.txt", detail: `${p} → ${f.status}` });
     }
-    const kitPages = inv.pages.filter((p) => /^\/os\/[^/]+$/.test(p));
+    const kitPages = inv.pages.filter((p) => /^\/os\/[^/]+$/.test(p) && !SITEMAP_EXCLUDED.some(([re]) => re.test(p)));
     for (const p of kitPages) if (!llmsTxt.includes(`${SITE}${p}\n`) && !llmsTxt.includes(`${SITE}${p} `)) problems.push({ kind: "llms-txt-kit", page: p, detail: "public/llms.txt 킷 목록에 없음" });
 
     // ───────── 출력 ─────────

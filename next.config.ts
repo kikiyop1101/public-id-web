@@ -63,6 +63,11 @@ const nextConfig: NextConfig = {
           { key: "Content-Security-Policy", value: "frame-ancestors 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" },
         ],
       },
+      // 2026-12-21 토스페이먼츠 결제(/os/pay·success·fail) — 결제창(iframe)이 Payment Request를 쓸 수 있게 이 경로만 payment를 연다(전역은 payment=()).
+      {
+        source: "/os/pay/:path*",
+        headers: [{ key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=*, usb=()" }],
+      },
       // 2026-09-30 public 정적 자산 캐시 — 종전엔 전부 max-age=0(재방문마다 재검증).
       // 폰트는 파일이 바뀌지 않아 immutable, 이미지·영상은 파일명에 해시가 없어 1일(+7일 swr)만.
       // ⚠️ 경로가 아니라 확장자로만 거른다 — /os·/news·/products 같은 경로 패턴은 페이지(HTML)까지 캐시한다. PDF(/proposals)는 제외.
@@ -111,7 +116,7 @@ const nextConfig: NextConfig = {
       // 2026-12-10 AI 노트 강의 자료(정적 발표 화면, public/ai-note) — 짧은 주소.
       { source: "/ai-note", destination: "/ai-note/index.html", permanent: false },
       // 2026-12-04 우리회사OS 10가지 개편 — 키트별 쪽(/os/<킷>) 47개를 없애고 /os로 잇는다. /os/demo(견적시스템 써 보기)와 점이 든 주소(public/os 그림 파일)는 뺀다 — redirects가 rewrites·정적 파일보다 먼저 돈다.
-      { source: "/os/:slug((?!demo$)[^/.]+)", destination: "/os", permanent: true },
+      { source: "/os/:slug((?!demo$|pay$)[^/.]+)", destination: "/os", permanent: true },
       // 2026-12-15 네이버 블로그 11월 글 13편의 본문 링크가 발행 때 '/os</span>?utm…'로 깨져 나갔다 — 퍼센트 인코딩 그대로 적어야 맞는다(위 '/복제-노란발자국'과 같은 이유).
       { source: "/os%3C/span%3E", destination: "/os", permanent: true },
       // 2026-08-26 대표 지시 — /design 전용 페이지 복원("눌러서 다 볼 수 있던 게 없어졌다").

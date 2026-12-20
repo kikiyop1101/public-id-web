@@ -7,6 +7,7 @@ import ScanClient from '@/components/ScanClient'
 import BreadcrumbLd from '@/components/BreadcrumbLd'
 import FullViewLink from '@/components/FullViewLink'
 import { OS_JOB_DETAILS } from '@/lib/os-jobs'
+import { paymentsEnabled } from '@/lib/pay-products'
 
 // 2026-12-04 대표 확정 — 키트 47종 목록을 10가지 일 + 가격 세 단(무료 · 견적시스템 · 전체 구축)으로.
 // 시안 A안(휴대폰 화면 중심, public-greensign.com/2026-12-04/os-page-10/)을 옮겼다. 문구·값 정본 = src/lib/os-lineup.ts.
@@ -473,6 +474,12 @@ export default function OsPage() {
                   {TIER_CTA[i].href === QUOTE_CONTACT_URL && (
                     <a href={QUOTE_ANATOMY_URL} className={TIER_ARCH}>
                       견적시스템 해부도
+                    </a>
+                  )}
+                  {/* 2026-12-21 토스페이먼츠 결제 키가 둘 다 있을 때만(없으면 버튼 없음) */}
+                  {TIER_CTA[i].href === QUOTE_CONTACT_URL && paymentsEnabled() && (
+                    <a href="/os/pay?item=quote" className={TIER_MAIN}>
+                      결제하기
                     </a>
                   )}
                 </div>
