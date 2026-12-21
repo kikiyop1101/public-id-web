@@ -136,7 +136,7 @@ export default function PaySuccessClient({
       </h1>
       <p className="text-ink-soft mt-4 break-keep text-[15px] leading-relaxed">
         {waiting
-          ? "가상계좌로 입금하시면 결제가 끝납니다. 입금 기한 안에 입금해 주시고, 입금 뒤 확인이 필요하면 전화 {site.tel}로 알려 주세요."
+          ? `가상계좌로 입금하시면 결제가 끝납니다. 입금 기한 안에 입금해 주시고, 입금 뒤 확인이 필요하면 전화 ${site.tel}로 알려 주세요.`
           : goods
             ? "주문을 확인한 뒤 제작해, 결제 확인일부터 5영업일 안에 로젠택배로 보냅니다. 수량이나 규격 때문에 더 걸리면 미리 연락드립니다."
             : "담당자가 연락해 회사 자료를 받고 설치·교육 일정을 정합니다. 이용 기간은 설치를 마친 날부터 1년입니다."}
