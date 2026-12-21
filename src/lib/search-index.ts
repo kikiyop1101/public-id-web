@@ -61,7 +61,7 @@ export const SEARCH_INDEX: SearchEntry[] = [
   { label: "소식 · 보도자료", href: "/news", group: "소식", desc: "보도자료와 활동 소식 전체", keywords: "뉴스 소식 활동 보도자료 언론 프레스 기사 press" },
   { label: "기업 블로그", href: "/blog", group: "소식", desc: "퍼블릭아이디의 이야기와 현장 소식", keywords: "블로그 글 이야기 현장" },
   { label: "영상관", href: "/videos", group: "소식", desc: "제품·구독 시리즈 설명영상(2~7분) + 1분 쇼츠 — 안전점검·노면표시재·디자인 구독·우리회사OS", keywords: "영상 유튜브 동영상 쇼츠 롱폼 설명영상 영상관 스쿨존 노면표시재 디자인구독" },
-  { label: "이용약관·환불정책", href: "/terms", group: "회사소개", desc: "우리회사OS 구매·결제 약관과 청약철회·환불 규정", keywords: "이용약관 약관 환불 환불정책 청약철회 취소 결제 반품 규정" },
+  { label: "이용약관·환불정책", href: "/terms", group: "회사소개", desc: "상품·우리회사OS 구매 약관과 배송·교환·반품·환불 규정", keywords: "이용약관 약관 환불 환불정책 청약철회 취소 결제 반품 규정" },
   { label: "상담·견적 문의", href: "/contact", group: "회사소개", desc: "상담·견적 문의 — 영업일 기준 빠른 회신", keywords: "문의 상담 연락 전화 이메일 컨택" },
   // 스토어(외부)
   { label: "네이버 스마트스토어", href: "https://smartstore.naver.com/public-id", group: "스토어", desc: "네이버에서 바로 구매", keywords: "스마트스토어 네이버 구매 쇼핑", external: true },
