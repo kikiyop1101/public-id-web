@@ -8,6 +8,9 @@ import Container from "@/components/Container";
 import Reveal from "@/components/Reveal";
 import BreadcrumbLd from "@/components/BreadcrumbLd";
 import FaqBlock, { type FaqItem } from "@/components/FaqBlock";
+import StoryFilm from "@/components/StoryFilm";
+import { site } from "@/lib/site";
+import { STORY_FILM } from "@/lib/story-film";
 
 export const metadata: Metadata = pageMeta({
   title: "회사소개 — 세종의 산업디자인 사회적기업",
@@ -102,6 +105,19 @@ const ABOUT_FAQ: FaqItem[] = [
   },
 ];
 
+const storyJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  name: STORY_FILM.title,
+  description: STORY_FILM.description,
+  thumbnailUrl: `${site.url}${STORY_FILM.poster}`,
+  contentUrl: `${site.url}${STORY_FILM.src}`,
+  uploadDate: "2026-12-21T00:00:00+09:00",
+  duration: "PT1M20S",
+  inLanguage: "ko-KR",
+  publisher: { "@id": `${site.url}/#organization` },
+};
+
 export default function AboutPage() {
   return (
     <>
@@ -117,6 +133,30 @@ export default function AboutPage() {
         }
         description="안전한 보행환경과 작은 브랜드의 성장을 디자인으로 함께 만드는 회사, 퍼블릭아이디입니다."
       />
+
+      {/* 회사 이야기 애니메이션 — 2026-12-21 대표 "홈페이지에 잘 배치해서 넣어줘 … 무겁지 않게". 누르기 전엔 표지 그림 한 장(StoryFilm) */}
+      <section id="story" className="scroll-mt-24 border-b border-line bg-white py-16 sm:py-24">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(storyJsonLd).replace(/</g, "\\u003c") }}
+        />
+        <Container className="grid items-center gap-8 lg:grid-cols-12 lg:gap-14">
+          <div className="lg:col-span-4">
+            <h2 className="break-keep text-3xl font-extrabold leading-tight tracking-tight text-ink sm:text-[40px]">
+              제가 왜 이 일을
+              <br />
+              하냐면요
+            </h2>
+            <p className="mt-5 break-keep text-lg leading-relaxed text-ink-soft">
+              횡단보도에서 사고를 당한 뒤, 아이들이 매일 건너는 길이 걱정되기 시작했습니다. 대표 조용민이
+              노란발자국을 붙이고 우리회사OS를 만들게 된 이야기를 80초 애니메이션에 담았습니다.
+            </p>
+          </div>
+          <div className="lg:col-span-8">
+            <StoryFilm place="about" sizes="(min-width:1024px) 760px, 100vw" />
+          </div>
+        </Container>
+      </section>
 
       <section className="py-20 sm:py-28">
         <Container className="grid gap-12 lg:grid-cols-12 lg:gap-16">

@@ -2,6 +2,7 @@ import Link from "next/link";
 import Container from "@/components/Container";
 import Reveal from "@/components/Reveal";
 import LiteYouTube from "@/components/LiteYouTube";
+import StoryFilm from "@/components/StoryFilm";
 import { site } from "@/lib/site";
 import { homeVideos, LONG_COUNT_LABEL, SHORT_COUNT_LABEL } from "@/lib/videos";
 
@@ -102,7 +103,24 @@ export default function PlayStrip() {
             </a>
           </div>
         </div>
-        <ul className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {/* 회사 이야기 애니메이션(2026-12-21 대표) — 영상 줄의 머리. 아래 3칸(롱폼 1 + 쇼츠 2, 대표 2026-10-17)은 그대로 */}
+        <div className="mt-6 grid items-center gap-6 lg:grid-cols-3">
+          <div className="lg:col-span-2">
+            <StoryFilm place="home" sizes="(min-width:1024px) 760px, 100vw" />
+          </div>
+          <div>
+            <p className="break-keep text-2xl font-extrabold leading-[1.3] tracking-tight text-ink">
+              제가 왜 이 일을 하냐면요
+            </p>
+            <p className="mt-3 break-keep text-[15px] leading-relaxed text-ink-soft">
+              횡단보도에서 사고를 당한 대표가 아이들 길에 노란발자국을 붙이고, 우리회사OS를 만들게 된 이야기입니다. 80초 애니메이션.
+            </p>
+            <Link href="/about" className="mt-3 inline-flex min-h-11 items-center text-sm font-semibold text-teal-700 transition hover:text-teal">
+              회사소개 보기
+            </Link>
+          </div>
+        </div>
+        <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {homeVideos.map((v) => (
             <li key={v.id}>
               <LiteYouTube id={v.id} title={v.title} place="home" />
