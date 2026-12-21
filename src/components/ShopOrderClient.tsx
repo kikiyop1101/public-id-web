@@ -74,7 +74,7 @@ export default function ShopOrderClient({ clientKey, product, initialSpec }: { c
   const valid =
     name.trim().length >= 2 &&
     /^\d{9,11}$/.test(phoneDigits) &&
-    (email.trim() === "" || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) &&
+    /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()) &&
     /^\d{5}$/.test(zip.trim()) &&
     addr.trim().length >= 4;
   const canPay = ready && !!order && valid && agreed && !busy;
@@ -232,7 +232,7 @@ export default function ShopOrderClient({ clientKey, product, initialSpec }: { c
           </div>
           <div className="sm:col-span-2">
             <label htmlFor="ship-email" className={LABEL}>
-              이메일(선택)
+              이메일(구매 확인 안내용)
             </label>
             <input id="ship-email" className={FIELD} type="email" inputMode="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} />
           </div>

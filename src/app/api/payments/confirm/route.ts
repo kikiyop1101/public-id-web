@@ -1,8 +1,9 @@
 import { clientIp, rateLimited } from "@/lib/rate-limit";
 import { relayToHermes } from "@/lib/hermes-relay";
-import { paymentsEnabled, orderFromOrderId, type PricedOrder } from "@/lib/pay-products";
+import { goodsEnabled, paymentsEnabled, orderFromOrderId, type PricedOrder } from "@/lib/pay-products";
 import { SHOP_SPEC_INDEX } from "@/lib/shop-catalog";
 import { won } from "@/lib/os-lineup";
+import { bankName } from "@/lib/bank-codes";
 
 // 토스페이먼츠 결제 승인(서버) — 성공 주소(/os/pay/success)가 받은 paymentKey·orderId·amount를 여기로 보낸다.
 // ① 주문번호의 <규격 id>_<수량>으로 금액(상품+배송비)을 서버 표에서 다시 계산해 보낸 금액과 다르면 토스를 부르기 전에 거절한다.
@@ -80,6 +81,7 @@ export async function POST(request: Request) {
   const amount = typeof b.amount === "number" ? b.amount : Number(b.amount);
 
   const order = orderFromOrderId(orderId);
+  if (order?.kind === "goods" && !goodsEnabled()) return fail(404, "DISABLED", "결제를 지금은 받지 않습니다.");
   if (!order || !/^[A-Za-z0-9_-]{1,200}$/.test(paymentKey)) {
     return fail(400, "INVALID_ORDER", "주문 정보가 올바르지 않습니다.");
   }
@@ -143,7 +145,7 @@ export async function POST(request: Request) {
   const design = hit?.product.designs?.includes(designRaw) ? designRaw : "";
   const shipTo = clip(md.shipTo, 320);
   // 상품·규격·수량·금액은 주문번호에서 서버가 계산한 값이고, 받는 분·주소·도안만 브라우저가 보낸 metadata다.
-  await relayToHermes({
+  const relayed = await relayToHermes({
     name: buyer.name || "(이름 없음)",
     contact: [buyer.phone, buyer.email].filter(Boolean).join(" / "),
     message: [
@@ -159,7 +161,7 @@ export async function POST(request: Request) {
       goods ? `배송지: ${shipTo || "(배송지 없음 — 구매자에게 확인 필요)"}` : "",
       `결제수단: ${body.method ?? ""}`,
       `주문번호: ${orderId}`,
-      waiting && va ? `가상계좌: ${va.bankCode ?? ""} ${va.accountNumber ?? ""} (입금기한 ${va.dueDate ?? ""})` : "",
+      waiting && va ? `가상계좌: ${bankName(va.bankCode ?? "")} ${va.accountNumber ?? ""} (입금기한 ${va.dueDate ?? ""})` : "",
       waiting
         ? "입금 확인은 토스페이먼츠 상점관리자에서 합니다."
         : goods
@@ -170,6 +172,8 @@ export async function POST(request: Request) {
       .join("\n"),
     source: "public-id.co.kr 결제",
   });
+  // 알림이 못 갔어도 결제는 이미 승인됐다 — 로그에 남겨 토스 상점관리자에서 주문번호로 찾게 한다.
+  if (!relayed) console.error("ORDER NOT RELAYED — 토스 상점관리자에서 확인:", orderId, order.total);
 
   return Response.json({ ok: true, already: false, payment: publicView(body, order) });
 }

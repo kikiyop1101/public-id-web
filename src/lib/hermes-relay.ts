@@ -18,12 +18,16 @@ export async function relayToHermes(p: {
   const sig = "sha256=" + createHmac("sha256", secret).update(payload, "utf8").digest("hex");
 
   try {
-    await fetch(WEBHOOK_URL, {
+    const res = await fetch(WEBHOOK_URL, {
       method: "POST",
       headers: { "Content-Type": "application/json", "X-Hub-Signature-256": sig },
       body: payload,
       signal: AbortSignal.timeout(4000),
     });
+    if (!res.ok) {
+      console.error("hermes relay rejected:", res.status);
+      return false;
+    }
     return true;
   } catch (err) {
     console.error("hermes relay failed:", err);

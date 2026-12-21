@@ -118,5 +118,10 @@ export function orderFromOrderId(orderId: unknown): PricedOrder | null {
 
 /** 결제 켜짐 = 공개 키와 시크릿 키가 둘 다 있을 때만. 서버에서만 부른다(시크릿은 브라우저에 없다). */
 export function paymentsEnabled(): boolean {
-  return Boolean(process.env.NEXT_PUBLIC_TOSS_CLIENT_KEY && process.env.TOSS_SECRET_KEY)
+  return Boolean(process.env.NEXT_PUBLIC_TOSS_CLIENT_KEY && process.env.TOSS_SECRET_KEY && process.env.HERMES_WEBHOOK_SECRET)
+}
+
+/** 실물 상품(/shop) 판매 = 결제 켜짐 + 이용약관의 배송·교환·반품·환불 조항 시행일(2026-12-28 KST) 이후 */
+export function goodsEnabled(): boolean {
+  return paymentsEnabled() && Date.now() >= Date.parse("2026-12-28T00:00:00+09:00")
 }

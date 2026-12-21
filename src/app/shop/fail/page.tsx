@@ -30,7 +30,6 @@ export default async function ShopFailPage({
   if (!paymentsEnabled()) notFound();
   const sp = await searchParams;
   const code = one(sp.code);
-  const message = one(sp.message).slice(0, 200);
   const order = orderFromOrderId(one(sp.orderId));
   const canceled = code === "PAY_PROCESS_CANCELED";
 
@@ -42,7 +41,7 @@ export default async function ShopFailPage({
             {canceled ? "결제를 취소하셨습니다" : "결제가 끝나지 않았습니다"}
           </h1>
           <p className="text-ink-soft mt-4 break-keep text-[15px] leading-relaxed">
-            {canceled ? "결제는 진행되지 않았고, 돈은 빠져나가지 않았습니다." : message || "결제를 마치지 못했습니다. 돈은 빠져나가지 않았습니다."}
+            {canceled ? "결제는 진행되지 않았고, 돈은 빠져나가지 않았습니다." : "결제를 마치지 못했습니다. 돈은 빠져나가지 않았습니다."}
           </p>
           {code && !canceled && <p className="text-ink-soft mt-2 text-sm">오류 코드 {code}</p>}
           <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">

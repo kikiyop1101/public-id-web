@@ -6,7 +6,7 @@ import { pageMeta } from "@/lib/seo";
 import Container from "@/components/Container";
 import Button from "@/components/Button";
 import BreadcrumbLd from "@/components/BreadcrumbLd";
-import { PAY_PRODUCT_LIST, paymentsEnabled, FREE_SHIPPING_FROM, SHIPPING_FEE } from "@/lib/pay-products";
+import { PAY_PRODUCT_LIST, goodsEnabled, FREE_SHIPPING_FROM, SHIPPING_FEE } from "@/lib/pay-products";
 import { SHOP_CATEGORIES, SHOP_PRODUCTS } from "@/lib/shop-catalog";
 import { won } from "@/lib/os-lineup";
 
@@ -15,7 +15,7 @@ import { won } from "@/lib/os-lineup";
 export const dynamic = "force-dynamic";
 
 export async function generateMetadata(): Promise<Metadata> {
-  if (!paymentsEnabled()) notFound();
+  if (!goodsEnabled()) notFound();
   return pageMeta({
     title: "상품 구매",
     description: "노면표시재·직물시트·우리회사OS·타이벡 홍보판촉물을 로그인 없이 구매합니다. 값은 부가세 포함입니다.",
@@ -27,7 +27,7 @@ export async function generateMetadata(): Promise<Metadata> {
 const ROW = "border-line flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t py-3";
 
 export default function ShopPage() {
-  if (!paymentsEnabled()) notFound();
+  if (!goodsEnabled()) notFound();
 
   return (
     <>
