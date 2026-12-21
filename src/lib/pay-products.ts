@@ -1,6 +1,7 @@
-// 온라인 결제(토스페이먼츠) 상품 정본 — 값은 os-lineup.ts의 OS_PRICE에서만 읽는다(가격 복제 금지).
+// 온라인 결제(토스페이먼츠) 상품·금액 정본 — 우리회사OS 값은 os-lineup.ts의 OS_PRICE, 실물 상품 값은 shop-catalog.ts에서만 읽는다(가격 복제 금지).
 // 5,500,000원 '우리회사OS 구축'은 온라인에서 팔지 않는다(토스 500만 원 이상 품목 심사 — 상담으로만).
 import { OS_PRICE, OS_TIERS } from './os-lineup'
+import { SHOP_SPEC_INDEX } from './shop-catalog'
 
 export type PayProductId = 'quote' | 'quote-renew' | 'build-renew'
 
@@ -57,15 +58,62 @@ export function isPayProductId(v: unknown): v is PayProductId {
   return typeof v === 'string' && Object.hasOwn(PAY_PRODUCTS, v)
 }
 
-/** 주문번호 = `<상품 id>_<무작위>` — DB 없이 서버가 금액을 다시 계산할 수 있게 상품 id를 앞에 둔다(토스 규칙: 6~64자, 영문·숫자·-·_). */
-export function newOrderId(id: PayProductId): string {
-  return `${id}_${crypto.randomUUID()}`
+export const SHIPPING_FEE = 4000
+export const FREE_SHIPPING_FROM = 50000
+export const MAX_QTY = 50
+
+/** 배송비 — 상품 금액 50,000원 이상이면 무료, 아니면 4,000원 */
+export const shippingFor = (goodsAmount: number) => (goodsAmount >= FREE_SHIPPING_FROM ? 0 : SHIPPING_FEE)
+
+export type PricedOrder = {
+  kind: 'os' | 'goods'
+  /** 규격 id(우리회사OS는 상품 id) */
+  id: string
+  name: string
+  specLabel: string
+  qty: number
+  unitPrice: number
+  goodsAmount: number
+  shippingFee: number
+  /** 결제 금액 = 상품 금액 + 배송비 */
+  total: number
 }
 
-export function productFromOrderId(orderId: unknown): PayProduct | null {
+/** 결제 금액의 단일 계산 — 화면과 서버(승인 전 검증)가 같은 함수를 쓴다. 모르는 규격·범위 밖 수량이면 null. */
+export function priceOrder(id: unknown, qty: unknown): PricedOrder | null {
+  if (typeof id !== 'string' || typeof qty !== 'number' || !Number.isInteger(qty) || qty < 1 || qty > MAX_QTY) return null
+  if (isPayProductId(id)) {
+    if (qty !== 1) return null
+    const p = PAY_PRODUCTS[id]
+    return { kind: 'os', id, name: p.name, specLabel: '', qty, unitPrice: p.amount, goodsAmount: p.amount, shippingFee: 0, total: p.amount }
+  }
+  const hit = SHOP_SPEC_INDEX.get(id)
+  if (!hit || hit.product.hold) return null
+  const goodsAmount = hit.spec.price * qty
+  const shippingFee = shippingFor(goodsAmount)
+  return {
+    kind: 'goods',
+    id,
+    name: hit.product.name,
+    specLabel: hit.spec.label,
+    qty,
+    unitPrice: hit.spec.price,
+    goodsAmount,
+    shippingFee,
+    total: goodsAmount + shippingFee,
+  }
+}
+
+/** 주문번호 = `<규격 id>_<수량>_<무작위>` — DB 없이 서버가 금액을 다시 계산할 수 있게 규격·수량을 앞에 둔다(토스 규칙: 6~64자, 영문·숫자·-·_). */
+export function newOrderId(id: string, qty = 1): string {
+  return `${id}_${qty}_${crypto.randomUUID()}`
+}
+
+/** 주문번호에서 상품·수량을 되살려 금액까지 계산한다. 형식이 어긋나면 null(수량은 선행 0·부호·소수 없는 1~2자리 정수만). */
+export function orderFromOrderId(orderId: unknown): PricedOrder | null {
   if (typeof orderId !== 'string' || !/^[A-Za-z0-9_-]{6,64}$/.test(orderId)) return null
-  const id = orderId.split('_')[0]
-  return isPayProductId(id) ? PAY_PRODUCTS[id] : null
+  const m = /^([A-Za-z0-9-]+)_([1-9][0-9]?)_([A-Za-z0-9-]{8,40})$/.exec(orderId)
+  return m ? priceOrder(m[1], Number(m[2])) : null
 }
 
 /** 결제 켜짐 = 공개 키와 시크릿 키가 둘 다 있을 때만. 서버에서만 부른다(시크릿은 브라우저에 없다). */

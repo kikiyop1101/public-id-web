@@ -68,6 +68,11 @@ const nextConfig: NextConfig = {
         source: "/os/pay/:path*",
         headers: [{ key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=*, usb=()" }],
       },
+      // 같은 이유로 상품 구매(/shop/order·success·fail)
+      {
+        source: "/shop/:path*",
+        headers: [{ key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=*, usb=()" }],
+      },
       // 2026-09-30 public 정적 자산 캐시 — 종전엔 전부 max-age=0(재방문마다 재검증).
       // 폰트는 파일이 바뀌지 않아 immutable, 이미지·영상은 파일명에 해시가 없어 1일(+7일 swr)만.
       // ⚠️ 경로가 아니라 확장자로만 거른다 — /os·/news·/products 같은 경로 패턴은 페이지(HTML)까지 캐시한다. PDF(/proposals)는 제외.

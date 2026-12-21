@@ -9,6 +9,7 @@ import { site } from "@/lib/site";
 // 서버가 확인해 준 결과(status·금액·주문번호)만 보여 준다. 쿼리 값을 그대로 믿고 '완료'라고 쓰지 않는다.
 
 type Payment = {
+  order: { kind: "os" | "goods"; name: string; specLabel: string; qty: number; goodsAmount: number; shippingFee: number; total: number };
   status: string;
   orderId: string;
   orderName: string;
@@ -28,7 +29,19 @@ const fmtDate = (iso: string) => {
   return Number.isNaN(d.getTime()) ? iso : d.toLocaleString("ko-KR", { dateStyle: "long", timeStyle: "short" });
 };
 
-export default function PaySuccessClient({ paymentKey, orderId, amount: amountRaw }: { paymentKey: string; orderId: string; amount: string }) {
+export default function PaySuccessClient({
+  paymentKey,
+  orderId,
+  amount: amountRaw,
+  from = "os",
+}: {
+  paymentKey: string;
+  orderId: string;
+  amount: string;
+  /** 어느 결제 화면에서 왔나 — 다시 시도·돌아가기 링크가 갈 곳 */
+  from?: "os" | "shop";
+}) {
+  const retryHref = from === "shop" ? "/shop" : "/os/pay";
   const [state, setState] = useState<State>({ kind: "loading" });
   const started = useRef(false);
   const missing = !paymentKey || !orderId || !amountRaw || !Number.isFinite(Number(amountRaw));
@@ -76,10 +89,10 @@ export default function PaySuccessClient({ paymentKey, orderId, amount: amountRa
         {view.code && <p className="text-ink-soft mt-2 text-sm">오류 코드 {view.code}</p>}
         <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
           <Link
-            href="/os/pay"
+            href={retryHref}
             className="bg-teal-700 inline-flex h-14 items-center justify-center whitespace-nowrap rounded-full px-8 text-[15px] font-semibold text-white transition hover:brightness-110"
           >
-            결제 화면으로
+            {from === "shop" ? "상품 화면으로" : "결제 화면으로"}
           </Link>
         </div>
         <p className="text-ink-soft mt-8 break-keep text-sm leading-relaxed">
@@ -92,8 +105,16 @@ export default function PaySuccessClient({ paymentKey, orderId, amount: amountRa
   const p = view.payment;
   const waiting = p.status === "WAITING_FOR_DEPOSIT";
   const done = p.status === "DONE";
+  const goods = p.order.kind === "goods";
   const rows: [string, string][] = [
-    ["상품", p.orderName],
+    ["상품", goods ? `${p.order.name} ${p.order.specLabel}` : p.orderName],
+    ...(goods
+      ? ([
+          ["수량", String(p.order.qty)],
+          ["상품 금액", `${won(p.order.goodsAmount)}원`],
+          ["배송비", p.order.shippingFee ? `${won(p.order.shippingFee)}원` : "무료"],
+        ] as [string, string][])
+      : []),
     ["결제 금액", `${won(p.totalAmount)}원(부가세 포함)`],
     ["결제 수단", p.method],
     ["주문번호", p.orderId],
@@ -115,7 +136,9 @@ export default function PaySuccessClient({ paymentKey, orderId, amount: amountRa
       <p className="text-ink-soft mt-4 break-keep text-[15px] leading-relaxed">
         {waiting
           ? "가상계좌로 입금하시면 결제가 끝납니다. 입금이 확인되면 담당자가 연락드립니다."
-          : "담당자가 연락해 회사 자료를 받고 설치·교육 일정을 정합니다. 이용 기간은 설치를 마친 날부터 1년입니다."}
+          : goods
+            ? "주문을 확인한 뒤 제작해, 결제 확인일부터 5영업일 안에 로젠택배로 보냅니다. 수량이나 규격 때문에 더 걸리면 미리 연락드립니다."
+            : "담당자가 연락해 회사 자료를 받고 설치·교육 일정을 정합니다. 이용 기간은 설치를 마친 날부터 1년입니다."}
       </p>
       <dl className="border-line mt-8 border-t">
         {rows.map(([k, v]) => (
@@ -138,8 +161,8 @@ export default function PaySuccessClient({ paymentKey, orderId, amount: amountRa
             매출전표 보기
           </a>
         )}
-        <Link href="/os" className="text-ink hover:text-teal-700 text-[15px] font-semibold underline underline-offset-4">
-          우리회사OS로 돌아가기
+        <Link href={goods || from === "shop" ? "/shop" : "/os"} className="text-ink hover:text-teal-700 text-[15px] font-semibold underline underline-offset-4">
+          {goods || from === "shop" ? "상품 화면으로 돌아가기" : "우리회사OS로 돌아가기"}
         </Link>
       </div>
       <p className="text-ink-soft mt-8 break-keep text-sm leading-relaxed">

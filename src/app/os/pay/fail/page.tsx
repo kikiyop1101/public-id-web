@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { pageMeta } from "@/lib/seo";
 import Container from "@/components/Container";
-import { paymentsEnabled, productFromOrderId } from "@/lib/pay-products";
+import { paymentsEnabled, orderFromOrderId } from "@/lib/pay-products";
 import { site } from "@/lib/site";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -28,7 +28,7 @@ export default async function PayFailPage({
   const sp = await searchParams;
   const code = one(sp.code);
   const message = one(sp.message).slice(0, 200);
-  const product = productFromOrderId(one(sp.orderId));
+  const order = orderFromOrderId(one(sp.orderId));
   const canceled = code === "PAY_PROCESS_CANCELED";
 
   return (
@@ -44,7 +44,7 @@ export default async function PayFailPage({
           {code && !canceled && <p className="text-ink-soft mt-2 text-sm">오류 코드 {code}</p>}
           <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
             <Link
-              href={`/os/pay?item=${product?.id ?? "quote"}`}
+              href={`/os/pay?item=${order?.kind === "os" ? order.id : "quote"}`}
               className="bg-teal-700 inline-flex h-14 items-center justify-center whitespace-nowrap rounded-full px-8 text-[15px] font-semibold text-white transition hover:brightness-110"
             >
               다시 결제하기
