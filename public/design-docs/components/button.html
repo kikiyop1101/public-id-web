@@ -6,10 +6,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>Button (버튼) — 퍼블릭아이디 디자인시스템</title>
-<meta name="description" content="브랜드 1차 액션 컴포넌트. 5변형 = arch(주 CTA) · navy · outline · light · teal(보조 CTA) — design.md §7과 같은 정본(2026-07-26 대표 승인).">
+<meta name="description" content="브랜드 1차 액션 컴포넌트. 5변형 = arch(주 CTA) · navy · outline · light · teal(보조 CTA) — design.md §7과 같은 정본. 전 변형이 완전 원형(--button-radius = full) 이고, 높이는 40/48/56 3단 스케일이다.">
 <link rel="canonical" href="https://www.public-id.co.kr/design-docs/components/button.html">
 <meta property="og:title" content="Button (버튼) — 퍼블릭아이디 디자인시스템">
-<meta property="og:description" content="브랜드 1차 액션 컴포넌트. 5변형 = arch(주 CTA) · navy · outline · light · teal(보조 CTA) — design.md §7과 같은 정본(2026-07-26 대표 승인).">
+<meta property="og:description" content="브랜드 1차 액션 컴포넌트. 5변형 = arch(주 CTA) · navy · outline · light · teal(보조 CTA) — design.md §7과 같은 정본. 전 변형이 완전 원형(--button-radius = full) 이고, 높이는 40/48/56 3단 스케일이다.">
 <meta property="og:url" content="https://www.public-id.co.kr/design-docs/components/button.html">
 <meta property="og:site_name" content="퍼블릭아이디">
 <meta property="og:locale" content="ko_KR">
@@ -20,7 +20,7 @@
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Button (버튼) — 퍼블릭아이디 디자인시스템">
-<meta name="twitter:description" content="브랜드 1차 액션 컴포넌트. 5변형 = arch(주 CTA) · navy · outline · light · teal(보조 CTA) — design.md §7과 같은 정본(2026-07-26 대표 승인).">
+<meta name="twitter:description" content="브랜드 1차 액션 컴포넌트. 5변형 = arch(주 CTA) · navy · outline · light · teal(보조 CTA) — design.md §7과 같은 정본. 전 변형이 완전 원형(--button-radius = full) 이고, 높이는 40/48/56 3단 스케일이다.">
 <meta name="twitter:image" content="https://www.public-id.co.kr/og.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.css" integrity="sha384-y9k2lBaj/ETgBd4674Kql3098euvZU5fWlBcBBrlROBI6c2KDmjWhd508Rfsx9R/" crossorigin="anonymous">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -64,7 +64,7 @@
 </nav>
 <main class="site-main" id="main">
 <article class="doc"><p class="doc-eyebrow">컴포넌트 · 액션</p><h1 id="button-버튼">Button (버튼)</h1>
-<p>브랜드 1차 액션 컴포넌트. <strong>5변형 = arch(주 CTA) · navy · outline · light · teal(보조 CTA)</strong> — design.md §7과 같은 정본(2026-07-26 대표 승인). 전 변형이 <strong>완전 원형(<code>--button-radius</code> = full)</strong> 이고, 높이는 40/48/56 3단 스케일이다.</p>
+<p>브랜드 1차 액션 컴포넌트. <strong>5변형 = arch(주 CTA) · navy · outline · light · teal(보조 CTA)</strong> — design.md §7과 같은 정본. 전 변형이 <strong>완전 원형(<code>--button-radius</code> = full)</strong> 이고, 높이는 40/48/56 3단 스케일이다.</p>
 <h2 id="정의">정의</h2>
 <p>사용자가 누르면 즉시 액션이 실행되는 컴포넌트다. 사각 버튼은 이 브랜드에 없다 — 필(pill) 형태가 "누르는 것"의 시그니처이며, 인풋(12px 모서리)과 형태로 구분된다.</p>
 <h2 id="anatomy">Anatomy</h2>
@@ -82,12 +82,12 @@
 </svg>
 <div class="table-wrap"><table><thead><tr><th>부위</th><th>토큰</th></tr></thead><tbody><tr><td>① 컨테이너</td><td>모서리 <code>--button-radius</code>(full 고정) · 높이 <code>--button-height-sm/md/lg</code>(40/48/56px) · 좌우 <code>--button-pad-x-sm/md/lg</code>(20/24/28px)</td></tr><tr><td>② 라벨</td><td><code>--font-family-sans</code> · 크기 <code>--font-size-base</code>(15px) · 굵기 <code>--font-weight-semibold</code>(600) · 줄바꿈 금지</td></tr><tr><td>③ 아이콘(선택)</td><td>라인 SVG, 라벨과 간격 <code>--button-gap</code>, <code>stroke="currentColor"</code></td></tr></tbody></table></div>
 <h2 id="변형">변형</h2>
-<div class="table-wrap"><table><thead><tr><th>변형</th><th>용도</th></tr></thead><tbody><tr><td><strong>arch</strong></td><td>그 화면에서 가장 시키고 싶은 행동 — 아치 그라디언트 필 + 흰 라벨</td></tr><tr><td><strong>navy</strong></td><td>보조 액션 기본 — 네이비 필 + 흰 라벨, 호버 시 청록으로 전환</td></tr><tr><td><strong>outline</strong></td><td>3차 액션 — 헤어라인 보더, 호버 시 청록 보더·라벨. 페이퍼(타이벡) 바탕 위에서는 반투명 흰 면과 한 단계 진한 보더를 줘야 버튼으로 보인다(design.md §7)</td></tr><tr><td><strong>light</strong></td><td>진한 면(네이비 밴드·아치 밴드) <strong>위 전용</strong> — 흰 필 + 네이비 라벨</td></tr><tr><td><strong>teal</strong></td><td>보조 CTA(외부·별도 목적지) — <code>primary-strong</code>(#0B6C7D) 필. <strong>네이비 반전 밴드가 있는 페이지</strong>에서 navy 대신 쓴다: 버튼과 밴드가 같은 네이비면 버튼이 그 섹션으로 가는 링크처럼 읽힌다(2026-07-26 대표 지적)</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>변형</th><th>용도</th></tr></thead><tbody><tr><td><strong>arch</strong></td><td>그 화면에서 가장 시키고 싶은 행동 — 아치 그라디언트 필 + 흰 라벨</td></tr><tr><td><strong>navy</strong></td><td>보조 액션 기본 — 네이비 필 + 흰 라벨, 호버 시 청록으로 전환</td></tr><tr><td><strong>outline</strong></td><td>3차 액션 — 헤어라인 보더, 호버 시 청록 보더·라벨. 페이퍼(타이벡) 바탕 위에서는 반투명 흰 면과 한 단계 진한 보더를 줘야 버튼으로 보인다(design.md §7)</td></tr><tr><td><strong>light</strong></td><td>진한 면(네이비 밴드·아치 밴드) <strong>위 전용</strong> — 흰 필 + 네이비 라벨</td></tr><tr><td><strong>teal</strong></td><td>보조 CTA(외부·별도 목적지) — <code>primary-strong</code>(#0B6C7D) 필. <strong>네이비 반전 밴드가 있는 페이지</strong>에서 navy 대신 쓴다: 버튼과 밴드가 같은 네이비면 버튼이 그 섹션으로 가는 링크처럼 읽힌다</td></tr></tbody></table></div>
 <p>라임 단색 CTA는 <strong>웹 금지</strong>(design.md §2 — 라임 면 위의 흰 글자는 1.5:1이라 안 읽히고, 노랑은 제품을 가리키는 색이다). 인쇄 뒷표지의 라임 필은 <code>paged.css</code> 관할로 별개.</p>
 <h2 id="상태">상태</h2>
 <div class="table-wrap"><table><thead><tr><th>상태</th><th>arch</th><th>navy</th><th>outline</th><th>light</th><th>teal</th></tr></thead><tbody><tr><td>Default</td><td>bg <code>--button-arch-bg</code> / fg <code>--button-arch-fg</code></td><td>bg <code>--button-navy-bg</code> / fg <code>--button-navy-fg</code></td><td>border <code>--button-outline-border</code> / fg <code>--button-outline-fg</code></td><td>bg <code>--button-light-bg</code> / fg <code>--button-light-fg</code></td><td>bg <code>--button-teal-bg</code> / fg <code>--button-teal-fg</code></td></tr><tr><td>Hover</td><td><code>brightness(1.05)</code></td><td>bg <code>--button-navy-bg-hover</code></td><td>border <code>--button-outline-border-hover</code> / fg <code>--button-outline-fg-hover</code></td><td>bg <code>--button-light-bg-hover</code></td><td>bg <code>--button-teal-bg-hover</code></td></tr><tr><td>Focus</td><td><code>box-shadow: var(--focus-ring)</code> (5변형 공통)</td><td>동일</td><td>동일</td><td>동일</td><td>동일</td></tr><tr><td>Disabled</td><td><code>opacity: var(--button-disabled-opacity)</code> + <code>cursor: not-allowed</code> (5변형 공통)</td><td>동일</td><td>동일</td><td>동일</td><td>동일</td></tr></tbody></table></div>
 <h2 id="do-don-t">Do / Don't</h2>
-<div class="dd-pair"><div class="dd-card dd-do"><div class="dd-label">Do</div><ul><li>arch는 그 화면의 주 액션에 쓴다 — 무엇을 눌러야 하는지 시선이 바로 간다.</li><li>헤더의 버튼은 navy, 높이 40px(<code>--button-height-sm</code>) — 아치는 본문의 주 행동에 남겨 둔다.</li><li><strong>같은 대상을 히어로와 헤더 양쪽에 둘 때는 두 곳의 강조를 일치</strong>시킨다 — 한쪽만 튀면 어색하다(2026-07-26).</li><li>아이콘을 쓰면 라벨과 함께 쓴다(아이콘 단독 버튼은 <code>aria-label</code> 필수 + Tooltip 참조).</li></ul></div><div class="dd-card dd-dont"><div class="dd-label">Don't</div><ul><li>무게가 다른 행동에 arch를 나란히 두지 말 것 — 무엇이 먼저인지 사라진다.</li><li>마우스를 올릴 때 떠오르게 하거나 색 그림자를 붙이지 말 것 — 색이나 밝기 하나만 바꾼다(design.md §8, 대표 2026-12-04).</li><li>라임·노랑 단색으로 버튼을 칠하지 말 것(웹) — 제품 지시·아치 내부 전용 색이다.</li><li>모서리를 full 외의 값으로 바꾸지 말 것 — 버튼/인풋 형태 구분이 사라진다.</li><li>링크로 이동하는 요소를 버튼처럼 꾸미지 말 것 — 이동은 Link, 실행은 Button. (단 앵커가 CTA 역할이면 버튼 스타일 허용 — 홈 실측 관례)</li></ul></div></div>
+<div class="dd-pair"><div class="dd-card dd-do"><div class="dd-label">Do</div><ul><li>arch는 그 화면의 주 액션에 쓴다 — 무엇을 눌러야 하는지 시선이 바로 간다.</li><li>헤더의 버튼은 navy, 높이 40px(<code>--button-height-sm</code>) — 아치는 본문의 주 행동에 남겨 둔다.</li><li><strong>같은 대상을 히어로와 헤더 양쪽에 둘 때는 두 곳의 강조를 일치</strong>시킨다 — 한쪽만 튀면 어색하다(2026-07-26).</li><li>아이콘을 쓰면 라벨과 함께 쓴다(아이콘 단독 버튼은 <code>aria-label</code> 필수 + Tooltip 참조).</li></ul></div><div class="dd-card dd-dont"><div class="dd-label">Don't</div><ul><li>무게가 다른 행동에 arch를 나란히 두지 말 것 — 무엇이 먼저인지 사라진다.</li><li>마우스를 올릴 때 떠오르게 하거나 색 그림자를 붙이지 말 것 — 색이나 밝기 하나만 바꾼다(design.md §8).</li><li>라임·노랑 단색으로 버튼을 칠하지 말 것(웹) — 제품 지시·아치 내부 전용 색이다.</li><li>모서리를 full 외의 값으로 바꾸지 말 것 — 버튼/인풋 형태 구분이 사라진다.</li><li>링크로 이동하는 요소를 버튼처럼 꾸미지 말 것 — 이동은 Link, 실행은 Button. (단 앵커가 CTA 역할이면 버튼 스타일 허용 — 홈 실측 관례)</li></ul></div></div>
 <h2 id="콘텐츠-규칙">콘텐츠 규칙</h2>
 <ul><li>라벨은 <strong>동사형</strong>으로 끝낸다: "견적 요청하기", "카탈로그 받기" (명사 단독 "견적" ✗).</li><li>무엇이 일어나는지 바로 읽히는 짧은 말로, 줄바꿈 없이 한 줄(<code>white-space: nowrap</code>). 말줄임표(…) 금지.</li><li>이중 부정 금지("취소 안 함" ✗ → "유지하기").</li><li>조사 오류·띄어쓰기는 발행 전 점검(전역 규칙: <code>../guidelines/ux-writing.md</code>).</li></ul>
 <h2 id="키보드-인터랙션">키보드 인터랙션</h2>
@@ -165,7 +165,7 @@
   .pi-button { transition: none; }
 }</code></pre></div>
 <h2 id="changelog">Changelog</h2>
-<div class="table-wrap"><table><thead><tr><th>날짜</th><th>변경</th></tr></thead><tbody><tr><td>2026-12-22</td><td>떠오름과 CTA 색 그림자를 뺌(design.md §8 — 홈페이지는 12-04에 먼저 뺐다), arch 개수 제한을 '주 액션에 쓴다'로, 대비 값 교정. 페이퍼 위 outline 코드(<code>.pi-paper</code>)를 넣고 라벨 글자 수 상한을 뺌</td></tr><tr><td>2026-07-26</td><td><strong>design.md 정렬</strong> — 변형을 Primary·Secondary·Ghost·CTA(라임) → <strong>arch·navy·outline·light·teal 5종</strong>으로 교체(홈페이지 실측 + 대표 승인). radius full 고정, 높이 40/48/56 스케일, 라벨 15px/600, 라임 CTA 웹 금지, 히어로↔헤더 강조 일치 규칙</td></tr><tr><td>2026-07-15</td><td>문서 계약(10섹션) 적용 — Anatomy 도해·콘텐츠 규칙·키보드·코드 신설</td></tr></tbody></table></div></article>
+<div class="table-wrap"><table><thead><tr><th>날짜</th><th>변경</th></tr></thead><tbody><tr><td>2026-12-22</td><td>떠오름과 CTA 색 그림자를 뺌(design.md §8 — 홈페이지는 12-04에 먼저 뺐다), arch 개수 제한을 '주 액션에 쓴다'로, 대비 값 교정. 페이퍼 위 outline 코드(<code>.pi-paper</code>)를 넣고 라벨 글자 수 상한을 뺌</td></tr><tr><td>2026-07-26</td><td><strong>design.md 정렬</strong> — 변형을 Primary·Secondary·Ghost·CTA(라임) → <strong>arch·navy·outline·light·teal 5종</strong>으로 교체(홈페이지 실측). radius full 고정, 높이 40/48/56 스케일, 라벨 15px/600, 라임 CTA 웹 금지, 히어로↔헤더 강조 일치 규칙</td></tr><tr><td>2026-07-15</td><td>문서 계약(10섹션) 적용 — Anatomy 도해·콘텐츠 규칙·키보드·코드 신설</td></tr></tbody></table></div></article>
 </main>
 </div>
 <footer class="site-footer">
