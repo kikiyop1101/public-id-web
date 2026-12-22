@@ -263,7 +263,7 @@ export default function DocMaker({ kind, children }: { kind: DocKind; children: 
   );
 
   return (
-    <div data-clarity-mask="true" className="pi-doc-maker grid gap-x-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.12fr)] lg:grid-rows-[auto_1fr]">
+    <div className="pi-doc-maker grid gap-x-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.12fr)] lg:grid-rows-[auto_1fr]">
       {/* 제목과 붙여 넣기 */}
       <div className="lg:col-start-1">
         {children}
@@ -749,7 +749,8 @@ export default function DocMaker({ kind, children }: { kind: DocKind; children: 
 
       {ready &&
         createPortal(
-          <div className="est-print" data-clarity-mask="true">
+          <div className="est-print" aria-hidden="true">
+            <style>{"@page { size: A4; margin: 0; }"}</style>
             {pages.map((p, i) => (
               <SheetSvg key={i} prims={p} ghost={false} label={`${tool.name} ${i + 1}쪽`} className="doc-print" />
             ))}

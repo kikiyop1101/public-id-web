@@ -8,7 +8,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "node --test scripts/lead-flow.test.mjs"
+    "test": "node --test scripts/lead-flow.test.mjs scripts/doc-tools.test.mts"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.6",
