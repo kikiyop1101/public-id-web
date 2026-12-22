@@ -1,14 +1,15 @@
+import type { ReactNode } from "react";
 import Link from "next/link";
 import { site } from "@/lib/site";
 
 export default function Footer() {
   return (
-    <footer className="cv-auto bg-navy text-white/70 [--cv:2600px] md:[--cv:1000px]">
+    <footer className="cv-auto bg-navy text-white/70 [--cv:940px] md:[--cv:1000px]">
       {/* 모바일 하단 여백을 넓혀 떠 있는 도우미 버튼이 맨 아래 링크를 가리지 않게 한다 */}
-      <div className="mx-auto w-full max-w-[1200px] px-5 pt-16 pb-24 sm:px-8 sm:pb-16">
+      <div className="mx-auto w-full max-w-[1200px] px-5 pt-12 pb-24 sm:px-8 md:pt-16 md:pb-16">
         {/* 전체 페이지 지도 — 5묶음(2026-08-26: 칩 나열 → 그룹 컬럼 · 2026-11-17: 헤더에서 내린 게임·진단·제보는 '체험·참여' 묶음)
             터치 화면(lg 미만)에선 링크 높이 44px — 16px 줄이 8px 간격으로 붙어 오탭이 났다(2026-09-27 접근성 점검) */}
-        <div className="grid gap-10 md:grid-cols-12">
+        <div className="grid gap-8 md:grid-cols-12 md:gap-10">
           <div className="md:col-span-4">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/logo-white.png" alt={site.name} width={480} height={142} loading="lazy" decoding="async" className="h-8 w-auto" />
@@ -16,18 +17,21 @@ export default function Footer() {
               {site.tagline}. AI 업무 시스템 우리회사OS, 디자인 구독,
               친환경 노면표시·안전표지의 시공과 정기 관리를 하는 {site.descriptor}.
             </p>
+            {/* 휴대폰 — 바닥까지 내려온 사람이 바로 누를 것 셋(2026-12-23) */}
+            <div className="mt-6 grid grid-cols-3 gap-2 text-[15px] font-semibold text-white md:hidden">
+              <a href={`tel:${site.tel}`} className="flex h-12 items-center justify-center rounded-full bg-white/10 transition active:bg-white/20">전화</a>
+              <a href={site.kakao} target="_blank" rel="noopener noreferrer" className="flex h-12 items-center justify-center rounded-full bg-white/10 transition active:bg-white/20">카카오톡</a>
+              <Link href="/contact" className="flex h-12 items-center justify-center rounded-full bg-white text-navy transition active:bg-cloud">상담 문의</Link>
+            </div>
           </div>
 
           <nav
             aria-label="전체 페이지"
-            className="grid grid-cols-2 gap-8 sm:grid-cols-3 md:col-span-8 lg:grid-cols-5"
+            className="border-t border-white/10 md:col-span-8 md:grid md:grid-cols-3 md:gap-8 md:border-0 lg:grid-cols-5"
           >
             {site.footerGroups.map((g) => (
-              <div key={g.label}>
-                <h3 className="text-xs font-semibold tracking-normal text-teal-100">
-                  {g.label}
-                </h3>
-                <ul className="mt-2 text-sm lg:mt-4 lg:space-y-2">
+              <Fold key={g.label} label={g.label}>
+                <ul className="text-sm md:mt-2 lg:mt-4 lg:space-y-2">
                   {g.links.map((n) => (
                     <li key={n.href}>
                       {/* /diorama = 정적 3D 페이지로 넘기는 주소라 미리 불러오기(RSC)가 404를 낸다 — 미리 불러오지 않는다 */}
@@ -37,13 +41,14 @@ export default function Footer() {
                     </li>
                   ))}
                 </ul>
-              </div>
+              </Fold>
             ))}
           </nav>
         </div>
 
-        <div className="mt-12 grid gap-10 border-t border-white/10 pt-10 md:grid-cols-12">
-          <div className="text-sm md:col-span-5">
+        <div className="md:mt-12 md:grid md:grid-cols-12 md:gap-10 md:border-t md:border-white/10 md:pt-10">
+          {/* 휴대폰은 위 세 버튼과 아래 법정 표기에 같은 값이 있어 숨긴다 */}
+          <div className="hidden text-sm md:col-span-5 md:block">
             <h3 className="text-xs font-semibold tracking-normal text-teal-100">
               연락처
             </h3>
@@ -68,11 +73,8 @@ export default function Footer() {
             </dl>
           </div>
 
-          <div className="text-sm md:col-span-4">
-            <h3 className="text-xs font-semibold tracking-normal text-teal-100">
-              스토어 · 채널
-            </h3>
-            <ul className="mt-2 lg:mt-4 lg:space-y-2">
+          <Fold label="스토어 · 채널" className="text-sm md:col-span-4">
+            <ul className="md:mt-2 lg:mt-4 lg:space-y-2">
               {site.stores.map((s) => (
                 <li key={s.label}>
                   {/* 사이트 안 주소(/os 등)는 새 창 없이 같은 탭으로 */}
@@ -113,13 +115,10 @@ export default function Footer() {
                 </a>
               </li>
             </ul>
-          </div>
+          </Fold>
 
-          <div className="text-sm md:col-span-3">
-            <h3 className="text-xs font-semibold tracking-normal text-teal-100">
-              패밀리 사이트
-            </h3>
-            <ul className="mt-2 lg:mt-4 lg:space-y-2">
+          <Fold label="패밀리 사이트" className="text-sm md:col-span-3">
+            <ul className="md:mt-2 lg:mt-4 lg:space-y-2">
               <li>
                 <a
                   href={site.boim}
@@ -141,10 +140,10 @@ export default function Footer() {
                 </a>
               </li>
             </ul>
-          </div>
+          </Fold>
         </div>
 
-        <div className="mt-12 space-y-1 border-t border-white/10 pt-8 text-xs text-white/70">
+        <div className="space-y-1 pt-8 text-xs text-white/70 md:mt-12 md:border-t md:border-white/10">
           <p>
             {site.legalName} · 대표 {site.ceo} · 사업자등록번호 {site.bizRegNo} ·
             통신판매업 {site.mailOrderNo}
@@ -172,5 +171,22 @@ export default function Footer() {
         </div>
       </div>
     </footer>
+  );
+}
+
+/** 링크 묶음 — 휴대폰에선 제목만 보이고 누르면 펼쳐진다(보이지 않는 체크칸 + :has, 스크립트 없음). 태블릿부터는 늘 펼친 채 */
+function Fold({ label, className = "", children }: { label: string; className?: string; children: ReactNode }) {
+  return (
+    <div className={`group/f border-b border-white/10 md:border-0 ${className}`}>
+      <label className="flex h-[52px] cursor-pointer items-center justify-between text-[15px] font-semibold text-white has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-teal-100 md:hidden">
+        <input type="checkbox" className="sr-only" aria-label={`${label} 링크 펼치기`} />
+        {label}
+        <svg aria-hidden viewBox="0 0 16 16" className="h-4 w-4 text-white/60 transition-transform duration-300 group-has-[:checked]/f:rotate-180">
+          <path d="m3 6 5 5 5-5" fill="none" stroke="currentColor" strokeWidth="1.6" />
+        </svg>
+      </label>
+      <h3 className="hidden text-xs font-semibold tracking-normal text-teal-100 md:block">{label}</h3>
+      <div className="hidden pb-3 group-has-[:checked]/f:block md:block md:pb-0">{children}</div>
+    </div>
   );
 }

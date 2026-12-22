@@ -48,9 +48,10 @@ export default function PlayStrip() {
             안전은 설명보다 손으로 해 볼 때 더 잘 보입니다. 게임·캠페인·안전 점수는 가입 없이 바로 되고, 영상은 여기서 바로 재생됩니다.
           </p>
         </Reveal>
-        <div className="mt-10 grid gap-5 md:grid-cols-3">
+        {/* 휴대폰은 옆으로 넘긴다 — 세로로 쌓으면 이 구역만 네 화면이었다(2026-12-23) */}
+        <div className="mt-10 -mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-pl-5 px-5 pb-2 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-5 sm:overflow-visible sm:px-0">
           {items.map((it, i) => (
-            <Reveal key={it.href} delay={i * 80}>
+            <Reveal key={it.href} delay={i * 80} className="w-[78vw] shrink-0 snap-start sm:w-auto">
               <Link
                 href={it.href}
                 className="group flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-white transition hover:border-teal motion-reduce:transition-none"
@@ -99,7 +100,7 @@ export default function PlayStrip() {
               rel="noopener noreferrer"
               className="inline-flex min-h-11 items-center text-teal-700 transition hover:text-teal"
             >
-              유튜브 채널 ↗
+              유튜브 채널
             </a>
           </div>
         </div>
@@ -120,9 +121,9 @@ export default function PlayStrip() {
             </Link>
           </div>
         </div>
-        <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-10 -mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-pl-5 px-5 pb-2 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-6 sm:overflow-visible sm:px-0">
           {homeVideos.map((v) => (
-            <li key={v.id}>
+            <li key={v.id} className="w-[78vw] shrink-0 snap-start sm:w-auto">
               <LiteYouTube id={v.id} title={v.title} place="home" />
               <p className="mt-3 break-keep text-[15px] font-bold leading-snug text-ink">{v.title}</p>
               <p className="mt-1 text-xs font-semibold tracking-normal text-teal-700">

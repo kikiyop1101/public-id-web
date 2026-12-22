@@ -18,6 +18,12 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  // 2026-12-23 블로그 대표 그림(원본 최대 2MB)을 줄여 보낸다 — 우리 Supabase 저장소의 blog 폴더만
+  images: {
+    remotePatterns: [
+      { protocol: "https", hostname: "loosvurlqfiyiiskkopp.supabase.co", pathname: "/storage/v1/object/public/blog/**" },
+    ],
+  },
   experimental: {
     serverActions: {
       // 안전 리포트 제보 사진(클라이언트에서 압축한 JPEG 최대 3장) 업로드 여유 — 스토어 통합(2026-08-25) 이식

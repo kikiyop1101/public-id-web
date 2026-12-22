@@ -2,9 +2,10 @@ import type { Metadata } from 'next'
 import type { ReactNode } from 'react'
 import { pageMeta } from '@/lib/seo'
 import LiteYouTube from '@/components/LiteYouTube'
+import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { getPostBySlug } from '@/lib/blog'
+import { coverOf, getPostBySlug } from '@/lib/blog'
 import BreadcrumbLd from '@/components/BreadcrumbLd'
 import Button from '@/components/Button'
 
@@ -53,16 +54,23 @@ function renderBody(body: string, title: string): ReactNode[] {
     if (links.length) {
       const key = `l${blocks.length}`
       blocks.push(
-        <p key={key} className="mt-6 flex flex-col items-start gap-1">
-          {links.map((l) => (
-            <Link
-              key={`${l.label}-${l.href}`}
-              href={l.href}
-              className="font-semibold text-teal-700 underline underline-offset-2 hover:text-teal"
-            >
-              {l.label}
-            </Link>
-          ))}
+        <p key={key} className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+          {/* 견적 링크는 버튼으로, 나머지는 글줄 링크로 */}
+          {[...links].sort((a, b) => Number(b.href.startsWith('/quote')) - Number(a.href.startsWith('/quote'))).map((l) =>
+            l.href.startsWith('/quote') ? (
+              <Button key={`${l.label}-${l.href}`} href={l.href}>
+                {l.label}
+              </Button>
+            ) : (
+              <Link
+                key={`${l.label}-${l.href}`}
+                href={l.href}
+                className="inline-flex min-h-11 items-center font-semibold text-teal-700 underline underline-offset-4 hover:text-teal"
+              >
+                {l.label}
+              </Link>
+            ),
+          )}
         </p>,
       )
     }
@@ -90,6 +98,16 @@ function renderBody(body: string, title: string): ReactNode[] {
       continue
     }
     flushLinks()
+    const head = line.match(/^■\s*(.+)$/)
+    if (head) {
+      flush()
+      blocks.push(
+        <h2 key={`h${blocks.length}`} className="mb-3 mt-12 break-keep text-2xl font-extrabold tracking-tight text-ink">
+          {head[1]}
+        </h2>,
+      )
+      continue
+    }
     const yt = line.trim().match(YOUTUBE_LINE)
     if (yt) {
       flush()
@@ -163,24 +181,13 @@ export default async function BlogPostPage({
         }}
       />
       <Link href="/blog" className="text-teal-700 text-sm hover:underline">
-        ← 블로그 목록
+        블로그 목록
       </Link>
 
-      {post.cover_image && (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
-          src={post.cover_image}
-          alt={post.title}
-          width={1600}
-          height={900}
-          className="mt-4 aspect-[16/9] w-full rounded-2xl object-cover"
-        />
-      )}
-
-      <h1 className="text-ink mt-6 text-2xl font-bold sm:text-3xl">{post.title}</h1>
+      <h1 className="mt-5 break-keep text-[32px] font-extrabold leading-[1.25] tracking-tight text-ink sm:text-[42px]">{post.title}</h1>
       <time
         dateTime={post.created_at}
-        className="text-ink-soft mt-2 block text-sm"
+        className="text-ink-soft mt-4 block text-[15px]"
       >
         {new Date(post.created_at).toLocaleDateString('ko-KR', {
           year: 'numeric',
@@ -189,7 +196,11 @@ export default async function BlogPostPage({
         })}
       </time>
 
-      <div className="text-ink mt-6 leading-relaxed">{renderBody(post.body, post.title)}</div>
+      <span className="relative mt-8 block aspect-[4/3] overflow-hidden rounded-xl bg-cloud">
+        <Image src={coverOf(post)} alt="" fill priority sizes="(min-width: 768px) 728px, 100vw" className="object-cover" />
+      </span>
+
+      <div className="mt-10 text-[17px] leading-[1.8] text-ink">{renderBody(post.body, post.title)}</div>
 
       {/* 꼬리 — 소식 글과 같은 틀: 다음 행동 하나 + 목록으로(2026-12-04 홈페이지 전체 정리).
           본문 끝에 견적 링크가 이미 있으면 같은 링크가 잇달아 나오지 않게 꼬리 버튼은 뺀다(2026-12-05) */}
@@ -201,7 +212,7 @@ export default async function BlogPostPage({
         )}
         <p>
           <Link href="/blog" className="text-teal-700 text-sm hover:underline">
-            ← 블로그 목록
+            블로그 목록
           </Link>
         </p>
       </div>

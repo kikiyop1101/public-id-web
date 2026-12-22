@@ -82,7 +82,7 @@ body {
 }
 
 /* ── 타이벡 결 표면 (PI-DS design.md 부록 D · 대표 확정 2026-08-11) ──────────
-   질감 원본 = our work 배너(public/work/gen-banner.png)의 청록 단색 면에서 색·조명을
+   질감 원본 = our work 배너(지금은 지운 옛 연출 그림)의 청록 단색 면에서 색·조명을
    걷어내고 구김만 추출한 것. 흉내낸 노이즈가 아니라 우리 판촉물 소재(타이벡)의 실제 결이다.
    이음매 없이 반복되는 320px 타일(WebP 28KB). 웹은 잘게·은은하게가 사양 — 오래 보는 화면이다. */
 body::before {
@@ -206,24 +206,6 @@ p {
 .depth {
   transform: translate3d(0, calc(var(--sp, 0) * var(--d, 0px)), 0);
   will-change: transform;
-}
-
-/* 스티키 카드 스택 (paired with sections/ProductGateway.tsx) — §5 스크롤 연동 ②
-   lg+ 에서만: 행이 헤더 아래에 붙고 다음 행이 14px 어긋나 겹쳐 쌓인다. seam 은 그림자 아닌 헤어라인. */
-@media (min-width: 1024px) {
-  .stack-card {
-    position: sticky;
-    top: calc(84px + var(--i, 0) * 16px);
-    z-index: calc(1 + var(--i, 0));
-    background: var(--color-paper);
-    border-bottom-width: 0;
-    /* 위쪽으로만 번지는 네이비 그림자(elevation.sm 계열) — 겹칠 때 "위에 얹힌 종이"로 읽히게.
-       헤어라인만으로는 14px 겹침이 안 보였다(09-03 비평가① 실측) */
-    box-shadow: 0 -10px 24px -14px rgba(22, 48, 61, 0.22);
-  }
-  .stack-card + .stack-card {
-    border-top: 1px solid var(--color-line);
-  }
 }
 
 /* Animated underline link (arch gradient) */

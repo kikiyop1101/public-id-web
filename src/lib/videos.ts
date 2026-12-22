@@ -29,11 +29,11 @@ export function isLive(v: Video, now: number = Date.now()): boolean {
 export const longforms = videos.filter((v) => v.kind === "long");
 export const shorts = videos.filter((v) => v.kind === "short");
 
-// 홈 노출 = 지금 공개된 롱폼 앞 1편 + 최신 쇼츠 2편(2026-10-17 대표 "3칸 중 2칸을 최신 쇼츠로" — 롱폼만이면 몇 주씩 같은 화면). 정적 빌드 시각 기준.
+// 홈 노출 = 지금 공개된 롱폼 앞 1편 + 최신 쇼츠 2편(생활·계절 이야기는 빼고 하는 일이 보이는 것만, 2026-12-23. 2026-10-17 대표 "3칸 중 2칸을 최신 쇼츠로" — 롱폼만이면 몇 주씩 같은 화면). 정적 빌드 시각 기준.
 const byNewest = (a: Video, b: Video) => b.published.localeCompare(a.published);
 export const homeVideos = [
   ...longforms.filter((v) => isLive(v)).slice(0, 1),
-  ...shorts.filter((v) => isLive(v)).sort(byNewest).slice(0, 2),
+  ...shorts.filter((v) => isLive(v) && v.category !== "생활·계절").sort(byNewest).slice(0, 2),
 ];
 
 /** 문구용 편수 — 빌드 시각에 공개된 영상 수를 10 단위로 내려 "30여 편" 식으로 쓴다(예약 공개분이 풀려도 문구가 틀리지 않게). */

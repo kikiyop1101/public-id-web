@@ -1,8 +1,10 @@
 import { Suspense } from 'react'
 import type { Metadata } from 'next'
 import { pageMeta } from '@/lib/seo'
+import Image from 'next/image'
 import Link from 'next/link'
-import { getPublishedPosts } from '@/lib/blog'
+import Container from '@/components/Container'
+import { coverOf, getPublishedPosts } from '@/lib/blog'
 import NaverBlogFeed from '@/components/NaverBlogFeed'
 import PageHero from '@/components/PageHero'
 import BreadcrumbLd from '@/components/BreadcrumbLd'
@@ -31,29 +33,53 @@ export default async function BlogPage() {
         description="제품과 구독을 어디에 어떻게 쓰는지 사례와 함께 풀어 쓴 글입니다."
       />
       <ReadingNav current="/blog" />
-      <div className="mx-auto max-w-3xl px-5 py-14 sm:py-20">
-      <ul className="grid gap-4">
-        {posts.length === 0 && (
-          <li className="text-ink-soft py-8 text-center text-sm">
-            아직 등록된 글이 없습니다.
-          </li>
+      <Container className="py-12 sm:py-16">
+        {posts.length === 0 ? (
+          <p className="py-8 text-ink-soft">아직 등록된 글이 없습니다.</p>
+        ) : (
+          // 첫 글은 크게, 나머지는 데스크톱 3칸 · 휴대폰은 작은 그림 옆에 제목(2026-12-23 제목만 있던 목록)
+          <ul className="grid gap-x-6 gap-y-5 sm:grid-cols-2 sm:gap-y-12 lg:grid-cols-3">
+            {posts.map((post, i) => (
+              <li key={post.slug} className={i === 0 ? 'mb-3 sm:col-span-full sm:mb-0' : ''}>
+                <Link
+                  href={`/blog/${post.slug}`}
+                  className={i === 0 ? 'group grid items-center gap-5 lg:grid-cols-12 lg:gap-10' : 'group flex items-center gap-4 sm:block'}
+                >
+                  <span
+                    className={
+                      i === 0
+                        ? 'relative block aspect-[4/3] overflow-hidden rounded-xl bg-cloud sm:aspect-[16/9] lg:col-span-8'
+                        : 'relative block h-24 w-28 shrink-0 overflow-hidden rounded-lg bg-cloud sm:aspect-square sm:h-auto sm:w-full sm:rounded-xl'
+                    }
+                  >
+                    <Image
+                      src={coverOf(post)}
+                      alt=""
+                      fill
+                      priority={i === 0}
+                      sizes={i === 0 ? '(min-width: 1024px) 760px, 100vw' : '(min-width: 1024px) 380px, (min-width: 640px) 50vw, 180px'}
+                      className="object-cover transition duration-700 ease-out group-hover:scale-[1.03]"
+                    />
+                  </span>
+                  <h2
+                    className={
+                      i === 0
+                        ? 'break-keep text-2xl font-extrabold leading-snug tracking-tight text-ink transition group-hover:text-teal-700 sm:text-3xl lg:col-span-4'
+                        : 'break-keep font-bold leading-snug text-ink transition group-hover:text-teal-700 sm:mt-4 sm:text-lg'
+                    }
+                  >
+                    {post.title}
+                  </h2>
+                </Link>
+              </li>
+            ))}
+          </ul>
         )}
-        {posts.map((post) => (
-          <li key={post.slug}>
-            <Link
-              href={`/blog/${post.slug}`}
-              className="group block rounded-2xl border border-line bg-white p-6 transition-shadow hover:shadow-md"
-            >
-              <h2 className="text-ink font-bold group-hover:underline">{post.title}</h2>
-            </Link>
-          </li>
-        ))}
-      </ul>
 
       <Suspense fallback={null}>
         <NaverBlogFeed />
       </Suspense>
-      </div>
+      </Container>
     </>
   )
 }
