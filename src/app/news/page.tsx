@@ -45,7 +45,7 @@ export default function NewsPage() {
       />
       <ReadingNav current="/news" />
       {/* 목록 카드는 제목·부제만 쓴다 — 본문까지 클라이언트로 넘기지 않게 필요한 칸만 추린다 */}
-      <NewsListSection items={news.map(({ slug, title, subtitle }) => ({ slug, title, subtitle }))} />
+      <NewsListSection items={news.map(({ slug, title, subtitle, photos }) => ({ slug, title, subtitle, photo: photos?.[0]?.src }))} />
     </>
   );
 }

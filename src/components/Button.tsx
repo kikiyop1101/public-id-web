@@ -51,7 +51,8 @@ export default function Button({
       );
     }
     return (
-      <Link href={href} className={cls}>
+      // /os/demo = 정적 데모로 넘기는 주소라 미리 불러오기(RSC)가 404를 낸다
+      <Link href={href} prefetch={href === "/os/demo" ? false : undefined} className={cls}>
         {children}
       </Link>
     );

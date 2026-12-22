@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { pageMeta } from "@/lib/seo";
-import PageHero from "@/components/PageHero";
+import Image from "next/image";
+import Link from "next/link";
 import Container from "@/components/Container";
 import Button from "@/components/Button";
 import Subscription from "@/components/sections/Subscription";
@@ -23,20 +24,40 @@ export default function SubscribePage() {
   return (
     <>
       <BreadcrumbLd trail={[{ name: "디자인 구독", path: "/subscribe" }]} />
-      <PageHero
-        eyebrow="구독"
-        title={
-          <>
+      {/* 첫 화면 — 두 구독을 그림으로 고른다(2026-12-23) */}
+      <Container className="grid gap-10 pb-16 pt-12 sm:pb-20 sm:pt-16 lg:grid-cols-12 lg:items-center lg:gap-8 lg:py-20">
+        <div className="lg:col-span-5">
+          <h1 className="text-[40px] font-extrabold leading-[1.14] tracking-tight text-ink sm:text-5xl lg:text-[54px]">
             구독으로 완성하는
             <br />
             디자인과 안전
-          </>
-        }
-        description="디자인 팀이 없어도 매달 새로운 브랜드 콘텐츠를, 홈페이지는 디자인 시스템으로 제작까지, 노면표시·안전표지는 시공부터 정기 관리까지. 필요한 만큼만 합리적으로 이용하세요."
-      />
-      <Subscription pricing />
+          </h1>
+          <p className="mt-6 max-w-md text-lg leading-relaxed text-ink-soft">
+            매달 새로운 브랜드 콘텐츠를 받는 구독과, 거리의 안전표지를 시공부터 관리까지 맡기는 구독입니다. 필요한 쪽만 고르셔도 됩니다.
+          </p>
+          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+            <Button href="/contact" size="lg">상담 신청</Button>
+            <Link href="#pricing" className="link-underline inline-flex min-h-11 items-center font-semibold text-teal-700">
+              구독 플랜과 값 보기
+            </Link>
+          </div>
+        </div>
+        <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:col-span-7">
+          {[
+            { href: "#design", name: "디자인 구독", img: "/design/still-crop.webp", alt: "같은 색과 무늬로 맞춘 배너, 제안서, 명함", pos: "object-[38%_0]" },
+            { href: "#safety", name: "안전시설관리 구독", img: "/work/cases/place-police.webp", alt: "교차로 보도에 선 노란볼라드", pos: "object-[92%_50%]" },
+          ].map((c) => (
+            <Link key={c.href} href={c.href} className="group block">
+              <span className="relative block aspect-[3/4] overflow-hidden rounded-xl bg-cloud lg:aspect-auto lg:h-[470px]">
+                <Image src={c.img} alt={c.alt} fill priority sizes="(min-width: 1024px) 640px, 90vw" className={`object-cover ${c.pos} transition duration-700 ease-out group-hover:scale-[1.03]`} />
+              </span>
+              <span className="mt-4 block text-lg font-bold text-ink transition group-hover:text-teal-700 sm:text-xl">{c.name}</span>
+            </Link>
+          ))}
+        </div>
+      </Container>
+      <Subscription />
       <HowItWorks />
-      {/* 디자인 시스템 설명·색 바꾸기 체험은 /design 한 곳에만 둔다 — 디자인 구독 카드의 '디자인 시스템 체험해 보기'로 잇는다(2026-12-04 정리) */}
       <Pricing />
       <FaqBlock
         title="자주 묻는 질문"

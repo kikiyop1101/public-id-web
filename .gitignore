@@ -96,3 +96,5 @@ secrets.toml
 config.local.json
 *password*.txt
 *passwords*.csv
+scripts/design-still/art/
+scripts/design-still/home-m.png

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { pageMeta } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
-import PageHero from "@/components/PageHero";
+import PhotoHero from "@/components/PhotoHero";
 import Button from "@/components/Button";
 import Container from "@/components/Container";
 import Reveal from "@/components/Reveal";
@@ -38,7 +38,7 @@ const history = [
 // 그림은 AI 연출 컷(/work/gen-*) 대신 자사 실제 시공·캠페인 사진으로 — "우리가 했다"를 말하는 자리(루트 규약). 문구는 옛 쪽 그대로(특허 줄만 '보유'로).
 // 2026-12-04 홈페이지 전체 정리: 메뉴 '사업영역'으로 온 사람이 주종목을 못 봤다 → 맨 앞에 우리회사OS·디자인 구독 두 칸(문구·그림 = 홈 세 갈래와 같은 것).
 //  겹치던 칸은 합쳤다(노면 그래픽 콘텐츠+노면표시재, 이벤트·캠페인+전국 안전 시공) — 6칸 유지.
-type Work = { img: string; alt: string; title: string; desc: string; tag?: string; href?: string; fit?: "top" | "contain" };
+type Work = { img: string; alt: string; title: string; desc: string; tag?: string; href?: string; fit?: "top" };
 const works: Work[] = [
   {
     img: "/os/layer1-sheet.webp",
@@ -49,37 +49,35 @@ const works: Work[] = [
     fit: "top",
   },
   {
-    // 투명 배경 그림 — pui-wave.png는 바탕이 회색(233)이라 청록 칸 안에 회색 네모가 겹쳐 보였다(2026-12-05)
-    img: "/mascot/pui-greet-clear.png",
-    alt: "디자인 구독의 얼굴, 마스코트 퍼이",
+    img: "/design/still-crop.webp",
+    alt: "같은 색과 무늬로 맞춘 배너, 제안서, 명함과 안내판",
     title: "디자인 구독",
     desc: "홈페이지 제작 · 전용 마스코트 · 매월 웹툰 · 디자인 시스템.",
     href: "/subscribe",
-    fit: "contain",
   },
   {
-    img: "/products/친환경그래픽노면표시재/참조14.jpg",
-    alt: "광장 바닥에 부착한 놀이 그래픽과 색색의 달리기 선",
+    img: "/work/cases/place-plaza.webp",
+    alt: "상가 광장 바닥에 붙인 사방치기와 건널목 놀이 그래픽",
     title: "친환경 그래픽 노면표시재",
     // 특허는 '보유'로만 쓴다(대표 2026-11-09 — 제품에 '적용'이라고 쓰지 않는다)
     desc: "횡단보도 앞 안전보행, 아이들의 안전한 놀이공간, 금연표지를 비롯한 표지 등을 유도하는 노면 그래픽. 자체 특허(제10-1974029호)와 국제특허(유럽특허 EP 1 677 974) 보유 · GREENGUARD GOLD 인증 잉크로 인쇄.",
     tag: "특허 보유",
   },
   {
-    img: "/products/친환경그래픽직물시트/참조16.jpg",
-    alt: "주차장 기둥과 보를 노란 직물시트로 감싼 출입구 번호 안내",
+    img: "/work/cases/place-office.webp",
+    alt: "청사 기둥에 붙인 통합 안내실 방향 표지",
     title: "웨이파인딩 · 사인",
     desc: "공공·상업 공간을 위한 길찾기 사인 시스템과 안내 그래픽.",
   },
   {
-    img: "/products/친환경홍보판촉물/참조01.jpg",
-    alt: "전시 부스에 놓인 타이벡 소재 가방과 친환경 홍보판촉물",
+    img: "/work/cases/goods-table.webp",
+    alt: "전시 탁자에 놓인 타이벡 가방과 파우치, 컵받침",
     title: "친환경 현수막·배너 등",
     desc: "Tyvek 소재로 만드는 친환경 현수막·배너, 그리고 이를 재활용한 친환경 홍보판촉물.",
   },
   {
-    img: "/products/친환경그래픽노면표시재-노란발자국/참조16.jpg",
-    alt: "횡단보도 앞 보도에 노란발자국을 함께 붙이는 캠페인 참가자들",
+    img: "/work/cases/crew-wall.webp",
+    alt: "작업자 셋이 실내 벽면에 그래픽을 붙이는 모습",
     title: "전국 시공 · 캠페인",
     desc: "전국 관공서·공공기관 등의 안전 노면표시를 직접 제작·설치·점검하고, 축제·캠페인 현장의 사인과 바닥 그래픽을 만듭니다.",
   },
@@ -122,17 +120,26 @@ export default function AboutPage() {
   return (
     <>
       <BreadcrumbLd trail={[{ name: "회사소개", path: "/about" }]} />
-      <PageHero
-        eyebrow="회사 소개"
+      <PhotoHero
         title={
           <>
             디자인으로
             <br />
-            공공의 가치를 만듭니다
+            공공의 가치를
+            <br />
+            만듭니다
           </>
         }
         description="안전한 보행환경과 작은 브랜드의 성장을 디자인으로 함께 만드는 회사, 퍼블릭아이디입니다."
-      />
+        src="/work/cases/crew-deck.webp"
+        alt="퍼블릭아이디 작업자들이 보행교 바닥에 노란 놀이 그래픽을 함께 붙이는 모습"
+        position="45% 60%"
+      >
+        <Button href="/contact" size="lg">상담·견적 문의</Button>
+        <Link href="#work" className="link-underline inline-flex min-h-11 items-center font-semibold text-teal-700">
+          하는 일 보기
+        </Link>
+      </PhotoHero>
 
       {/* 회사 이야기 애니메이션 — 2026-12-21 대표 "홈페이지에 잘 배치해서 넣어줘 … 무겁지 않게". 누르기 전엔 표지 그림 한 장(StoryFilm) */}
       <section id="story" className="scroll-mt-24 border-b border-line bg-white py-16 sm:py-24">
@@ -192,8 +199,8 @@ export default function AboutPage() {
           <Reveal className="lg:col-span-6" delay={80}>
             <div className="relative aspect-[16/10] overflow-hidden rounded-3xl border border-line bg-cloud">
               <Image
-                src="/products/친환경그래픽노면표시재-노란발자국/참조01.jpg"
-                alt="등굣길 횡단보도 앞 노란발자국 위에 서 있는 아이들"
+                src="/work/cases/place-crossing.webp"
+                alt="횡단보도 앞 보도에 나란히 붙인 노란발자국과 주의 문구"
                 fill
                 sizes="(min-width:1024px) 568px, 100vw"
                 className="object-cover"
@@ -233,11 +240,7 @@ export default function AboutPage() {
                       fill
                       sizes="(min-width:1024px) 368px, (min-width:640px) 50vw, 100vw"
                       className={
-                        w.fit === "contain"
-                          ? "bg-teal-100 object-contain p-6"
-                          : w.fit === "top"
-                            ? "object-cover object-left-top"
-                            : "object-cover"
+                        w.fit === "top" ? "object-cover object-left-top" : "object-cover"
                       }
                     />
                     {w.tag && (
@@ -286,19 +289,17 @@ export default function AboutPage() {
               걸어온 길
             </h2>
           </Reveal>
-          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
-            {history.map((h, i) => (
-              <Reveal key={h.y} delay={i * 80}>
-                <div className="h-full rounded-2xl border border-line bg-white p-6">
-                  <p className="font-display text-2xl font-bold text-teal-700">{h.y}</p>
-                  <h3 className="mt-3 font-bold text-ink">{h.t}</h3>
-                  <p className="mt-1 whitespace-pre-line text-sm leading-relaxed text-ink-soft">
-                    {h.d}
-                  </p>
+          <ol className="mt-10 lg:mt-14 lg:grid lg:grid-cols-5 lg:gap-6">
+            {history.map((h) => (
+              <li key={h.y} className="grid grid-cols-[84px_1fr] gap-x-4 border-t border-ink/20 py-5 lg:block lg:border-t-2 lg:border-teal-700 lg:pb-0">
+                <p className="num text-2xl font-extrabold tracking-tight text-teal-700 lg:text-[32px]">{h.y}</p>
+                <div className="lg:mt-3">
+                  <h3 className="break-keep font-bold leading-snug text-ink">{h.t}</h3>
+                  <p className="mt-1 whitespace-pre-line break-keep text-[15px] leading-relaxed text-ink-soft">{h.d}</p>
                 </div>
-              </Reveal>
+              </li>
             ))}
-          </div>
+          </ol>
         </Container>
       </section>
 
