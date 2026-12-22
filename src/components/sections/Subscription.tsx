@@ -47,7 +47,7 @@ export default function Subscription() {
               <Image src="/design/at-home.webp" alt="퍼블릭아이디 홈페이지 첫 화면" fill sizes="(min-width: 1024px) 680px, 100vw" className="object-cover object-left-top" />
             </Item>
             <Item className="col-span-2 lg:col-span-5" title="전용 마스코트" desc="우리 회사만의 캐릭터를 만들어 어디에나 씁니다.">
-              <Image src="/mascot/pui-wave.png" alt="손을 흔드는 퍼블릭아이디 마스코트 퍼이" fill sizes="(min-width: 1024px) 480px, 100vw" className="object-cover object-[50%_60%]" />
+              <Image src="/mascot/pui-wave.png" alt="손을 흔드는 퍼블릭아이디 마스코트 퍼이" fill sizes="(min-width: 1024px) 480px, 100vw" className="object-cover object-[50%_20%]" />
             </Item>
             <Item small className="lg:col-span-4" title="매월 웹툰" desc="브랜드 이야기를 담은 웹툰을 한 달에 한 편 받습니다." href="/webtoon" cta="1호 읽어 보기">
               <Image src="/webtoon/umbrella/07.webp" alt="우산 아래 상자 안에서 잠든 고양이를 그린 웹툰 한 컷" fill sizes="(min-width: 1024px) 380px, 50vw" className="object-cover" />
@@ -56,7 +56,7 @@ export default function Subscription() {
               <Image src="/design/at-short.webp" alt="세로 비율로 만든 SNS 화면" fill sizes="(min-width: 1024px) 380px, 50vw" className="object-cover object-[50%_12%]" />
             </Item>
             <Item small className="col-span-2 lg:col-span-4" title="디자인 시스템" desc="로고부터 현수막까지 21개 항목을 한 벌로 맞춥니다." href="/design" cta="색을 바꿔 보기">
-              <Image src="/design/still-crop.webp" alt="같은 색과 무늬로 맞춘 명함, 제안서, 배너와 안내판" fill sizes="(min-width: 1024px) 380px, 100vw" className="object-cover" />
+              <Image src="/design/still-eco.webp" alt="초록으로 색을 바꾼 배너, 제안서, 명함과 안내판 한 벌(예시 이름 가나다숲학교)" fill sizes="(min-width: 1024px) 760px, 200vw" className="object-cover object-[92%_50%]" />
             </Item>
           </ul>
 

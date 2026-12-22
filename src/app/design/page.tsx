@@ -37,7 +37,6 @@ const problems = [
 
 const COVERS = [
   ["c01", "어린이 교통안전"],
-  ["c02", "놀이와 건강"],
   ["c04", "공원·산책길"],
   ["c05", "행사·문화 공간"],
   ["c06", "건물 안·계단"],
@@ -99,10 +98,10 @@ export default function DesignPage() {
                   제안서 내려받기
                 </Link>
               </div>
-              <ul className="-mb-10 flex gap-4 overflow-x-auto px-6 pb-0 [scrollbar-width:none] lg:col-span-8 lg:-mb-14 lg:pl-0 lg:pr-10">
+              <ul className="-mb-8 flex gap-4 overflow-x-auto px-6 pb-0 [scrollbar-width:none] lg:col-span-8 lg:-mb-10 lg:gap-5 lg:pl-0 lg:pr-10">
                 {COVERS.map(([k, name]) => (
                   <li key={k} className="w-[38vw] max-w-[190px] shrink-0 lg:w-auto lg:max-w-none lg:flex-1">
-                    <Image src={`/proposals/contents/${k}.webp`} alt={`${name} 제안서 표지`} width={420} height={594} sizes="(min-width: 1024px) 140px, 38vw" className="w-full rounded-md shadow-[0_16px_30px_-10px_rgba(0,0,0,.6)]" />
+                    <Image src={`/proposals/contents/${k}.webp`} alt={`${name} 제안서 표지`} width={420} height={594} sizes="(min-width: 1024px) 180px, 38vw" className="w-full rounded-md shadow-[0_16px_30px_-10px_rgba(0,0,0,.6)]" />
                   </li>
                 ))}
               </ul>
