@@ -127,6 +127,8 @@ const nextConfig: NextConfig = {
       // 2026-12-10 AI 노트 강의 자료(정적 발표 화면, public/ai-note) — 짧은 주소.
       { source: "/ai-note", destination: "/ai-note/index.html", permanent: false },
       // 2026-12-04 우리회사OS 10가지 개편 — 키트별 쪽(/os/<킷>) 47개를 없애고 /os로 잇는다. /os/demo(견적시스템 써 보기)와 점이 든 주소(public/os 그림 파일)는 뺀다 — redirects가 rewrites·정적 파일보다 먼저 돈다.
+      // 2026-12-23 일별 상세의 윗주소(/os/jobs)로 들어오면 /os 맨 위가 아니라 10가지 일 목록으로 바로 보낸다
+      { source: "/os/jobs", destination: "/os#kits", permanent: false },
       { source: "/os/:slug((?!demo$|pay$)[^/.]+)", destination: "/os", permanent: true },
       // 2026-12-15 네이버 블로그 11월 글 13편의 본문 링크가 발행 때 '/os</span>?utm…'로 깨져 나갔다 — 퍼센트 인코딩 그대로 적어야 맞는다(위 '/복제-노란발자국'과 같은 이유).
       { source: "/os%3C/span%3E", destination: "/os", permanent: true },

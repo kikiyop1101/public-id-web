@@ -7,6 +7,7 @@ import ScanClient from '@/components/ScanClient'
 import BreadcrumbLd from '@/components/BreadcrumbLd'
 import FullViewLink from '@/components/FullViewLink'
 import { OS_JOB_DETAILS, OS_QUOTE_STORE } from '@/lib/os-jobs'
+import { storeUrl } from '@/lib/store-link'
 import { site } from '@/lib/site'
 import { paymentsEnabled } from '@/lib/pay-products'
 
@@ -47,18 +48,18 @@ const BTN_SUB =
 // 해부도 두 버튼은 아치 그라데이션으로 눈에 띄게(대표 12-08 — '구축 상담' 옆·구조 칸)
 const BTN_ARCH =
   'bg-arch inline-flex h-14 items-center justify-center rounded-full px-7 text-[15px] font-semibold text-white transition hover:brightness-105'
-// 10가지 일 줄의 '눌러서 보게 될 것'(대표 12-08 "자세히 < 이걸 누를 생각이 잘 안들거든") — 상세 쪽의 실제 예시 결과 이름(os-jobs.ts example.out_label)을 짧게
+// 10가지 일 줄의 '눌러서 보게 될 것'(대표 12-08 "자세히 < 이걸 누를 생각이 잘 안들거든") — 상세 쪽 첫 화면에 보이는 결과 이름을 짧게
 const JOB_PEEK: Record<string, string> = {
   scan: '진단 결과',
   quote: '견적서와 수금 문자',
-  money: '마진 리포트',
-  people: '주휴수당 표',
+  money: '돈이 모자라는 날',
+  people: '임금명세서',
   customer: '리뷰 답글',
-  content: '쇼츠 촬영 순서',
-  docs: '회의 실행 항목',
+  content: '블로그 원고',
+  docs: '안내문과 메뉴판',
   stock: '발주 리포트',
-  leads: '영업할 곳 후보',
-  assistant: '아침 브리핑',
+  leads: '지원사업 판정',
+  assistant: '메일 답장',
 }
 // 가격 칸 버튼 — 두 개가 칸 폭(약 315px) 안에 가로 한 줄로 들어가게 작게(대표 12-08 "크기를 줄여서라도 가로로")
 const TIER_BTN = 'inline-flex h-12 items-center justify-center whitespace-nowrap rounded-full px-3 text-[13px] font-semibold transition xl:px-4 xl:text-[14px]'
@@ -446,7 +447,7 @@ export default function OsPage() {
                   )}
                   {TIER_CTA[i].href === QUOTE_CONTACT_URL && OS_QUOTE_STORE && (
                     <a
-                      href={OS_QUOTE_STORE}
+                      href={storeUrl(OS_QUOTE_STORE, 'os-quote-system')}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="text-teal-700 inline-flex min-h-11 w-full items-center text-sm font-semibold underline underline-offset-4 hover:no-underline"

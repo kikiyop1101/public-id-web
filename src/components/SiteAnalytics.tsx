@@ -12,7 +12,7 @@ import { captureUtm, readUtm } from "@/lib/utm";
 // 2) EngagementBeacon — 계정 없이도 도는 자체 시계. 화면이 보이는 동안만 초를 세어
 //    30초·60초·180초 문턱을 넘을 때 Vercel Analytics 커스텀 이벤트를 한 번씩 보낸다.
 //    → 대시보드에서 engaged_60s / 전체 방문 = "1분 넘게 머문 비율"을 바로 읽는다.
-// 3) LeadClicks — 전화·카카오톡·우리회사OS 상담 링크를 누른 횟수(2026-12-23). 폼 접수만 남고 이 셋은 하나도 안 남았다.
+// 3) LeadClicks — 전화·카카오톡·우리회사OS 상담 링크와 판매처(래피드) 구매 단추를 누른 횟수(2026-12-23). 폼 접수만 남고 이것들은 하나도 안 남았다.
 const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
 // Microsoft Clarity(화면 녹화)는 걷었다(2026-12-23) — 석 달 동안 우리 보고·봇·점검 어디서도 안 읽었고, 휴대폰에서 멈칫만 늘렸다.
 
@@ -63,8 +63,12 @@ function LeadClicks() {
           ? "lead_kakao"
           : a.pathname === "/contact" && (new URLSearchParams(a.search).get("msg") ?? "").startsWith("[우리회사OS")
             ? "lead_os"
-            : null;
-      if (name) leadEvent(name, { path: window.location.pathname, utm: readUtm() || "(none)" });
+            : a.hostname === "www.latpeed.com"
+              ? "lead_store"
+              : null;
+      if (!name) return;
+      const item: Record<string, string> = name === "lead_store" ? { item: new URLSearchParams(a.search).get("utm_content") ?? a.pathname } : {};
+      leadEvent(name, { path: window.location.pathname, utm: readUtm() || "(none)", ...item });
     };
     // 캡처 단계 — 링크 자신의 핸들러가 전파를 끊어도 센다
     document.addEventListener("click", onClick, true);
@@ -84,7 +88,8 @@ export default function SiteAnalytics() {
             src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}
             strategy="lazyOnload"
           />
-          <Script id="ga4-init" strategy="lazyOnload">
+          {/* 이 줄은 받아 오는 것이 없어 먼저 둔다 — 태그가 오기 전에 누른 것도 dataLayer에 쌓였다가 함께 간다(2026-12-23, 0~3초 안의 누름이 사라졌다) */}
+          <Script id="ga4-init" strategy="afterInteractive">
             {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${GA_ID}',{anonymize_ip:true});`}
           </Script>
         </>

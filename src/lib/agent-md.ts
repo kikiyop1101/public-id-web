@@ -9,7 +9,7 @@ import path from "node:path";
 import { site } from "@/lib/site";
 import { PRODUCTS } from "@/lib/products";
 import { CONTENT_PROPOSALS } from "@/lib/content-proposals";
-import { OS_FAQ, OS_INDUSTRY, OS_JOBS, OS_SUMMARY, OS_TIERS } from "@/lib/os-lineup";
+import { OS_FAQ, OS_INDUSTRY, OS_JOBS, OS_PRICE, OS_SUMMARY, OS_TIERS } from "@/lib/os-lineup";
 import { OS_JOB_DETAILS, osJobBySlug } from "@/lib/os-jobs";
 import { news, getNews } from "@/lib/news";
 import { answers, getAnswer } from "@/lib/answers";
@@ -259,30 +259,28 @@ ${list}
 function mdOsJob(slug: string): string | null {
   const j = osJobBySlug(slug);
   if (!j) return null;
-  const ex = j.example;
-  const table = (rows: string[][]) =>
-    [`| ${rows[0].map(cell).join(" | ")} |`, `|${rows[0].map(() => "---").join("|")}|`, ...rows.slice(1).map((r) => `| ${r.map(cell).join(" | ")} |`)].join("\n");
-  const result = ex.out_rows?.length ? table(ex.out_rows) : ex.out_text ? ex.out_text.split("\n").map((l) => `> ${l}`).join("\n") : "";
   const free = j.paths.free ? url(j.paths.free) : url("/os#scan");
   return `${head(`우리회사OS ${j.name} — ${j.title.replace(/\n/g, " ")}`, `/os/jobs/${j.slug}`)}
 ${j.sub}
 
-## 사장님이 한마디
-- ${j.ask}
-- ${j.ask_detail.replace(/\n/g, " ")}
+## 말하면 이런 것이 나옵니다
+${j.stage.map((s) => `- "${s.ask}"${s.detail ? `(${s.detail})` : ""} → ${s.name}: ${s.line}. 결과 그림 ${url(s.full)}`).join("\n")}
 
-## 돌아오는 것${ex.out_label ? ` — ${ex.out_label}` : ""}
-${result}
-${ex.check ? `\n${ex.check}.\n` : ""}
-## 맡기면 이런 것이 나옵니다
-${j.outputs.map((o) => `- ${o.name}: ${o.line}`).join("\n")}
+${j.check}
+
+## 이 일만 따로 사기 — ${won(j.price)}(부가세 포함, 한 번 사면 월 이용료 없음)
+${j.tools.map((t) => `- ${t.name}: ${t.line}`).join("\n")}
+${j.store ? `- 구매 페이지: ${j.store}\n` : ""}- 필요한 것: 윈도우 PC 한 대. 말로 시키려면 클로드 구독이나 코덱스(없으면 도구 창에서 단추로)
+
+### 하지 않는 것
+${j.nots.map((n) => `- ${n}`).join("\n")}
 
 ## 이런 날에 씁니다
 ${j.pains.map((p) => `- ${p}`).join("\n")}
 
-## 이 일은 이렇게 쓸 수 있습니다
+## 다르게 시작하기
 - 무료로 써 보기: ${free}
-${j.paths.quote ? `- 견적시스템: ${url("/os#quote-system")}\n` : ""}${j.paths.build ? `- 구축: ${url("/os#build")}\n` : ""}- 값: ${url("/os#price")}
+${j.paths.quote ? `- 견적시스템 ${won(OS_PRICE.quote)}: ${url("/os#quote-system")}\n` : ""}${j.paths.build ? `- 구축 ${won(OS_PRICE.build)}(10가지 일 모두): ${url("/os#build")}\n` : ""}
 ${j.faq.length ? `\n${j.faq.map((f) => `**${f.q}** ${f.a}`).join("\n\n")}\n` : ""}
 ## 함께 쓰면 좋은 일
 ${j.related.map((s) => osJobBySlug(s)).filter((r): r is NonNullable<typeof r> => !!r).map((r) => `- ${r.name}: ${url(`/os/jobs/${r.slug}`)}`).join("\n")}
