@@ -1,0 +1,95 @@
+// 거래명세서·견적서 만들기(/tools/*)의 계산과 붙여 넣기 읽기 시험 — node --test scripts/doc-tools.test.mts
+import test from "node:test";
+import assert from "node:assert/strict";
+import { calcRow, calcTotals, emptyDoc, emptyRow, koreanAmount, layoutDoc, PAGE_H, textW, wrap } from "../src/lib/doc-sheet.ts";
+import { parseOrder } from "../src/lib/doc-parse.ts";
+
+const one = (s: string) => {
+  const r = parseOrder(s).rows[0];
+  return r ? [r.date, r.name, r.spec, r.qty, r.unit, r.price].join("|") : "없음";
+};
+
+test("붙여 넣은 줄 읽기", () => {
+  const cases: [string, string][] = [
+    ["A4용지 5박스 23,000원", "|A4용지||5|박스|23000"],
+    ["A4용지 5박스 23000", "|A4용지||5|박스|23000"],
+    ["토너 2개 5만5천원", "|토너||2|개|55000"],
+    ["배송비 3,000원", "|배송비||1||3000"],
+    ["배송비 3천원", "|배송비||1||3000"],
+    ["복사용지 10권 x 3,200원", "|복사용지||10|권|3200"],
+    ["현수막(5m×0.9m) 2장 44,000원", "|현수막|5m×0.9m|2|장|44000"],
+    ["생수 2L 20병 900원", "|생수 2L||20|병|900"],
+    ["토너 2개에 11만원", "|토너||2|개|55000"],
+    ["간판 철거 3시간에 10만원", "|간판 철거 3시간||1|식|100000"],
+    ["- 의자 4개 @35,000", "|의자||4|개|35000"],
+    ["1. 책상 3대 120000원", "|책상||3|대|120000"],
+    ["12/3 식빵 30개 2,500원", "12/3|식빵||30|개|2500"],
+    ["12월 3일 식빵 30개 2,500원", "12/3|식빵||30|개|2500"],
+    ["사과 두 박스 3.5만원", "|사과||2|박스|35000"],
+    ["돼지고기 앞다리 12.5kg 9,800원", "|돼지고기 앞다리||12.5|kg|9800"],
+    ["양파 3망 12000", "|양파||3|망|12000"],
+    ["스티커 인쇄 1000장 50원", "|스티커 인쇄||1000|장|50"],
+    ["[김부장] [오후 3:12] A4용지 5박스 23,000원", "|A4용지||5|박스|23000"],
+    ["LED전구 E26 10W 20개 4,500", "|LED전구 E26 10W||20|개|4500"],
+    ["A4용지 5박스 23,000 115,000", "|A4용지||5|박스|23000"],
+    ["청소 용역 1식 1만2500원", "|청소 용역||1|식|12500"],
+    ["토너 2개", "|토너||2|개|"],
+    ["볼트 M8x30 200개 120원", "|볼트 M8x30||200|개|120"],
+  ];
+  for (const [input, want] of cases) assert.equal(one(input), want, input);
+});
+
+test("인사말은 품목이 되지 않고 읽지 못한 줄로 남는다", () => {
+  const p = parseOrder("안녕하세요 사장님\n거래처: 한빛상사\nA4용지 5박스 23,000원\n토너 2개 55,000원\n합계 225,000원\n내일까지 부탁드려요");
+  assert.equal(p.rows.length, 2);
+  assert.equal(p.buyer, "한빛상사");
+  assert.deepEqual(p.unread, ["안녕하세요 사장님", "내일까지 부탁드려요"]);
+});
+
+test("엑셀에서 복사한 표", () => {
+  const a = parseOrder("품명\t규격\t수량\t단위\t단가\t금액\nA4용지\t80g\t5\t박스\t23,000\t115,000\n토너\t\t2\t개\t55,000\t110,000\n합계\t\t\t\t\t225,000");
+  assert.deepEqual(a.rows.map((r) => [r.name, r.spec, r.qty, r.unit, r.price]), [["A4용지", "80g", "5", "박스", "23000"], ["토너", "", "2", "개", "55000"]]);
+  const b = parseOrder("A4용지\t5\t23,000\t115,000");
+  assert.deepEqual([b.rows[0].name, b.rows[0].qty, b.rows[0].price], ["A4용지", "5", "23000"]);
+});
+
+test("부가세 별도·포함·면세", () => {
+  const r = { ...emptyRow(), name: "a", qty: "3", price: "10000" };
+  assert.deepEqual(calcRow(r, "ex"), { supply: 30000, tax: 3000 });
+  assert.deepEqual(calcRow(r, "free"), { supply: 30000, tax: 0 });
+  const inc = calcRow({ ...r, qty: "1", price: "10000" }, "in");
+  assert.deepEqual(inc, { supply: 9091, tax: 909 }); // 포함 단가는 합계가 지켜진다
+  const t = calcTotals({ rows: Array(7).fill({ ...r, qty: "1", price: "3333" }), vat: "in" });
+  assert.equal(t.total, 3333 * 7);
+});
+
+test("한글 금액", () => {
+  assert.equal(koreanAmount(345000), "일금 삼십사만오천원정");
+  assert.equal(koreanAmount(1291180), "일금 일백이십구만일천일백팔십원정");
+  assert.equal(koreanAmount(100000000), "일금 일억원정");
+  assert.equal(koreanAmount(0), "일금 영원정");
+});
+
+test("줄바꿈은 칸을 넘지 않는다", () => {
+  for (const l of wrap("세종특별자치시 한누리대로 이천백삼십오 에이동사백일호보람동스타힐타워원층까지", 40, 3.35)) assert.ok(textW(l, 3.35) <= 40, l);
+});
+
+test("품목이 많으면 쪽을 넘기고, 그린 것이 종이를 벗어나지 않는다", () => {
+  for (const kind of ["statement", "quote"] as const)
+    for (const twoUp of [false, true])
+      for (const n of [0, 1, 6, 12, 45]) {
+        const doc = { ...emptyDoc(kind), date: "2026-12-23", no: "20261223-1", twoUp, bank: "국민은행 000 예금주", memo: "비고 첫 줄\n둘째 줄" };
+        doc.seller = { name: "든든상사", bizNo: "000-00-00000", ceo: "홍길동", addr: "세종특별자치시 가상로 12, 3층 301호(가상동, 가상타워)", biz: "도매 및 소매업", item: "사무용품", tel: "000-0000-0000" };
+        doc.rows = Array.from({ length: n }, (_, i) => ({ ...emptyRow(), name: `긴 이름의 품목 ${i} 여러 어절로 적은 이름`, spec: "규격 표시", qty: "2", unit: "개", price: "12345678" }));
+        const pages = layoutDoc(doc);
+        assert.ok(pages.length >= 1 && (n < 45 || pages.length > 1), `${kind} ${n} ${pages.length}쪽`);
+        const drawn = pages.flat().filter((p) => p.t === "text" && /^긴 이름의 품목 \d+/.test(p.s) && !p.ph).length;
+        assert.equal(drawn, n * (kind === "statement" && twoUp ? 2 : 1));
+        for (const p of pages.flat()) {
+          if (p.t !== "text") continue;
+          const w = textW(p.s, p.size, p.b);
+          const x0 = p.a === "end" ? p.x - w : p.a === "middle" ? p.x - w / 2 : p.x;
+          assert.ok(x0 >= 14 && x0 + w <= 196 && p.y > 4 && p.y < PAGE_H - 4, `${kind} ${twoUp} ${n}: ${p.s} (${x0.toFixed(1)}~${(x0 + w).toFixed(1)}, ${p.y.toFixed(1)})`);
+        }
+      }
+});
