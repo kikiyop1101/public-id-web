@@ -11,7 +11,7 @@
 //     일부러 뺀 쪽은 아래 SITEMAP_EXCLUDED에 이유와 함께 적는다(표로 출력)
 //  3. JSON-LD — 문법 오류, @context, 형식별 필수 칸, 빈 값("", null, [])
 //  4. 제목 ≤60자·설명 ≤160자, 빠진 제목·설명·canonical, 같은 제목·설명 중복
-//  4-1. 방문 기록 줄 — 따로 된 정적 쪽(써 보기·해부도)에 /track.js가 있는지(해부도는 볼트에서 다시 만들어 덮어쓴다)
+//  4-1. 방문 기록 줄 — 따로 된 정적 쪽(써 보기·해부도·AI 노트·디오라마·디자인 문서)에 /track.js가 있는지(해부도는 볼트에서 다시 만들어 덮어쓴다)
 //  5. llms-full.txt·/md — 마크다운 판 목록이 현재 쪽(우리회사OS 킷·소식·질문 답변)과 일치하는지, public/llms.txt 링크가 살아 있는지
 //
 // 외부 제출(IndexNow·서치콘솔)은 하지 않는다. 네트워크는 로컬 서버에만 붙는다.
@@ -392,9 +392,9 @@ async function main() {
       if (ex) excludedRows.push([p, ex[1] + " ⚠️ 그런데 색인 허용 상태"]);
       else problems.push({ kind: "sitemap-missing", page: p, detail: "색인 대상인데 사이트맵에 없음" });
     }
-    for (const f of ["os-demo", "os-anatomy", "quote-anatomy", "system-anatomy"]) {
-      if (!fs.readFileSync(path.join(ROOT, "public", f, "index.html"), "utf8").includes('src="/track.js"')) {
-        problems.push({ kind: "track-missing", page: `/${f}/index.html`, detail: '</head> 앞에 <script defer src="/track.js"></script> 없음 — 방문·누름이 안 남는다' });
+    for (const f of ["os-demo/index", "os-anatomy/index", "quote-anatomy/index", "system-anatomy/index", "ai-note/index", "ai-note/mid", "ai-note/kids", "diorama-3d/index", "design-docs/index"]) {
+      if (!fs.readFileSync(path.join(ROOT, "public", `${f}.html`), "utf8").includes('src="/track.js"')) {
+        problems.push({ kind: "track-missing", page: `/${f}.html`, detail: '</head> 앞에 <script defer src="/track.js"></script> 없음 — 방문·누름이 안 남는다' });
       }
     }
     for (const [p, info] of pageInfo) {
