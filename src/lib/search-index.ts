@@ -14,7 +14,7 @@ export type SearchEntry = {
 
 export const SEARCH_INDEX: SearchEntry[] = [
   // 회사소개
-  { label: "회사소개", href: "/about", group: "회사소개", desc: "사회적기업 · KIDP 종합산업디자인전문회사", keywords: "퍼블릭아이디 소개 연혁 사회적기업 조용민 세종" },
+  { label: "회사소개", href: "/about", group: "회사소개", desc: "사회적기업 · 산업디자인전문회사 제07691호", keywords: "퍼블릭아이디 소개 연혁 사회적기업 조용민 세종" },
   { label: "사업영역", href: "/about#work", group: "회사소개", desc: "우리회사OS · 디자인 구독 · 노면표시 · 웨이파인딩 등 하는 일 전체", keywords: "사업 서비스 포트폴리오 디자인 영역" },
   { label: "3D 월드", href: "/world", group: "회사소개", desc: "스크롤로 둘러보는 퍼블릭아이디 월드", keywords: "월드 3d 소개 영상 인터랙티브" },
   // 제품
@@ -38,7 +38,7 @@ export const SEARCH_INDEX: SearchEntry[] = [
   { label: "견적서 만들기", href: "/tools/quote", group: "우리회사OS", desc: "품목과 단가를 붙여 넣으면 견적서 한 장 — 가입 없이 PDF 저장, 빈 엑셀·PDF 양식", keywords: "견적서 양식 만들기 무료 엑셀 pdf 다운로드 서식 부가세 유효기간 도장" },
   { label: "우리회사OS 해부도", href: "/os-anatomy/index.html", group: "우리회사OS", desc: "구축본을 입체 그림으로 — 기능 16가지·바탕화면 폴더·기억·보내기 잠금·정해진 시간 일", keywords: "해부도 구조 입체 3d 구축 구축본 기능 비서 든든 캐릭터 설치 바탕화면 폴더 기억 예약" },
   { label: "우리회사OS 견적시스템 해부도", href: "/quote-anatomy/index.html", group: "우리회사OS", desc: "견적시스템을 실제 화면으로 — 관제탑 홈·거래처·견적·품목과 단가표·작업지시·일정·통계, 서류 네 가지, 회사 로고와 색", keywords: "해부도 견적 견적서 견적시스템 화면 단가 단가표 면적 거래명세서 산출내역서 작업지시서 거래처 칸반 수주 로고 색" },
-  { label: "퍼블릭아이디OS 해부도", href: "/system-anatomy/index.html", group: "우리회사OS", desc: "우리 회사가 AI 작업 파트너·봇 다섯·자동 작업 189건과 일하는 구조 전체", keywords: "퍼블릭아이디os 퍼블릭아이디 os 해부도 ai 시스템 자동화 봇 에이전트 관제탑 클로드 claude 구조 입체 3d 일하는 방식" },
+  { label: "퍼블릭아이디OS 해부도", href: "/system-anatomy/index.html", group: "우리회사OS", desc: "우리 회사가 AI 작업 파트너·봇 다섯·자동 작업 187건과 일하는 구조 전체", keywords: "퍼블릭아이디os 퍼블릭아이디 os 해부도 ai 시스템 자동화 봇 에이전트 관제탑 클로드 claude 구조 입체 3d 일하는 방식" },
   // 2026-12-04 우리회사OS 10가지 일 상세페이지 — 이름·한 줄·고민 문구는 os-jobs.ts 자료 그대로
   ...OS_JOB_DETAILS.map((j): SearchEntry => ({
     label: `우리회사OS ${j.name}`,
