@@ -4,6 +4,7 @@ import { startTransition, useActionState, useEffect, useRef } from 'react'
 import { track } from '@vercel/analytics'
 import { createLead, type LeadFormState } from '@/app/quote/actions'
 import { site } from '@/lib/site'
+import { gaEvent } from '@/lib/lead-event'
 import { readUtm } from '@/lib/utm'
 
 const initial: LeadFormState = {}
@@ -104,6 +105,7 @@ export default function LeadForm({
           path: window.location.pathname,
           utm: String(data.get('utm') ?? '') || '(none)',
         })
+        gaEvent('generate_lead', { lead_source: String(data.get('kind') ?? '') })
       }
       lastSubmit.current = null
     }

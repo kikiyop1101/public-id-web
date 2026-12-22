@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type ChangeEvent, type FormEvent, type InvalidEvent } from "react";
 import { site } from "@/lib/site";
 import { track } from "@vercel/analytics";
+import { gaEvent } from "@/lib/lead-event";
 import { readUtm } from "@/lib/utm";
 
 // 문의는 Web3Forms를 통해 public-id@naver.com 으로 수신됩니다.
@@ -116,7 +117,10 @@ export default function ContactForm() {
     // 둘 중 하나라도 확인되면 접수 완료 — 둘 다 실패일 때만 오류로 안내한다.
     const [saved, mailed] = await Promise.all([relay, mail]);
     if (saved || mailed) {
-      if (!botcheck) track("lead_contact", { path: window.location.pathname, utm: utm || "(none)" });
+      if (!botcheck) {
+        track("lead_contact", { path: window.location.pathname, utm: utm || "(none)" });
+        gaEvent("generate_lead", { lead_source: "contact" });
+      }
       setStatus("sent");
     } else {
       setStatus("error");

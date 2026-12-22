@@ -3,7 +3,9 @@
 import Script from "next/script";
 import { useEffect } from "react";
 import { track } from "@vercel/analytics";
-import { captureUtm } from "@/lib/utm";
+import { leadEvent } from "@/lib/lead-event";
+import { site } from "@/lib/site";
+import { captureUtm, readUtm } from "@/lib/utm";
 
 // 체류시간 "시계" (2026-09-08 체류시간 기획안 0주차).
 // 1) GA4 — NEXT_PUBLIC_GA_ID(G-XXXX)가 있을 때만 로드. 참여시간·참여율 정본.
@@ -11,6 +13,7 @@ import { captureUtm } from "@/lib/utm";
 // 3) EngagementBeacon — 계정 없이도 도는 자체 시계. 화면이 보이는 동안만 초를 세어
 //    30초·60초·180초 문턱을 넘을 때 Vercel Analytics 커스텀 이벤트를 한 번씩 보낸다.
 //    → 대시보드에서 engaged_60s / 전체 방문 = "1분 넘게 머문 비율"을 바로 읽는다.
+// 4) LeadClicks — 전화·카카오톡·우리회사OS 상담 링크를 누른 횟수(2026-12-23). 폼 접수만 남고 이 셋은 하나도 안 남았다.
 const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
 const CLARITY_ID = process.env.NEXT_PUBLIC_CLARITY_ID;
 
@@ -50,6 +53,27 @@ function EngagementBeacon() {
   return null;
 }
 
+function LeadClicks() {
+  useEffect(() => {
+    const onClick = (e: MouseEvent) => {
+      const a = e.target instanceof Element ? e.target.closest<HTMLAnchorElement>("a[href]") : null;
+      if (!a) return;
+      const name = a.protocol === "tel:"
+        ? "lead_tel"
+        : a.href.startsWith(site.kakao)
+          ? "lead_kakao"
+          : a.pathname === "/contact" && (new URLSearchParams(a.search).get("msg") ?? "").startsWith("[우리회사OS")
+            ? "lead_os"
+            : null;
+      if (name) leadEvent(name, { path: window.location.pathname, utm: readUtm() || "(none)" });
+    };
+    // 캡처 단계 — 링크 자신의 핸들러가 전파를 끊어도 센다
+    document.addEventListener("click", onClick, true);
+    return () => document.removeEventListener("click", onClick, true);
+  }, []);
+  return null;
+}
+
 export default function SiteAnalytics() {
   return (
     <>
@@ -72,6 +96,7 @@ export default function SiteAnalytics() {
         </Script>
       )}
       <EngagementBeacon />
+      <LeadClicks />
     </>
   );
 }
