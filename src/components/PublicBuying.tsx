@@ -10,15 +10,11 @@ const ESTORE = site.stores.find((s) => s.href.includes('sepp.or.kr'))
 
 export default function PublicBuying({ className, wide }: { className?: string; wide?: boolean }) {
   const rows: [string, React.ReactNode][] = [
-    ['1인 견적 수의계약', '추정가격 2천만 원 이하면 견적서 한 장으로 계약하실 수 있습니다.'],
     [
       '벤처나라',
-      VENTURE_NARA_URL ? (
-        <>등록이 끝난 품목은 <a href={VENTURE_NARA_URL} target="_blank" rel="noopener" className={LINK}>벤처나라에서 바로 주문</a>하실 수 있습니다.</>
-      ) : (
-        <>실사출력인쇄스티커 30종과 현수막 2종이 <Link href="/products/venture-nara" className={LINK}>벤처나라제품으로 지정</Link>됐습니다. 모델명으로 견적을 드립니다.</>
-      ),
+      <>노란발자국과 바닥 표지 등 32개 모델을 <a key="v" href={VENTURE_NARA_URL} target="_blank" rel="noopener noreferrer" className={LINK}>벤처나라에서 바로 주문</a>하실 수 있습니다.{wide ? '' : <> <Link href="/products/venture-nara" className={LINK}>모델과 값 보기</Link></>}</>,
     ],
+    ['1인 견적 수의계약', '추정가격 2천만 원 이하면 견적서 한 장으로 계약하실 수 있습니다.'],
     ['가치장터', <>사회적경제 상품 몰 <a key="e" href={ESTORE?.href} target="_blank" rel="noopener noreferrer" className={LINK}>e-store 36.5</a>에서도 구매하실 수 있습니다.</>],
     ['직접생산확인', '노면표시재·직물시트·홍보판촉물 세 품목 모두 갖고 있습니다.'],
     ['우선구매 실적', '인증 사회적기업(제2020-227호) 구매로 기관 실적에 반영됩니다.'],
@@ -26,7 +22,7 @@ export default function PublicBuying({ className, wide }: { className?: string; 
   ]
   return (
     <section aria-labelledby="public-buying" className={className}>
-      <h2 id="public-buying" className={cn('break-keep font-extrabold tracking-tight text-ink', wide ? 'text-3xl sm:text-4xl' : 'text-xl')}>
+      <h2 id="public-buying" className={cn('scroll-mt-28 break-keep font-extrabold tracking-tight text-ink', wide ? 'text-3xl sm:text-4xl' : 'text-xl')}>
         공공기관은 이렇게 구매합니다
       </h2>
       <dl className={cn('border-line border-t', wide ? 'mt-8 grid gap-x-12 md:grid-cols-2' : 'mt-4')}>

@@ -17,6 +17,7 @@ export default function AdminLoginPage() {
         <input
           name="password"
           type="password"
+          aria-label="관리자 비밀번호"
           placeholder="관리자 비밀번호"
           required
           autoFocus

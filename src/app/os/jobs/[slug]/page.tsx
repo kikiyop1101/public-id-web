@@ -1,8 +1,9 @@
 import type { Metadata } from 'next'
+import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { pageMeta } from '@/lib/seo'
-import { OS_JOB_DETAILS, osJobBySlug } from '@/lib/os-jobs'
+import { OS_JOB_DETAILS, OS_QUOTE_STORE, osJobBySlug } from '@/lib/os-jobs'
 import BreadcrumbLd from '@/components/BreadcrumbLd'
 import JobResult from '@/components/os/JobResult'
 import JobRail from '@/components/os/JobRail'
@@ -88,7 +89,7 @@ export default async function OsJobPage({ params }: { params: Promise<{ slug: st
   if (plan)
     paths.push({ name: '디자인 구독', text: `디자인 구독 ${plan}에 들어 있습니다.`, links: [{ href: '/subscribe#pricing', label: '구독 플랜 보기' }] })
   if (job.paths.quote)
-    paths.push({ name: '견적시스템', text: '견적시스템에 들어 있습니다.', links: [{ href: '/os#quote-system', label: '견적시스템 보기' }] })
+    paths.push({ name: '견적시스템', text: '견적시스템에 들어 있습니다.', links: [{ href: '/os#quote-system', label: '견적시스템 보기' }, ...(OS_QUOTE_STORE ? [{ href: OS_QUOTE_STORE, label: '구매 페이지 보기' }] : [])] })
   if (job.paths.build)
     paths.push({ name: '구축', text: '우리회사OS 구축에 10가지 일이 모두 들어 있습니다.', links: [{ href: '/os#build', label: '구축 보기' }, { href: '/os#price', label: '값 보기' }] })
 
@@ -219,6 +220,25 @@ export default async function OsJobPage({ params }: { params: Promise<{ slug: st
               ))}
             </ul>
           </div>
+
+          {job.results.length > 0 && (
+            <div className="mt-12 sm:mt-16">
+              <h2 className="text-ink break-keep text-2xl font-extrabold tracking-[-0.025em] sm:text-[28px]">실제로 나온 결과물</h2>
+              <p className="text-ink-soft mt-2 break-keep text-[15px]">가상의 회사 자료로 만든 화면입니다. 누르면 크게 볼 수 있습니다.</p>
+              <ul className="-mx-5 mt-6 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto px-5 pb-2 sm:mx-0 sm:gap-6 sm:px-0">
+                {job.results.map((r) => (
+                  <li key={r.src} className="w-[70%] max-w-[270px] flex-none snap-start sm:w-[calc((100%-4.5rem)/4)] sm:max-w-none">
+                    <a href={r.src} target="_blank" rel="noopener noreferrer" className="group block">
+                      <span className="border-line-strong block overflow-hidden rounded-[14px] border bg-white">
+                        <Image src={r.src} alt={`우리회사OS가 만든 ${r.name}(가상의 회사 자료)`} width={900} height={1000} sizes="(min-width: 640px) 270px, 70vw" className="h-auto w-full" />
+                      </span>
+                      <span className="text-ink mt-3 block text-[15px] font-bold group-hover:underline group-hover:underline-offset-4">{r.name}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </div>
       </section>
 

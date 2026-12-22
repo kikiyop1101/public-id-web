@@ -3,18 +3,19 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { pageMeta } from '@/lib/seo'
 import { site } from '@/lib/site'
-import PageHero from '@/components/PageHero'
+import Button from '@/components/Button'
 import Container from '@/components/Container'
+import PhotoHero from '@/components/PhotoHero'
 import PublicBuying from '@/components/PublicBuying'
-import { ALL_ITEMS, FACTS, PRODUCTS, VENTURE_NARA_URL, type VnGroup, type VnItem } from '@/data/venture-nara'
+import { ALL_ITEMS, FACTS, PRODUCTS, VENTURE_NARA_URL, vnOrderUrl, vnPrice, type VnGroup, type VnItem } from '@/data/venture-nara'
 
 // 2026-12-10 대표 "A안으로 해주고 … 홈페이지에 게시" — 벤처나라 지정 홍보물 A안(공문 기록형)을 웹 쪽으로 옮긴 페이지.
-// 벤처나라 상품 등록이 끝나면 src/data/venture-nara.ts의 VENTURE_NARA_URL만 채우면 주문 버튼이 나타난다.
+// 2026-12-23 벤처나라에 32개 모델이 공개돼, 첫 화면을 '사는 길'로 바꾸고 모델마다 벤처나라 주문 화면과 등록가를 붙였다(주소·값 = src/data/venture-nara.ts).
 
 export const metadata: Metadata = pageMeta({
-  title: '조달청 벤처나라 지정 상품 32종 — 실사출력인쇄스티커·현수막',
+  title: '벤처나라 바로 주문 — 노란발자국·바닥 표지·현수막 32종',
   description:
-    '조달청 2026년 11월 벤처나라제품으로 지정된 퍼블릭아이디의 실사출력인쇄스티커 30종과 현수막 2종. 노란발자국·안전놀이표지·생활안전 노면표지·이미지월·타이벡 현수막의 모델명과 규격을 확인하세요.',
+    '조달청 벤처나라에서 바로 주문하는 퍼블릭아이디 32개 모델. 노란발자국·안전놀이표지·금연구역 노면표지·이미지월·타이벡 현수막의 모델명과 규격, 벤처나라 등록가를 보고 모델마다 주문 화면으로 바로 갑니다.',
   path: '/products/venture-nara',
   markdown: true,
   images: [{ url: '/venture-nara/og.jpg', width: 1080, height: 1350, alt: '조달청 벤처나라제품으로 지정되었습니다 — 퍼블릭아이디' }],
@@ -46,6 +47,7 @@ const jsonLd = {
       '@type': 'ListItem',
       position: i + 1,
       name: `${it.name} ${it.size} (${it.code})`,
+      url: vnOrderUrl(it.code),
     })),
   },
 }
@@ -75,17 +77,34 @@ function Thumb({ it, sizes }: { it: VnItem; sizes: string }) {
   )
 }
 
-// 모델이 32개라 미리 받기는 끈다(같은 /quote를 주소만 달리해 서른 번 받는다)
-function ModelQuote({ it, className }: { it: VnItem; className?: string }) {
+/** 값 + 벤처나라 주문 화면 + 견적. 모델이 32개라 견적 미리 받기는 끈다(같은 /quote를 주소만 달리해 서른 번 받는다) */
+function ModelBuy({ it }: { it: VnItem }) {
+  const label = `${it.name} ${it.size}(${it.code})`
   return (
-    <Link
-      href={modelQuote(it.name, it.size, it.code)}
-      prefetch={false}
-      aria-label={`${it.name} ${it.size}(${it.code}) 견적 받기`}
-      className={`inline-flex min-h-11 items-center text-sm font-semibold text-teal-700 underline underline-offset-4 hover:no-underline ${className ?? ''}`}
-    >
-      이 모델 견적
-    </Link>
+    <>
+      <p className="mt-1.5 text-ink">
+        <span className="num text-lg font-bold">{vnPrice(it.code)}</span>원
+      </p>
+      <p className="flex flex-wrap gap-x-4 text-[15px] font-semibold">
+        <a
+          href={vnOrderUrl(it.code)}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`${label} 벤처나라에서 주문(새 창)`}
+          className="inline-flex min-h-11 items-center text-teal-700 underline underline-offset-4 hover:no-underline"
+        >
+          벤처나라 주문
+        </a>
+        <Link
+          href={modelQuote(it.name, it.size, it.code)}
+          prefetch={false}
+          aria-label={`${label} 견적 받기`}
+          className="inline-flex min-h-11 items-center font-normal text-ink-soft underline-offset-4 hover:underline"
+        >
+          견적 받기
+        </Link>
+      </p>
+    </>
   )
 }
 
@@ -98,7 +117,7 @@ function Tile({ it }: { it: VnItem }) {
         <p className="mt-0.5 text-sm text-ink-soft">
           {it.size} <span className="whitespace-nowrap text-teal-700">{it.code}</span>
         </p>
-        <ModelQuote it={it} />
+        <ModelBuy it={it} />
       </figcaption>
     </figure>
   )
@@ -107,7 +126,7 @@ function Tile({ it }: { it: VnItem }) {
 function GroupHead({ g }: { g: VnGroup }) {
   return (
     <>
-      <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+      <div id={g.key} className="scroll-mt-28 flex flex-wrap items-baseline gap-x-3 gap-y-1">
         <h3 className="text-xl font-extrabold tracking-tight text-ink sm:text-2xl">{g.title}</h3>
         <span className="text-sm text-ink-soft">
           {g.material} · {g.items.length}종
@@ -138,26 +157,32 @@ function Group({ g }: { g: VnGroup }) {
                 <span className="ml-2 text-sm font-normal text-teal-700 sm:ml-0 sm:block">PI-{r}</span>
               </p>
               {cols.map(([c, cs]) => (
-                <Link
+                <a
                   key={c}
-                  href={modelQuote(rn, cs, `PI-${r}${c}`)}
-                  prefetch={false}
-                  aria-label={`${rn} ${cs}(PI-${r}${c}) 견적 받기`}
-                  className="relative h-24 overflow-hidden rounded-xl border border-line-strong bg-white transition hover:border-teal-700 sm:h-32"
+                  href={vnOrderUrl(`PI-${r}${c}`)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${rn} ${cs}(PI-${r}${c}) 벤처나라에서 주문(새 창)`}
+                  className="group block"
                 >
-                  <Image
-                    src={`/venture-nara/PI-${r}${c}.jpg`}
-                    alt={`${rn} ${cs} PI-${r}${c}`}
-                    fill
-                    sizes="(max-width: 640px) 30vw, 300px"
-                    className="object-contain p-[8%]"
-                  />
-                </Link>
+                  <span className="relative block h-24 overflow-hidden rounded-xl border border-line-strong bg-white transition group-hover:border-teal-700 sm:h-32">
+                    <Image
+                      src={`/venture-nara/PI-${r}${c}.jpg`}
+                      alt={`${rn} ${cs} PI-${r}${c}`}
+                      fill
+                      sizes="(max-width: 640px) 30vw, 300px"
+                      className="object-contain p-[8%]"
+                    />
+                  </span>
+                  <span className="mt-1.5 block text-[15px] text-ink">
+                    <span className="num font-bold">{vnPrice(`PI-${r}${c}`)}</span>원
+                  </span>
+                </a>
               ))}
             </div>
           ))}
         </div>
-        <p className="mt-4 text-sm text-ink-soft">그림을 누르면 그 모델로 견적을 신청하실 수 있습니다.</p>
+        <p className="mt-4 text-sm text-ink-soft">그림을 누르면 그 모델의 벤처나라 주문 화면이 열립니다.</p>
       </div>
     )
   }
@@ -171,7 +196,7 @@ function Group({ g }: { g: VnGroup }) {
           <p className="mt-3 text-sm text-ink-soft">
             {it.size} <span className="block whitespace-nowrap text-teal-700 sm:inline">{it.code}</span>
           </p>
-          <ModelQuote it={it} />
+          <ModelBuy it={it} />
         </div>
       </div>
     )
@@ -200,21 +225,30 @@ export default function VentureNaraPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd).replace(/</g, '\\u003c') }}
       />
-      <PageHero
-        eyebrow={`${FACTS.round} 벤처창업기업제품 지정`}
+      <PhotoHero
         title={
           <>
-            조달청 벤처나라제품으로
+            벤처나라에서
             <br />
-            지정되었습니다
+            바로 주문하세요
           </>
         }
-        description="퍼블릭아이디의 실사출력인쇄스티커와 현수막, 2개 상품 32개 모델이 조달청 벤처나라제품 지정 명단에 올랐습니다."
-      />
+        description="노란발자국, 놀이 바닥 표지, 금연구역 표지, 타이벡 현수막까지 32개 모델이 조달청 벤처나라에 올라 있습니다. 기관 계정으로 로그인하면 주문하기가 열립니다."
+        src="/work/cases/place-footprint.webp"
+        alt="횡단보도 앞 보도에 붙인 노란발자국과 노란 정지선"
+        position="50% 80%"
+      >
+        <Button href={VENTURE_NARA_URL} external>
+          벤처나라에서 바로 주문
+        </Button>
+        <a href="#models" className="link-underline inline-flex min-h-11 items-center font-semibold text-teal-700">
+          모델과 값 보기
+        </a>
+      </PhotoHero>
 
       {/* 공지 원문 + 지정 사실 */}
       <section className="bg-paper">
-        <Container className="grid gap-10 py-20 sm:py-28 lg:grid-cols-[1.45fr_1fr] lg:items-center lg:gap-14">
+        <Container className="grid gap-10 py-14 sm:py-20 lg:grid-cols-[1.45fr_1fr] lg:items-center lg:gap-14">
           <figure className="rounded-2xl border border-line-strong bg-white p-3 shadow-sm sm:p-4">
             <div
               className="relative"
@@ -238,11 +272,12 @@ export default function VentureNaraPage() {
             </figcaption>
           </figure>
           <div>
-            <dl className="grid grid-cols-2 gap-x-6 lg:grid-cols-1">
+            <h2 className="text-2xl font-extrabold tracking-tight text-ink sm:text-3xl">조달청 벤처나라제품으로 지정되었습니다</h2>
+            <dl className="mt-6 grid grid-cols-2 gap-x-6">
               {[
                 ['이번 지정', FACTS.total],
                 ['퍼블릭아이디', FACTS.ours],
-                ['지정기간', `6년 (${FACTS.period})`],
+                ['지정기간', FACTS.period],
                 ['상품 구분', FACTS.category],
               ].map(([k, v]) => (
                 <div key={k} className="border-t border-line-input py-4">
@@ -251,33 +286,6 @@ export default function VentureNaraPage() {
                 </div>
               ))}
             </dl>
-            <div className="mt-6 flex flex-wrap gap-3">
-              {VENTURE_NARA_URL ? (
-                <>
-                  <a
-                    href={VENTURE_NARA_URL}
-                    target="_blank"
-                    rel="noopener"
-                    className="bg-arch inline-flex h-12 items-center justify-center rounded-full px-6 text-[15px] font-semibold text-white transition duration-300 hover:brightness-105"
-                  >
-                    벤처나라에서 바로 주문 ↗
-                  </a>
-                  <Link
-                    href={QUOTE_HREF}
-                    className="inline-flex h-12 items-center justify-center rounded-full border border-line-input bg-white/70 px-6 text-[15px] font-semibold text-ink transition hover:border-teal hover:text-teal-700"
-                  >
-                    견적 받기
-                  </Link>
-                </>
-              ) : (
-                <Link
-                  href={QUOTE_HREF}
-                  className="bg-arch inline-flex h-12 items-center justify-center rounded-full px-6 text-[15px] font-semibold text-white transition duration-300 hover:brightness-105"
-                >
-                  지정 모델로 견적 받기
-                </Link>
-              )}
-            </div>
           </div>
         </Container>
       </section>
@@ -289,12 +297,23 @@ export default function VentureNaraPage() {
       </section>
 
       {/* 지정된 32개 모델 */}
-      <section className="bg-white">
+      <section id="models" className="scroll-mt-16 bg-white">
         <Container className="py-20 sm:py-28">
-          <h2 className="text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">지정된 32개 모델</h2>
+          <h2 className="text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">모델 32개와 값</h2>
           <p className="mt-4 max-w-2xl leading-relaxed text-ink-soft">
-            조달청 물품식별번호를 받은 규격 완제품입니다. 모델명과 규격 그대로 주문할 수 있습니다.
+            조달청 물품식별번호를 받은 규격 완제품입니다. 값은 벤처나라 등록가(부가세 포함)이고, 부착 시공이 필요하면 시공비를 따로 안내합니다.
           </p>
+          <nav aria-label="모델 갈래" className="mt-7 flex flex-wrap gap-2">
+            {PRODUCTS.flatMap((p) => p.groups).map((g) => (
+              <a
+                key={g.key}
+                href={`#${g.key}`}
+                className="inline-flex min-h-11 items-center rounded-full border border-line-input bg-white px-4 text-[15px] font-semibold text-ink transition hover:border-teal hover:text-teal-700"
+              >
+                {g.title}
+              </a>
+            ))}
+          </nav>
           {PRODUCTS.map((p) => (
             <div key={p.key} className="mt-20 first-of-type:mt-14">
               <div className="grid gap-4 border-b border-line-input pb-6 lg:grid-cols-[1fr_1.3fr] lg:items-end lg:gap-10">
@@ -317,7 +336,7 @@ export default function VentureNaraPage() {
         <Container className="py-20 sm:py-24">
           <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl">구매·견적 문의</h2>
           <p className="mt-4 max-w-xl text-white/75">
-            모델명과 수량을 알려 주시면 견적을 보내 드립니다. 두 상품 모두 직접생산확인을 받은 품목입니다.
+            규격을 바꾸거나 시공까지 맡기시려면 모델명과 수량, 붙일 자리를 알려 주세요. 두 상품 모두 직접생산확인을 받은 품목입니다.
           </p>
           <dl className="mt-10 grid gap-6 sm:grid-cols-3">
             <div>

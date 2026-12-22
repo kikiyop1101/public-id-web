@@ -6,7 +6,7 @@ import { OS_FAQ, OS_INDUSTRY, OS_JOBS, OS_PRICE, OS_STEPS, OS_SUMMARY, OS_TIERS,
 import ScanClient from '@/components/ScanClient'
 import BreadcrumbLd from '@/components/BreadcrumbLd'
 import FullViewLink from '@/components/FullViewLink'
-import { OS_JOB_DETAILS } from '@/lib/os-jobs'
+import { OS_JOB_DETAILS, OS_QUOTE_STORE } from '@/lib/os-jobs'
 import { site } from '@/lib/site'
 import { paymentsEnabled } from '@/lib/pay-products'
 
@@ -80,6 +80,7 @@ const QUOTE_SHOTS = [
     src: '/os/demo-items.webp',
     w: 1600,
     h: 962,
+    m: { src: '/os/demo-m-item1.webp', h: 1120 },
     alt: '견적시스템 품목 줄 — 가로·세로를 넣으면 면적과 금액이 계산되고 야간 시공 옵션이 붙은 화면(예시 데이터)',
     title: '면적과 옵션까지 계산합니다',
     desc: '가로·세로를 넣으면 면적으로 계산합니다. 야간 시공이나 철거 같은 추가 비용도 품목 줄마다 붙습니다.',
@@ -88,6 +89,7 @@ const QUOTE_SHOTS = [
     src: '/os/demo-3an.webp',
     w: 1600,
     h: 448,
+    m: { src: '/os/demo-m-3an.webp', h: 1848 },
     alt: '견적 세 가지 안(실속·기본·추천)의 공급가액과 합계를 나란히 비교하는 화면(예시 데이터)',
     title: '세 가지 안을 나란히 비교합니다',
     desc: '같은 견적을 실속·기본·추천 세 안으로 만들어 금액을 비교하고 하나를 고릅니다.',
@@ -218,7 +220,7 @@ export default function OsPage() {
           </div>
           <div className={`${PHONE_FRAME} hidden w-[280px] flex-none lg:mt-[60px] lg:block`}>
             <Image
-              src="/os/demo-m-sms.webp"
+              src="/os/demo-m-sms-2.webp"
               width={780}
               height={1102}
               loading="eager"
@@ -321,7 +323,11 @@ export default function OsPage() {
         <div className="mt-14 space-y-16 sm:space-y-20">
           {QUOTE_SHOTS.map((s, i) => (
             <div key={s.src} className="grid items-center gap-8 lg:grid-cols-[1.35fr_1fr] lg:gap-14">
-              <figure className={`${SHOT_FRAME} ${i % 2 ? 'lg:order-2' : ''}`}>
+              {/* 휴대폰에서는 PC 화면을 줄이면 글자가 5px이라 못 읽는다 → 같은 자리의 휴대폰 화면 */}
+              <figure className={`${PHONE_FRAME} w-[280px] max-w-full sm:hidden`}>
+                <Image src={s.m.src} width={780} height={s.m.h} sizes="280px" alt={s.alt} className="h-auto w-full rounded-[30px]" />
+              </figure>
+              <figure className={`${SHOT_FRAME} max-sm:hidden ${i % 2 ? 'lg:order-2' : ''}`}>
                 <Image
                   src={s.src}
                   width={s.w}
@@ -363,7 +369,7 @@ export default function OsPage() {
             <div className="lg:order-2">
               <div className={`${PHONE_FRAME} w-[280px] max-w-full`}>
                 <Image
-                  src="/os/demo-m-sms.webp"
+                  src="/os/demo-m-sms-2.webp"
                   width={780}
                   height={1102}
                   sizes="280px"
@@ -436,6 +442,16 @@ export default function OsPage() {
                   {TIER_CTA[i].href === QUOTE_CONTACT_URL && (
                     <a href={QUOTE_ANATOMY_URL} className={TIER_ARCH}>
                       견적시스템 해부도
+                    </a>
+                  )}
+                  {TIER_CTA[i].href === QUOTE_CONTACT_URL && OS_QUOTE_STORE && (
+                    <a
+                      href={OS_QUOTE_STORE}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-teal-700 inline-flex min-h-11 w-full items-center text-sm font-semibold underline underline-offset-4 hover:no-underline"
+                    >
+                      온라인으로 구매하기
                     </a>
                   )}
                   {/* 2026-12-21 토스페이먼츠 결제 키가 둘 다 있을 때만(없으면 버튼 없음) */}

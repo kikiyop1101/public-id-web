@@ -314,7 +314,7 @@ export default function FestivalPage() {
                 '친환경 홍보판촉물(굿즈)',
                 '패키지(복수 품목)',
               ]}
-              messagePlaceholder="예) ○○문화재단 가을 축제 / 10월 10~12일 / 야외 광장 / 포토존·동선 안내·현수막 필요, 약 50㎡"
+              messagePlaceholder="예) ○○문화재단 가을 축제 / 10월 10~12일 / 야외 광장 / 포토존·동선 안내 바닥 그래픽 필요, 약 50㎡"
               submitLabel="견적 요청 보내기"
             />
           </div>

@@ -32,6 +32,8 @@ export type OsJobDetail = {
   example: Partial<OsJobExample>
   /** 실제 화면이 있는 일만 */
   images: OsJobImage[]
+  /** 실제로 나온 결과물 그림(가상 회사 자료, 900×1000) */
+  results: { src: string; name: string }[]
   /** 첫 화면의 짧은 루프 영상(연출 장면 · AI 생성) — 없으면 null */
   film: OsJobFilm | null
   /** '사장님 확인' 도장을 찍는가 — 업무진단은 확인할 결과물이 아니라 진단 화면이라 찍지 않는다 */
@@ -103,6 +105,7 @@ export const OS_JOB_DETAILS: OsJobDetail[] = [
         "kind": "phone"
       }
     ],
+    "results": [],
     "film": {
       "src": "/os/film/scan-v4.mp4",
       "poster": "/os/film/scan-v4.webp",
@@ -180,11 +183,29 @@ export const OS_JOB_DETAILS: OsJobDetail[] = [
         "kind": "paper"
       },
       {
-        "src": "/os/demo-m-sms.webp",
+        "src": "/os/demo-m-sms-2.webp",
         "alt": "휴대폰에서 본 수금 문자 화면(예시 데이터)",
         "w": 780,
         "h": 1102,
         "kind": "phone"
+      }
+    ],
+    "results": [
+      {
+        "src": "/os/result/quote-1-v1.webp",
+        "name": "견적서"
+      },
+      {
+        "src": "/os/result/quote-2-v1.webp",
+        "name": "거래명세서"
+      },
+      {
+        "src": "/os/result/quote-3-v1.webp",
+        "name": "계약서 사전 점검표"
+      },
+      {
+        "src": "/os/result/quote-4-v1.webp",
+        "name": "수금 정리표"
       }
     ],
     "film": {
@@ -283,6 +304,20 @@ export const OS_JOB_DETAILS: OsJobDetail[] = [
       "check": "가격은 자동으로 바꾸지 않습니다. 가격을 정하는 것은 사장님입니다."
     },
     "images": [],
+    "results": [
+      {
+        "src": "/os/result/money-1-v1.webp",
+        "name": "90일 자금 전망"
+      },
+      {
+        "src": "/os/result/money-2-v1.webp",
+        "name": "월말 마감표"
+      },
+      {
+        "src": "/os/result/money-3-v1.webp",
+        "name": "새는 고정비 목록"
+      }
+    ],
     "film": {
       "src": "/os/film/money-v4.mp4",
       "poster": "/os/film/money-v4.webp",
@@ -367,6 +402,20 @@ export const OS_JOB_DETAILS: OsJobDetail[] = [
       "check": "노무 자문이 아닙니다. 최종 지급액은 노무사나 고용노동부(1350)에서 확인하세요."
     },
     "images": [],
+    "results": [
+      {
+        "src": "/os/result/people-1-v1.webp",
+        "name": "임금명세서"
+      },
+      {
+        "src": "/os/result/people-2-v1.webp",
+        "name": "채용 공고"
+      },
+      {
+        "src": "/os/result/people-3-v1.webp",
+        "name": "첫 2주 일정표"
+      }
+    ],
     "film": {
       "src": "/os/film/people-v4.mp4",
       "poster": "/os/film/people-v4.webp",
@@ -431,6 +480,16 @@ export const OS_JOB_DETAILS: OsJobDetail[] = [
       "check": "별점 1~2 리뷰는 자동으로 쓰지 않고 사장님께 넘깁니다."
     },
     "images": [],
+    "results": [
+      {
+        "src": "/os/result/customer-1-v1.webp",
+        "name": "리뷰 답글"
+      },
+      {
+        "src": "/os/result/customer-2-v1.webp",
+        "name": "예약 문자"
+      }
+    ],
     "film": {
       "src": "/os/film/customer-v4.mp4",
       "poster": "/os/film/customer-v4.webp",
@@ -517,6 +576,7 @@ export const OS_JOB_DETAILS: OsJobDetail[] = [
       "check": "촬영과 올리기는 사장님이 직접 하십니다. 글은 사장님이 확인하고 승인한 뒤에만 올라갑니다."
     },
     "images": [],
+    "results": [],
     "film": {
       "src": "/os/film/content-v4.mp4",
       "poster": "/os/film/content-v4.webp",
@@ -607,6 +667,24 @@ export const OS_JOB_DETAILS: OsJobDetail[] = [
       "check": "후속 메일은 초안까지만 만듭니다. 보내는 것은 사장님이 하십니다."
     },
     "images": [],
+    "results": [
+      {
+        "src": "/os/result/docs-1-v1.webp",
+        "name": "회사 소개서"
+      },
+      {
+        "src": "/os/result/docs-2-v1.webp",
+        "name": "휴무 안내문"
+      },
+      {
+        "src": "/os/result/docs-3-v1.webp",
+        "name": "메뉴판"
+      },
+      {
+        "src": "/os/result/docs-4-v1.webp",
+        "name": "회의록"
+      }
+    ],
     "film": {
       "src": "/os/film/docs-v4.mp4",
       "poster": "/os/film/docs-v4.webp",
@@ -698,6 +776,20 @@ export const OS_JOB_DETAILS: OsJobDetail[] = [
       "check": "발주는 하지 않습니다. 정하고 누르는 것은 사장님입니다."
     },
     "images": [],
+    "results": [
+      {
+        "src": "/os/result/stock-1-v1.webp",
+        "name": "오늘 주문할 것"
+      },
+      {
+        "src": "/os/result/stock-2-v1.webp",
+        "name": "재고대장"
+      },
+      {
+        "src": "/os/result/stock-3-v1.webp",
+        "name": "반품 사유 정리"
+      }
+    ],
     "film": {
       "src": "/os/film/stock-v4.mp4",
       "poster": "/os/film/stock-v4.webp",
@@ -784,6 +876,16 @@ export const OS_JOB_DETAILS: OsJobDetail[] = [
       "check": "후보를 찾아 정리까지만 합니다. 연락은 사장님이 직접 하십니다."
     },
     "images": [],
+    "results": [
+      {
+        "src": "/os/result/leads-1-v1.webp",
+        "name": "지원사업 판정"
+      },
+      {
+        "src": "/os/result/leads-2-v1.webp",
+        "name": "신청서 골격"
+      }
+    ],
     "film": {
       "src": "/os/film/leads-v4.mp4",
       "poster": "/os/film/leads-v4.webp",
@@ -853,6 +955,16 @@ export const OS_JOB_DETAILS: OsJobDetail[] = [
       "check": "메일은 답장 초안까지만 만들고, 보내는 것은 사장님이 하십니다."
     },
     "images": [],
+    "results": [
+      {
+        "src": "/os/result/assistant-1-v1.webp",
+        "name": "아침에 볼 할 일"
+      },
+      {
+        "src": "/os/result/assistant-2-v1.webp",
+        "name": "답장 초안"
+      }
+    ],
     "film": {
       "src": "/os/film/assistant-v4.mp4",
       "poster": "/os/film/assistant-v4.webp",
@@ -877,5 +989,8 @@ export const OS_JOB_DETAILS: OsJobDetail[] = [
     ]
   },
 ]
+
+// 견적시스템 구매 주소(판매 중일 때만)
+export const OS_QUOTE_STORE: string | null = "https://www.latpeed.com/products/PtgU0"
 
 export const osJobBySlug = (slug: string) => OS_JOB_DETAILS.find((j) => j.slug === slug)

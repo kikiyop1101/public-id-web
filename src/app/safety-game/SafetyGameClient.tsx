@@ -39,6 +39,7 @@ export default function SafetyGameClient({ initialScene }: { initialScene?: stri
   const [misses, setMisses] = useState(0);
   const [hints, setHints] = useState(0);
   const [hintTarget, setHintTarget] = useState<string | null>(null);
+  const [cursor, setCursor] = useState<{ x: number; y: number } | null>(null);
   const [seconds, setSeconds] = useState(GAME_SECONDS);
   const [elapsed, setElapsed] = useState(0);
   const [zoom, setZoom] = useState(1);
@@ -135,6 +136,11 @@ export default function SafetyGameClient({ initialScene }: { initialScene?: stri
     const px = ((e.clientX - r.left) / r.width) * 100;
     const py = ((e.clientY - r.top) / r.height) * 100;
     if (px < 0 || px > 100 || py < 0 || py > 100) return;
+    setCursor(null);
+    tapAt(px, py);
+  };
+
+  const tapAt = (px: number, py: number) => {
     // 타원 판정 — 손가락 오차를 감안해 반경을 15% 넉넉하게.
     const hit = scene.hazards.find((h) => {
       if (found.includes(h.id)) return false;
@@ -153,6 +159,17 @@ export default function SafetyGameClient({ initialScene }: { initialScene?: stri
       setMisses((m) => m + 1);
       addPing(px, py, false);
     }
+  };
+
+  // 마우스 없이도 할 수 있게 — 화살표로 표시를 옮기고 Enter로 고른다.
+  const onSceneKey = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    if (phase !== "play") return;
+    const step = { ArrowLeft: [-3, 0], ArrowRight: [3, 0], ArrowUp: [0, -4], ArrowDown: [0, 4] }[e.key];
+    const at = cursor ?? { x: 50, y: 50 };
+    if (step) setCursor({ x: Math.min(100, Math.max(0, at.x + step[0])), y: Math.min(100, Math.max(0, at.y + step[1])) });
+    else if (e.key === "Enter" || e.key === " ") tapAt(at.x, at.y);
+    else return;
+    e.preventDefault();
   };
 
   const useHint = () => {
@@ -399,8 +416,10 @@ export default function SafetyGameClient({ initialScene }: { initialScene?: stri
               className={cn("relative select-none", phase === "play" && "cursor-crosshair")}
               style={{ width: `${zoom * 100}%` }}
               onClick={onTap}
+              onKeyDown={onSceneKey}
+              tabIndex={phase === "play" ? 0 : undefined}
               role={phase === "play" ? "button" : undefined}
-              aria-label={phase === "play" ? `${scene.name} 장면. 위험해 보이는 곳을 누르세요.` : undefined}
+              aria-label={phase === "play" ? `${scene.name} 장면. 위험해 보이는 곳을 누르세요. 키보드는 화살표로 옮기고 Enter로 고릅니다.` : undefined}
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
@@ -437,6 +456,13 @@ export default function SafetyGameClient({ initialScene }: { initialScene?: stri
                     aria-hidden
                   />
                 ))}
+              {phase === "play" && cursor && (
+                <span
+                  className="pointer-events-none absolute h-10 w-10 -translate-x-1/2 -translate-y-1/2 rounded-full border-4 border-teal-700 ring-2 ring-white"
+                  style={{ left: `${cursor.x}%`, top: `${cursor.y}%` }}
+                  aria-hidden
+                />
+              )}
               {/* 힌트 펄스 */}
               {hintTarget &&
                 scene.hazards

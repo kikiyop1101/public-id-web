@@ -91,10 +91,11 @@ export function Bollard(p: SVGProps<SVGSVGElement>) {
   );
 }
 
-export function Sparkle(p: SVGProps<SVGSVGElement>) {
+export function Flag(p: SVGProps<SVGSVGElement>) {
   return (
     <Svg {...p}>
-      <path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z" />
+      <path d="M6 21V4" />
+      <path d="M6 4.5h12l-3 4 3 4H6" />
     </Svg>
   );
 }

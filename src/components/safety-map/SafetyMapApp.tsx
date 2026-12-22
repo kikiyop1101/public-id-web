@@ -166,7 +166,7 @@ export default function SafetyMapApp({ token }: { token?: string }) {
 
   if (!now || raw === null)
     return (
-      <div className="h-[520px] animate-pulse rounded-2xl border border-line bg-cloud" />
+      <div className="h-[520px] rounded-2xl border border-line bg-cloud" />
     );
 
   if (token && scopedClient === null)

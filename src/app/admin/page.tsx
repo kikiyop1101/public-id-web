@@ -193,6 +193,7 @@ export default async function AdminPage() {
                     <input
                       name="public_label"
                       defaultValue={report.public_label ?? ''}
+                      aria-label="공개 표시명"
                       placeholder="공개 표시명 (예: 세종시 보람동)"
                       maxLength={60}
                       className="rounded-xl border border-line px-3 py-1.5 text-sm"

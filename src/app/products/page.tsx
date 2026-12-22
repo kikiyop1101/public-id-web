@@ -36,7 +36,7 @@ const PRODUCT_FAQ: FaqItem[] = [
   },
   {
     q: '공공기관·학교도 구매할 수 있나요?',
-    a: '네. 퍼블릭아이디는 인증 사회적기업(제2020-227호)으로 「사회적기업 육성법」 제12조에 따른 공공기관 우선구매 대상이며, 주력 3종(노면표시재·직물시트·홍보판촉물) 모두 직접생산확인을 보유하고 있습니다. 지자체·교육청·공공기관 납품과 시공 실적은 실적 페이지에서 확인하실 수 있습니다.',
+    a: '네. 노란발자국·바닥 표지·현수막 32개 모델은 조달청 벤처나라에서 바로 주문하실 수 있고, 추정가격 2천만 원 이하는 1인 견적 수의계약으로, 사회적경제 상품은 가치장터에서도 구매하실 수 있습니다. 퍼블릭아이디는 인증 사회적기업(제2020-227호)으로 「사회적기업 육성법」 제12조에 따른 공공기관 우선구매 대상이며, 주력 3종(노면표시재·직물시트·홍보판촉물) 모두 직접생산확인을 보유하고 있습니다. 지자체·교육청·공공기관 납품과 시공 실적은 실적 페이지에서 확인하실 수 있습니다.',
   },
 ]
 
@@ -207,6 +207,31 @@ export default function ProductsPage() {
         </Container>
       </section>
 
+      {/* 공공기관이 사는 길 한 줄(2026-12-23) — 벤처나라 32개 모델 공개에 맞춰, 아래쪽 카드 속에 있던 것을 제품 앞으로 올렸다 */}
+      <section aria-labelledby="buy-public" className="border-y border-line bg-white">
+        <Container className="grid gap-x-12 gap-y-6 py-10 sm:py-12 lg:grid-cols-12 lg:items-center">
+          <div className="lg:col-span-7">
+            <h2 id="buy-public" className="text-2xl font-extrabold tracking-tight text-ink sm:text-[28px]">
+              공공기관은 벤처나라에서 바로 주문하세요
+            </h2>
+            <p className="mt-2.5 max-w-xl leading-relaxed text-ink-soft">
+              노란발자국, 놀이 바닥 표지, 금연구역 표지, 이미지월, 현수막 32개 모델이 조달청 벤처나라에 올라 있습니다. 수의계약과 가치장터로도 구매하실 수 있습니다.
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-3 lg:col-span-5 lg:justify-end">
+            <Link
+              href="/products/venture-nara#models"
+              className="inline-flex h-12 items-center justify-center rounded-full bg-teal-700 px-6 text-[15px] font-semibold text-white transition hover:bg-teal"
+            >
+              모델 고르고 주문하기
+            </Link>
+            <Link href="/quote#public-buying" className="link-underline inline-flex min-h-11 items-center font-semibold text-teal-700">
+              다른 구매 방법
+            </Link>
+          </div>
+        </Container>
+      </section>
+
       <ProductTabs />
 
       {PRODUCTS.map((product, index) => (
@@ -259,13 +284,6 @@ export default function ProductsPage() {
               <a href="/diorama" className="link-underline mt-3 inline-flex min-h-11 items-center font-semibold text-teal-700">
                 3D 동네 열기
               </a>
-              <div className="border-line mt-6 border-t pt-6">
-                <h3 className="text-ink text-lg font-bold">조달청 벤처나라제품 지정 32개 모델</h3>
-                <p className="text-ink-soft mt-1.5 leading-relaxed">실사출력인쇄스티커 30종과 현수막 2종의 이름과 규격을 모았습니다.</p>
-                <Link href="/products/venture-nara" className="link-underline mt-2 inline-flex min-h-11 items-center font-semibold text-teal-700">
-                  지정 모델 보기
-                </Link>
-              </div>
             </div>
           </div>
         </div>

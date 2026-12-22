@@ -24,7 +24,7 @@ export type NewsItem = {
   photos?: NewsPhoto[];
 };
 
-export type NewsPhoto = { src: string; w: number; h: number; caption: string; after: number };
+export type NewsPhoto = { src: string; w: number; h: number; caption: string; after: number; screen?: boolean }; // screen = 시공 현장이 아닌 화면·결과물 그림
 
 export const news: NewsItem[] = (data as NewsItem[]).filter((n) => !n.hidden);
 

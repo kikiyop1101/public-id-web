@@ -59,17 +59,13 @@ export default function DioramaTeaser() {
                 decoding="async"
                 className="block h-auto w-full transition duration-700 group-hover:scale-[1.02] motion-reduce:transition-none"
               />
-              {DOTS.map((d, i) => (
+              {DOTS.map((d) => (
                 <span
                   key={d.label}
                   aria-hidden="true"
                   className="pointer-events-none absolute -translate-x-1/2 -translate-y-1/2"
                   style={{ left: `${d.x}%`, top: `${d.y}%` }}
                 >
-                  <span
-                    className="absolute inset-0 rounded-full bg-yellow/70 motion-safe:animate-ping"
-                    style={{ animationDelay: `${i * 0.35}s`, animationDuration: "2.4s" }}
-                  />
                   <span className="relative grid h-7 w-7 place-items-center rounded-full bg-yellow text-[13px] font-extrabold text-navy shadow-md ring-2 ring-white sm:h-8 sm:w-8">
                     ?
                   </span>

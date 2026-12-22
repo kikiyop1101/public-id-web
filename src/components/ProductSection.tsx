@@ -6,6 +6,9 @@ import BeforeAfter from '@/components/BeforeAfter'
 import ProductGallery from '@/components/ProductGallery'
 import LazyVideo from '@/components/LazyVideo'
 
+// 공공기관용 — 이 제품의 벤처나라 모델이 모인 자리(/products/venture-nara 의 #갈래)
+const VENTURE_GROUP: Partial<Record<string, string>> = { roadmark: 'play', footprint: 'foot', fabric: 'wall', promo: 'tyvek' }
+
 // 제품 한 섹션: 현장 대표 사진 + 설명 + (접어 둔) 단면 구조 + 사례 갤러리.
 // 2026-12-23 — 흰 도식 영상이 맨 앞을 차지하던 자리에 실제 시공 사진을 세우고, 도식은 '단면 구조 보기'로 옮겼다.
 export default function ProductSection({
@@ -70,6 +73,14 @@ export default function ProductSection({
             >
               이 제품 견적 받기
             </Link>
+            {VENTURE_GROUP[product.id] && (
+              <Link
+                href={`/products/venture-nara#${VENTURE_GROUP[product.id]}`}
+                className="link-underline mt-6 ml-5 inline-flex min-h-11 items-center align-top font-semibold text-teal-700"
+              >
+                벤처나라로 주문
+              </Link>
+            )}
           </div>
         </div>
 

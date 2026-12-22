@@ -1,5 +1,5 @@
 import { createElement, type ComponentType, type SVGProps } from "react";
-import { Footprint, Bollard, Sign, Sparkle, Banner, MapPin } from "@/components/icons";
+import { Footprint, Bollard, Sign, Flag, Banner, MapPin } from "@/components/icons";
 
 export type Facility = {
   id: string;
@@ -29,7 +29,7 @@ const TYPE_ICON: Record<string, Icon> = {
   "노란볼라드": Bollard,
   "안전 및 안내표지": Sign,
   "안전·안내표지": Sign,
-  "단기표지(축제·행사)": Sparkle,
+  "단기표지(축제·행사)": Flag,
   "현수막": Banner,
 };
 

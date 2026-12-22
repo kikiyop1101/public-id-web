@@ -18,7 +18,7 @@ import { QUOTE_FAQ, UNIT, won } from "@/lib/estimate";
 import { beforeAfter, clients, credentialGroups, credibility, placeShots } from "@/lib/credibility";
 import { SUBSCRIBE_FAQ, SUBSCRIBE_PLANS } from "@/lib/subscribe";
 import { FESTIVAL_PROCESS, FESTIVAL_PRODUCTS } from "@/lib/festival";
-import { ALL_ITEMS, FACTS, PRODUCTS as VN_PRODUCTS, VENTURE_NARA_URL } from "@/data/venture-nara";
+import { ALL_ITEMS, FACTS, PRODUCTS as VN_PRODUCTS, VENTURE_NARA_URL, vnOrderUrl, vnPrice } from "@/data/venture-nara";
 
 const url = (p: string) => `${site.url}${p === "/" ? "" : p}`;
 const cell = (s: string) => s.replace(/\|/g, "\\|").replace(/\n/g, " ");
@@ -233,10 +233,11 @@ ${FESTIVAL_PROCESS.map((s, i) => `${i + 1}. ${s.step} — ${s.desc}`).join("\n")
 }
 
 function mdVentureNara(): string {
-  const groups = VN_PRODUCTS.map((p) => `## ${p.name} ${p.count}\n\n${p.desc}\n\n| 모델명 | 상품 | 규격 | 소재 |\n|---|---|---|---|\n${p.groups.flatMap((g) => g.items.map((i) => `| ${i.code} | ${cell(i.name)} | ${i.size} | ${g.material} |`)).join("\n")}`).join("\n\n");
-  return `${head(`조달청 벤처나라 지정 상품 ${ALL_ITEMS.length}종`, "/products/venture-nara")}
+  const groups = VN_PRODUCTS.map((p) => `## ${p.name} ${p.count}\n\n${p.desc}\n\n| 모델명 | 상품 | 규격 | 소재 | 벤처나라 등록가(원, 부가세 포함) | 주문 화면 |\n|---|---|---|---|---|---|\n${p.groups.flatMap((g) => g.items.map((i) => `| ${i.code} | ${cell(i.name)} | ${i.size} | ${g.material} | ${vnPrice(i.code)} | ${vnOrderUrl(i.code)} |`)).join("\n")}`).join("\n\n");
+  return `${head(`조달청 벤처나라 바로 주문 ${ALL_ITEMS.length}종`, "/products/venture-nara")}
 ${FACTS.round} 벤처나라제품 지정 · ${FACTS.ours} · 지정 기간 ${FACTS.period}
-${VENTURE_NARA_URL ? `벤처나라 주문: ${VENTURE_NARA_URL}` : `모델명과 수량으로 견적을 신청하세요: ${url("/quote#apply")} · 전화 ${site.tel}`}
+조달청 벤처나라에서 바로 주문합니다(기관 계정 로그인): ${VENTURE_NARA_URL}
+규격 변경·시공 포함 견적: ${url("/quote#apply")} · 전화 ${site.tel}. 부착 시공비는 등록가와 따로 안내합니다.
 
 ${groups}
 `;

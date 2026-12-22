@@ -38,6 +38,7 @@ export default function ContactPage() {
         <Container className="grid gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-7">
             {/* 2026-11-17 헤더 버튼이 '상담·견적' 하나로 줄어 견적을 찾는 사람도 이 쪽으로 온다 — 숫자가 필요한 사람은 바로 견적 쪽으로 */}
+            <ContactForm>
             <Link
               href="/quote"
               className="group mb-6 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 rounded-2xl border border-line bg-white p-5 transition hover:border-teal"
@@ -53,7 +54,7 @@ export default function ContactPage() {
                 맞춤 견적 · 기준가 계산
               </span>
             </Link>
-            <ContactForm />
+            </ContactForm>
           </div>
 
           <div className="lg:col-span-5">

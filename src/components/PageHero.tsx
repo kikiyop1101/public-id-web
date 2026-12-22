@@ -5,10 +5,12 @@ export default function PageHero({
   eyebrow,
   title,
   description,
+  children,
 }: {
   eyebrow: string;
   title: ReactNode;
   description?: string;
+  children?: ReactNode;
 }) {
   return (
     <section className="relative overflow-hidden border-b border-line bg-cloud/50">
@@ -28,6 +30,7 @@ export default function PageHero({
             {description}
           </p>
         )}
+        {children}
       </Container>
     </section>
   );

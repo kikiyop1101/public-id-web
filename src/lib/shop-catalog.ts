@@ -114,7 +114,7 @@ export const SHOP_PRODUCTS: ShopProduct[] = [
     category: 'tyvek',
     name: '친환경 현수막',
     summary: '타이벡 소재의 친환경 현수막입니다. 규격을 고르세요.',
-    image: vn('PI-TB5007.jpg', 720, 720, '강당 무대에 건 타이벡 소재 현수막 사진'),
+    image: vn('PI-TB5007-2.jpg', 720, 720, '강당 무대에 건 타이벡 소재 현수막 사진'),
     specs: [
       { id: 'tb-1000x1000', label: '1,000×1,000mm', price: 33000 },
       { id: 'tb-6000x900', label: '6,000×900mm', price: 66000 },
@@ -126,7 +126,7 @@ export const SHOP_PRODUCTS: ShopProduct[] = [
     name: '미니배너',
     summary: '타이벡 소재의 작은 배너입니다. 규격을 고르세요.',
     note: '그림은 같은 소재로 만든 600×1,800mm 배너입니다.',
-    image: vn('PI-TB0618.jpg', 246, 720, '타이벡 소재 배너(600×1,800mm)', true),
+    image: vn('PI-TB0618-2.jpg', 246, 720, '타이벡 소재 배너(600×1,800mm)', true),
     specs: [
       { id: 'tm-150x300', label: '150×300mm', price: 12000 },
       { id: 'tm-180x420', label: '180×420mm', price: 14000 },

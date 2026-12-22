@@ -59,7 +59,7 @@ export const site = {
         { label: "친환경 홍보판촉물", href: "/products#promo" },
         { label: "명화 컬렉션", href: "/products/art-fabric" },
         { label: "국내외 지도 컬렉션", href: "/products/map-banner" },
-        { label: "벤처나라 지정 상품 32종", href: "/products/venture-nara" }, // 2026-12-10 조달청 벤처나라 지정
+        { label: "벤처나라 바로 주문 · 32종", href: "/products/venture-nara" }, // 2026-12-10 조달청 벤처나라 지정
         { label: "콘텐츠별 제안서 내려받기", href: "/products#contents" }, // 2026-12-02 C00~C07
         { label: "노면표시재 부착 가이드", href: "/guide" },
         { label: "맞춤 견적 · 기준가 계산", href: "/quote" },
@@ -125,7 +125,7 @@ export const site = {
         { label: "친환경 홍보판촉물", href: "/products#promo" },
         { label: "명화 컬렉션", href: "/products/art-fabric" },
         { label: "국내외 지도 컬렉션", href: "/products/map-banner" },
-        { label: "벤처나라 지정 상품 32종", href: "/products/venture-nara" },
+        { label: "벤처나라 바로 주문 · 32종", href: "/products/venture-nara" },
         { label: "콘텐츠별 제안서", href: "/products#contents" },
         { label: "노면표시재 부착 가이드", href: "/guide" },
         { label: "맞춤 견적 · 기준가 계산", href: "/quote" },
@@ -158,6 +158,7 @@ export const site = {
       label: "쿠팡",
       href: "https://shop.coupang.com/publicid/129466?platform=p&source=brandstore_sdp_atf&pid=7881558209&viid=88608367140&ocid=20063148&checkBatchDelivery=true&brandId=0",
     },
+    { label: "조달청 벤처나라", href: `https://venture.g2b.go.kr/link/GVCB001_01/?scwd=${encodeURIComponent("퍼블릭아이디")}` },
     { label: "e-store 36.5 (가치장터)", href: "https://www.sepp.or.kr/store365" },
   ],
 } as const;

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type ChangeEvent, type FormEvent, type InvalidEvent } from "react";
+import { useEffect, useState, type ChangeEvent, type FormEvent, type InvalidEvent, type ReactNode } from "react";
 import LeadDone from "@/components/LeadDone";
 import { site } from "@/lib/site";
 import { track } from "@vercel/analytics";
@@ -17,7 +17,9 @@ const field =
 type Fields = { name: string; email: string; phone: string; message: string };
 type Status = "idle" | "sending" | "sent" | "error";
 
-export default function ContactForm() {
+/** children = 신청서 위 견적 안내 — 우리회사OS·구독에서 할 말을 들고 온 사람(?msg=)에게는 보이지 않는다 */
+export default function ContactForm({ children }: { children?: ReactNode }) {
+  const [quoteHint, setQuoteHint] = useState(true);
   const [f, setF] = useState<Fields>({
     name: "",
     email: "",
@@ -33,7 +35,10 @@ export default function ContactForm() {
     const msg = new URLSearchParams(window.location.search).get("msg");
     // 마운트 시 URL 쿼리(?msg=)를 1회 반영 — 클라이언트 전용 초기화라 의도된 패턴.
     // eslint-disable-next-line react-hooks/set-state-in-effect
-    if (msg) setF((p) => ({ ...p, message: msg }));
+    if (msg) {
+      setF((p) => ({ ...p, message: msg }));
+      setQuoteHint(false);
+    }
   }, []);
 
   const set =
@@ -124,6 +129,8 @@ export default function ContactForm() {
   if (status === "sent") return <LeadDone email={f.email} phone={f.phone} message={f.message} />;
 
   return (
+    <>
+    {quoteHint && children}
     <form
       onSubmit={onSubmit}
       className="rounded-3xl border border-line bg-white p-6 shadow-sm sm:p-8"
@@ -230,5 +237,6 @@ export default function ContactForm() {
         남겨주신 내용은 {site.email} 으로 접수됩니다.
       </p>
     </form>
+    </>
   );
 }

@@ -27,7 +27,7 @@ export const SEARCH_INDEX: SearchEntry[] = [
   { label: "콘텐츠별 제안서 내려받기", href: "/products#contents", group: "제품", desc: "C00 안내서 + 어린이 교통안전·놀이와 건강·안심 거리·공원·행사 공간·건물 안·트릭아트 제안서 PDF", keywords: "제안서 다운로드 내려받기 PDF 자료 콘텐츠 트릭아트 착시 포토존 사회공헌 예산" },
   { label: "명화 컬렉션", href: "/products/art-fabric", group: "제품", desc: "명화 132점 — 직물시트·현수막 두 소재로 출력", keywords: "명화 그림 아트 반고흐 모네 클림트 민화 갤러리 직물시트 현수막" },
   { label: "국내외 지도 컬렉션", href: "/products/map-banner", group: "제품", desc: "전도·행정지도·세계지도 — 직물시트·현수막 두 소재로 출력", keywords: "지도 현수막 직물시트 전도 행정지도 세계지도 대동여지도 대형 출력" },
-  { label: "벤처나라 지정 상품 32종", href: "/products/venture-nara", group: "제품", desc: "조달청 벤처나라제품 지정 — 실사출력인쇄스티커 30종·현수막 2종 모델명과 규격", keywords: "벤처나라 조달청 조달 지정 공공구매 실사출력인쇄스티커 현수막 노란발자국 안전놀이표지 금연구역 이미지월 타이벡" },
+  { label: "벤처나라 바로 주문 · 32종", href: "/products/venture-nara", group: "제품", desc: "조달청 벤처나라에서 주문하는 32개 모델 — 모델명·규격·등록가와 주문 화면", keywords: "벤처나라 바로 주문 구매 조달청 조달 지정 공공구매 실사출력인쇄스티커 현수막 노란발자국 안전놀이표지 금연구역 이미지월 타이벡" },
   { label: "노면표시재 부착 가이드", href: "/guide", group: "제품", desc: "노면표시재 셀프 부착 방법 영상", keywords: "설치 부착 시공 방법 가이드 영상 diy" },
   { label: "맞춤 견적", href: "/quote", group: "제품", desc: "규격·수량 넣고 바로 받는 견적", keywords: "견적 가격 문의 계산 주문" },
   { label: "맞춤 견적 · 기준가 계산", href: "/quote#simulator", group: "제품", desc: "규격·수량 슬라이더로 기준가 합계 즉시 확인 · 예산으로 거꾸로 계산", keywords: "견적 계산기 시뮬레이터 예산 단가 가격 계산 얼마" },
@@ -38,7 +38,7 @@ export const SEARCH_INDEX: SearchEntry[] = [
   { label: "견적서 만들기", href: "/tools/quote", group: "우리회사OS", desc: "품목과 단가를 붙여 넣으면 견적서 한 장 — 가입 없이 PDF 저장, 빈 엑셀·PDF 양식", keywords: "견적서 양식 만들기 무료 엑셀 pdf 다운로드 서식 부가세 유효기간 도장" },
   { label: "우리회사OS 해부도", href: "/os-anatomy/index.html", group: "우리회사OS", desc: "구축본을 입체 그림으로 — 기능 16가지·바탕화면 폴더·기억·보내기 잠금·정해진 시간 일", keywords: "해부도 구조 입체 3d 구축 구축본 기능 비서 든든 캐릭터 설치 바탕화면 폴더 기억 예약" },
   { label: "우리회사OS 견적시스템 해부도", href: "/quote-anatomy/index.html", group: "우리회사OS", desc: "견적시스템을 실제 화면으로 — 관제탑 홈·거래처·견적·품목과 단가표·작업지시·일정·통계, 서류 네 가지, 회사 로고와 색", keywords: "해부도 견적 견적서 견적시스템 화면 단가 단가표 면적 거래명세서 산출내역서 작업지시서 거래처 칸반 수주 로고 색" },
-  { label: "퍼블릭아이디OS 해부도", href: "/system-anatomy/index.html", group: "우리회사OS", desc: "우리 회사가 AI 작업 파트너·봇 다섯·자동 작업 188건과 일하는 구조 전체", keywords: "퍼블릭아이디os 퍼블릭아이디 os 해부도 ai 시스템 자동화 봇 에이전트 관제탑 클로드 claude 구조 입체 3d 일하는 방식" },
+  { label: "퍼블릭아이디OS 해부도", href: "/system-anatomy/index.html", group: "우리회사OS", desc: "우리 회사가 AI 작업 파트너·봇 다섯·자동 작업 189건과 일하는 구조 전체", keywords: "퍼블릭아이디os 퍼블릭아이디 os 해부도 ai 시스템 자동화 봇 에이전트 관제탑 클로드 claude 구조 입체 3d 일하는 방식" },
   // 2026-12-04 우리회사OS 10가지 일 상세페이지 — 이름·한 줄·고민 문구는 os-jobs.ts 자료 그대로
   ...OS_JOB_DETAILS.map((j): SearchEntry => ({
     label: `우리회사OS ${j.name}`,

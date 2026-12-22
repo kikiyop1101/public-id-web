@@ -157,7 +157,7 @@ export default async function NewsDetailPage({
                         />
                         <figcaption className="mt-3 flex items-start gap-2 break-keep text-sm leading-relaxed text-ink-soft">
                           <span className="mt-[7px] h-2 w-2 shrink-0 rounded-full bg-teal" />
-                          <span>{ph.caption} · 퍼블릭아이디 실제 시공 현장</span>
+                          <span>{ph.caption}{!ph.screen && " · 퍼블릭아이디 실제 시공 현장"}</span>
                         </figcaption>
                       </figure>
                     ))}

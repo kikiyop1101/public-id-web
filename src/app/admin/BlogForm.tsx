@@ -14,17 +14,20 @@ export default function BlogForm() {
 
       <input
         name="title"
+        aria-label="제목"
         placeholder="제목"
         required
         className="mt-4 w-full rounded-lg border border-black/10 px-3 py-2 text-sm"
       />
       <input
         name="cover_image"
+        aria-label="대표 이미지 URL(선택)"
         placeholder="대표 이미지 URL(선택) — postimg는 '직접 링크'(i.postimg.cc/…png)를 붙여넣으세요"
         className="mt-3 w-full rounded-lg border border-black/10 px-3 py-2 text-sm"
       />
       <textarea
         name="body"
+        aria-label="내용"
         placeholder="내용"
         rows={6}
         required

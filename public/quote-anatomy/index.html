@@ -13,6 +13,7 @@
 <meta property="og:type" content="website">
 <link rel="icon" href="/icon.png">
 <meta name="theme-color" content="#16303D">
+<script defer src="/track.js"></script>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
@@ -111,6 +112,9 @@ p{text-wrap:pretty}
 .stage3d .tip small{display:block;color:#b9e6ed;font-size:12px}
 .stage3d.dark{background:var(--navy8);border-color:rgba(255,255,255,.12)}
 .stage3d.dark .hint{color:#9AA7AE}
+/* 점검 그림은 왼쪽 아래 이름표와 겹쳐 오른쪽으로, 휴대폰에는 마우스가 없어 뺀다 */
+.stage3d[data-scene="liveness"] .hint{left:auto;right:16px}
+@media (max-width:639px){.stage3d .hint{top:12px;bottom:auto}.stage3d[data-scene="liveness"] .hint,.stage3d[data-scene="city"] .hint{display:none}}
 .hero .stage3d{border:0;border-radius:0;background:transparent;aspect-ratio:auto;height:100%}
 @media (max-width:639px){.stage3d,.stage3d.flat{aspect-ratio:4/3}.stage3d.tall{aspect-ratio:1/1}}
 .cap{margin-top:12px;font-size:14px;color:var(--mute);max-width:52em}
@@ -384,7 +388,6 @@ table.tbl{width:100%;border-collapse:collapse;font-size:14px;min-width:720px}
 .crop.tall{max-width:460px;justify-self:center;width:100%}
 
 </style>
-<script defer src="/track.js"></script>
 </head>
 <body>
 <header class="nav">

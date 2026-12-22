@@ -54,7 +54,11 @@ export default function QuotePage() {
           </>
         }
         description="규격과 수량을 움직이면 기준가 합계가 바로 바뀝니다. 그 구성 그대로 신청하시면 담당자가 확인해 견적서를 이메일로 보내 드립니다."
-      />
+      >
+        <a href="#apply" className="text-teal-700 mt-4 inline-flex min-h-11 items-center text-[15px] font-semibold underline underline-offset-4 hover:no-underline">
+          계산 없이 바로 신청서 쓰기
+        </a>
+      </PageHero>
 
       <section id="simulator" className="scroll-mt-24 bg-paper">
         <Container className="py-12 sm:py-16">
