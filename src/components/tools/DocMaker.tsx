@@ -54,7 +54,7 @@ export default function DocMaker({ kind, children }: { kind: DocKind; children: 
   const [ready, setReady] = useState(false);
   const [saved, setSaved] = useState<Doc | null>(null); // 마지막으로 저장·인쇄한 판
   const [paste, setPaste] = useState("");
-  const [note, setNote] = useState<{ text: string; undo?: Doc; unread: string[] } | null>(null);
+  const [note, setNote] = useState<{ text: string; undo?: Partial<Doc>; unread: string[] } | null>(null);
   const [sellerOpen, setSellerOpen] = useState(true);
   const [stampNote, setStampNote] = useState("");
   const [busy, setBusy] = useState(false);
@@ -99,8 +99,10 @@ export default function DocMaker({ kind, children }: { kind: DocKind; children: 
   const pages = useMemo(() => layoutDoc(doc), [doc]);
   const total = calcTotals(doc).total;
   const filled = doc.rows.some(rowUsed);
+  const priceless = doc.rows.findIndex((r) => r.name.trim() && !r.price.trim());
   const missing = [
     !filled && { label: "품목", id: "items" },
+    priceless >= 0 && { label: "단가", id: `price-${priceless}` },
     !doc.buyer.name && { label: "받는 곳", id: "buyer" },
     !doc.seller.name && { label: "우리 회사", id: "seller" },
   ].filter((x) => x !== false);
@@ -138,7 +140,7 @@ export default function DocMaker({ kind, children }: { kind: DocKind; children: 
       text: rows.length
         ? `품목 ${rows.length}줄을 넣었습니다.${many ? " 금액은 단가로 읽었습니다." : ""}${priceless ? ` 단가가 없는 ${priceless}줄은 아래에서 채워 주세요.` : ""}`
         : "품목을 찾지 못했습니다. 한 줄에 하나씩 ‘품목 수량 단가’ 순서로 적어 주세요.",
-      undo: rows.length ? doc : undefined,
+      undo: rows.length ? { rows: doc.rows, ...(got.buyer ? { buyer: doc.buyer } : {}) } : undefined, // 그 뒤에 적은 우리 회사·날짜는 지우지 않는다
       unread: got.unread,
     });
     setPaste(rows.length ? "" : text);
@@ -180,8 +182,8 @@ export default function DocMaker({ kind, children }: { kind: DocKind; children: 
     if (id === "seller") setSellerOpen(true);
     setTimeout(() => {
       const el = document.getElementById(id);
-      el?.scrollIntoView({ block: "start" });
-      el?.querySelector<HTMLInputElement>("input:not([type=file]):not([type=radio])")?.focus({ preventScroll: true });
+      el?.scrollIntoView({ block: el.matches("input") ? "center" : "start" });
+      (el?.matches("input") ? el : el?.querySelector<HTMLInputElement>("input:not([type=file]):not([type=radio])"))?.focus({ preventScroll: true });
     }, 30);
   };
 
@@ -334,7 +336,7 @@ export default function DocMaker({ kind, children }: { kind: DocKind; children: 
                     type="button"
                     className={TEXT_BTN}
                     onClick={() => {
-                      setDoc(note.undo!);
+                      patch(note.undo!);
                       setNote(null);
                     }}
                   >
@@ -464,6 +466,7 @@ export default function DocMaker({ kind, children }: { kind: DocKind; children: 
                   />
                   <input aria-label="단위" placeholder="개" autoComplete="off" value={r.unit} onChange={(e) => patchRow(i, { unit: e.target.value })} className={INPUT} />
                   <input
+                    id={`price-${i}`}
                     aria-label="단가"
                     placeholder="단가"
                     inputMode="numeric"

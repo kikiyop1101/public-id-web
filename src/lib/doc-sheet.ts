@@ -83,7 +83,7 @@ export function koreanAmount(value: number): string {
   if (n === 0) return "일금 영원정";
   const D = ["", "일", "이", "삼", "사", "오", "육", "칠", "팔", "구"];
   const S = ["", "십", "백", "천"];
-  const B = ["", "만", "억", "조"];
+  const B = ["", "만", "억", "조", "경", "해"];
   let out = "";
   for (let g = 0; n > 0; g++, n = Math.floor(n / 10000)) {
     const part = n % 10000;
@@ -142,11 +142,13 @@ export function wrap(s: string, maxW: number, size: number, bold = false): strin
   return lines;
 }
 
-/** 한 줄 칸에 들어가게 글자를 줄인다(가장 작아도 60%). */
-const fit = (s: string, maxW: number, size: number, bold = false) => {
-  const w = textW(s, size, bold);
-  return w <= maxW ? size : Math.max(size * 0.6, (size * maxW) / w);
-};
+/** 한 줄 칸에 들어가게 글자를 줄인다. */
+const fit = (s: string, maxW: number, size: number, bold = false) => Math.min(size, (size * maxW) / (textW(s, size, bold) || 1));
+/** 조금 줄여서 되면 한 줄, 아니면 작은 글자로 여러 줄 — 긴 상호·주소가 옆 칸을 덮거나 잘리지 않게 */
+function fitLines(s: string, maxW: number, size: number, small: number, bold = false): { lines: string[]; size: number } {
+  const one = fit(s, maxW, size, bold);
+  return one >= size * 0.8 ? { lines: [s], size: one } : { lines: wrap(s, maxW, small, bold), size: small };
+}
 
 // ── 그리기 ──────────────────────────────────────────────────────────────
 class Pen {
@@ -179,10 +181,19 @@ const W = R - L;
 
 type Cell = { label: string; value: string; ghost?: string; bold?: boolean; stamp?: string; suffix?: string };
 
+/** 두 칸 줄은 이름 칸을 넓게 — 칸의 왼쪽 끝·폭·값이 시작하는 자리·값이 들어갈 폭 */
+function cellBox(w: number, k: number, n: number, i: number, suffix: boolean) {
+  const cw = (w - 7 * k) / n;
+  const x = n === 2 && i === 1 ? cw * 1.12 : 0;
+  const width = n === 2 ? (i === 0 ? cw * 1.12 : cw * 0.88) : cw;
+  const lead = (n === 2 && i === 1 ? 11 : 14.5) * k;
+  return { x: 7 * k + x, width, lead, room: width - lead - 1.5 * k - (suffix ? 6 * k : 0) };
+}
+const cellText = (c: Cell, room: number, k: number) => fitLines(c.value || c.ghost || "", room, (c.bold ? 3.9 : 3.35) * k, 3.05 * k, c.bold);
+
 /** 공급자·공급받는자 칸 — 왼쪽 세로 이름표 + 줄마다 한두 칸. 그린 높이를 돌려준다. */
 function partyBox(p: Pen, x: number, y: number, w: number, k: number, title: string, lines: { h: number; cells: Cell[] }[]): number {
   const tab = 7 * k;
-  const labelW = 14.5 * k;
   const height = lines.reduce((s, l) => s + l.h, 0);
   p.rect(x, y, tab, height);
   const step = Math.min(4.1 * k, (height - 2 * k) / title.length);
@@ -190,24 +201,15 @@ function partyBox(p: Pen, x: number, y: number, w: number, k: number, title: str
   p.v(x + tab, y, y + height);
   let cy = y;
   lines.forEach((line, li) => {
-    const cw = (w - tab) / line.cells.length;
     line.cells.forEach((c, i) => {
-      // 두 칸 줄은 이름 칸을 넓게
-      const cx = line.cells.length === 2 && i === 1 ? x + tab + cw * 1.12 : x + tab + cw * i;
-      const cellW = line.cells.length === 2 ? (i === 0 ? cw * 1.12 : cw * 0.88) : cw;
+      const box = cellBox(w, k, line.cells.length, i, !!c.suffix);
+      const cx = x + box.x;
+      const cellW = box.width;
       if (i > 0) p.v(cx, cy, cy + line.h);
       p.text(c.label, cx + 2.2 * k, cy + line.h / 2, 2.75 * k, { c: SOFT });
-      const vx = cx + (line.cells.length === 2 && i === 1 ? 11 * k : labelW);
-      const room = cx + cellW - vx - 1.5 * k - (c.suffix ? 6 * k : 0);
-      const v = c.value || c.ghost || "";
-      const size = (c.bold ? 3.9 : 3.35) * k;
       const look = { b: c.bold, ...(c.value ? { c: INK } : { c: GHOST, ph: true }) };
-      const wrapped = wrap(v, room, size, c.bold);
-      if (wrapped.length > 1 && line.h > 8 * k) {
-        const s2 = 3.05 * k;
-        const two = wrap(v, room, s2, c.bold).slice(0, 2);
-        two.forEach((t, n) => p.text(t, vx, cy + line.h / 2 + (n - 0.5) * 3.9 * k, fit(t, room, s2, c.bold), look));
-      } else p.text(v, vx, cy + line.h / 2, fit(v, room, size, c.bold), look);
+      const { lines: vs, size } = cellText(c, box.room, k);
+      vs.forEach((t, n) => p.text(t, cx + box.lead, cy + line.h / 2 + (n - (vs.length - 1) / 2) * 3.9 * k, size, look));
       if (c.suffix) p.text(c.suffix, cx + cellW - 1.8 * k, cy + line.h / 2, 2.6 * k, { a: "end", c: SOFT });
       if (c.stamp) p.img(c.stamp, cx + cellW - 12.4 * k, cy + line.h / 2 - 7 * k, 14 * k, 14 * k);
     });
@@ -221,7 +223,6 @@ function partyBox(p: Pen, x: number, y: number, w: number, k: number, title: str
 
 function partyLines(a: Party, k: number, w: number, on: { addr: boolean; biz: boolean; tel: boolean }, ghost: Partial<Party>, stamp: string, seller: boolean) {
   const h = 7.6 * k;
-  const addrH = wrap(a.addr, w - (7 + 14.5 + 1.5) * k, 3.35 * k).length > 1 ? 10.4 * k : h;
   const lines: { h: number; cells: Cell[] }[] = [
     { h, cells: [{ label: "등록번호", value: a.bizNo, ghost: ghost.bizNo, bold: true }] },
     {
@@ -232,9 +233,10 @@ function partyLines(a: Party, k: number, w: number, on: { addr: boolean; biz: bo
       ],
     },
   ];
-  if (on.addr) lines.push({ h: addrH, cells: [{ label: "주소", value: a.addr }] });
+  if (on.addr) lines.push({ h, cells: [{ label: "주소", value: a.addr }] });
   if (on.biz) lines.push({ h, cells: [{ label: "업태", value: a.biz }, { label: "종목", value: a.item }] });
   if (on.tel) lines.push({ h, cells: [{ label: "전화", value: a.tel }] });
+  for (const l of lines) l.h += Math.max(...l.cells.map((c, i) => cellText(c, cellBox(w, k, l.cells.length, i, !!c.suffix).room, k).lines.length - 1), 0) * 3.9 * k;
   return lines;
 }
 
@@ -420,17 +422,20 @@ function drawHead(p: Pen, doc: Doc, k: number, copy: string, total: { total: num
     const h = partyBox(p, R - bw, y, bw, k, "공급자", partyLines(S, k, bw, on, sellerGhost, doc.stamp, true));
     const lw = W - bw - 8;
     const name = doc.buyer.name || "받는 곳 이름";
-    const ns = fit(name, lw - 14, 5.4, true);
-    p.text(name, L, y + 4.5, ns, { b: true, c: doc.buyer.name ? INK : GHOST, ph: !doc.buyer.name });
-    p.text("귀중", L + textW(name, ns, true) + 2.2, y + 4.9, 3.5, { c: SOFT });
-    p.h(L, L + lw, y + 9.6, 0.3, INK);
+    const { lines: ns, size: nsize } = fitLines(name, lw - 10, 5.4, 4.2, true);
+    ns.forEach((s, i) => p.text(s, L, y + 4.5 + i * 5.4, nsize, { b: true, c: doc.buyer.name ? INK : GHOST, ph: !doc.buyer.name }));
+    let ty = y + 9.6 + (ns.length - 1) * 5.4;
+    p.text("귀중", L + textW(ns[ns.length - 1], nsize, true) + 2.2, ty - 4.7, 3.5, { c: SOFT });
+    p.h(L, L + lw, ty, 0.3, INK);
+    ty += 5;
     const terms = [["담당", doc.buyer.ceo], ["유효기간", doc.until], ["납품 기한", doc.delivery], ["결제 조건", doc.pay]].filter(([, v]) => v);
-    terms.forEach(([label, v], i) => {
-      const ty = y + 14.6 + i * 5.6;
+    for (const [label, v] of terms) {
       p.text(label, L, ty, 2.95, { c: SOFT });
-      p.text(v, L + 17, ty, fit(v, lw - 17, 3.35), { c: INK });
-    });
-    y += Math.max(h, 12 + terms.length * 5.6);
+      const { lines: vs, size } = fitLines(v, lw - 17, 3.35, 3.05);
+      vs.forEach((s, i) => p.text(s, L + 17, ty + i * 4.1, size, { c: INK }));
+      ty += 5.6 + (vs.length - 1) * 4.1;
+    }
+    y = Math.max(y + h, ty - 2.6);
     y += 7;
     p.text("아래와 같이 견적합니다.", L, y, 3.35, { c: INK });
   }
