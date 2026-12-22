@@ -3,9 +3,9 @@ import { pageMeta } from '@/lib/seo'
 import Link from 'next/link'
 import { PRODUCTS } from '@/lib/products'
 import { getProductMedia } from '@/lib/product-media'
+import Container from '@/components/Container'
 import ProductTabs from '@/components/ProductTabs'
 import ProductSection from '@/components/ProductSection'
-import PageHero from '@/components/PageHero'
 import FaqBlock, { type FaqItem } from '@/components/FaqBlock'
 import Image from 'next/image'
 import ProposalLink, { ProposalConsult } from '@/components/ProposalLink'
@@ -40,12 +40,39 @@ const PRODUCT_FAQ: FaqItem[] = [
   },
 ]
 
+// 골라서 출력하는 두 갈래 — 그림은 각 컬렉션에 실린 실제 작품·지도(public/archive)
+const LINEUP = [
+  {
+    href: '/products/art-fabric',
+    name: '명화 컬렉션',
+    desc: '반 고흐·모네·클림트와 한국 민화까지, 저작권이 풀린 명화 132점.',
+    cta: '작품 고르기',
+    imgs: [
+      { src: '/archive/art/436535.jpg', w: 520, h: 414, alt: '반 고흐의 사이프러스가 있는 밀밭' },
+      { src: '/archive/art/61379.jpg', w: 420, h: 516, alt: '모네의 양산을 든 여인' },
+      { src: '/archive/art/74796.jpg', w: 520, h: 417, alt: '모네의 수련 연못과 다리' },
+    ],
+  },
+  {
+    href: '/products/map-banner',
+    name: '국내외 지도 컬렉션',
+    desc: '대한민국 전도와 시군 행정지도, 세계지도와 대동여지도까지.',
+    cta: '지도 고르기',
+    imgs: [
+      { src: '/archive/maps/ngii-kmap120-ko.jpg', w: 458, h: 640, alt: '대한민국 전도' },
+      { src: '/archive/maps/ne2-world-shaded.jpg', w: 520, h: 420, alt: '음영을 넣은 세계지도' },
+      { src: '/archive/maps/nmk-daedong-1.jpg', w: 446, h: 640, alt: '대동여지도 표지' },
+    ],
+  },
+]
+
 export const metadata: Metadata = pageMeta({
   title: '제품 5종 — 친환경 노면표시재·노란발자국 외',
   description:
-    '관련 특허받은 부착식 노면표시재(기준가 132,000원/㎡)·노란발자국·직물시트(88,000원/㎡)·노란볼라드·홍보판촉물. 현장 사진과 기준가를 그대로 공개하는 퍼블릭아이디 친환경 제품군입니다.',
+    '학교 앞 노면표시와 어린이보호구역 볼라드, 벽면 그래픽까지. 부착식 노면표시재(기준가 132,000원/㎡)·노란발자국·직물시트(88,000원/㎡)·노란볼라드·홍보판촉물을 현장 사진과 기준가로 보여 드립니다.',
   path: '/products',
   markdown: true,
+  images: [{ url: '/og/products.jpg', alt: '학교 앞 횡단보도 앞 보도에 붙인 노란발자국과 노란 띠' }],
 })
 
 // 공개 기준가(부가세 포함, 정본=assistant-knowledge.ts) — 있는 제품만 Offer 기재
@@ -59,12 +86,14 @@ const FROM_PRICES: Partial<Record<string, { lowPrice: string; offerCount: number
   footprint: { lowPrice: '400000', offerCount: 2 },
 }
 
-// Product 필수 필드 image — 각 제품 폴더의 첫 갤러리 사진(2차 감사 N-H1)
-function productImage(folder: string): string | null {
-  const media = getProductMedia(folder)
-  const first = media.gallery.find((g) => g.kind === 'image')
-  return first ? `https://www.public-id.co.kr${first.src}` : null
-}
+// 붙일 자리로 고르는 입구(2026-12-23) — 제품 이름을 몰라도 장소 사진으로 들어간다
+const PLACES = [
+  { img: 'place-crossing', place: '학교 앞 보도', to: '노란발자국', href: '#footprint', pos: '50% 100%' },
+  { img: 'place-curb', place: '주차장과 연석', to: '노면표시재', href: '#roadmark', pos: '30% 100%' },
+  { img: 'place-office', place: '역·청사의 벽과 기둥', to: '직물시트', href: '#fabric', pos: '50% 50%' },
+  { img: 'place-trail', place: '공원과 산책길', to: '콘텐츠 제안서', href: '#contents', pos: '50% 100%' },
+  { img: 'place-stage', place: '축제와 행사장', to: '축제·행사 안내', href: '/festival', pos: '62% 100%' },
+]
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -80,7 +109,7 @@ const jsonLd = {
       name: p.name,
       description: p.summary,
       url: `https://www.public-id.co.kr${p.anchor}`,
-      ...(productImage(p.folder) ? { image: productImage(p.folder) } : {}),
+      image: `https://www.public-id.co.kr${p.hero.src}`,
       brand: { '@type': 'Brand', name: '퍼블릭아이디' },
       ...(BASE_PRICES[p.id]
         ? {
@@ -140,18 +169,42 @@ export default function ProductsPage() {
           __html: JSON.stringify(breadcrumbJsonLd).replace(/</g, '\\u003c'),
         }}
       />
-      {/* 2026-08-26 — 얇은 네이비 띠 → 표준 PageHero(서브페이지 통일). 탭이 바로 아래 목차 역할 */}
-      <PageHero
-        eyebrow="제품"
-        title={
-          <>
-            친환경 소재로 만드는
-            <br />
-            다섯 가지 제품
-          </>
-        }
-        description="관련 특허받은 부착식 노면표시재부터 직물시트와 홍보판촉물까지, 현장 사진과 기준가를 그대로 보여드립니다."
-      />
+      {/* 첫 화면 — 제목 아래에서 바로 '붙일 자리'를 고른다 */}
+      <section>
+        <Container className="pb-12 pt-12 sm:pb-16 sm:pt-16">
+          <div className="grid gap-x-10 gap-y-5 lg:grid-cols-12 lg:items-end">
+            <h1 className="text-[40px] font-extrabold leading-[1.14] tracking-tight text-ink sm:text-5xl lg:col-span-7 lg:text-[58px]">
+              친환경 소재로 만드는
+              <br />
+              다섯 가지 제품
+            </h1>
+            <p className="max-w-xl text-lg leading-relaxed text-ink-soft lg:col-span-5 lg:pb-2">
+              관련 특허받은 부착식 노면표시재부터 직물시트와 홍보판촉물까지, 현장 사진과 기준가를 그대로 보여 드립니다. 붙일 자리를 고르시면 맞는 제품으로 갑니다.
+            </p>
+          </div>
+          <ul className="-mx-5 mt-9 flex snap-x scroll-px-5 gap-3 overflow-x-auto px-5 pb-2 sm:-mx-8 sm:scroll-px-8 sm:px-8 lg:mx-0 lg:mt-12 lg:grid lg:grid-cols-5 lg:gap-4 lg:overflow-visible lg:px-0">
+            {PLACES.map((p, i) => (
+              <li key={p.place} className="w-[44vw] shrink-0 snap-start sm:w-[30vw] lg:w-auto">
+                <Link href={p.href} className="group block">
+                  <span className="relative block aspect-[3/4] overflow-hidden rounded-xl bg-cloud">
+                    <Image
+                      src={`/work/cases/${p.img}.webp`}
+                      alt={`${p.place}에 붙인 시공 사진`}
+                      fill
+                      priority={i < 2}
+                      sizes="(min-width: 1024px) 400px, (min-width: 640px) 54vw, 78vw"
+                      style={{ objectPosition: p.pos }}
+                      className="object-cover transition duration-700 ease-out group-hover:scale-[1.04]"
+                    />
+                  </span>
+                  <span className="mt-3.5 block text-[17px] font-bold leading-snug text-ink">{p.place}</span>
+                  <span className="mt-1 block text-[15px] font-semibold text-teal-700 underline-offset-4 group-hover:underline">{p.to}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </Container>
+      </section>
 
       <ProductTabs />
 
@@ -164,69 +217,55 @@ export default function ProductsPage() {
         />
       ))}
 
-      {/* 2026-11-26 세이프타운 디지털 디오라마(정적 3D 페이지 /diorama)로 가는 길.
-          2026-12-04 정리: 첫 화면 h1 "다섯 가지 제품" 바로 밑에서 "74가지"가 부딪혀 다섯 제품 뒤로 옮겼다(74 = 판매 품목 수). */}
-      <div className="mx-auto max-w-[1200px] px-5 pb-4 pt-12 sm:px-8">
-        <a
-          href="/diorama"
-          className="group flex items-center justify-between gap-4 rounded-2xl border border-line bg-white px-6 py-5 transition hover:border-teal"
-        >
-          <span>
-            <span className="block text-sm font-semibold text-teal-700">3D 디지털 디오라마</span>
-            <span className="mt-1 block text-base font-bold text-ink group-hover:text-teal-700 sm:text-lg">
-              노면표시재·직물시트 판매 품목 74가지가 실제 크기로 놓인 3D 동네를 돌려 보세요
-            </span>
-          </span>
-        </a>
-        {/* 2026-12-10 조달청 벤처나라제품 지정(실사출력인쇄스티커 30종·현수막 2종) */}
-        <Link
-          href="/products/venture-nara"
-          className="group mt-4 flex items-center justify-between gap-4 rounded-2xl border border-line bg-white px-6 py-5 transition hover:border-teal"
-        >
-          <span>
-            <span className="block text-sm font-semibold text-teal-700">조달청 벤처나라제품 지정</span>
-            <span className="mt-1 block text-base font-bold text-ink group-hover:text-teal-700 sm:text-lg">
-              실사출력인쇄스티커 30종과 현수막 2종, 지정된 32개 모델의 이름과 규격을 확인하세요
-            </span>
-          </span>
-        </Link>
-      </div>
-
-      {/* 출력 라인업 2종 — 보관고 기반 (2026-08-25 신설) */}
+      {/* 골라서 출력 — 명화·지도(2026-08-25 신설) / 3D 디오라마(11-26) / 벤처나라 지정(12-10).
+          2026-12-23: 글자뿐이던 카드 넷을 작품·지도·동네 그림으로 바꾸고 한 구역으로 모았다 */}
       <section className="bg-white">
-        <div className="mx-auto max-w-[1200px] px-5 py-20 sm:px-8 sm:py-24">
-          <h2 className="text-ink text-2xl font-extrabold tracking-tight sm:text-3xl">
-            골라서 출력하는 라인업
-          </h2>
-          <p className="text-ink-soft mt-3 max-w-2xl">
-            원하는 작품·지역을 고르면 친환경 직물시트와 타이벡 현수막, 두 소재
-            모두로 폭 1,200mm 출력해 드립니다 — 규격 견적으로 바로 이어집니다.
+        <div className="mx-auto max-w-[1200px] px-5 py-20 sm:px-8 sm:py-28">
+          <h2 className="text-ink text-3xl font-extrabold leading-[1.2] tracking-tight sm:text-4xl">골라서 출력하는 라인업</h2>
+          <p className="text-ink-soft mt-4 max-w-2xl text-lg leading-relaxed">
+            작품이나 지역을 고르시면 친환경 직물시트나 타이벡 현수막에 폭 1,200mm로 출력해 드립니다.
           </p>
-          <div className="mt-8 grid gap-5 sm:grid-cols-2">
-            <Link
-              href="/products/art-fabric"
-              className="group rounded-2xl border border-line bg-cloud/50 p-6 transition hover:border-teal"
-            >
-              <p className="text-ink text-lg font-bold group-hover:text-teal-700">
-                명화 컬렉션
+          <div className="mt-10 grid gap-x-10 gap-y-12 lg:grid-cols-2">
+            {LINEUP.map((l) => (
+              <Link key={l.href} href={l.href} className="group block">
+                <span className="flex h-[190px] gap-2 overflow-hidden rounded-xl sm:h-[280px] sm:gap-3">
+                  {l.imgs.map((im) => (
+                    <span key={im.src} className="relative block h-full min-w-0 overflow-hidden" style={{ flex: `${im.w / im.h} 1 0` }}>
+                      <Image src={im.src} alt={im.alt} fill sizes="(min-width: 1024px) 300px, 45vw" className="scale-[1.08] object-cover transition duration-700 ease-out group-hover:scale-[1.12]" />
+                    </span>
+                  ))}
+                </span>
+                <h3 className="text-ink mt-5 text-xl font-bold">{l.name}</h3>
+                <p className="text-ink-soft mt-1.5 leading-relaxed">{l.desc}</p>
+                <span className="mt-2 inline-flex min-h-8 items-center font-semibold text-teal-700 underline-offset-4 group-hover:underline">{l.cta}</span>
+              </Link>
+            ))}
+          </div>
+
+          <div className="border-line mt-16 grid gap-8 border-t pt-12 lg:grid-cols-12 lg:items-center lg:gap-12">
+            <a href="/diorama" className="group relative block aspect-[1200/630] overflow-hidden rounded-xl bg-cloud lg:col-span-7">
+              <Image src="/diorama-3d/og.jpg" alt="노면표시재와 직물시트 품목이 실제 크기로 놓인 3D 동네" fill sizes="(min-width: 1024px) 660px, 100vw" className="object-cover transition duration-700 ease-out group-hover:scale-[1.03]" />
+            </a>
+            <div className="lg:col-span-5">
+              <h3 className="text-ink text-2xl font-extrabold leading-snug tracking-tight">
+                판매 품목 74가지를 놓아 본
+                <br />
+                3D 동네
+              </h3>
+              <p className="text-ink-soft mt-3 leading-relaxed">
+                노면표시재와 직물시트가 학교 앞·주차장·골목에 실제 크기로 놓여 있습니다. 돌려 보고 눌러 보세요.
               </p>
-              <p className="text-ink-soft mt-2 text-sm leading-relaxed">
-                반 고흐·모네·클림트와 한국 민화 — 퍼블릭도메인 명화 132점을
-                직물시트·현수막으로 출력해 벽면 갤러리로.
-              </p>
-            </Link>
-            <Link
-              href="/products/map-banner"
-              className="group rounded-2xl border border-line bg-cloud/50 p-6 transition hover:border-teal"
-            >
-              <p className="text-ink text-lg font-bold group-hover:text-teal-700">
-                국내외 지도 컬렉션
-              </p>
-              <p className="text-ink-soft mt-2 text-sm leading-relaxed">
-                2025년판 대한민국 전도·시군 행정지도부터 세계지도·대동여지도까지
-                — 직물시트·현수막 어느 쪽으로도.
-              </p>
-            </Link>
+              <a href="/diorama" className="link-underline mt-3 inline-flex min-h-11 items-center font-semibold text-teal-700">
+                3D 동네 열기
+              </a>
+              <div className="border-line mt-6 border-t pt-6">
+                <h3 className="text-ink text-lg font-bold">조달청 벤처나라제품 지정 32개 모델</h3>
+                <p className="text-ink-soft mt-1.5 leading-relaxed">실사출력인쇄스티커 30종과 현수막 2종의 이름과 규격을 모았습니다.</p>
+                <Link href="/products/venture-nara" className="link-underline mt-2 inline-flex min-h-11 items-center font-semibold text-teal-700">
+                  지정 모델 보기
+                </Link>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -310,15 +349,14 @@ export default function ProductsPage() {
 
       {/* 견적·구독으로 잇는 최종 CTA */}
       <section className="bg-cloud">
-        <div className="mx-auto max-w-[1200px] px-5 py-20 text-center sm:px-8">
-          <h2 className="text-ink text-2xl font-bold sm:text-3xl">
-            우리 공간에는 얼마나 들까요?
-          </h2>
-          <p className="text-ink-soft mx-auto mt-3 max-w-xl">
-            설치 장소·규격·수량을 알려주시면 맞춤 견적으로 회신드립니다. 시공 후
-            관리까지 원하시면 구독을 함께 살펴보세요.
-          </p>
-          <div className="mt-7 flex flex-wrap justify-center gap-3">
+        <div className="mx-auto flex max-w-[1200px] flex-col gap-7 px-5 py-20 sm:px-8 lg:flex-row lg:items-end lg:justify-between">
+          <div>
+            <h2 className="text-ink text-3xl font-extrabold leading-[1.25] tracking-tight sm:text-4xl">우리 공간에는 얼마나 들까요?</h2>
+            <p className="text-ink-soft mt-4 max-w-xl text-lg leading-relaxed">
+              설치 장소·규격·수량을 알려주시면 맞춤 견적으로 회신드립니다. 시공 후 관리까지 원하시면 구독을 함께 살펴보세요.
+            </p>
+          </div>
+          <div className="flex shrink-0 flex-wrap gap-3">
             <Link
               href="/quote"
               className="bg-arch inline-flex h-12 items-center justify-center rounded-full px-6 text-[15px] font-semibold text-white transition duration-300 hover:brightness-105"

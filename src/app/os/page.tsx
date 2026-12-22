@@ -20,6 +20,7 @@ export const metadata: Metadata = pageMeta({
   markdown: true,
   ogTitle: '우리회사OS — 견적·수금·마감을 우리 회사 방식대로 | 퍼블릭아이디',
   ogDescription: '3분 무료 진단과 견적시스템 써 보기부터. 맞으면 회사에 맞춰 깔아 드립니다.',
+  images: [{ url: '/og/os.jpg', alt: '우리회사OS 관제탑 화면' }],
 })
 
 const DEMO_URL = '/os/demo'

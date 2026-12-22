@@ -22,6 +22,7 @@ export const metadata: Metadata = pageMeta({
     '노면표시재·노란발자국·안전표지·직물시트의 공개 기준가 합계를 슬라이더로 바로 계산하고, 그 구성 그대로 맞춤 견적을 신청하세요. 예산으로 가능한 물량도 역산해 드립니다.',
   path: '/quote',
   markdown: true,
+  images: [{ url: '/og/quote.jpg', alt: '어린이보호구역 연석을 따라 붙인 노면표시' }],
 })
 
 const NOTES = [

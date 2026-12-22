@@ -16,6 +16,7 @@ export const metadata: Metadata = pageMeta({
     "마스코트·매월 웹툰·디자인 시스템·홈페이지 제작을 담은 디자인 구독과, 시공 후 1년 동안 책임지고 관리하는 안전시설관리 구독. 소상공인부터 지자체까지 필요한 구독만 고르세요.",
   path: "/subscribe",
   markdown: true,
+  images: [{ url: "/og/subscribe.jpg", alt: "교차로 보도에 선 노란볼라드" }],
 });
 
 export default function SubscribePage() {

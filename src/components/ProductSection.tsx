@@ -2,10 +2,12 @@ import Image from 'next/image'
 import Link from 'next/link'
 import type { Product } from '@/lib/products'
 import type { ProductMedia } from '@/lib/product-media'
+import BeforeAfter from '@/components/BeforeAfter'
 import ProductGallery from '@/components/ProductGallery'
 import LazyVideo from '@/components/LazyVideo'
 
-// 제품 한 섹션: 구조분석 메인(영상 우선) + 설명 + 참조 갤러리.
+// 제품 한 섹션: 현장 대표 사진 + 설명 + (접어 둔) 단면 구조 + 사례 갤러리.
+// 2026-12-23 — 흰 도식 영상이 맨 앞을 차지하던 자리에 실제 시공 사진을 세우고, 도식은 '단면 구조 보기'로 옮겼다.
 export default function ProductSection({
   product,
   media,
@@ -20,16 +22,69 @@ export default function ProductSection({
 
   return (
     <section id={product.id} className="border-line scroll-mt-32 border-b">
-      <div className="mx-auto max-w-[1200px] px-5 py-20 sm:px-8">
-        <div className="grid items-center gap-8 md:grid-cols-2">
-          {/* 구조분석 메인 미디어 */}
-          <div className={reversed ? 'md:order-2' : ''}>
-            {/* 구조분석 다이어그램은 잘리면 안 되므로 16:9 + contain */}
-            <div className="border-line relative aspect-video w-full overflow-hidden rounded-[28px] border bg-white">
-              {main?.kind === 'video' ? (
-                // 둘째 제품부터는 화면 밖 — 가까이 왔을 때만 포스터·영상을 받는다(첫 제품은 모바일 LCP라 즉시 로드)
+      <div className="mx-auto max-w-[1200px] px-5 py-16 sm:px-8 sm:py-24">
+        <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
+          <div className={`lg:col-span-7 ${reversed ? 'lg:order-2' : ''}`}>
+            {product.id === 'bollard' ? (
+              // 노란볼라드는 '있던 볼라드에 입힌다'가 핵심이라 전후 비교를 대표로 놓는다
+              <BeforeAfter
+                before="/work/cases/ba-bollard-before.webp"
+                after="/work/cases/ba-bollard-after.webp"
+                alt="초등학교 정문 앞 볼라드"
+                sizes="(min-width: 1024px) 660px, 100vw"
+                className="aspect-[3/2]"
+              />
+            ) : (
+              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-cloud">
+                <Image
+                  src={product.hero.src}
+                  alt={`${product.name} — ${product.hero.alt}`}
+                  fill
+                  sizes="(min-width: 1024px) 660px, 100vw"
+                  className="object-cover"
+                />
+              </div>
+            )}
+          </div>
+
+          <div className={`lg:col-span-5 ${reversed ? 'lg:order-1' : ''}`}>
+            <h2 className="text-ink text-[28px] font-extrabold leading-[1.25] tracking-tight sm:text-4xl">
+              {product.name}
+            </h2>
+            <p className="text-ink-soft mt-4 text-[17px] leading-relaxed">{product.summary}</p>
+            <ul className="border-line divide-line mt-6 divide-y border-y">
+              {product.points.map((point) => (
+                <li key={point.text} className={`text-ink py-2.5 text-[15px] ${point.strong ? 'font-bold' : ''}`}>
+                  {point.text}
+                </li>
+              ))}
+            </ul>
+            {product.basePrice && (
+              <p className="text-ink mt-5 text-[15px] font-semibold leading-relaxed">{product.basePrice}</p>
+            )}
+            {/* 다음 행동 — GNB가 /products#<id>로 바로 내려주므로 섹션마다 견적으로 잇는다(2026-09-27 동선 점검).
+                2026-12-04 정리: 보조 '문의하기'는 뺐다 — 일반 문의는 머리 메뉴 '상담·견적'과 페이지 끝이 맡는다. */}
+            <Link
+              href={`/quote?items=${encodeURIComponent(`[${product.name}]\n설치 장소·규격·수량: `)}&product=${encodeURIComponent(product.name)}#apply`}
+              className="bg-teal-700 hover:bg-teal mt-6 inline-flex h-12 items-center justify-center rounded-full px-6 text-[15px] font-semibold text-white transition"
+            >
+              이 제품 견적 받기
+            </Link>
+          </div>
+        </div>
+
+        {main && (
+          <details className="group/cut border-line mt-10 border-y">
+            <summary className="text-ink hover:text-teal-700 flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 text-[17px] font-semibold [&::-webkit-details-marker]:hidden">
+              단면 구조 보기
+              <svg aria-hidden viewBox="0 0 24 24" className="h-5 w-5 shrink-0 transition-transform duration-300 group-open/cut:rotate-180" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </summary>
+            {/* 구조 도식은 잘리면 안 되므로 16:9 + contain */}
+            <div className="border-line relative mx-auto mb-8 mt-2 aspect-video w-full max-w-3xl overflow-hidden rounded-2xl border bg-white">
+              {main.kind === 'video' ? (
                 <LazyVideo
-                  eager={index === 0}
                   sources={[
                     ...(main.webm ? [{ src: main.webm, type: 'video/webm' }] : []),
                     ...(main.mp4 ? [{ src: main.mp4, type: 'video/mp4' }] : []),
@@ -37,76 +92,24 @@ export default function ProductSection({
                   poster={main.poster ?? main.fallbackImage}
                   className="h-full w-full object-contain"
                 />
-              ) : main?.kind === 'image' ? (
+              ) : (
                 <Image
                   src={main.src}
-                  alt={`${product.name} 구조분석`}
+                  alt={`${product.name} 단면 구조`}
                   width={800}
                   height={450}
-                  sizes="(min-width: 768px) 50vw, 100vw"
+                  sizes="(min-width: 768px) 768px, 100vw"
                   unoptimized={main.src.toLowerCase().endsWith('.gif')}
                   className="h-full w-full object-contain"
                 />
-              ) : (
-                <div className="bg-arch flex h-full w-full items-center justify-center">
-                  <span className="px-6 text-center text-2xl font-bold text-white/90">
-                    {product.name}
-                  </span>
-                </div>
               )}
               {/* 구조분석 자료 보호 — 우클릭이 이미지가 아닌 이 레이어에 닿게 해 저장 메뉴를 차단 */}
               <div aria-hidden className="absolute inset-0" />
             </div>
-          </div>
-
-          {/* 설명 */}
-          <div className={reversed ? 'md:order-1' : ''}>
-            <h2 className="text-ink text-2xl font-bold sm:text-3xl">{product.name}</h2>
-            <p className="text-ink-soft mt-4 leading-relaxed">{product.summary}</p>
-            {product.basePrice && (
-              <p className="text-ink mt-3 text-sm font-semibold">
-                {product.basePrice}
-              </p>
-            )}
-            <ul className="mt-6 space-y-2">
-              {product.points.map((point) =>
-                point.strong ? (
-                  <li key={point.text} className="flex items-center gap-2 text-sm">
-                    <span className="bg-yellow inline-block h-2 w-2 rounded-full" />
-                    <span className="bg-yellow/20 text-ink rounded-md px-2 py-0.5 font-bold">
-                      {point.text}
-                    </span>
-                  </li>
-                ) : (
-                  <li key={point.text} className="text-ink flex items-center gap-2 text-sm">
-                    <span className="bg-lime inline-block h-2 w-2 rounded-full" />
-                    {point.text}
-                  </li>
-                ),
-              )}
-            </ul>
-            {/* 다음 행동 — GNB가 /products#<id>로 바로 내려주므로 섹션마다 견적으로 잇는다(2026-09-27 동선 점검).
-                2026-12-04 정리: 보조 '문의하기'는 뺐다 — 일반 문의는 머리 메뉴 '상담·견적'과 페이지 끝이 맡는다. */}
-            <div className="mt-7 flex flex-wrap gap-3">
-              <Link
-                href={`/quote?items=${encodeURIComponent(`[${product.name}]\n설치 장소·규격·수량: `)}&product=${encodeURIComponent(product.name)}#apply`}
-                className="bg-teal-700 hover:bg-teal inline-flex h-10 items-center justify-center rounded-full px-5 text-sm font-semibold text-white transition"
-              >
-                이 제품 견적 받기
-              </Link>
-            </div>
-          </div>
-        </div>
-
-        {/* 참조 갤러리 */}
-        {gallery.length > 0 && (
-          <div className="mt-10">
-            <h3 className="text-ink-soft mb-3 text-sm font-semibold">
-              시공·제작 사례 <span className="text-teal-700">({gallery.length})</span>
-            </h3>
-            <ProductGallery items={gallery} productName={product.name} />
-          </div>
+          </details>
         )}
+
+        <ProductGallery cases={product.cases} items={gallery} productName={product.name} />
       </div>
     </section>
   )

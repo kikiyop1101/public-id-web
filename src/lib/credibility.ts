@@ -9,10 +9,6 @@ export const credibility = {
   totalClients: 278,
   publicOrgs: 129,
   repeatRatePct: 24.8,
-  // 연도별 누적(성장 곡선용) — 금액 아님, 건수/거래처 수
-  years: [2019, 2020, 2021, 2022, 2023, 2024, 2025],
-  cumulativeProjects: [104, 250, 403, 600, 754, 908, 961],
-  cumulativeClients: [42, 90, 138, 184, 214, 263, 278],
   // 사업영역 구성(건수 비중 %) — 공개 표시명(BRAND_CONSTANTS 정본)
   lineDistribution: [
     { label: "친환경 현수막·배너 / 직물시트", pct: 30.3 },
@@ -24,11 +20,67 @@ export const credibility = {
   ],
   // 고객 구성(건수 비중 %)
   segmentMix: [
-    { label: "공공기관·지자체 (B2G)", pct: 63.3 },
-    { label: "기업 (B2B)", pct: 24.7 },
+    { label: "공공기관·지자체", pct: 63.3 },
+    { label: "기업", pct: 24.7 },
     { label: "비영리·기타", pct: 12.1 },
   ],
 } as const;
+
+// 실제 시공 사진(2026-12-23) — public/work/cases/. 우리가 만들어 붙인 현장만, 얼굴·전화번호는 잘라 냈다.
+// 촬영 연도·발주처 이름은 쓰지 않고 장소의 종류만 적는다. '전' 사진은 '후'에 맞춰 각도를 펴 두어 같은 자리가 겹친다.
+const shot = (name: string) => `/work/cases/${name}.webp`;
+
+export const beforeAfter = [
+  {
+    name: "ba-crossing",
+    title: "노란 횡단보도 앞 보도",
+    desc: "'멈추고 주위를 둘러보고 건너요' 띠와 노란발자국을 붙여, 차도에서 한 걸음 물러선 자리에 기다리는 곳을 만들었습니다.",
+  },
+  {
+    name: "ba-bollard",
+    title: "초등학교 정문 앞 볼라드",
+    desc: "서 있던 볼라드를 뽑지 않고 노란 직물시트를 감싸 붙였습니다.",
+  },
+  {
+    name: "ba-footprint",
+    title: "학교 앞 건널목에 서는 자리",
+    desc: "보도 끝에 아무 표시가 없던 곳에 노란 띠와 노란발자국을 붙였습니다.",
+  },
+].map((x) => ({ ...x, before: shot(`${x.name}-before`), after: shot(`${x.name}-after`) }));
+
+export const crewShots = [
+  { src: shot("crew-crane"), w: 1600, h: 1200, alt: "크레인을 타고 청사 건물 높은 곳의 간판을 붙이는 모습", cap: "건물 높은 곳은 크레인을 타고" },
+  { src: shot("crew-wall"), w: 1600, h: 1500, alt: "셋이서 사다리에 올라 복도 벽면 그래픽을 붙이는 모습", cap: "복도 벽은 셋이 함께 한 번에" },
+  { src: shot("crew-deck"), w: 1600, h: 1128, alt: "강 위 보행교 바닥에 놀이 그래픽을 붙이는 모습", cap: "보행교 바닥은 줄을 맞춰 한 칸씩" },
+  { src: shot("crew-school"), w: 1600, h: 1056, alt: "초등학교 보도블록 위에 사방치기 그래픽을 붙이는 모습", cap: "학교 마당은 재고 나서 붙입니다" },
+];
+
+// 견적 신청서로 넘길 때 장소가 적힌 채로 열린다(제품 이름은 lib/products.ts 와 같아야 선택지가 채워진다)
+const ROADMARK = "친환경 그래픽 노면표시재";
+export const placeShots = [
+  { img: "place-crossing", place: "학교 앞 건널목", what: "노란발자국과 '주위를 보고 건너요' 띠", product: `${ROADMARK} · 노란발자국` },
+  { img: "place-curb", place: "어린이보호구역 연석", what: "주정차 금지 구간을 알리는 노면표시", product: ROADMARK },
+  { img: "place-office", place: "청사 로비와 기둥", what: "민원실까지 이어지는 방향 안내", product: "친환경 그래픽 직물시트" },
+  { img: "place-station", place: "역 대합실 바닥", what: "승강기까지 따라가는 안내선", product: ROADMARK },
+  { img: "place-smoke", place: "버스정류장 금연구역", what: "보도 위 금연구역 바닥 안내", product: ROADMARK },
+  { img: "place-trail", place: "산책길과 하천길", what: "신고할 때 불러 줄 위치 번호 표시", product: ROADMARK },
+  { img: "place-plaza", place: "광장과 상가 마당", what: "사방치기·건널목 놀이 바닥 그래픽", product: ROADMARK },
+  { img: "place-garden", place: "공원·수목원 입구", what: "전기버스 타는 곳 바닥 안내", product: ROADMARK },
+  { img: "place-police", place: "교차로 볼라드", what: "우회전 차에게 보행자를 알리는 노란볼라드", product: "친환경 그래픽 직물시트 · 노란볼라드" },
+  { img: "place-alley", place: "축제 골목", what: "공연 자리를 알려 주는 바닥 포스터", product: ROADMARK },
+].map((x) => ({
+  ...x,
+  src: shot(x.img),
+  quote: `/quote?items=${encodeURIComponent(`[${x.place} 시공]\n설치 장소: \n크기·수량: `)}&product=${encodeURIComponent(x.product)}#apply`,
+}));
+
+// 인증 구역에 작게 놓는 증서 사본(특허증의 발명자 주소는 가렸다)
+export const certShots = [
+  { src: shot("cert-patent"), h: 791, alt: "특허 제10-1974029호 특허증", cap: "특허증" },
+  { src: shot("cert-social"), h: 791, alt: "사회적기업 인증서", cap: "사회적기업 인증서" },
+  { src: shot("cert-gd"), h: 794, alt: "노란볼라드 우수산업디자인상품 선정증", cap: "우수디자인 선정증" },
+  { src: shot("cert-design"), h: 759, alt: "산업디자인전문회사 신고확인증", cap: "산업디자인전문회사" },
+];
 
 export const clients = [
   { label: "관공서·지자체", names: "세종특별자치시 · 서울특별시 · 서초구청 · 경기도청 · 경기남부경찰청 · 국립세종수목원 등 다수" },
@@ -60,7 +112,8 @@ export const credentialGroups = [
       { t: "인증 사회적기업", d: "고용노동부 인증 (2020)" },
       { t: "가치장터 · e-스토어36.5 입점", d: "사회적기업 우선구매 판로 (공공기관·일반 구매)" },
       { t: "KIDP 종합산업디자인전문회사", d: "한국디자인진흥원 (시각 · 제품 · 환경)" },
-      { t: "우수디자인(GD) · 우수특허대상", d: "디자인 · 특허 수상" },
+      { t: "우수디자인(GD) 선정", d: "노란볼라드 · 한국디자인진흥원" },
+      { t: "대한민국 우수특허대상", d: "특허 제10-1974029호" },
     ],
   },
 ];

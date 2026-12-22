@@ -185,6 +185,22 @@ p {
   transform: none;
 }
 
+/* 전·후 비교 틀 (paired with components/BeforeAfter.tsx) — --x = '전' 사진이 덮는 폭 */
+@property --x {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 50%;
+}
+.ba-glide {
+  transition: --x 1.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.ba-before {
+  clip-path: inset(0 calc(100% - var(--x)) 0 0);
+}
+.ba-line {
+  left: var(--x);
+}
+
 /* 스크롤 깊이 레이어 (paired with components/ScrollDepth.tsx) — design.md §5 스크롤 연동 ① (2026-09-03)
    --sp = 섹션이 화면 위로 흘러간 비율(0→1, ScrollDepth 가 씀), --d = 층별 이동량(배경 +, 전경 −) */
 .depth {

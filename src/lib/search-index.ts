@@ -55,7 +55,7 @@ export const SEARCH_INDEX: SearchEntry[] = [
   { label: "우리 동네 안전 점수", href: "/safety-score", group: "체험·참여", desc: "통학로 8개 항목 2분 자가진단 — 점수·등급·처방", keywords: "안전점수 진단 자가진단 통학로 스쿨존 점검 체크리스트 어린이보호구역 테스트" },
   { label: "웹툰 — 우산 도둑", href: "/webtoon", group: "체험·참여", desc: "퍼블릭아이디 웹툰 1호 10컷 전편", keywords: "웹툰 만화 우산도둑 디자인구독 캐릭터" },
   // 실적·인증
-  { label: "실적", href: "/credibility", group: "실적·인증", desc: "연도별 실적 추이와 함께한 고객사", keywords: "실적 레퍼런스 사례 시공사진 포트폴리오" },
+  { label: "실적", href: "/credibility", group: "실적·인증", desc: "같은 자리 시공 전후와 장소별 시공 사진, 함께한 고객사", keywords: "실적 레퍼런스 사례 시공사진 시공전후 전후사진 포트폴리오 학교앞 역 청사 광장 산책로" },
   { label: "인증·특허", href: "/credibility#credentials", group: "실적·인증", desc: "KIDP·사회적기업·GD 인증과 특허·성적서", keywords: "인증 특허 성적서 kidp gd 사회적기업 증빙" },
   // 소식
   { label: "소식 · 보도자료", href: "/news", group: "소식", desc: "보도자료와 활동 소식 전체", keywords: "뉴스 소식 활동 보도자료 언론 프레스 기사 press" },

@@ -13,7 +13,7 @@ import { news, getNews } from "@/lib/news";
 import { answers, getAnswer } from "@/lib/answers";
 import { searchSite } from "@/lib/site-search";
 import { QUOTE_FAQ, UNIT, won } from "@/lib/estimate";
-import { clients, credentialGroups, credibility } from "@/lib/credibility";
+import { beforeAfter, clients, credentialGroups, credibility, placeShots } from "@/lib/credibility";
 import { SUBSCRIBE_FAQ, SUBSCRIBE_PLANS } from "@/lib/subscribe";
 import { FESTIVAL_PROCESS, FESTIVAL_PRODUCTS } from "@/lib/festival";
 import { ALL_ITEMS, FACTS, PRODUCTS as VN_PRODUCTS, VENTURE_NARA_URL } from "@/data/venture-nara";
@@ -193,6 +193,14 @@ ${c.period} 실제 실행 이력 기준 집계입니다.
 - 누적 프로젝트: ${c.totalProjects}건
 - 함께한 거래처: ${c.totalClients}곳(공공기관·지자체 ${c.publicOrgs}곳)
 - 재거래율: ${c.repeatRatePct}%
+
+## 같은 자리 전후 사진
+
+${beforeAfter.map((x) => `- ${x.title}: ${x.desc}`).join("\n")}
+
+## 장소별 실제 시공
+
+${placeShots.map((x) => `- ${x.place}: ${x.what} (${x.product})`).join("\n")}
 
 ## 고객 구성(건수 비중)
 

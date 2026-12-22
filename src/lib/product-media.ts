@@ -2,7 +2,8 @@ import fs from 'node:fs'
 import path from 'node:path'
 
 // public/products/<폴더>를 스캔해 제품 미디어를 자동 구성한다.
-// 규칙: '구조분석*' = 메인(영상 webm/mp4가 있으면 영상 우선, 없으면 gif),
+// 규칙: '구조분석*' = 접어 둔 '단면 구조 보기'(영상 webm/mp4가 있으면 영상 우선, 없으면 gif). 없으면 그 칸이 안 나온다.
+//       대표 사진은 여기가 아니라 lib/products.ts 의 hero(2026-12-23).
 //       '참조*'   = 갤러리(jpg/png/jfif는 사진, mp4/webm은 영상 타일).
 // 서버(빌드 타임) 전용 — 클라이언트 컴포넌트에서 import 금지.
 
@@ -33,7 +34,7 @@ export function getProductMedia(folder: string): ProductMedia {
     return { main: null, gallery: [] }
   }
 
-  // 메인: 구조분석 영상(webm/mp4) 우선, 없으면 구조분석 gif → 첫 참조 이미지
+  // 메인: 구조분석 영상(webm/mp4) 우선, 없으면 구조분석 gif
   const nonRef = files.filter((f) => !f.startsWith('참조'))
   const mainWebm = nonRef.find((f) => f.toLowerCase().endsWith('.webm'))
   const mainMp4 = nonRef.find((f) => f.toLowerCase().endsWith('.mp4'))
@@ -69,9 +70,6 @@ export function getProductMedia(folder: string): ProductMedia {
     }
   } else if (mainGif) {
     main = { kind: 'image', src: publicUrl(folder, mainGif) }
-  } else {
-    const firstImage = gallery.find((g) => g.kind === 'image')
-    if (firstImage) main = { kind: 'image', src: firstImage.src }
   }
 
   return { main, gallery }
