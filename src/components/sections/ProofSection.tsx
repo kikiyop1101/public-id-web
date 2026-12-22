@@ -96,7 +96,7 @@ export default function ProofSection() {
           <div className="rounded-3xl border border-line bg-white p-6 sm:p-9">
             {/* 미끄럼저항 — 우리 수치 vs 공인 기준 */}
             <div id="proof-panel-slip" className="hidden group-has-[#proof-r-slip:checked]/proof:block">
-              <h3 className="break-keep text-xl font-bold text-ink sm:text-2xl">비 오는 날 보도에서도 미끄럽지 않게</h3>
+              <h3 className="break-keep text-xl font-bold text-ink sm:text-2xl">미끄럼저항으로 서울시 보도 기준을 채웁니다</h3>
               <p className="mt-2 break-keep text-[15px] text-ink-soft">
                 미끄럼저항(BPN)은 높을수록 덜 미끄럽습니다. 서울시 보도포장 기준의 평지·완경사 구간을 충족합니다.
               </p>

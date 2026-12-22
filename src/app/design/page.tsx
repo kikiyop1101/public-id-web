@@ -83,7 +83,7 @@ export default function DesignPage() {
           </div>
           <ul className="mt-12 grid grid-cols-2 gap-x-4 gap-y-8 lg:grid-cols-12 lg:gap-x-5">
             <Place className="lg:col-span-4 lg:row-span-2" ratio="aspect-[2/3] lg:aspect-auto lg:h-[662px]" src="/design/at-crew.webp" alt="등에 퍼블릭아이디 로고가 있는 조끼를 입고 안내판을 붙이는 작업자" sizes="(min-width: 1024px) 380px, 50vw" name="시공 조끼" />
-            <Place className="order-3 col-span-2 lg:order-none lg:col-span-4" ratio="aspect-[4/3] lg:aspect-auto lg:h-[298px]" src="/work/cases/goods-table.webp" alt="퍼블릭아이디 로고가 크게 인쇄된 탁자 위에 놓인 타이벡 가방과 파우치" sizes="(min-width: 1024px) 480px, 110vw" name="전시 탁자와 굿즈" />
+            <Place className="order-3 col-span-2 lg:order-none lg:col-span-4" ratio="aspect-[4/3] lg:aspect-auto lg:h-[298px]" src="/work/cases/goods-exhibit.webp" alt="퍼블릭아이디 로고가 크게 인쇄된 탁자 위에 놓인 타이벡 가방과 파우치" sizes="(min-width: 1024px) 480px, 110vw" name="전시 탁자와 굿즈" />
             <Place className="lg:col-span-4 lg:row-span-2" ratio="aspect-[2/3] lg:aspect-auto lg:h-[662px]" src="/design/at-short.webp" alt="위쪽에 퍼블릭아이디 로고와 같은 글꼴을 쓴 유튜브 쇼츠 화면" sizes="(min-width: 1024px) 400px, 50vw" name="유튜브 쇼츠" />
             <Place className="order-4 col-span-2 lg:order-none lg:col-span-4" ratio="aspect-[16/10] lg:aspect-auto lg:h-[298px]" src="/design/at-home.webp" alt="아치 그림이 있는 퍼블릭아이디 홈페이지 첫 화면" sizes="(min-width: 1024px) 480px, 110vw" name="홈페이지" top />
           </ul>

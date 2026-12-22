@@ -5,10 +5,10 @@ import Container from "@/components/Container";
 // 홈 실제 시공 사진 줄 — 옆으로 넘기며 본다. 사진은 전부 자사 시공(2026-12-23 가장자리가 뭉개지던 773px 사진을 고해상으로 바꾸고 축제 자리를 더했다).
 // 폭은 사진마다 다르다(w) — 같은 칸이 줄지어 서면 목록처럼 읽힌다.
 const WORKS = [
-  { src: "/work/cases/place-crossing.webp", title: "횡단보도 앞 노란발자국", place: "학교 앞 보도", w: "sm:w-[600px]", href: "/products#footprint" },
-  { src: "/work/cases/bollard-school.webp", title: "노란볼라드 드레스업", place: "어린이보호구역", w: "sm:w-[480px]", href: "/products#bollard" },
+  { src: "/work/cases/place-footprint.webp", title: "횡단보도 앞 노란발자국", place: "학교 앞 보도", w: "sm:w-[600px]", href: "/products#footprint" },
+  { src: "/work/cases/bollard-crossing.webp", title: "노란볼라드 드레스업", place: "어린이보호구역", w: "sm:w-[480px]", href: "/products#bollard" },
   { src: "/work/cases/place-station.webp", title: "엘리베이터까지 이어지는 바닥 안내", place: "역 대합실", w: "sm:w-[400px]", href: "/products#roadmark" },
-  { src: "/work/cases/place-stage.webp", title: "공연 자리를 알리는 바닥 포스터", place: "축제 공연장", w: "sm:w-[540px]", href: "/festival" },
+  { src: "/work/cases/place-festival.webp", title: "공연 자리를 알리는 바닥 포스터", place: "축제 공연장", w: "sm:w-[540px]", href: "/festival" },
   { src: "/work/cases/fabric-pillar.webp", title: "기둥에 붙인 역 이름 직물시트", place: "역 승강장", w: "sm:w-[340px]", href: "/products#fabric" },
   { src: "/work/cases/place-trail.webp", title: "걸으며 읽는 산책로", place: "공원 산책로", w: "sm:w-[540px]", href: "/products#contents" },
 ];

@@ -56,8 +56,8 @@ const works: Work[] = [
     href: "/subscribe",
   },
   {
-    img: "/work/cases/place-plaza.webp",
-    alt: "상가 광장 바닥에 붙인 사방치기와 건널목 놀이 그래픽",
+    img: "/work/cases/place-playfloor.webp",
+    alt: "상가 광장 바닥에 붙인 사방치기와 멀리뛰기 그래픽",
     title: "친환경 그래픽 노면표시재",
     // 특허는 '보유'로만 쓴다(대표 2026-11-09 — 제품에 '적용'이라고 쓰지 않는다)
     desc: "횡단보도 앞 안전보행, 아이들의 안전한 놀이공간, 금연표지를 비롯한 표지 등을 유도하는 노면 그래픽. 자체 특허(제10-1974029호)와 국제특허(유럽특허 EP 1 677 974) 보유 · GREENGUARD GOLD 인증 잉크로 인쇄.",
@@ -70,7 +70,7 @@ const works: Work[] = [
     desc: "공공·상업 공간을 위한 길찾기 사인 시스템과 안내 그래픽.",
   },
   {
-    img: "/work/cases/goods-table.webp",
+    img: "/work/cases/goods-exhibit.webp",
     alt: "전시 탁자에 놓인 타이벡 가방과 파우치, 컵받침",
     title: "친환경 현수막·배너 등",
     desc: "Tyvek 소재로 만드는 친환경 현수막·배너, 그리고 이를 재활용한 친환경 홍보판촉물.",
@@ -199,7 +199,7 @@ export default function AboutPage() {
           <Reveal className="lg:col-span-6" delay={80}>
             <div className="relative aspect-[16/10] overflow-hidden rounded-3xl border border-line bg-cloud">
               <Image
-                src="/work/cases/place-crossing.webp"
+                src="/work/cases/place-footprint.webp"
                 alt="횡단보도 앞 보도에 나란히 붙인 노란발자국과 주의 문구"
                 fill
                 sizes="(min-width:1024px) 568px, 100vw"

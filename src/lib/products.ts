@@ -48,7 +48,7 @@ export const PRODUCTS: Product[] = [
     cases: [
       shot('place-curb', '어린이보호구역 연석', '어린이보호구역 연석을 따라 붙인 주정차 금지 노면표시'),
       shot('place-station', '역 대합실', '역 바닥에 붙인 승강기 방향 안내선'),
-      shot('place-plaza', '상가 광장', '광장 바닥에 붙인 사방치기와 건널목 놀이 그래픽'),
+      shot('place-playfloor', '상가 광장', '광장 바닥에 붙인 사방치기와 멀리뛰기 그래픽'),
     ],
   },
   {
@@ -68,7 +68,7 @@ export const PRODUCTS: Product[] = [
     anchor: '/products#footprint',
     hero: shot('place-school', '학교 앞 건널목', '단풍 든 학교 앞 횡단보도 앞 보도에 붙인 노란발자국과 노란 띠'),
     cases: [
-      shot('place-crossing', '건널목 앞 보도', '보도블록 위 노란발자국과 주위를 보고 건너요 띠'),
+      shot('place-footprint', '건널목 앞 보도', '보도블록 위 노란발자국과 주위를 보고 건너요 띠'),
       shot('ba-crossing-after', '노란 횡단보도 앞', '노란 횡단보도 앞 보도에 붙인 노란발자국과 안내 띠'),
       shot('ba-footprint-after', '학교 앞 보도', '학교 앞 보도 끝에 붙인 노란 띠와 노란발자국'),
     ],
@@ -116,7 +116,7 @@ export const PRODUCTS: Product[] = [
     cases: [
       shot('crew-bollard', '감싸 붙이는 모습', '작업자 둘이 볼라드에 노란 직물시트를 감싸 붙이는 모습'),
       shot('place-police', '교차로', '교차로 보도에 선 우회전 시 보행자주의 노란볼라드'),
-      shot('bollard-school', '초등학교 담장 앞', '초등학교 담장 앞 보도의 어린이보호구역 노란볼라드'),
+      shot('bollard-crossing', '학교 담장 앞 보도', '노란발자국과 노란 띠 앞에 선 어린이보호구역 노란볼라드'),
     ],
   },
   {
@@ -133,11 +133,11 @@ export const PRODUCTS: Product[] = [
       { text: '캠페인 연계 기획' },
     ],
     anchor: '/products#promo',
-    hero: shot('goods-table', '타이벡 가방과 컵받침', '전시 탁자에 놓인 퍼블릭아이디 타이벡 가방·파우치·컵받침'),
+    hero: shot('goods-exhibit', '타이벡 가방과 컵받침', '전시 탁자에 놓인 퍼블릭아이디 타이벡 가방·파우치·컵받침'),
     cases: [
       shot('goods-bag', '타이벡 손가방', '끈으로 여미는 타이벡 안감 손가방'),
       shot('goods-pouch', '타이벡 파우치', '갈색과 회색 타이벡 파우치 두 개'),
-      shot('goods-minibanner', '탁상용 배너', '탁자 위에 세운 타이벡 미니배너'),
+      shot('goods-deskbanner', '탁상용 배너', '나란히 세운 타이벡 미니배너를 가까이 찍은 모습'),
     ],
   },
 ]

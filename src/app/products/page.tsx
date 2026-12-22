@@ -88,11 +88,11 @@ const FROM_PRICES: Partial<Record<string, { lowPrice: string; offerCount: number
 
 // 붙일 자리로 고르는 입구(2026-12-23) — 제품 이름을 몰라도 장소 사진으로 들어간다
 const PLACES = [
-  { img: 'place-crossing', place: '학교 앞 보도', to: '노란발자국', href: '#footprint', pos: '50% 100%' },
+  { img: 'place-footprint', place: '학교 앞 보도', to: '노란발자국', href: '#footprint', pos: '50% 100%' },
   { img: 'place-curb', place: '주차장과 연석', to: '노면표시재', href: '#roadmark', pos: '30% 100%' },
   { img: 'place-office', place: '역·청사의 벽과 기둥', to: '직물시트', href: '#fabric', pos: '50% 50%' },
   { img: 'place-trail', place: '공원과 산책길', to: '콘텐츠 제안서', href: '#contents', pos: '50% 100%' },
-  { img: 'place-stage', place: '축제와 행사장', to: '축제·행사 안내', href: '/festival', pos: '62% 100%' },
+  { img: 'place-festival', place: '축제와 행사장', to: '축제·행사 안내', href: '/festival', pos: '62% 100%' },
 ]
 
 const jsonLd = {

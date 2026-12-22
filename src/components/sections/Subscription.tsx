@@ -112,7 +112,7 @@ export default function Subscription() {
               ))}
             </dl>
             <p className="mt-6 text-sm leading-relaxed text-white/70">
-              부가세 포함 기준가이고 현장 실측·시공비는 별도입니다. 설치하면 1년 유지보수를 보장합니다. 지자체 우선구매도 가능합니다.
+              부가세 포함 기준가이고 현장 실측·시공비는 별도입니다. 구독하시면 시공 후 1년 동안 정기 점검과 보수를 맡습니다. 지자체 우선구매도 가능합니다.
             </p>
             <div className="mt-9">
               <Button href={`/contact?msg=${encodeURIComponent("[안전시설관리 구독 문의] ")}`} variant="light">

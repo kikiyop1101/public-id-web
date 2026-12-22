@@ -50,9 +50,9 @@ const EARLY_COVERS: Record<string, string> = {
   'mrbsjj69-f9n0': '/work/cases/fabric-crew.webp',
   'mrbshgy9-x55o': '/design/still-crop.webp',
   'mrbsedud-9d8r': '/work/cases/place-police.webp',
-  'mr9e2fj2-jg9l': '/work/cases/goods-table.webp',
+  'mr9e2fj2-jg9l': '/work/cases/goods-exhibit.webp',
 }
-export const coverOf = (p: BlogListItem): string => p.cover_image ?? EARLY_COVERS[p.slug] ?? '/work/cases/place-plaza.webp'
+export const coverOf = (p: BlogListItem): string => p.cover_image ?? EARLY_COVERS[p.slug] ?? '/work/cases/place-playfloor.webp'
 
 // 게시된 자체 블로그 글 목록(최신순). RLS로 published=true만 반환.
 export async function getPublishedPosts(): Promise<BlogListItem[]> {

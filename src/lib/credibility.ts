@@ -49,22 +49,22 @@ export const beforeAfter = [
 ].map((x) => ({ ...x, before: shot(`${x.name}-before`), after: shot(`${x.name}-after`) }));
 
 export const crewShots = [
-  { src: shot("crew-crane"), w: 1600, h: 1200, alt: "크레인을 타고 청사 건물 높은 곳의 간판을 붙이는 모습", cap: "건물 높은 곳은 크레인을 타고" },
+  { src: shot("crew-highsign"), w: 1600, h: 1056, alt: "크레인을 타고 청사 건물 높은 곳의 간판을 붙이는 모습", cap: "건물 높은 곳은 크레인을 타고" },
   { src: shot("crew-wall"), w: 1600, h: 1500, alt: "셋이서 사다리에 올라 복도 벽면 그래픽을 붙이는 모습", cap: "복도 벽은 셋이 함께 한 번에" },
   { src: shot("crew-deck"), w: 1600, h: 1128, alt: "강 위 보행교 바닥에 놀이 그래픽을 붙이는 모습", cap: "보행교 바닥은 줄을 맞춰 한 칸씩" },
-  { src: shot("crew-school"), w: 1600, h: 1056, alt: "초등학교 보도블록 위에 사방치기 그래픽을 붙이는 모습", cap: "학교 마당은 재고 나서 붙입니다" },
+  { src: shot("crew-footprint"), w: 1600, h: 1200, alt: "퍼블릭아이디 조끼를 입은 작업자가 노란발자국 앞 보도에 노란 띠를 붙이는 모습", cap: "노란 띠는 손으로 눌러 붙입니다" },
 ];
 
 // 견적 신청서로 넘길 때 장소가 적힌 채로 열린다(제품 이름은 lib/products.ts 와 같아야 선택지가 채워진다)
 const ROADMARK = "친환경 그래픽 노면표시재";
 export const placeShots = [
-  { img: "place-crossing", place: "학교 앞 건널목", what: "노란발자국과 '주위를 보고 건너요' 띠", product: `${ROADMARK} · 노란발자국` },
+  { img: "place-footprint", place: "학교 앞 건널목", what: "노란발자국과 '주위를 보고 건너요' 띠", product: `${ROADMARK} · 노란발자국` },
   { img: "place-curb", place: "어린이보호구역 연석", what: "주정차 금지 구간을 알리는 노면표시", product: ROADMARK },
   { img: "place-office", place: "청사 로비와 기둥", what: "민원실까지 이어지는 방향 안내", product: "친환경 그래픽 직물시트" },
   { img: "place-station", place: "역 대합실 바닥", what: "승강기까지 따라가는 안내선", product: ROADMARK },
   { img: "place-smoke", place: "버스정류장 금연구역", what: "보도 위 금연구역 바닥 안내", product: ROADMARK },
   { img: "place-trail", place: "산책길과 하천길", what: "신고할 때 불러 줄 위치 번호 표시", product: ROADMARK },
-  { img: "place-plaza", place: "광장과 상가 마당", what: "사방치기·건널목 놀이 바닥 그래픽", product: ROADMARK },
+  { img: "place-playfloor", place: "상가 광장", what: "사방치기·멀리뛰기 바닥 그래픽", product: ROADMARK },
   { img: "place-garden", place: "공원·수목원 입구", what: "전기버스 타는 곳 바닥 안내", product: ROADMARK },
   { img: "place-police", place: "교차로 볼라드", what: "우회전 차에게 보행자를 알리는 노란볼라드", product: "친환경 그래픽 직물시트 · 노란볼라드" },
   { img: "place-alley", place: "축제 골목", what: "공연 자리를 알려 주는 바닥 포스터", product: ROADMARK },

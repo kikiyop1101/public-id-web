@@ -42,10 +42,10 @@ const breadcrumbJsonLd = {
 // 행사 적용 장면 6종 — 전부 자사 시공 실사(2026-12-23 고해상 사진으로 교체). 폭은 줄마다 7:5 · 5:7 · 6:6
 const SCENES = [
   {
-    src: '/work/cases/place-plaza.webp',
+    src: '/work/cases/place-playfloor.webp',
     span: 'lg:col-span-7',
     title: '광장 바닥 놀이터',
-    desc: '사방치기와 건널목 놀이로 가족 관람객이 발걸음을 멈춥니다.',
+    desc: '사방치기와 멀리뛰기로 가족 관람객이 발걸음을 멈춥니다.',
   },
   {
     src: '/work/cases/place-alley.webp',
@@ -100,7 +100,7 @@ export default function FestivalPage() {
           </>
         }
         description="행사장 바닥·계단·벽면에 붙이는 친환경 그래픽입니다. 도색이 아니라 부착식이라 행사가 끝나면 끈적임 없이 떼어 냅니다. 디자인부터 제작·부착 시공·철거까지 퍼블릭아이디가 맡습니다."
-        src="/work/cases/place-stage.webp"
+        src="/work/cases/place-festival.webp"
         alt="축제 공연장 나무 바닥에 붙인 골목공연 안내 포스터"
         position="58% 100%"
       >
