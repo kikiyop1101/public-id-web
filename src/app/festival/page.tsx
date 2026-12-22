@@ -249,10 +249,10 @@ export default function FestivalPage() {
             </div>
             <figure className="self-center">
               <Image
-                src="/work/cases/crew-deck.webp"
-                alt="퍼블릭아이디 작업자들이 축제 전날 보행교 바닥에 놀이 그래픽을 붙이는 모습"
-                width={1600}
-                height={1128}
+                src="/work/cases/crew-handdeck.webp"
+                alt="보행교 바닥에 가위바위보 놀이 그래픽과 흰 선을 손으로 눌러 붙이는 모습"
+                width={1160}
+                height={656}
                 sizes="(min-width: 1024px) 560px, 100vw"
                 className="w-full rounded-2xl"
               />
@@ -271,7 +271,7 @@ export default function FestivalPage() {
           </h2>
           <ul className="mt-10 max-w-3xl divide-y divide-white/15">
             {[
-              '사회적기업 · KIDP 종합산업디자인전문회사(시각·제품·환경) — 행사 아이덴티티 디자인을 직접 합니다.',
+              '사회적기업 · 산업디자인전문회사 제07691호 — 행사 아이덴티티 디자인을 직접 합니다.',
               '관련 특허받은 친환경 그래픽 노면표시재와 직물시트·타이벡 현수막·홍보판촉물까지 소재를 자체 보유합니다.',
               '노란발자국·노란볼라드(2023 굿디자인 선정) 등 전국 공공공간 시공 실적을 보유하고 있습니다.',
             ].map((line) => (

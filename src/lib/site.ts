@@ -3,7 +3,7 @@ export const site = {
   nameEn: "PUBLIC ID",
   legalName: "주식회사 퍼블릭아이디",
   tagline: "윤리적 가치를 담은 사회적기업",
-  descriptor: "KIDP 종합산업디자인전문회사 (시각 · 제품 · 환경)",
+  descriptor: "산업디자인전문회사 제07691호",
   ceo: "조용민",
   bizRegNo: "413-81-06849",
   mailOrderNo: "2017-세종-0127",

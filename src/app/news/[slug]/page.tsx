@@ -172,7 +172,7 @@ export default async function NewsDetailPage({
               <p className="mt-2 text-lg font-bold text-ink">{site.legalName}</p>
               {/* 회사 소개 = 보도자료 맺음말. 설립 연도·인증 번호·전문회사 표기는 BRAND_CONSTANTS 정본대로(2026-12-05) */}
               <p className="mt-3 break-keep text-sm leading-relaxed text-ink-soft">
-                2017년 세종에 설립된 인증 사회적기업(제2020-227호)이자 KIDP 산업디자인전문회사(종합)입니다.
+                2017년 세종에 설립된 인증 사회적기업(제2020-227호)이자 산업디자인전문회사 제07691호입니다.
                 작은 회사용 AI 업무 시스템 우리회사OS와 디자인 구독, 친환경 노면표시·안전표지 시공과 정기 관리를
                 합니다.
               </p>

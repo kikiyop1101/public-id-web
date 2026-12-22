@@ -93,7 +93,7 @@ export const PRODUCTS: Product[] = [
     cases: [
       shot('place-office', '청사 기둥', '청사 입구 둥근 기둥에 붙인 통합 안내실 방향 안내'),
       shot('fabric-pillar', '역 승강장 기둥', '역 승강장 기둥에 붙인 역 이름 안내'),
-      shot('crew-wall', '복도 벽면 시공', '셋이서 사다리에 올라 복도 벽면을 붙이는 모습'),
+      shot('fabric-corridor', '청사 복도 벽면 완성', '청사 복도 벽면에 길게 붙인 대형 그래픽'),
     ],
   },
   {
