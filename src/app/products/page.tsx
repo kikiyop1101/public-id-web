@@ -192,6 +192,7 @@ export default function ProductsPage() {
                       alt={`${p.place}에 붙인 시공 사진`}
                       fill
                       priority={i < 2}
+                      fetchPriority={i < 2 ? 'high' : 'auto'}
                       sizes="(min-width: 1024px) 400px, (min-width: 640px) 54vw, 78vw"
                       style={{ objectPosition: p.pos }}
                       className="object-cover transition duration-700 ease-out group-hover:scale-[1.04]"

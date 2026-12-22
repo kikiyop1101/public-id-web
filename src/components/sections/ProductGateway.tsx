@@ -51,7 +51,7 @@ export default function ProductGateway() {
                 견적시스템 써 보기
               </Button>
               <Link href="/os" className="inline-flex min-h-11 items-center font-semibold text-white underline decoration-white/40 underline-offset-[6px] transition hover:decoration-white">
-                자세히 보기
+                <span className="sr-only">우리회사OS </span>자세히 보기
               </Link>
             </div>
           </div>
