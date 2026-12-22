@@ -1,4 +1,5 @@
 <!doctype html>
+<!-- 자동 생성(build/build-site.mjs) — 직접 고치지 말 것: components·guidelines·tokens를 고치고 다시 빌드한다 -->
 <html lang="ko">
 <head>
 <meta charset="utf-8">
@@ -50,7 +51,7 @@
 <div class="site-body">
 <nav class="site-nav" aria-label="문서 목차">
 <div class="nav-group"><div class="nav-group-title">시작</div><ul><li><a href="../index.html">홈 · 원칙</a></li></ul></div>
-<div class="nav-group"><div class="nav-group-title">Foundations</div><ul><li><a href="../foundations/color.html">Color</a></li><li><a href="../foundations/typography.html">Typography</a></li><li><a href="../foundations/spacing.html">Spacing</a></li><li><a href="../foundations/motion.html">Motion</a></li><li><a href="../foundations/layout.html">Layout</a></li></ul></div>
+<div class="nav-group"><div class="nav-group-title">기초</div><ul><li><a href="../foundations/color.html">Color</a></li><li><a href="../foundations/typography.html">Typography</a></li><li><a href="../foundations/spacing.html">Spacing</a></li><li><a href="../foundations/motion.html">Motion</a></li><li><a href="../foundations/layout.html">Layout</a></li></ul></div>
 <div class="nav-group"><div class="nav-group-title">컴포넌트 — 액션</div><ul><li><a href="../components/button.html">Button</a></li><li><a href="../components/link.html">Link</a></li></ul></div>
 <div class="nav-group"><div class="nav-group-title">컴포넌트 — 컨테이너</div><ul><li><a href="../components/card.html">Card</a></li><li><a href="../components/callout-alert.html">Callout · Alert</a></li><li><a href="../components/accordion.html">Accordion · Disclosure</a></li></ul></div>
 <div class="nav-group"><div class="nav-group-title">컴포넌트 — 내비게이션</div><ul><li><a href="../components/tab.html" class="active" aria-current="page">Tab</a></li><li><a href="../components/breadcrumb.html">Breadcrumb</a></li><li><a href="../components/pagination.html">Pagination</a></li><li><a href="../components/skip-link.html">Skip Link</a></li><li><a href="../components/step-indicator.html">Step Indicator</a></li></ul></div>
@@ -58,11 +59,11 @@
 <div class="nav-group"><div class="nav-group-title">컴포넌트 — 데이터</div><ul><li><a href="../components/table.html">Table</a></li><li><a href="../components/kpi.html">KPI / Stat</a></li><li><a href="../components/chip-badge.html">Chip · Badge</a></li></ul></div>
 <div class="nav-group"><div class="nav-group-title">컴포넌트 — 오버레이</div><ul><li><a href="../components/modal.html">Modal</a></li><li><a href="../components/toast.html">Toast</a></li><li><a href="../components/tooltip.html">Tooltip</a></li></ul></div>
 <div class="nav-group"><div class="nav-group-title">컴포넌트 — 피드백</div><ul><li><a href="../components/spinner.html">Spinner</a></li></ul></div>
-<div class="nav-group"><div class="nav-group-title">Content</div><ul><li><a href="../content/ux-writing.html">UX Writing</a></li></ul></div>
+<div class="nav-group"><div class="nav-group-title">콘텐츠</div><ul><li><a href="../content/ux-writing.html">UX Writing</a></li></ul></div>
 
 </nav>
 <main class="site-main" id="main">
-<article class="doc"><p class="doc-eyebrow">Components · 내비게이션</p><h1 id="tab-탭">Tab (탭)</h1>
+<article class="doc"><p class="doc-eyebrow">컴포넌트 · 내비게이션</p><h1 id="tab-탭">Tab (탭)</h1>
 <p>같은 계층의 콘텐츠 묶음 중 하나를 골라 같은 자리에서 전환한다. 제안서·상세페이지 섹션 전환에 적합하다.</p>
 <h2 id="정의">정의</h2>
 <p>같은 계층의 여러 콘텐츠 묶음 중 하나만 골라 같은 자리에서 전환해 보여 주는 컴포넌트다.</p>
@@ -92,7 +93,7 @@
 <h2 id="do-don-t">Do / Don't</h2>
 <div class="dd-pair"><div class="dd-card dd-do"><div class="dd-label">Do</div><ul><li>탭은 3~6개로 유지한다 — 항목이 많으면 묶거나 사이드 메뉴를 쓴다.</li><li>탭 라벨은 1~2단어 명사로, 순서를 바꿔도 뜻이 통하게 병렬로 짓는다.</li><li>활성 탭은 색 + 인디케이터(밑줄) 둘 다로 구분한다.</li></ul></div><div class="dd-card dd-dont"><div class="dd-label">Don't</div><ul><li>탭 안에 또 탭을 넣지 말 것(중첩 금지) — 계층은 Accordion으로.</li><li>순서·인과가 있는 흐름에 탭을 쓰지 말 것 — 그건 Step Indicator다.</li><li>탭 전환에 페이지 새로고침을 걸지 말 것 — 같은 화면에서 콘텐츠만 바꾼다.</li></ul></div></div>
 <h2 id="콘텐츠-규칙">콘텐츠 규칙</h2>
-<ul><li>탭 라벨은 <strong>1~2단어 명사구</strong>(≤10자) — 문장·물음표 금지.</li><li>라벨은 <strong>병렬 구조</strong>로 통일한다("규격 / 소재 / 시공사례"처럼 같은 결).</li><li>탭 개수는 3~6개 권장, 2개면 탭 대신 세그먼트·토글을 검토한다.</li></ul>
+<ul><li>탭 라벨은 휴대폰 한 줄에서 잘리지 않는 <strong>명사구</strong> — 문장·물음표 금지.</li><li>라벨은 <strong>병렬 구조</strong>로 통일한다("규격 / 소재 / 시공사례"처럼 같은 결).</li><li>탭 개수는 3~6개 권장, 2개면 탭 대신 세그먼트·토글을 검토한다.</li></ul>
 <h2 id="키보드-인터랙션">키보드 인터랙션</h2>
 <div class="table-wrap"><table><thead><tr><th>키</th><th>동작</th></tr></thead><tbody><tr><td><code>Tab</code></td><td>탭 목록으로 진입 → 다시 <code>Tab</code>이면 활성 패널로 이동(탭 사이 이동은 방향키)</td></tr><tr><td><code>←</code> / <code>→</code></td><td>이전/다음 탭으로 이동하며 즉시 선택(자동 활성화)</td></tr><tr><td><code>Home</code> / <code>End</code></td><td>첫 번째 / 마지막 탭으로 이동</td></tr><tr><td><code>Enter</code> / <code>Space</code></td><td>포커스된 탭 선택(수동 활성화 방식일 때)</td></tr></tbody></table></div>
 <h2 id="접근성">접근성</h2>

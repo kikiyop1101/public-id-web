@@ -1,4 +1,5 @@
 <!doctype html>
+<!-- 자동 생성(build/build-site.mjs) — 직접 고치지 말 것: components·guidelines·tokens를 고치고 다시 빌드한다 -->
 <html lang="ko">
 <head>
 <meta charset="utf-8">
@@ -50,7 +51,7 @@
 <div class="site-body">
 <nav class="site-nav" aria-label="문서 목차">
 <div class="nav-group"><div class="nav-group-title">시작</div><ul><li><a href="../index.html">홈 · 원칙</a></li></ul></div>
-<div class="nav-group"><div class="nav-group-title">Foundations</div><ul><li><a href="../foundations/color.html">Color</a></li><li><a href="../foundations/typography.html">Typography</a></li><li><a href="../foundations/spacing.html">Spacing</a></li><li><a href="../foundations/motion.html">Motion</a></li><li><a href="../foundations/layout.html">Layout</a></li></ul></div>
+<div class="nav-group"><div class="nav-group-title">기초</div><ul><li><a href="../foundations/color.html">Color</a></li><li><a href="../foundations/typography.html">Typography</a></li><li><a href="../foundations/spacing.html">Spacing</a></li><li><a href="../foundations/motion.html">Motion</a></li><li><a href="../foundations/layout.html">Layout</a></li></ul></div>
 <div class="nav-group"><div class="nav-group-title">컴포넌트 — 액션</div><ul><li><a href="../components/button.html">Button</a></li><li><a href="../components/link.html">Link</a></li></ul></div>
 <div class="nav-group"><div class="nav-group-title">컴포넌트 — 컨테이너</div><ul><li><a href="../components/card.html">Card</a></li><li><a href="../components/callout-alert.html">Callout · Alert</a></li><li><a href="../components/accordion.html">Accordion · Disclosure</a></li></ul></div>
 <div class="nav-group"><div class="nav-group-title">컴포넌트 — 내비게이션</div><ul><li><a href="../components/tab.html">Tab</a></li><li><a href="../components/breadcrumb.html">Breadcrumb</a></li><li><a href="../components/pagination.html">Pagination</a></li><li><a href="../components/skip-link.html">Skip Link</a></li><li><a href="../components/step-indicator.html">Step Indicator</a></li></ul></div>
@@ -58,11 +59,11 @@
 <div class="nav-group"><div class="nav-group-title">컴포넌트 — 데이터</div><ul><li><a href="../components/table.html">Table</a></li><li><a href="../components/kpi.html">KPI / Stat</a></li><li><a href="../components/chip-badge.html">Chip · Badge</a></li></ul></div>
 <div class="nav-group"><div class="nav-group-title">컴포넌트 — 오버레이</div><ul><li><a href="../components/modal.html">Modal</a></li><li><a href="../components/toast.html" class="active" aria-current="page">Toast</a></li><li><a href="../components/tooltip.html">Tooltip</a></li></ul></div>
 <div class="nav-group"><div class="nav-group-title">컴포넌트 — 피드백</div><ul><li><a href="../components/spinner.html">Spinner</a></li></ul></div>
-<div class="nav-group"><div class="nav-group-title">Content</div><ul><li><a href="../content/ux-writing.html">UX Writing</a></li></ul></div>
+<div class="nav-group"><div class="nav-group-title">콘텐츠</div><ul><li><a href="../content/ux-writing.html">UX Writing</a></li></ul></div>
 
 </nav>
 <main class="site-main" id="main">
-<article class="doc"><p class="doc-eyebrow">Components · 오버레이</p><h1 id="toast-토스트">Toast (토스트)</h1>
+<article class="doc"><p class="doc-eyebrow">컴포넌트 · 오버레이</p><h1 id="toast-토스트">Toast (토스트)</h1>
 <p>화면 가장자리에 잠깐 나타났다 스스로 사라지며 작업 결과를 알린다. <strong>Callout/Alert(페이지에 고정 노출되는 상시 안내)와 역할이 다르다</strong> — 토스트는 발행·저장 완료 같은 순간 피드백 전용이다.</p>
 <h2 id="정의">정의</h2>
 <p>화면 가장자리에 잠깐 나타났다 스스로 사라지며 작업 결과를 알리는 순간 피드백 컴포넌트다.</p>
@@ -79,15 +80,15 @@
   <line x1="240" y1="88" x2="240" y2="120" stroke="currentColor" stroke-dasharray="4 3"/>
   <text x="248" y="132" font-size="12" fill="currentColor">③ 메시지</text>
 </svg>
-<div class="table-wrap"><table><thead><tr><th>부위</th><th>토큰</th></tr></thead><tbody><tr><td>① 컨테이너</td><td>bg <code>--toast-bg</code>(네이비) · fg <code>--toast-fg</code> · 모서리 <code>--toast-radius</code> · 패딩 <code>--toast-pad-y</code>/<code>--toast-pad-x</code> · 그림자 <code>--toast-shadow</code> · <code>z-index: var(--z-toast)</code></td></tr><tr><td>② 상태 아이콘(선택)</td><td>라인 SVG <code>stroke="currentColor"</code></td></tr><tr><td>③ 메시지</td><td><code>--text-body-sm</code> · 1줄 권장</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>부위</th><th>토큰</th></tr></thead><tbody><tr><td>① 컨테이너</td><td>bg <code>--toast-bg</code>(네이비) · fg <code>--toast-fg</code> · 모서리 <code>--toast-radius</code> · 패딩 <code>--toast-pad-y</code>/<code>--toast-pad-x</code> · 그림자 <code>--toast-shadow</code> · <code>z-index: var(--z-toast)</code></td></tr><tr><td>② 상태 아이콘(선택)</td><td>라인 SVG <code>stroke="currentColor"</code>, 경고는 <code>--color-state-warning-solid</code></td></tr><tr><td>③ 메시지</td><td><code>--text-body-sm</code> · 1줄 권장</td></tr></tbody></table></div>
 <h2 id="변형">변형</h2>
-<div class="table-wrap"><table><thead><tr><th>변형</th><th>용도 · 표시 시간</th></tr></thead><tbody><tr><td>정보(기본)</td><td>저장·발행 완료 알림 — 2~3초 후 자동 소멸</td></tr><tr><td>경고</td><td>실패·주의 알림 — 3~4초 유지 + 좌측 상태 바 <code>--color-state-warning-solid</code></td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>변형</th><th>용도 · 표시 시간</th></tr></thead><tbody><tr><td>정보(기본)</td><td>저장·발행 완료 알림 — 2~3초 후 자동 소멸</td></tr><tr><td>경고</td><td>실패·주의 알림 — 3~4초 유지 + 경고 아이콘(<code>--color-state-warning-solid</code>)</td></tr></tbody></table></div>
 <h2 id="상태">상태</h2>
 <div class="table-wrap"><table><thead><tr><th>상태</th><th>규칙</th></tr></thead><tbody><tr><td>Enter</td><td>아래에서 올라오며 fade-in(<code>--duration-base</code> <code>--easing-out</code>)</td></tr><tr><td>Visible</td><td>정보 2~3초 / 경고 3~4초 유지(KRDS 기준)</td></tr><tr><td>Hover(선택)</td><td>커서를 올리면 자동 소멸 타이머 일시정지(권장)</td></tr><tr><td>Exit</td><td>fade-out 후 DOM에서 제거</td></tr></tbody></table></div>
 <h2 id="do-don-t">Do / Don't</h2>
 <div class="dd-pair"><div class="dd-card dd-do"><div class="dd-label">Do</div><ul><li>저장·발행 완료 같은 <strong>순간 피드백</strong>에만 쓰고 스스로 사라지게 한다.</li><li>메시지는 결과를 한 줄로 담는다("카드뉴스를 저장했습니다").</li><li>되돌리기 같은 액션이 붙으면 버튼 하나까지만, 아니면 표시 시간을 넉넉히 준다.</li></ul></div><div class="dd-card dd-dont"><div class="dd-label">Don't</div><ul><li>폼 필드별 검증 오류에 토스트를 쓰지 말 것 — 인라인 에러(Input Error 상태)를 쓴다.</li><li>상시 확인해야 할 안내를 토스트로 띄우지 말 것 — 그건 Callout·Alert(페이지 고정)다.</li><li>토스트를 여러 개 쌓아 화면을 가리지 말 것 — 한 번에 1개, 순차 표시한다.</li></ul></div></div>
 <h2 id="콘텐츠-규칙">콘텐츠 규칙</h2>
-<ul><li>메시지는 <strong>결과 서술 1문장</strong>(≤25자), 완료형으로("발행했습니다").</li><li>오류 토스트는 무엇이 실패했는지 + 다음 행동을 짧게("발행 실패 — 잠시 후 다시 시도").</li><li>이모지·느낌표를 남발하지 않는다 — 상태는 아이콘·색으로 전달한다.</li></ul>
+<ul><li>메시지는 사라지기 전에 다 읽히는 <strong>결과 서술 1문장</strong>, 완료형으로("발행했습니다").</li><li>오류 토스트는 무엇이 실패했는지 + 다음 행동을 짧게("발행 실패 — 잠시 후 다시 시도").</li><li>이모지·느낌표를 남발하지 않는다 — 상태는 아이콘·색으로 전달한다.</li></ul>
 <h2 id="키보드-인터랙션">키보드 인터랙션</h2>
 <div class="table-wrap"><table><thead><tr><th>키</th><th>동작</th></tr></thead><tbody><tr><td><code>Tab</code></td><td>닫기·액션 버튼이 있을 때만 그 버튼으로 포커스 이동</td></tr><tr><td><code>Enter</code> / <code>Space</code></td><td>포커스된 닫기·액션 버튼 실행</td></tr><tr><td><code>Esc</code></td><td>액션형 토스트 닫기</td></tr></tbody></table></div>
 <p>순수 정보 토스트는 포커스를 받지 않는다 — 자동 소멸한다.</p>
@@ -119,7 +120,11 @@
               transform var(--duration-base) var(--easing-out);
 }
 .pi-toast.is-visible { opacity: 1; transform: translateY(0); }
-.pi-toast--warning { border-left: var(--border-thick) solid var(--color-state-warning-solid); }
+.pi-toast__icon {
+  flex: none; width: var(--space-6); height: var(--space-6);
+  fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+}
+.pi-toast--warning .pi-toast__icon { color: var(--color-state-warning-solid); }
 @media (prefers-reduced-motion: reduce) { .pi-toast { transition: none; } }</code></pre></div>
 <div class="code-block"><div class="code-lang">js</div><pre><code>const region = document.querySelector(".pi-toast-region");
 document.querySelectorAll("[data-toast]").forEach((trigger) =&gt; {
@@ -136,7 +141,7 @@ document.querySelectorAll("[data-toast]").forEach((trigger) =&gt; {
   });
 });</code></pre></div>
 <h2 id="changelog">Changelog</h2>
-<div class="table-wrap"><table><thead><tr><th>날짜</th><th>변경</th></tr></thead><tbody><tr><td>2026-07-15</td><td>문서 계약(10섹션) 적용 — Anatomy 도해·정보/경고 변형·표시 시간·자동 소멸 실코드 신설. Callout/Alert와의 역할 구분 명시, KRDS 벤치마킹 규격 승계</td></tr></tbody></table></div></article>
+<div class="table-wrap"><table><thead><tr><th>날짜</th><th>변경</th></tr></thead><tbody><tr><td>2026-12-22</td><td>경고 토스트의 색 왼줄을 아이콘으로 바꿈(design.md §8)</td></tr><tr><td>2026-07-15</td><td>문서 계약(10섹션) 적용 — Anatomy 도해·정보/경고 변형·표시 시간·자동 소멸 실코드 신설. Callout/Alert와의 역할 구분 명시, KRDS 벤치마킹 규격 승계</td></tr></tbody></table></div></article>
 </main>
 </div>
 <footer class="site-footer">

@@ -1,14 +1,15 @@
 <!doctype html>
+<!-- 자동 생성(build/build-site.mjs) — 직접 고치지 말 것: components·guidelines·tokens를 고치고 다시 빌드한다 -->
 <html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>Layout (레이아웃·그리드) — 퍼블릭아이디 디자인시스템</title>
-<meta name="description" content="화면을 나누는 규격 — 브레이크포인트·컨테이너·12컬럼 그리드·간격 적용 규칙과 정형 레이아웃 3종. 값의 정본은 --layout-* 토큰(2026-07-15 신설).">
+<meta name="description" content="화면을 나누는 값 — 브레이크포인트·컨테이너·12컬럼 그리드·간격. 값의 정본은 --layout-* 토큰이다. 무엇을 어떻게 배치할지는 화면이 담는 내용에 맞춰 정한다.">
 <link rel="canonical" href="https://www.public-id.co.kr/design-docs/foundations/layout.html">
 <meta property="og:title" content="Layout (레이아웃·그리드) — 퍼블릭아이디 디자인시스템">
-<meta property="og:description" content="화면을 나누는 규격 — 브레이크포인트·컨테이너·12컬럼 그리드·간격 적용 규칙과 정형 레이아웃 3종. 값의 정본은 --layout-* 토큰(2026-07-15 신설).">
+<meta property="og:description" content="화면을 나누는 값 — 브레이크포인트·컨테이너·12컬럼 그리드·간격. 값의 정본은 --layout-* 토큰이다. 무엇을 어떻게 배치할지는 화면이 담는 내용에 맞춰 정한다.">
 <meta property="og:url" content="https://www.public-id.co.kr/design-docs/foundations/layout.html">
 <meta property="og:site_name" content="퍼블릭아이디">
 <meta property="og:locale" content="ko_KR">
@@ -19,7 +20,7 @@
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Layout (레이아웃·그리드) — 퍼블릭아이디 디자인시스템">
-<meta name="twitter:description" content="화면을 나누는 규격 — 브레이크포인트·컨테이너·12컬럼 그리드·간격 적용 규칙과 정형 레이아웃 3종. 값의 정본은 --layout-* 토큰(2026-07-15 신설).">
+<meta name="twitter:description" content="화면을 나누는 값 — 브레이크포인트·컨테이너·12컬럼 그리드·간격. 값의 정본은 --layout-* 토큰이다. 무엇을 어떻게 배치할지는 화면이 담는 내용에 맞춰 정한다.">
 <meta name="twitter:image" content="https://www.public-id.co.kr/og.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.css" integrity="sha384-y9k2lBaj/ETgBd4674Kql3098euvZU5fWlBcBBrlROBI6c2KDmjWhd508Rfsx9R/" crossorigin="anonymous">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -50,7 +51,7 @@
 <div class="site-body">
 <nav class="site-nav" aria-label="문서 목차">
 <div class="nav-group"><div class="nav-group-title">시작</div><ul><li><a href="../index.html">홈 · 원칙</a></li></ul></div>
-<div class="nav-group"><div class="nav-group-title">Foundations</div><ul><li><a href="../foundations/color.html">Color</a></li><li><a href="../foundations/typography.html">Typography</a></li><li><a href="../foundations/spacing.html">Spacing</a></li><li><a href="../foundations/motion.html">Motion</a></li><li><a href="../foundations/layout.html" class="active" aria-current="page">Layout</a></li></ul></div>
+<div class="nav-group"><div class="nav-group-title">기초</div><ul><li><a href="../foundations/color.html">Color</a></li><li><a href="../foundations/typography.html">Typography</a></li><li><a href="../foundations/spacing.html">Spacing</a></li><li><a href="../foundations/motion.html">Motion</a></li><li><a href="../foundations/layout.html" class="active" aria-current="page">Layout</a></li></ul></div>
 <div class="nav-group"><div class="nav-group-title">컴포넌트 — 액션</div><ul><li><a href="../components/button.html">Button</a></li><li><a href="../components/link.html">Link</a></li></ul></div>
 <div class="nav-group"><div class="nav-group-title">컴포넌트 — 컨테이너</div><ul><li><a href="../components/card.html">Card</a></li><li><a href="../components/callout-alert.html">Callout · Alert</a></li><li><a href="../components/accordion.html">Accordion · Disclosure</a></li></ul></div>
 <div class="nav-group"><div class="nav-group-title">컴포넌트 — 내비게이션</div><ul><li><a href="../components/tab.html">Tab</a></li><li><a href="../components/breadcrumb.html">Breadcrumb</a></li><li><a href="../components/pagination.html">Pagination</a></li><li><a href="../components/skip-link.html">Skip Link</a></li><li><a href="../components/step-indicator.html">Step Indicator</a></li></ul></div>
@@ -58,18 +59,18 @@
 <div class="nav-group"><div class="nav-group-title">컴포넌트 — 데이터</div><ul><li><a href="../components/table.html">Table</a></li><li><a href="../components/kpi.html">KPI / Stat</a></li><li><a href="../components/chip-badge.html">Chip · Badge</a></li></ul></div>
 <div class="nav-group"><div class="nav-group-title">컴포넌트 — 오버레이</div><ul><li><a href="../components/modal.html">Modal</a></li><li><a href="../components/toast.html">Toast</a></li><li><a href="../components/tooltip.html">Tooltip</a></li></ul></div>
 <div class="nav-group"><div class="nav-group-title">컴포넌트 — 피드백</div><ul><li><a href="../components/spinner.html">Spinner</a></li></ul></div>
-<div class="nav-group"><div class="nav-group-title">Content</div><ul><li><a href="../content/ux-writing.html">UX Writing</a></li></ul></div>
+<div class="nav-group"><div class="nav-group-title">콘텐츠</div><ul><li><a href="../content/ux-writing.html">UX Writing</a></li></ul></div>
 
 </nav>
 <main class="site-main" id="main">
-<article class="doc"><p class="doc-eyebrow">Foundations</p><h1 id="layout-레이아웃-그리드">Layout (레이아웃·그리드)</h1>
-<p>화면을 나누는 규격 — 브레이크포인트·컨테이너·12컬럼 그리드·간격 적용 규칙과 정형 레이아웃 3종. 값의 정본은 <code>--layout-*</code> 토큰(2026-07-15 신설).</p>
-<h2 id="브레이크포인트-3단계-홈페이지-실측-2026-07-26-design-md-정렬">브레이크포인트 — 3단계 (홈페이지 실측, 2026-07-26 design.md 정렬)</h2>
-<div class="table-wrap"><table><thead><tr><th>구간</th><th>값</th><th>실측</th><th>무엇이 바뀌나</th></tr></thead><tbody><tr><td><code>bp-sm</code></td><td>640px+</td><td><strong>83회(주 분기점)</strong></td><td>타이포 한 단계 상승, 섹션 여백 80→112px, 좌우 20→32px, 카드 여백 확대</td></tr><tr><td><code>bp-md</code></td><td>768px+</td><td>11회</td><td>푸터 12열 그리드 전개</td></tr><tr><td><code>bp-lg</code></td><td>1024px+</td><td>43회</td><td>헤더 메뉴·버튼 노출(햄버거 해제), 다단 그리드 완성</td></tr></tbody></table></div>
-<ul><li>기본(모바일, &lt;640px)은 1컬럼 스택 + 드로어 내비. <strong>대부분의 반응형 처리는 <code>bp-sm</code> 하나로 끝낸다</strong> — 구간을 늘리지 말 것.</li><li><code>xl</code>·<code>2xl</code>급 분기는 쓰지 않는다 — 1200px 컨테이너에서 성장이 멈춘다.</li><li><code>@media</code>에서는 CSS 변수를 쓸 수 없으므로 <strong>640·768·1024px 값 자체가 정본</strong>이다(<code>--layout-bp-sm</code>·<code>--layout-bp-md</code>·<code>--layout-bp-lg</code> 토큰과 항상 일치시킨다).</li></ul>
+<article class="doc"><p class="doc-eyebrow">기초</p><h1 id="layout-레이아웃-그리드">Layout (레이아웃·그리드)</h1>
+<p>화면을 나누는 값 — 브레이크포인트·컨테이너·12컬럼 그리드·간격. 값의 정본은 <code>--layout-*</code> 토큰이다. 무엇을 어떻게 배치할지는 화면이 담는 내용에 맞춰 정한다.</p>
+<h2 id="브레이크포인트">브레이크포인트</h2>
+<div class="table-wrap"><table><thead><tr><th>구간</th><th>값</th><th>흔히 바뀌는 것</th></tr></thead><tbody><tr><td>기본</td><td>~639px</td><td>한 줄로 쌓인 화면 + 서랍 메뉴</td></tr><tr><td><code>bp-sm</code></td><td>640px+</td><td>글자 한 단계, 좌우 여백 20→32px</td></tr><tr><td><code>bp-md</code></td><td>768px+</td><td>여러 열 그리드</td></tr><tr><td><code>bp-lg</code></td><td>1024px+</td><td>헤더 메뉴가 펼쳐진다</td></tr></tbody></table></div>
+<ul><li><code>@media</code>에서는 CSS 변수를 쓸 수 없으므로 <strong>640·768·1024px 값 자체가 정본</strong>이다(<code>--layout-bp-sm</code>·<code>--layout-bp-md</code>·<code>--layout-bp-lg</code> 토큰과 항상 일치시킨다).</li></ul>
 <h2 id="컨테이너-폭">컨테이너·폭</h2>
 <div class="table-wrap"><table><thead><tr><th>용도</th><th>토큰</th><th>값</th></tr></thead><tbody><tr><td>페이지 컨테이너 최대폭</td><td><code>--layout-container-max</code></td><td>1200px</td></tr><tr><td>본문(읽는 글) 최대폭</td><td><code>--layout-content-max</code></td><td>860px</td></tr><tr><td>사이드바 폭</td><td><code>--layout-sidebar-width</code></td><td>240px</td></tr></tbody></table></div>
-<ul><li>읽는 글(문서·블로그)은 컨테이너가 넓어도 <strong>본문은 860px</strong>을 넘기지 않는다(한 줄이 길면 가독성이 급락).</li><li>컨테이너 좌우 패딩: 모바일 <code>--space-5</code>, 데스크톱 <code>--space-8</code>.</li></ul>
+<ul><li>읽는 글(문서·블로그)은 컨테이너가 넓어도 <strong>본문은 860px</strong>까지 — 한 줄이 길면 다음 줄 첫머리를 놓친다.</li><li>컨테이너 좌우 여백: 휴대폰 <code>--space-6</code>(20px), 640px부터 <code>--space-8</code>(32px).</li></ul>
 <h2 id="12컬럼-그리드">12컬럼 그리드</h2>
 <div class="pi-demo" data-demo>
 <div class="pi-container">
@@ -94,7 +95,7 @@
 <div class="code-block"><div class="code-lang">css</div><pre><code>.pi-container {
   max-width: var(--layout-container-max);
   margin-inline: auto;
-  padding-inline: var(--space-5);
+  padding-inline: var(--space-6);
 }
 .pi-grid {
   display: grid;
@@ -107,33 +108,28 @@
 .pi-col-8 { grid-column: span 8; }
 .pi-col-12 { grid-column: span 12; }
 
-/* Tablet(768~1199): 절반 이하 칸은 6칸으로 확대 */
-@media (max-width: 1199px) {
+/* 768~1023: 절반 이하 칸은 6칸으로 확대 */
+@media (max-width: 1023px) {
   .pi-col-3, .pi-col-4 { grid-column: span 6; }
 }
-/* Mobile(&lt;768): 전부 한 컬럼 */
+/* 768 미만: 전부 한 컬럼 */
 @media (max-width: 767px) {
-  .pi-container { padding-inline: var(--space-5); }
   [class*="pi-col-"] { grid-column: span 12; }
 }
-@media (min-width: 1200px) {
+@media (min-width: 640px) {
   .pi-container { padding-inline: var(--space-8); }
 }</code></pre></div>
-<h2 id="간격-적용-규칙-스케일은-있는데-언제-뭘-쓰나">간격 적용 규칙 (스케일은 있는데 언제 뭘 쓰나)</h2>
-<div class="table-wrap"><table><thead><tr><th>자리</th><th>토큰</th><th>감각</th></tr></thead><tbody><tr><td>섹션 사이(세로 리듬)</td><td><code>--space-11</code> ~ <code>--space-13</code></td><td>주제가 바뀐다</td></tr><tr><td>제목 ↔ 본문</td><td><code>--space-3</code> ~ <code>--space-4</code></td><td>붙어 있다</td></tr><tr><td>문단 사이</td><td><code>--space-4</code></td><td>숨 고르기</td></tr><tr><td>카드 그리드 gap</td><td><code>--space-5</code></td><td>한 무리</td></tr><tr><td>카드 내부 패딩</td><td><code>--card-pad</code></td><td>컴포넌트 토큰 우선</td></tr></tbody></table></div>
-<ul><li>규칙: <strong>같은 위계 = 같은 간격</strong>. 섹션마다 간격이 다르면 위계가 무너진다.</li><li>임의 px를 만들지 말고 스케일에서 고른다 — 스케일에 없는 간격이 필요하면 설계를 의심한다.</li></ul>
-<h2 id="정형-레이아웃-3종-자주-쓰는-화면의-기본형">정형 레이아웃 3종 (자주 쓰는 화면의 기본형)</h2>
-<h3 id="히어로-카드-그리드-마케팅-소개">① 히어로 + 카드 그리드 (마케팅·소개)</h3>
-<div class="code-block"><div class="code-lang">css</div><pre><code>.pi-layout-hero { padding-block: var(--space-13); text-align: center; }
-.pi-layout-hero .pi-layout-hero__copy { max-width: var(--layout-content-max); margin-inline: auto; }
-.pi-layout-hero + .pi-grid { margin-top: var(--space-10); }</code></pre></div>
-<p>히어로(핵심 카피 1개 + CTA 버튼 1개) 아래 3~4칸 카드 그리드. 히어로에 문장을 쌓지 않는다 — 한 화면 한 메시지.</p>
-<h3 id="문서형-가이드-매뉴얼-이-문서-사이트가-이-형태">② 문서형 (가이드·매뉴얼 — 이 문서 사이트가 이 형태)</h3>
+<h2 id="간격-적용-규칙">간격 적용 규칙</h2>
+<div class="table-wrap"><table><thead><tr><th>자리</th><th>시작값</th><th>감각</th></tr></thead><tbody><tr><td>섹션 사이(세로 리듬)</td><td><code>--space-12</code> ~ <code>--space-14</code></td><td>주제가 바뀐다</td></tr><tr><td>제목 ↔ 본문</td><td><code>--space-3</code> ~ <code>--space-4</code></td><td>붙어 있다</td></tr><tr><td>문단 사이</td><td><code>--space-4</code></td><td>숨 고르기</td></tr><tr><td>카드 그리드 gap</td><td><code>--space-5</code></td><td>한 무리</td></tr><tr><td>카드 내부 패딩</td><td><code>--card-pad</code></td><td>컴포넌트 토큰 우선</td></tr></tbody></table></div>
+<ul><li>가까운 것은 붙이고 다른 것은 띄운다. 모든 간격이 같으면 모든 것이 같은 무게가 된다.</li><li>간격은 스케일(<code>--space-*</code>)에서 고른다. 화면이 달라도 결이 맞는다. 장면에 이유가 있으면 시작값에서 벗어난다.</li></ul>
+<h2 id="작업-화면의-기본형">작업 화면의 기본형</h2>
+<p>찾고 고르고 읽는 화면은 익숙한 틀이 편하다. 소개·판매 화면에는 정해 둔 틀이 없다 — 내용에 맞춰 새로 짠다.</p>
+<h3 id="문서형-가이드-매뉴얼-이-문서-사이트가-이-형태">문서형 (가이드·매뉴얼 — 이 문서 사이트가 이 형태)</h3>
 <div class="code-block"><div class="code-lang">css</div><pre><code>.pi-layout-doc { display: grid; grid-template-columns: var(--layout-sidebar-width) minmax(0, 1fr); }
 .pi-layout-doc__main { max-width: var(--layout-content-max); margin-inline: auto; padding: var(--space-8); }
 @media (max-width: 767px) { .pi-layout-doc { grid-template-columns: 1fr; } }</code></pre></div>
 <p>좌 고정 사이드바(내비) + 본문 860px. 모바일에서 사이드바는 드로어로 전환.</p>
-<h3 id="카탈로그형-제품-목록-안전표지-카탈로그-등">③ 카탈로그형 (제품 목록 — 안전표지 카탈로그 등)</h3>
+<h3 id="카탈로그형-제품-목록-안전표지-카탈로그-등">카탈로그형 (제품 목록 — 안전표지 카탈로그 등)</h3>
 <div class="code-block"><div class="code-lang">css</div><pre><code>.pi-layout-catalog__grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(var(--layout-sidebar-width), 1fr));

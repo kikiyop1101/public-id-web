@@ -71,7 +71,6 @@
   transition: background var(--duration-base) var(--easing-out),
               color var(--duration-base) var(--easing-out),
               border-color var(--duration-base) var(--easing-out),
-              transform var(--duration-base) var(--easing-out),
               filter var(--duration-base) var(--easing-out);
 }
 .pi-button--sm { height: var(--button-height-sm); padding: 0 var(--button-pad-x-sm); font-size: var(--font-size-sm); }
@@ -80,66 +79,66 @@
 .pi-button--arch {
   background: var(--button-arch-bg);
   color: var(--button-arch-fg);
-  box-shadow: var(--button-arch-shadow);
 }
-.pi-button--arch:hover { transform: translateY(-2px); filter: brightness(1.05); }
+.pi-button--arch:hover { filter: brightness(1.05); }
 
 .pi-button--navy { background: var(--button-navy-bg); color: var(--button-navy-fg); }
-.pi-button--navy:hover { background: var(--button-navy-bg-hover); transform: translateY(-2px); }
+.pi-button--navy:hover { background: var(--button-navy-bg-hover); }
 
 .pi-button--outline {
   background: transparent;
   border: var(--border-thin) solid var(--button-outline-border);
   color: var(--button-outline-fg);
 }
-.pi-button--outline:hover { border-color: var(--button-outline-border-hover); color: var(--button-outline-fg-hover); }
+/* 페이퍼(타이벡) 바탕을 깐 칸에 pi-paper를 붙인다 — 옅은 테두리만으로는 버튼으로 안 보인다 */
+.pi-paper .pi-button--outline {
+  background: color-mix(in srgb, var(--color-surface-default) 72%, transparent);
+  border-color: var(--color-gray-400);
+}
+.pi-button--outline:hover, .pi-paper .pi-button--outline:hover { border-color: var(--button-outline-border-hover); color: var(--button-outline-fg-hover); }
 
 .pi-button--light { background: var(--button-light-bg); color: var(--button-light-fg); }
 .pi-button--light:hover { background: var(--button-light-bg-hover); }
 
 .pi-button--teal { background: var(--button-teal-bg); color: var(--button-teal-fg); }
-.pi-button--teal:hover { background: var(--button-teal-bg-hover); transform: translateY(-2px); }
+.pi-button--teal:hover { background: var(--button-teal-bg-hover); }
 
 .pi-button:focus-visible { outline: none; box-shadow: var(--focus-ring); }
-.pi-button:disabled { opacity: var(--button-disabled-opacity); cursor: not-allowed; transform: none; }
+.pi-button:disabled { opacity: var(--button-disabled-opacity); cursor: not-allowed; }
 
 @media (prefers-reduced-motion: reduce) {
   .pi-button { transition: none; }
-  .pi-button:hover { transform: none; }
 }
 
 /* === callout-alert === */
 .pi-callout,
 .pi-alert {
-  position: relative;
-  display: flex;
-  gap: var(--space-3);
+  display: flex; align-items: flex-start;
+  gap: var(--space-4);
   padding: var(--callout-pad);
-  padding-left: var(--space-5);
+  border: var(--border-thin) solid var(--callout-border);
   border-radius: var(--callout-radius);
   word-break: keep-all;
 }
-.pi-callout__bar,
-.pi-alert__bar {
-  position: absolute; left: 0; top: 0; bottom: 0;
-  width: var(--space-1);
-  border-radius: var(--callout-radius) 0 0 var(--callout-radius);
-}
 .pi-callout { background: var(--callout-bg); color: var(--color-text-secondary); }
-.pi-callout__bar { background: var(--callout-border); }
-.pi-callout__body { margin: 0; font: var(--text-body-sm); }
+.pi-callout .pi-callout__body { margin: 0; font: var(--text-body-sm); color: inherit; }
 
+.pi-alert { color: var(--color-text-primary); }
+.pi-alert__icon {
+  flex: none; width: var(--space-6); height: var(--space-6);
+  fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+}
 .pi-alert__title { display: block; font-size: var(--font-size-sm); font-weight: var(--font-weight-bold); }
-.pi-alert__text { margin: var(--space-1) 0 0; font: var(--text-body-sm); }
+.pi-alert .pi-alert__text { margin: var(--space-1) 0 0; font: var(--text-body-sm); color: inherit; }
 
-.pi-alert--info { background: var(--color-state-info-bg); color: var(--color-state-info-fg); }
-.pi-alert--info .pi-alert__bar { background: var(--color-state-info-solid); }
-.pi-alert--success { background: var(--color-state-success-bg); color: var(--color-state-success-fg); }
-.pi-alert--success .pi-alert__bar { background: var(--color-state-success-solid); }
-.pi-alert--warning { background: var(--color-state-warning-bg); color: var(--color-state-warning-fg); }
-.pi-alert--warning .pi-alert__bar { background: var(--color-state-warning-solid); }
-.pi-alert--danger { background: var(--color-state-danger-bg); color: var(--color-state-danger-fg); }
-.pi-alert--danger .pi-alert__bar { background: var(--color-state-danger-solid); }
+.pi-alert--info { background: var(--color-state-info-bg); border-color: var(--color-state-info-border); }
+.pi-alert--info .pi-alert__icon { color: var(--color-state-info-fg); }
+.pi-alert--success { background: var(--color-state-success-bg); border-color: var(--color-state-success-border); }
+.pi-alert--success .pi-alert__icon { color: var(--color-state-success-fg); }
+.pi-alert--warning { background: var(--color-state-warning-bg); border-color: var(--color-state-warning-border); }
+.pi-alert--warning .pi-alert__icon { color: var(--color-state-warning-fg); }
+.pi-alert--danger { background: var(--color-state-danger-bg); border-color: var(--color-state-danger-border); }
+.pi-alert--danger .pi-alert__icon { color: var(--color-state-danger-fg); }
 
 /* === card === */
 .pi-card {
@@ -171,15 +170,13 @@
 
 a.pi-card {
   display: block; text-decoration: none;
-  transition: box-shadow var(--duration-base) var(--easing-out),
-              transform var(--duration-base) var(--easing-out);
+  transition: border-color var(--duration-base) var(--easing-out);
 }
-a.pi-card:hover { box-shadow: var(--card-shadow-hover); transform: translateY(calc(var(--space-1) * -1)); }
+a.pi-card:hover { border-color: var(--color-brand-primary); }
 a.pi-card:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 
 @media (prefers-reduced-motion: reduce) {
   a.pi-card { transition: none; }
-  a.pi-card:hover { transform: none; }
 }
 
 /* === chip-badge === */
@@ -202,7 +199,7 @@ button.pi-chip, .pi-chip--selectable {
 }
 .pi-chip--selectable:hover { background: var(--color-gray-200); }
 .pi-chip--selectable:focus-visible { outline: none; box-shadow: var(--focus-ring); }
-.pi-chip--selectable[aria-pressed="true"] { background: var(--color-brand-primary); color: var(--color-text-on-brand); }
+.pi-chip--selectable[aria-pressed="true"] { background: var(--color-brand-primary-active); color: var(--color-text-on-brand); }
 .pi-chip--selectable:disabled { opacity: var(--opacity-disabled); cursor: not-allowed; }
 .pi-chip__remove {
   display: inline-flex; align-items: center; justify-content: center;
@@ -225,7 +222,7 @@ button.pi-chip, .pi-chip--selectable {
   word-break: keep-all;
 }
 .pi-badge--success { background: var(--color-state-success-bg); color: var(--color-state-success-fg); }
-.pi-badge--warning { background: var(--color-state-warning-bg); color: var(--color-state-warning-fg); }
+.pi-badge--warning { background: var(--color-state-warning-bg); color: var(--color-state-warning-text); }
 .pi-badge--danger { background: var(--color-state-danger-bg); color: var(--color-state-danger-fg); }
 
 @media (prefers-reduced-motion: reduce) { .pi-chip--selectable { transition: none; } }
@@ -581,7 +578,11 @@ a.pi-pagination__link:focus-visible { outline: none; box-shadow: var(--focus-rin
               transform var(--duration-base) var(--easing-out);
 }
 .pi-toast.is-visible { opacity: 1; transform: translateY(0); }
-.pi-toast--warning { border-left: var(--border-thick) solid var(--color-state-warning-solid); }
+.pi-toast__icon {
+  flex: none; width: var(--space-6); height: var(--space-6);
+  fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+}
+.pi-toast--warning .pi-toast__icon { color: var(--color-state-warning-solid); }
 @media (prefers-reduced-motion: reduce) { .pi-toast { transition: none; } }
 
 /* === tooltip === */
@@ -624,7 +625,7 @@ a.pi-pagination__link:focus-visible { outline: none; box-shadow: var(--focus-rin
 .pi-container {
   max-width: var(--layout-container-max);
   margin-inline: auto;
-  padding-inline: var(--space-5);
+  padding-inline: var(--space-6);
 }
 .pi-grid {
   display: grid;
@@ -637,23 +638,17 @@ a.pi-pagination__link:focus-visible { outline: none; box-shadow: var(--focus-rin
 .pi-col-8 { grid-column: span 8; }
 .pi-col-12 { grid-column: span 12; }
 
-/* Tablet(768~1199): 절반 이하 칸은 6칸으로 확대 */
-@media (max-width: 1199px) {
+/* 768~1023: 절반 이하 칸은 6칸으로 확대 */
+@media (max-width: 1023px) {
   .pi-col-3, .pi-col-4 { grid-column: span 6; }
 }
-/* Mobile(<768): 전부 한 컬럼 */
+/* 768 미만: 전부 한 컬럼 */
 @media (max-width: 767px) {
-  .pi-container { padding-inline: var(--space-5); }
   [class*="pi-col-"] { grid-column: span 12; }
 }
-@media (min-width: 1200px) {
+@media (min-width: 640px) {
   .pi-container { padding-inline: var(--space-8); }
 }
-
-/* === guide:guidelines/layout.md === */
-.pi-layout-hero { padding-block: var(--space-13); text-align: center; }
-.pi-layout-hero .pi-layout-hero__copy { max-width: var(--layout-content-max); margin-inline: auto; }
-.pi-layout-hero + .pi-grid { margin-top: var(--space-10); }
 
 /* === guide:guidelines/layout.md === */
 .pi-layout-doc { display: grid; grid-template-columns: var(--layout-sidebar-width) minmax(0, 1fr); }

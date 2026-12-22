@@ -1,4 +1,5 @@
 <!doctype html>
+<!-- 자동 생성(build/build-site.mjs) — 직접 고치지 말 것: components·guidelines·tokens를 고치고 다시 빌드한다 -->
 <html lang="ko">
 <head>
 <meta charset="utf-8">
@@ -50,7 +51,7 @@
 <div class="site-body">
 <nav class="site-nav" aria-label="문서 목차">
 <div class="nav-group"><div class="nav-group-title">시작</div><ul><li><a href="../index.html">홈 · 원칙</a></li></ul></div>
-<div class="nav-group"><div class="nav-group-title">Foundations</div><ul><li><a href="../foundations/color.html">Color</a></li><li><a href="../foundations/typography.html">Typography</a></li><li><a href="../foundations/spacing.html">Spacing</a></li><li><a href="../foundations/motion.html">Motion</a></li><li><a href="../foundations/layout.html">Layout</a></li></ul></div>
+<div class="nav-group"><div class="nav-group-title">기초</div><ul><li><a href="../foundations/color.html">Color</a></li><li><a href="../foundations/typography.html">Typography</a></li><li><a href="../foundations/spacing.html">Spacing</a></li><li><a href="../foundations/motion.html">Motion</a></li><li><a href="../foundations/layout.html">Layout</a></li></ul></div>
 <div class="nav-group"><div class="nav-group-title">컴포넌트 — 액션</div><ul><li><a href="../components/button.html">Button</a></li><li><a href="../components/link.html">Link</a></li></ul></div>
 <div class="nav-group"><div class="nav-group-title">컴포넌트 — 컨테이너</div><ul><li><a href="../components/card.html">Card</a></li><li><a href="../components/callout-alert.html" class="active" aria-current="page">Callout · Alert</a></li><li><a href="../components/accordion.html">Accordion · Disclosure</a></li></ul></div>
 <div class="nav-group"><div class="nav-group-title">컴포넌트 — 내비게이션</div><ul><li><a href="../components/tab.html">Tab</a></li><li><a href="../components/breadcrumb.html">Breadcrumb</a></li><li><a href="../components/pagination.html">Pagination</a></li><li><a href="../components/skip-link.html">Skip Link</a></li><li><a href="../components/step-indicator.html">Step Indicator</a></li></ul></div>
@@ -58,51 +59,49 @@
 <div class="nav-group"><div class="nav-group-title">컴포넌트 — 데이터</div><ul><li><a href="../components/table.html">Table</a></li><li><a href="../components/kpi.html">KPI / Stat</a></li><li><a href="../components/chip-badge.html">Chip · Badge</a></li></ul></div>
 <div class="nav-group"><div class="nav-group-title">컴포넌트 — 오버레이</div><ul><li><a href="../components/modal.html">Modal</a></li><li><a href="../components/toast.html">Toast</a></li><li><a href="../components/tooltip.html">Tooltip</a></li></ul></div>
 <div class="nav-group"><div class="nav-group-title">컴포넌트 — 피드백</div><ul><li><a href="../components/spinner.html">Spinner</a></li></ul></div>
-<div class="nav-group"><div class="nav-group-title">Content</div><ul><li><a href="../content/ux-writing.html">UX Writing</a></li></ul></div>
+<div class="nav-group"><div class="nav-group-title">콘텐츠</div><ul><li><a href="../content/ux-writing.html">UX Writing</a></li></ul></div>
 
 </nav>
 <main class="site-main" id="main">
-<article class="doc"><p class="doc-eyebrow">Components · 컨테이너</p><h1 id="callout-alert-콜아웃-상태-알림">Callout · Alert (콜아웃·상태 알림)</h1>
+<article class="doc"><p class="doc-eyebrow">컴포넌트 · 컨테이너</p><h1 id="callout-alert-콜아웃-상태-알림">Callout · Alert (콜아웃·상태 알림)</h1>
 <p>페이지에 상주하는 보조 설명(Callout)과 의미별 상태 메시지(Alert 4종). 의미는 색과 텍스트로 함께 전달한다.</p>
 <h2 id="정의">정의</h2>
 <p>페이지에 상주하며 보조 설명이나 상태 메시지를 색과 텍스트로 함께 전달하는 컴포넌트다.</p>
 <h2 id="anatomy">Anatomy</h2>
 <svg viewBox="0 0 420 110" width="420" height="110" role="img" aria-label="상태 알림 해부도" style="max-width:100%">
-  <rect x="70" y="34" width="300" height="60" rx="8" fill="var(--color-state-info-bg)"/>
-  <rect x="70" y="34" width="4" height="60" fill="var(--color-state-info-solid)"/>
+  <rect x="70" y="34" width="300" height="60" rx="12" fill="var(--color-state-info-bg)" stroke="var(--color-state-info-border)"/>
   <circle cx="96" cy="64" r="9" fill="none" stroke="var(--color-state-info-fg)" stroke-width="2"/>
   <text x="93" y="69" font-size="12" font-weight="700" fill="var(--color-state-info-fg)">i</text>
-  <text x="118" y="60" font-size="12" font-weight="700" fill="var(--color-state-info-fg)">인증 안내</text>
-  <text x="118" y="80" font-size="11" fill="var(--color-state-info-fg)">HP Latex 잉크 GREENGUARD GOLD(UL 2818)</text>
-  <line x1="76" y1="34" x2="76" y2="18" stroke="currentColor" stroke-dasharray="4 3"/>
-  <text x="44" y="14" font-size="12" fill="currentColor">① 좌측 바</text>
+  <text x="118" y="60" font-size="12" font-weight="700" fill="var(--color-text-primary)">인증 안내</text>
+  <text x="118" y="80" font-size="11" fill="var(--color-text-primary)">HP Latex 잉크 GREENGUARD GOLD(UL 2818)</text>
+  <line x1="84" y1="34" x2="84" y2="18" stroke="currentColor" stroke-dasharray="4 3"/>
+  <text x="10" y="14" font-size="12" fill="currentColor">① 면과 테두리</text>
   <line x1="96" y1="55" x2="96" y2="18" stroke="currentColor" stroke-dasharray="4 3"/>
   <text x="104" y="14" font-size="12" fill="currentColor">② 아이콘</text>
   <line x1="240" y1="34" x2="240" y2="18" stroke="currentColor" stroke-dasharray="4 3"/>
   <text x="248" y="14" font-size="12" fill="currentColor">③ 본문</text>
 </svg>
-<div class="table-wrap"><table><thead><tr><th>부위</th><th>토큰</th></tr></thead><tbody><tr><td>① 좌측 바</td><td>의미 색 <code>--color-state-{종류}-solid</code>(4px) — 텍스트와 병행(색맹 대비)</td></tr><tr><td>② 아이콘(선택)</td><td>라인 SVG, <code>stroke</code>=<code>--color-state-{종류}-fg</code>, <code>aria-hidden</code></td></tr><tr><td>③ 본문</td><td>배경 <code>--color-state-{종류}-bg</code> · 글자 <code>--color-state-{종류}-fg</code> · 패딩 <code>--callout-pad</code></td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>부위</th><th>토큰</th></tr></thead><tbody><tr><td>① 면과 테두리</td><td>배경 <code>--color-state-{종류}-bg</code> · 테두리 <code>--color-state-{종류}-border</code>(1px) · 모서리 <code>--callout-radius</code> · 패딩 <code>--callout-pad</code></td></tr><tr><td>② 아이콘</td><td>라인 SVG, <code>stroke</code>=<code>--color-state-{종류}-fg</code>, <code>aria-hidden</code></td></tr><tr><td>③ 본문</td><td>제목과 글 모두 <code>--color-text-primary</code> — 색은 면과 아이콘이 맡는다</td></tr></tbody></table></div>
 <h2 id="변형">변형</h2>
 <div class="table-wrap"><table><thead><tr><th>변형</th><th>용도</th></tr></thead><tbody><tr><td>Callout</td><td>중립 톤 보조 설명·팁(의미 색 없음)</td></tr><tr><td>Alert · info</td><td>안내·인증 사실 전달</td></tr><tr><td>Alert · success</td><td>완료·통과 확인</td></tr><tr><td>Alert · warning</td><td>주의·조건부(동절기 시공 등)</td></tr><tr><td>Alert · danger</td><td>오류·금지 표현 경고</td></tr></tbody></table></div>
 <h2 id="상태">상태</h2>
-<div class="table-wrap"><table><thead><tr><th>종류</th><th>좌측 바(solid)</th><th>배경(bg)</th><th>글자(fg)</th></tr></thead><tbody><tr><td>Callout</td><td><code>--callout-border</code></td><td><code>--callout-bg</code></td><td><code>--color-text-secondary</code></td></tr><tr><td>info</td><td><code>--color-state-info-solid</code></td><td><code>--color-state-info-bg</code></td><td><code>--color-state-info-fg</code></td></tr><tr><td>success</td><td><code>--color-state-success-solid</code></td><td><code>--color-state-success-bg</code></td><td><code>--color-state-success-fg</code></td></tr><tr><td>warning</td><td><code>--color-state-warning-solid</code></td><td><code>--color-state-warning-bg</code></td><td><code>--color-state-warning-fg</code></td></tr><tr><td>danger</td><td><code>--color-state-danger-solid</code></td><td><code>--color-state-danger-bg</code></td><td><code>--color-state-danger-fg</code></td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>종류</th><th>테두리(border)</th><th>배경(bg)</th><th>아이콘(fg)</th></tr></thead><tbody><tr><td>Callout</td><td><code>--callout-border</code></td><td><code>--callout-bg</code></td><td>없음 — 글자 <code>--color-text-secondary</code></td></tr><tr><td>info</td><td><code>--color-state-info-border</code></td><td><code>--color-state-info-bg</code></td><td><code>--color-state-info-fg</code></td></tr><tr><td>success</td><td><code>--color-state-success-border</code></td><td><code>--color-state-success-bg</code></td><td><code>--color-state-success-fg</code></td></tr><tr><td>warning</td><td><code>--color-state-warning-border</code></td><td><code>--color-state-warning-bg</code></td><td><code>--color-state-warning-fg</code></td></tr><tr><td>danger</td><td><code>--color-state-danger-border</code></td><td><code>--color-state-danger-bg</code></td><td><code>--color-state-danger-fg</code></td></tr></tbody></table></div>
 <h2 id="do-don-t">Do / Don't</h2>
-<div class="dd-pair"><div class="dd-card dd-do"><div class="dd-label">Do</div><ul><li>색과 텍스트를 <strong>함께</strong> 쓴다 — 색을 못 보는 사용자도 제목·아이콘·문구로 의미를 안다.</li><li>warning·danger에는 무엇을 어떻게 해야 하는지 행동을 함께 안내한다.</li><li>상시 안내는 Callout·Alert, 저장·발행 같은 순간 피드백은 Toast로 구분한다.</li></ul></div><div class="dd-card dd-dont"><div class="dd-label">Don't</div><ul><li>의미를 좌측 바 색만으로 전달하지 말 것 — 색맹 사용자에게 사라진다.</li><li>한 화면에 danger를 여러 개 띄우지 말 것 — 경고가 흔해지면 무시된다.</li><li>긴 여러 문단을 넣지 말 것 — 핵심 1~2문장, 상세는 Link로 위임한다.</li></ul></div></div>
+<div class="dd-pair"><div class="dd-card dd-do"><div class="dd-label">Do</div><ul><li>색과 텍스트를 <strong>함께</strong> 쓴다 — 색을 못 보는 사용자도 제목·아이콘·문구로 의미를 안다.</li><li>warning·danger에는 무엇을 어떻게 해야 하는지 행동을 함께 안내한다.</li><li>상시 안내는 Callout·Alert, 저장·발행 같은 순간 피드백은 Toast로 구분한다.</li></ul></div><div class="dd-card dd-dont"><div class="dd-label">Don't</div><ul><li>의미를 배경색만으로 전달하지 말 것 — 색을 못 보는 사용자에게 사라진다.</li><li>왼쪽에 두꺼운 색 줄을 세우지 말 것 — AI가 만든 화면에서 가장 흔한 모양이다(design.md §8).</li><li>한 화면에 danger를 여러 개 띄우지 말 것 — 경고가 흔해지면 무시된다.</li><li>긴 여러 문단을 넣지 말 것 — 핵심 1~2문장, 상세는 Link로 위임한다.</li></ul></div></div>
 <h2 id="콘텐츠-규칙">콘텐츠 규칙</h2>
 <ul><li>제목(선택)은 상태를 요약하는 명사구("인증 안내", "시공 주의").</li><li>본문은 1~2문장, danger·warning은 원인 + 행동("… 금지어입니다. 다른 표현으로 바꾸세요").</li><li>인증 사실은 정본대로만 적는다("GREENGUARD GOLD(UL 2818)" — 'KS'·'KC'·'환경부 인증' 표기 금지).</li><li>아이콘만으로 의미를 대신하지 않는다(아이콘 + 텍스트).</li></ul>
 <h2 id="키보드-인터랙션">키보드 인터랙션</h2>
 <p>해당 없음 — 정적 안내 요소는 포커스를 받지 않는다. 안에 링크·닫기 버튼을 둘 경우에만 그 요소가 각 컴포넌트(Link·Button) 규칙대로 포커스를 받는다.</p>
 <h2 id="접근성">접근성</h2>
-<ul><li>Alert에는 <code>role="status"</code>(정보성) 또는 <code>role="alert"</code>(경고·즉시성)를 준다.</li><li>의미는 색 + 텍스트 + 아이콘 3중으로 전달한다 — 각 <code>-fg</code> on <code>-bg</code> 조합은 AA 확보값.</li><li>장식 아이콘은 <code>aria-hidden="true"</code>(의미는 텍스트가 전달). 기준: <code>../guidelines/accessibility.md</code>.</li></ul>
+<ul><li>Alert에는 <code>role="status"</code>(정보성) 또는 <code>role="alert"</code>(경고·즉시성)를 준다.</li><li>의미는 색·텍스트·아이콘으로 함께 전달한다. 글자는 <code>--color-text-primary</code>라 네 면 모두 AA를 넘고, 아이콘은 3:1을 넘는다(warning이 3.8:1로 가장 낮다 — 이 색을 작은 글자에 쓰지 않는다).</li><li>장식 아이콘은 <code>aria-hidden="true"</code>(의미는 텍스트가 전달). 기준: <code>../guidelines/accessibility.md</code>.</li></ul>
 <h2 id="코드">코드</h2>
 <div class="pi-demo" data-demo>
 <div class="pi-callout">
-  <span class="pi-callout__bar" aria-hidden="true"></span>
   <p class="pi-callout__body">디자인구독은 매월 필요한 만큼만 신청할 수 있습니다.</p>
 </div>
 
 <div class="pi-alert pi-alert--info" role="status">
-  <span class="pi-alert__bar" aria-hidden="true"></span>
+  <svg class="pi-alert__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
   <div class="pi-alert__body">
     <strong class="pi-alert__title">인증 안내</strong>
     <p class="pi-alert__text">HP Latex 잉크 GREENGUARD GOLD(UL 2818) 인증 친환경 라텍스 잉크로 인쇄한 노면표시재입니다.</p>
@@ -110,7 +109,7 @@
 </div>
 
 <div class="pi-alert pi-alert--warning" role="status">
-  <span class="pi-alert__bar" aria-hidden="true"></span>
+  <svg class="pi-alert__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
   <div class="pi-alert__body">
     <strong class="pi-alert__title">시공 주의</strong>
     <p class="pi-alert__text">노면 온도가 낮은 동절기에는 시공 일정을 협의해 주세요.</p>
@@ -118,7 +117,7 @@
 </div>
 
 <div class="pi-alert pi-alert--danger" role="alert">
-  <span class="pi-alert__bar" aria-hidden="true"></span>
+  <svg class="pi-alert__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 9-6 6"/><path d="M2.586 16.726A2 2 0 0 1 2 15.312V8.688a2 2 0 0 1 .586-1.414l4.688-4.688A2 2 0 0 1 8.688 2h6.624a2 2 0 0 1 1.414.586l4.688 4.688A2 2 0 0 1 22 8.688v6.624a2 2 0 0 1-.586 1.414l-4.688 4.688a2 2 0 0 1-1.414.586H8.688a2 2 0 0 1-1.414-.586z"/><path d="m9 9 6 6"/></svg>
   <div class="pi-alert__body">
     <strong class="pi-alert__title">발행 중단</strong>
     <p class="pi-alert__text">허용되지 않는 표현이 있어 발행을 중단했습니다. 표현을 수정한 뒤 다시 시도하세요.</p>
@@ -126,12 +125,11 @@
 </div>
 </div>
 <div class="code-block"><div class="code-lang">html</div><pre><code>&lt;div class="pi-callout"&gt;
-  &lt;span class="pi-callout__bar" aria-hidden="true"&gt;&lt;/span&gt;
   &lt;p class="pi-callout__body"&gt;디자인구독은 매월 필요한 만큼만 신청할 수 있습니다.&lt;/p&gt;
 &lt;/div&gt;
 
 &lt;div class="pi-alert pi-alert--info" role="status"&gt;
-  &lt;span class="pi-alert__bar" aria-hidden="true"&gt;&lt;/span&gt;
+  &lt;svg class="pi-alert__icon" viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="10"/&gt;&lt;path d="M12 16v-4"/&gt;&lt;path d="M12 8h.01"/&gt;&lt;/svg&gt;
   &lt;div class="pi-alert__body"&gt;
     &lt;strong class="pi-alert__title"&gt;인증 안내&lt;/strong&gt;
     &lt;p class="pi-alert__text"&gt;HP Latex 잉크 GREENGUARD GOLD(UL 2818) 인증 친환경 라텍스 잉크로 인쇄한 노면표시재입니다.&lt;/p&gt;
@@ -139,7 +137,7 @@
 &lt;/div&gt;
 
 &lt;div class="pi-alert pi-alert--warning" role="status"&gt;
-  &lt;span class="pi-alert__bar" aria-hidden="true"&gt;&lt;/span&gt;
+  &lt;svg class="pi-alert__icon" viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/&gt;&lt;path d="M12 9v4"/&gt;&lt;path d="M12 17h.01"/&gt;&lt;/svg&gt;
   &lt;div class="pi-alert__body"&gt;
     &lt;strong class="pi-alert__title"&gt;시공 주의&lt;/strong&gt;
     &lt;p class="pi-alert__text"&gt;노면 온도가 낮은 동절기에는 시공 일정을 협의해 주세요.&lt;/p&gt;
@@ -147,7 +145,7 @@
 &lt;/div&gt;
 
 &lt;div class="pi-alert pi-alert--danger" role="alert"&gt;
-  &lt;span class="pi-alert__bar" aria-hidden="true"&gt;&lt;/span&gt;
+  &lt;svg class="pi-alert__icon" viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;path d="m15 9-6 6"/&gt;&lt;path d="M2.586 16.726A2 2 0 0 1 2 15.312V8.688a2 2 0 0 1 .586-1.414l4.688-4.688A2 2 0 0 1 8.688 2h6.624a2 2 0 0 1 1.414.586l4.688 4.688A2 2 0 0 1 22 8.688v6.624a2 2 0 0 1-.586 1.414l-4.688 4.688a2 2 0 0 1-1.414.586H8.688a2 2 0 0 1-1.414-.586z"/&gt;&lt;path d="m9 9 6 6"/&gt;&lt;/svg&gt;
   &lt;div class="pi-alert__body"&gt;
     &lt;strong class="pi-alert__title"&gt;발행 중단&lt;/strong&gt;
     &lt;p class="pi-alert__text"&gt;허용되지 않는 표현이 있어 발행을 중단했습니다. 표현을 수정한 뒤 다시 시도하세요.&lt;/p&gt;
@@ -155,37 +153,34 @@
 &lt;/div&gt;</code></pre></div>
 <div class="code-block"><div class="code-lang">css</div><pre><code>.pi-callout,
 .pi-alert {
-  position: relative;
-  display: flex;
-  gap: var(--space-3);
+  display: flex; align-items: flex-start;
+  gap: var(--space-4);
   padding: var(--callout-pad);
-  padding-left: var(--space-5);
+  border: var(--border-thin) solid var(--callout-border);
   border-radius: var(--callout-radius);
   word-break: keep-all;
 }
-.pi-callout__bar,
-.pi-alert__bar {
-  position: absolute; left: 0; top: 0; bottom: 0;
-  width: var(--space-1);
-  border-radius: var(--callout-radius) 0 0 var(--callout-radius);
-}
 .pi-callout { background: var(--callout-bg); color: var(--color-text-secondary); }
-.pi-callout__bar { background: var(--callout-border); }
-.pi-callout__body { margin: 0; font: var(--text-body-sm); }
+.pi-callout .pi-callout__body { margin: 0; font: var(--text-body-sm); color: inherit; }
 
+.pi-alert { color: var(--color-text-primary); }
+.pi-alert__icon {
+  flex: none; width: var(--space-6); height: var(--space-6);
+  fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+}
 .pi-alert__title { display: block; font-size: var(--font-size-sm); font-weight: var(--font-weight-bold); }
-.pi-alert__text { margin: var(--space-1) 0 0; font: var(--text-body-sm); }
+.pi-alert .pi-alert__text { margin: var(--space-1) 0 0; font: var(--text-body-sm); color: inherit; }
 
-.pi-alert--info { background: var(--color-state-info-bg); color: var(--color-state-info-fg); }
-.pi-alert--info .pi-alert__bar { background: var(--color-state-info-solid); }
-.pi-alert--success { background: var(--color-state-success-bg); color: var(--color-state-success-fg); }
-.pi-alert--success .pi-alert__bar { background: var(--color-state-success-solid); }
-.pi-alert--warning { background: var(--color-state-warning-bg); color: var(--color-state-warning-fg); }
-.pi-alert--warning .pi-alert__bar { background: var(--color-state-warning-solid); }
-.pi-alert--danger { background: var(--color-state-danger-bg); color: var(--color-state-danger-fg); }
-.pi-alert--danger .pi-alert__bar { background: var(--color-state-danger-solid); }</code></pre></div>
+.pi-alert--info { background: var(--color-state-info-bg); border-color: var(--color-state-info-border); }
+.pi-alert--info .pi-alert__icon { color: var(--color-state-info-fg); }
+.pi-alert--success { background: var(--color-state-success-bg); border-color: var(--color-state-success-border); }
+.pi-alert--success .pi-alert__icon { color: var(--color-state-success-fg); }
+.pi-alert--warning { background: var(--color-state-warning-bg); border-color: var(--color-state-warning-border); }
+.pi-alert--warning .pi-alert__icon { color: var(--color-state-warning-fg); }
+.pi-alert--danger { background: var(--color-state-danger-bg); border-color: var(--color-state-danger-border); }
+.pi-alert--danger .pi-alert__icon { color: var(--color-state-danger-fg); }</code></pre></div>
 <h2 id="changelog">Changelog</h2>
-<div class="table-wrap"><table><thead><tr><th>날짜</th><th>변경</th></tr></thead><tbody><tr><td>2026-07-15</td><td>문서 계약(10섹션) 적용 — Callout·Alert 통합 문서화, Anatomy 도해·상태 토큰 매트릭스·색+텍스트 병행 원칙·코드 신설, 기존 규격 승계</td></tr></tbody></table></div></article>
+<div class="table-wrap"><table><thead><tr><th>날짜</th><th>변경</th></tr></thead><tbody><tr><td>2026-12-22</td><td>두꺼운 색 왼줄을 빼고 면 + 가는 테두리 + 아이콘으로(design.md §8), 글자는 본문색으로 바꿔 대비 확보, 비어 있던 상태 배경색 복구</td></tr><tr><td>2026-07-15</td><td>문서 계약(10섹션) 적용 — Callout·Alert 통합 문서화, Anatomy 도해·상태 토큰 매트릭스·색+텍스트 병행 원칙·코드 신설, 기존 규격 승계</td></tr></tbody></table></div></article>
 </main>
 </div>
 <footer class="site-footer">

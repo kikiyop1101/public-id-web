@@ -70,7 +70,7 @@ body > * { position: relative; z-index: 1; }
   font-family: var(--font-family-display);
   font-weight: var(--font-weight-semibold);
   font-size: var(--font-size-xs);
-  letter-spacing: var(--font-ls-wider); text-transform: uppercase;
+  letter-spacing: var(--font-ls-label);
   color: var(--color-text-muted);
   border-left: var(--border-thin) solid var(--color-border-default);
   padding-left: var(--space-3);
@@ -81,9 +81,9 @@ body > * { position: relative; z-index: 1; }
   border-radius: var(--radius-full);
   background: var(--color-brand-anchor); color: var(--color-white);
   font: var(--text-label); text-decoration: none; white-space: nowrap;
-  transition: background var(--duration-base) var(--easing-out), transform var(--duration-base) var(--easing-out);
+  transition: background var(--duration-base) var(--easing-out);
 }
-.home-link:hover { background: var(--color-brand-primary); transform: translateY(-2px); }
+.home-link:hover { background: var(--color-brand-primary); }
 .home-link:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 .nav-toggle {
   display: none;
@@ -142,7 +142,7 @@ body > * { position: relative; z-index: 1; }
 .nav-group { margin-bottom: var(--space-6); }
 .nav-group-title {
   font: var(--text-eyebrow); letter-spacing: var(--text-eyebrow-letter-spacing);
-  color: var(--color-text-muted); text-transform: uppercase;
+  color: var(--color-text-muted);
   margin-bottom: var(--space-2); padding-left: var(--space-3);
 }
 .site-nav ul { list-style: none; margin: 0; padding: 0; }
@@ -161,9 +161,8 @@ body > * { position: relative; z-index: 1; }
 
 /* ── 아이브로·히어로 (public-id.co.kr PageHero 룩) ── */
 .doc-eyebrow {
-  font-family: var(--font-family-display);
   font-size: var(--font-size-sm); font-weight: var(--font-weight-semibold);
-  letter-spacing: var(--font-ls-wider); text-transform: uppercase;
+  letter-spacing: var(--font-ls-label);
   color: var(--color-text-link);
   margin: 0 0 var(--space-4);
 }
@@ -208,8 +207,7 @@ body > * { position: relative; z-index: 1; }
 }
 .doc blockquote {
   margin: 0 0 var(--space-4); padding: var(--space-3) var(--space-5);
-  border-left: var(--border-thick) solid var(--callout-border);
-  background: var(--callout-bg); border-radius: 0 var(--callout-radius) var(--callout-radius) 0;
+  background: var(--callout-bg); border: var(--border-thin) solid var(--callout-border); border-radius: var(--callout-radius);
 }
 .doc svg { max-width: 100%; height: auto; }
 
@@ -220,7 +218,7 @@ body > * { position: relative; z-index: 1; }
   color: var(--color-text-muted);
   text-align: left; padding: var(--space-2) var(--space-4) var(--space-2) 0;
   font-size: var(--font-size-xs); font-weight: var(--font-weight-semibold);
-  letter-spacing: var(--font-ls-wide); text-transform: uppercase;
+  letter-spacing: var(--font-ls-label);
   border-bottom: var(--border-medium) solid var(--color-border-default);
 }
 .doc td {
@@ -257,14 +255,13 @@ body > * { position: relative; z-index: 1; }
 .pi-demo::before {
   content: "라이브 데모"; display: block; width: 100%;
   font: var(--text-eyebrow); letter-spacing: var(--text-eyebrow-letter-spacing);
-  color: var(--color-text-faint); text-transform: uppercase;
+  color: var(--color-text-faint);
 }
 
 /* ── 코드 블록 (네이비 바 제거 — 라벨은 작은 글자로) ── */
 .code-block { margin: 0 0 var(--space-5); border-radius: var(--radius-lg); overflow: hidden; border: var(--border-thin) solid var(--color-border-subtle); background: var(--color-bg-subtle); }
 .code-lang {
-  font: var(--text-eyebrow); letter-spacing: var(--text-eyebrow-letter-spacing);
-  text-transform: uppercase; color: var(--color-text-faint);
+  font: var(--text-eyebrow); letter-spacing: var(--text-eyebrow-letter-spacing); color: var(--color-text-faint);
   padding: var(--space-3) var(--space-5) 0;
 }
 .code-block pre { margin: 0; padding: var(--space-3) var(--space-5) var(--space-5); overflow-x: auto; }

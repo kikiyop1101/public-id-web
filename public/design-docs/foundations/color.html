@@ -1,4 +1,5 @@
 <!doctype html>
+<!-- 자동 생성(build/build-site.mjs) — 직접 고치지 말 것: components·guidelines·tokens를 고치고 다시 빌드한다 -->
 <html lang="ko">
 <head>
 <meta charset="utf-8">
@@ -50,7 +51,7 @@
 <div class="site-body">
 <nav class="site-nav" aria-label="문서 목차">
 <div class="nav-group"><div class="nav-group-title">시작</div><ul><li><a href="../index.html">홈 · 원칙</a></li></ul></div>
-<div class="nav-group"><div class="nav-group-title">Foundations</div><ul><li><a href="../foundations/color.html" class="active" aria-current="page">Color</a></li><li><a href="../foundations/typography.html">Typography</a></li><li><a href="../foundations/spacing.html">Spacing</a></li><li><a href="../foundations/motion.html">Motion</a></li><li><a href="../foundations/layout.html">Layout</a></li></ul></div>
+<div class="nav-group"><div class="nav-group-title">기초</div><ul><li><a href="../foundations/color.html" class="active" aria-current="page">Color</a></li><li><a href="../foundations/typography.html">Typography</a></li><li><a href="../foundations/spacing.html">Spacing</a></li><li><a href="../foundations/motion.html">Motion</a></li><li><a href="../foundations/layout.html">Layout</a></li></ul></div>
 <div class="nav-group"><div class="nav-group-title">컴포넌트 — 액션</div><ul><li><a href="../components/button.html">Button</a></li><li><a href="../components/link.html">Link</a></li></ul></div>
 <div class="nav-group"><div class="nav-group-title">컴포넌트 — 컨테이너</div><ul><li><a href="../components/card.html">Card</a></li><li><a href="../components/callout-alert.html">Callout · Alert</a></li><li><a href="../components/accordion.html">Accordion · Disclosure</a></li></ul></div>
 <div class="nav-group"><div class="nav-group-title">컴포넌트 — 내비게이션</div><ul><li><a href="../components/tab.html">Tab</a></li><li><a href="../components/breadcrumb.html">Breadcrumb</a></li><li><a href="../components/pagination.html">Pagination</a></li><li><a href="../components/skip-link.html">Skip Link</a></li><li><a href="../components/step-indicator.html">Step Indicator</a></li></ul></div>
@@ -58,13 +59,13 @@
 <div class="nav-group"><div class="nav-group-title">컴포넌트 — 데이터</div><ul><li><a href="../components/table.html">Table</a></li><li><a href="../components/kpi.html">KPI / Stat</a></li><li><a href="../components/chip-badge.html">Chip · Badge</a></li></ul></div>
 <div class="nav-group"><div class="nav-group-title">컴포넌트 — 오버레이</div><ul><li><a href="../components/modal.html">Modal</a></li><li><a href="../components/toast.html">Toast</a></li><li><a href="../components/tooltip.html">Tooltip</a></li></ul></div>
 <div class="nav-group"><div class="nav-group-title">컴포넌트 — 피드백</div><ul><li><a href="../components/spinner.html">Spinner</a></li></ul></div>
-<div class="nav-group"><div class="nav-group-title">Content</div><ul><li><a href="../content/ux-writing.html">UX Writing</a></li></ul></div>
+<div class="nav-group"><div class="nav-group-title">콘텐츠</div><ul><li><a href="../content/ux-writing.html">UX Writing</a></li></ul></div>
 
 </nav>
 <main class="site-main" id="main">
-<article class="doc"><p class="doc-eyebrow">Foundations</p><h1>Color (색)</h1>
+<article class="doc"><p class="doc-eyebrow">기초</p><h1>Color (색)</h1>
 <p>정본은 브랜드 상수 문서에서 파생된 토큰이다. 원시 램프(Primitive)에서 역할(Semantic)로, 역할에서 컴포넌트로 흐른다 — 화면 코드는 역할·컴포넌트 토큰만 쓴다.</p>
-<blockquote><strong>60-30-10 절제</strong> — 60% 무채(화이트·연그레이, 본문은 딥그레이) · 30% 네이비(표지·표 헤더·다크 면) · 10% 청록·라임·옐로(시선 유도 지점에만).</blockquote>
+<blockquote><strong>한 색이 길을 안내한다</strong> — 조용한 무채 바탕 위에서 청록 하나가 링크·강조를 맡고, 아치 그라디언트가 브랜드를, 옐로가 제품을 가리킨다. 네 색을 같은 무게로 칠하면 무엇이 중요한지 읽히지 않는다.</blockquote>
 <h2>브랜드 역할</h2>
 <div class="table-wrap"><table><thead><tr><th>역할</th><th>토큰</th><th>라이트</th><th>다크</th></tr></thead><tbody>
 <tr><td>메인(청록)</td><td><code>--color-brand-primary</code></td><td><span class="sw-dot" style="background:#069CBB"></span><code>#069CBB</code></td><td><span class="sw-dot" style="background:#38B4CA"></span><code>#38B4CA</code></td></tr>
@@ -85,9 +86,9 @@
 <h2>상태색 (색 + 텍스트/아이콘 병행 — 색만으로 의미 전달 금지)</h2>
 <div class="table-wrap"><table><thead><tr><th>상태</th><th>solid</th><th>bg</th><th>fg</th></tr></thead><tbody>
 <tr><td>info</td><td><span class="sw-dot" style="background:#069CBB"></span><code>--color-state-info-solid</code></td><td><span class="sw-dot" style="background:#E6F6F9"></span><code>--color-state-info-bg</code></td><td><span class="sw-dot" style="background:#0B6C7D"></span><code>--color-state-info-fg</code></td></tr>
-<tr><td>success</td><td><span class="sw-dot" style="background:#2E9E5B"></span><code>--color-state-success-solid</code></td><td><span class="sw-dot" style="background:{color.state.success-bg}"></span><code>--color-state-success-bg</code></td><td><span class="sw-dot" style="background:#1E7A46"></span><code>--color-state-success-fg</code></td></tr>
-<tr><td>warning</td><td><span class="sw-dot" style="background:#E2842F"></span><code>--color-state-warning-solid</code></td><td><span class="sw-dot" style="background:{color.state.warning-bg}"></span><code>--color-state-warning-bg</code></td><td><span class="sw-dot" style="background:#C2641B"></span><code>--color-state-warning-fg</code></td></tr>
-<tr><td>danger</td><td><span class="sw-dot" style="background:#C9403C"></span><code>--color-state-danger-solid</code></td><td><span class="sw-dot" style="background:{color.state.danger-bg}"></span><code>--color-state-danger-bg</code></td><td><span class="sw-dot" style="background:#B5322E"></span><code>--color-state-danger-fg</code></td></tr>
+<tr><td>success</td><td><span class="sw-dot" style="background:#2E9E5B"></span><code>--color-state-success-solid</code></td><td><span class="sw-dot" style="background:#E8F6EE"></span><code>--color-state-success-bg</code></td><td><span class="sw-dot" style="background:#1E7A46"></span><code>--color-state-success-fg</code></td></tr>
+<tr><td>warning</td><td><span class="sw-dot" style="background:#E2842F"></span><code>--color-state-warning-solid</code></td><td><span class="sw-dot" style="background:#FCF4EC"></span><code>--color-state-warning-bg</code></td><td><span class="sw-dot" style="background:#C2641B"></span><code>--color-state-warning-fg</code></td></tr>
+<tr><td>danger</td><td><span class="sw-dot" style="background:#C9403C"></span><code>--color-state-danger-solid</code></td><td><span class="sw-dot" style="background:#FBEEEE"></span><code>--color-state-danger-bg</code></td><td><span class="sw-dot" style="background:#B5322E"></span><code>--color-state-danger-fg</code></td></tr>
 </tbody></table></div>
 <h2>원시 램프 (직접 쓰지 말 것 — 역할 토큰을 거친다)</h2>
 <h3>teal</h3><div class="sw-row"><div class="sw"><div class="sw-chip" style="background:#E6F6F9"></div><div class="sw-meta">50<br><code>#E6F6F9</code></div></div><div class="sw"><div class="sw-chip" style="background:#DFF3F6"></div><div class="sw-meta">100<br><code>#DFF3F6</code></div></div><div class="sw"><div class="sw-chip" style="background:#B9E6ED"></div><div class="sw-meta">200<br><code>#B9E6ED</code></div></div><div class="sw"><div class="sw-chip" style="background:#7FD2DF"></div><div class="sw-meta">300<br><code>#7FD2DF</code></div></div><div class="sw"><div class="sw-chip" style="background:#38B4CA"></div><div class="sw-meta">400<br><code>#38B4CA</code></div></div><div class="sw"><div class="sw-chip" style="background:#069CBB"></div><div class="sw-meta">500<br><code>#069CBB</code></div></div><div class="sw"><div class="sw-chip" style="background:#0A8296"></div><div class="sw-meta">600<br><code>#0A8296</code></div></div><div class="sw"><div class="sw-chip" style="background:#0B6C7D"></div><div class="sw-meta">700<br><code>#0B6C7D</code></div></div><div class="sw"><div class="sw-chip" style="background:#0D5663"></div><div class="sw-meta">800<br><code>#0D5663</code></div></div><div class="sw"><div class="sw-chip" style="background:#103F49"></div><div class="sw-meta">900<br><code>#103F49</code></div></div></div>

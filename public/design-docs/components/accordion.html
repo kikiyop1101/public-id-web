@@ -1,4 +1,5 @@
 <!doctype html>
+<!-- 자동 생성(build/build-site.mjs) — 직접 고치지 말 것: components·guidelines·tokens를 고치고 다시 빌드한다 -->
 <html lang="ko">
 <head>
 <meta charset="utf-8">
@@ -50,7 +51,7 @@
 <div class="site-body">
 <nav class="site-nav" aria-label="문서 목차">
 <div class="nav-group"><div class="nav-group-title">시작</div><ul><li><a href="../index.html">홈 · 원칙</a></li></ul></div>
-<div class="nav-group"><div class="nav-group-title">Foundations</div><ul><li><a href="../foundations/color.html">Color</a></li><li><a href="../foundations/typography.html">Typography</a></li><li><a href="../foundations/spacing.html">Spacing</a></li><li><a href="../foundations/motion.html">Motion</a></li><li><a href="../foundations/layout.html">Layout</a></li></ul></div>
+<div class="nav-group"><div class="nav-group-title">기초</div><ul><li><a href="../foundations/color.html">Color</a></li><li><a href="../foundations/typography.html">Typography</a></li><li><a href="../foundations/spacing.html">Spacing</a></li><li><a href="../foundations/motion.html">Motion</a></li><li><a href="../foundations/layout.html">Layout</a></li></ul></div>
 <div class="nav-group"><div class="nav-group-title">컴포넌트 — 액션</div><ul><li><a href="../components/button.html">Button</a></li><li><a href="../components/link.html">Link</a></li></ul></div>
 <div class="nav-group"><div class="nav-group-title">컴포넌트 — 컨테이너</div><ul><li><a href="../components/card.html">Card</a></li><li><a href="../components/callout-alert.html">Callout · Alert</a></li><li><a href="../components/accordion.html" class="active" aria-current="page">Accordion · Disclosure</a></li></ul></div>
 <div class="nav-group"><div class="nav-group-title">컴포넌트 — 내비게이션</div><ul><li><a href="../components/tab.html">Tab</a></li><li><a href="../components/breadcrumb.html">Breadcrumb</a></li><li><a href="../components/pagination.html">Pagination</a></li><li><a href="../components/skip-link.html">Skip Link</a></li><li><a href="../components/step-indicator.html">Step Indicator</a></li></ul></div>
@@ -58,11 +59,11 @@
 <div class="nav-group"><div class="nav-group-title">컴포넌트 — 데이터</div><ul><li><a href="../components/table.html">Table</a></li><li><a href="../components/kpi.html">KPI / Stat</a></li><li><a href="../components/chip-badge.html">Chip · Badge</a></li></ul></div>
 <div class="nav-group"><div class="nav-group-title">컴포넌트 — 오버레이</div><ul><li><a href="../components/modal.html">Modal</a></li><li><a href="../components/toast.html">Toast</a></li><li><a href="../components/tooltip.html">Tooltip</a></li></ul></div>
 <div class="nav-group"><div class="nav-group-title">컴포넌트 — 피드백</div><ul><li><a href="../components/spinner.html">Spinner</a></li></ul></div>
-<div class="nav-group"><div class="nav-group-title">Content</div><ul><li><a href="../content/ux-writing.html">UX Writing</a></li></ul></div>
+<div class="nav-group"><div class="nav-group-title">콘텐츠</div><ul><li><a href="../content/ux-writing.html">UX Writing</a></li></ul></div>
 
 </nav>
 <main class="site-main" id="main">
-<article class="doc"><p class="doc-eyebrow">Components · 컨테이너</p><h1 id="accordion-disclosure-아코디언-디스클로저">Accordion · Disclosure (아코디언·디스클로저)</h1>
+<article class="doc"><p class="doc-eyebrow">컴포넌트 · 컨테이너</p><h1 id="accordion-disclosure-아코디언-디스클로저">Accordion · Disclosure (아코디언·디스클로저)</h1>
 <p>헤더를 눌러 그 아래 패널을 펼치거나 접는다. FAQ·상세페이지의 긴 콘텐츠를 압축하는 데 적합하다.</p>
 <h2 id="정의">정의</h2>
 <p>헤더를 눌러 그 아래 패널을 펼치거나 접어 긴 콘텐츠를 압축해 보여 주는 컴포넌트다.</p>
@@ -90,7 +91,7 @@
 <h2 id="do-don-t">Do / Don't</h2>
 <div class="dd-pair"><div class="dd-card dd-do"><div class="dd-label">Do</div><ul><li>"펼쳐 보면 되는" 보조 정보(FAQ·상세 규격)에 쓴다.</li><li>헤더 라벨만 읽고도 안에 무엇이 있는지 알 수 있게 구체적으로 쓴다.</li><li>아이콘 방향(펼침/접힘)과 <code>aria-expanded</code> 상태를 항상 일치시킨다.</li></ul></div><div class="dd-card dd-dont"><div class="dd-label">Don't</div><ul><li>반드시 봐야 할 핵심 정보를 아코디언 뒤에 숨기지 말 것(KRDS) — 기본 노출한다.</li><li>한 항목에 문단 여럿·중첩 아코디언을 넣지 말 것 — 길면 별도 페이지로.</li><li>Disclosure를 탭·아코디언 같은 주 탐색 자리에 쓰지 말 것 — 보조 토글로만.</li></ul></div></div>
 <h2 id="콘텐츠-규칙">콘텐츠 규칙</h2>
-<ul><li>헤더는 <strong>내용을 요약한 명사구·질문 1줄</strong>(≤20자) — "항목 1" 같은 무정보 라벨 금지.</li><li>패널 본문은 2~5문장 안에서 끝낸다 — 더 길면 문서 섹션으로.</li><li>FAQ는 질문형 헤더("배송은 얼마나 걸리나요?") + 답변 본문 구조로 통일한다.</li></ul>
+<ul><li>헤더는 <strong>내용을 요약한 명사구·질문 1줄</strong>(휴대폰에서 두 줄을 넘지 않게) — "항목 1" 같은 무정보 라벨 금지.</li><li>패널 본문은 2~5문장 안에서 끝낸다 — 더 길면 문서 섹션으로.</li><li>FAQ는 질문형 헤더("배송은 얼마나 걸리나요?") + 답변 본문 구조로 통일한다.</li></ul>
 <h2 id="키보드-인터랙션">키보드 인터랙션</h2>
 <div class="table-wrap"><table><thead><tr><th>키</th><th>동작</th></tr></thead><tbody><tr><td><code>Tab</code></td><td>다음 아코디언 헤더로 포커스 이동</td></tr><tr><td><code>Enter</code> / <code>Space</code></td><td>포커스된 헤더의 패널 펼침/접힘 토글</td></tr></tbody></table></div>
 <h2 id="접근성">접근성</h2>
