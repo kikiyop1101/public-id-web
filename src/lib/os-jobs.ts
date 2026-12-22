@@ -48,7 +48,7 @@ export const OS_JOB_DETAILS: OsJobDetail[] = [
       {
         "name": "업무진단",
         "ask": "뭐부터 AI한테 맡겨야 해?",
-        "detail": "매일 견적서 1시간, 현장 사진 정리 30분, 블로그 글 일주일에 3시간",
+        "detail": "매일 견적서 1시간, 현장 사진 정리 30분, 블로그 글 일주일에 3시간, 근태 한 달에 4시간",
         "pc": "/os/result/scan-1-pc-v2.webp",
         "phone": "/os/result/scan-1-m-v2.webp",
         "full": "/os/result/scan-1-full-v2.webp",
