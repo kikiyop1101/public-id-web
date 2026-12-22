@@ -3,19 +3,29 @@ import { validateLead } from "@/lib/leads";
 import { clientIp, rateLimited } from "@/lib/rate-limit";
 import { relayToHermes } from "@/lib/hermes-relay";
 
-// 문의 실시간 릴레이 — 문의폼 제출을 헤르메스 영업봇(라온) 웹훅으로 중계(서버 전용).
-// 이메일(Web3Forms)이 정본 수신 경로이고, 이 릴레이는 실시간 알림용 보조 채널이라
-// 어떤 실패에도 폼 UX를 깨지 않는다(항상 200). 시크릿은 서버 env에만 둔다.
+// 문의폼(/contact) 접수 — 원장(leads)에 남기고 헤르메스 영업봇(라온) 웹훅으로도 알린다(서버 전용).
+// 회사 메일(Web3Forms)은 브라우저가 따로 보낸다. 셋은 서로 막지 않고, 각각 됐는지를 그대로 돌려준다 —
+// 폼은 하나라도 된 것이 확인될 때만 접수됐다고 말한다(2026-12-23).
 
-// IP당 분당 제한 — assistant와 동일한 인스턴스 단위 best-effort 패턴(공용 = src/lib/rate-limit.ts).
-const RATE_MAX = 5;
+const RATE_MAX = 5; // IP당 분당
 
 const clip = (v: unknown, max: number) =>
   typeof v === "string" ? v.slice(0, max).trim() : "";
 
-// 일반 문의도 leads 원장에 남긴다(2026-09-27) — 메일·텔레그램을 놓치면 복구할 곳이 없었다.
-// 저장 여부만 돌려준다 — 폼이 "메일은 실패했지만 원장엔 남았다"를 구분해 접수 완료로 안내할 수 있게.
-async function saveContactLead(b: Record<string, unknown>): Promise<boolean> {
+export async function POST(request: Request) {
+  if (rateLimited(`inquiry-relay:${clientIp(request.headers)}`, RATE_MAX, 60_000)) {
+    return Response.json({ saved: false, relayed: false }, { status: 429 });
+  }
+
+  let raw: unknown;
+  try {
+    raw = await request.json();
+  } catch {
+    return Response.json({ saved: false, relayed: false }, { status: 400 });
+  }
+  const b = (raw ?? {}) as Record<string, unknown>;
+
+  // 이름·이메일이 맞지 않는 요청은 저장도 알림도 하지 않는다 — 공개 주소라 빈 값으로 영업 채널을 울릴 수 있었다.
   const { lead } = validateLead({
     kind: "contact",
     name: clip(b.name, 50),
@@ -23,43 +33,26 @@ async function saveContactLead(b: Record<string, unknown>): Promise<boolean> {
     email: clip(b.email, 100),
     phone: clip(b.phone, 30),
     product: "",
-    message: clip(b.message, 2000),
+    message: clip(b.message, 4000),
     utm: clip(b.utm, 200),
   });
-  if (!lead) return false;
+  if (!lead) return Response.json({ saved: false, relayed: false }, { status: 400 });
+
+  // 일반 문의도 leads 원장에 남긴다(2026-09-27) — 메일·텔레그램을 놓치면 복구할 곳이 없었다.
+  let saved = false;
   try {
     const { error } = await createAdminClient().from("leads").insert(lead);
-    if (error) console.error("contact lead save failed:", error.message);
-    return !error;
+    if (error) throw new Error(error.message);
+    saved = true;
   } catch (err) {
     console.error("contact lead save failed:", err);
-    return false;
-  }
-}
-
-export async function POST(request: Request) {
-  if (rateLimited(`inquiry-relay:${clientIp(request.headers)}`, RATE_MAX, 60_000)) {
-    return Response.json({ ok: false }, { status: 429 });
   }
 
-  let raw: unknown;
-  try {
-    raw = await request.json();
-  } catch {
-    return Response.json({ ok: false }, { status: 400 });
-  }
-  const b = (raw ?? {}) as Record<string, unknown>;
-
-  const saved = await saveContactLead(b);
-
-  if (!process.env.HERMES_WEBHOOK_SECRET) return Response.json({ ok: false, saved }); // 미설정이면 조용히 통과(사이트 무영향)
-
-  // 릴레이 실패는 이메일 경로가 있으므로 치명적이지 않다 — 실패 기록은 relayToHermes가 남긴다.
-  await relayToHermes({
+  const relayed = await relayToHermes({
     name: clip(b.name, 100),
-    contact: clip(b.contact, 250),
-    message: clip(b.message, 4000),
+    contact: [lead.phone, lead.email].filter(Boolean).join(" / "),
+    message: lead.message ?? "",
     source: "public-id.co.kr 문의폼",
   });
-  return Response.json({ ok: true, saved });
+  return Response.json({ saved, relayed });
 }

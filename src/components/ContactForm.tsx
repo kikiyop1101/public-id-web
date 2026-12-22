@@ -72,23 +72,22 @@ export default function ContactForm() {
     setStatus("sending");
     const utm = readUtm();
 
-    // ① 원장(leads) 저장 + 사내 실시간 알림 — 응답의 saved로 원장에 남았는지 확인한다.
-    const relay: Promise<boolean> = botcheck
+    // ① 원장(leads) 저장 + 사내 실시간 알림 — 둘 중 하나라도 됐는지 응답으로 확인한다.
+    const received: Promise<boolean> = botcheck
       ? Promise.resolve(false)
       : fetch("/api/inquiry-relay", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             name: f.name,
-            contact: [f.phone, f.email].filter(Boolean).join(" / "),
-            email: f.email, // leads 원장 저장용(2026-09-27)
+            email: f.email,
             phone: f.phone,
             utm,
             message: f.message,
           }),
         })
           .then((res) => (res.ok ? res.json() : null))
-          .then((data) => data?.saved === true)
+          .then((data) => data?.saved === true || data?.relayed === true)
           .catch(() => false);
 
     // ② 이메일(Web3Forms) — 정본 수신 경로. HTTP 상태와 success를 둘 다 확인한다.
@@ -109,9 +108,9 @@ export default function ContactForm() {
       .then(async (res) => res.ok && (await res.json()).success === true)
       .catch(() => false);
 
-    // 둘 중 하나라도 확인되면 접수 완료 — 둘 다 실패일 때만 오류로 안내한다.
-    const [saved, mailed] = await Promise.all([relay, mail]);
-    if (saved || mailed) {
+    // 하나라도 확인되면 접수 완료 — 모두 실패일 때만 오류로 안내한다.
+    const [got, mailed] = await Promise.all([received, mail]);
+    if (got || mailed) {
       if (!botcheck) {
         track("lead_contact", { path: window.location.pathname, utm: utm || "(none)" });
         gaEvent("generate_lead", { lead_source: "contact" });

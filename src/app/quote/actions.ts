@@ -8,7 +8,8 @@ import { clientIp, rateLimited } from '@/lib/rate-limit'
 import { notifyLead } from '@/lib/notify'
 import { site } from '@/lib/site'
 
-export type LeadFormState = { error?: string; ok?: boolean }
+/** unsaved = 원장에 못 남겼고 봇 알림도 못 갔다 — 브라우저가 메일로라도 보내 보고 그때 결과를 정한다(LeadForm) */
+export type LeadFormState = { error?: string; ok?: boolean; unsaved?: boolean }
 
 const SAVE_FAILED =
   `접수하지 못했습니다. 잠시 후 다시 신청해 주시거나 ${site.email}으로 보내 주세요.`
@@ -44,7 +45,8 @@ export async function createLead(
     if (dbError) throw new Error(dbError.message)
   } catch (err) {
     console.error('lead save failed:', err)
-    return { error: SAVE_FAILED }
+    // 원장에 못 남겼어도 봇 알림이 갔으면 회사가 신청을 받은 것이다. 둘 다 안 되면 접수됐다고 말하지 않는다.
+    return (await notifyLead(lead)) ? { ok: true } : { error: SAVE_FAILED, unsaved: true }
   }
 
   // 실시간 알림(라온→대표 텔레그램) — 실패해도 접수는 이미 완료된 상태.

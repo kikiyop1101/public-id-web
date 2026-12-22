@@ -77,7 +77,7 @@ export default function SafetyMapApp({ token }: { token?: string }) {
       ? `/api/facilities?token=${encodeURIComponent(token)}`
       : "/api/facilities";
     fetch(url)
-      .then((r) => r.json())
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`facilities ${r.status}`))))
       .then((d) => {
         setRaw(Array.isArray(d.facilities) ? d.facilities : []);
         if (token) setScopedClient(d.client ?? null);
@@ -293,7 +293,9 @@ export default function SafetyMapApp({ token }: { token?: string }) {
           <div className="flex-1 overflow-y-auto">
             {filtered.length === 0 && (
               <div className="px-4 py-10 text-center text-sm text-ink-soft">
-                {facilities.length === 0
+                {loadError
+                  ? "시설 정보를 불러오지 못했습니다."
+                  : facilities.length === 0
                   ? "등록된 시설이 없습니다."
                   : "조건에 맞는 시설이 없습니다."}
               </div>

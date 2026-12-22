@@ -9,7 +9,13 @@ export const dynamic = "force-dynamic";
 // 공개: /api/facilities → 전체 시설
 // 발주처 전용: /api/facilities?token=<토큰> → 해당 발주처 시설만 + 발주처명
 export async function GET(request: Request) {
-  const facilities = await loadFacilities();
+  let facilities;
+  try {
+    facilities = await loadFacilities();
+  } catch (err) {
+    console.error("facilities load failed:", err);
+    return Response.json({ error: "시설 정보를 불러오지 못했습니다." }, { status: 502, headers: { "Cache-Control": "no-store" } });
+  }
   const token = new URL(request.url).searchParams.get("token");
 
   if (token) {

@@ -1,0 +1,226 @@
+// 신청·결제 길 시험(2026-12-23) — npm test
+// 진짜 서버 코드(문의 접수·견적·구독·행사 신청·결제)를 그대로 불러 가짜 저장소·봇·토스에 붙인다. 바깥으로 나가는 요청은 0건이다.
+// 보는 것: 하나가 실패해도 다른 하나가 신청을 살리는가, 아무 데도 못 남겼을 때 접수됐다고 말하지 않는가, 결제된 주문의 알림이 빠지지 않는가.
+import { registerHooks } from "node:module";
+import { existsSync } from "node:fs";
+import path from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
+import { beforeEach, test } from "node:test";
+import assert from "node:assert/strict";
+
+const SRC = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "src");
+const STUB = {
+  "next/headers": "export const headers = async () => new Headers({ 'x-forwarded-for': globalThis.IP })",
+  "next/cache": "export const revalidatePath = () => {}",
+  "@/components/icons": "export const Footprint = 0, Bollard = 0, Sign = 0, Sparkle = 0, Banner = 0, MapPin = 0",
+};
+const tsFile = (base) => [base, `${base}.ts`, `${base}.tsx`].find((f) => /\.tsx?$/.test(f) && existsSync(f));
+registerHooks({
+  resolve(spec, ctx, next) {
+    if (STUB[spec]) return { url: `data:text/javascript,${encodeURIComponent(STUB[spec])}`, shortCircuit: true };
+    const base = spec.startsWith("@/") ? path.join(SRC, spec.slice(2)) : spec.startsWith("./") && ctx.parentURL?.includes("/src/") ? path.resolve(path.dirname(fileURLToPath(ctx.parentURL)), spec) : null;
+    const file = base && tsFile(base);
+    return file ? next(pathToFileURL(file).href, ctx) : next(spec, ctx);
+  },
+});
+
+Object.assign(process.env, {
+  NEXT_PUBLIC_SUPABASE_URL: "http://db.test",
+  SUPABASE_SERVICE_ROLE_KEY: "fake",
+  HERMES_WEBHOOK_URL: "http://bot.test/hook",
+  HERMES_WEBHOOK_SECRET: "fake",
+  NEXT_PUBLIC_TOSS_CLIENT_KEY: "fake",
+  TOSS_SECRET_KEY: "fake",
+});
+
+// ── 가짜 바깥 세계 ──
+let rows, bot, toss, down;
+const json = (body, status = 200) => new Response(body === null ? null : JSON.stringify(body), { status, headers: { "Content-Type": "application/json" } });
+globalThis.fetch = async (input, init = {}) => {
+  const req = input instanceof Request ? input : new Request(input, init);
+  const url = new URL(req.url);
+  const body = req.method === "GET" || req.method === "DELETE" ? null : JSON.parse((await req.text()) || "null");
+  if (url.host === "bot.test") {
+    if (down.bot) return json({}, 503);
+    bot.push(body);
+    return json({});
+  }
+  if (url.host === "db.test") {
+    if (down.db) return json({ message: "db down" }, 503);
+    const hit = rows.filter((r) => [...url.searchParams].every(([k, v]) => {
+      const [op, ...rest] = v.split(".");
+      const val = rest.join(".");
+      if (k === "select" || k === "columns" || k === "limit") return true;
+      if (op === "eq") return String(r[k]) === val;
+      if (op === "in") return val.includes(r[k]);
+      if (op === "lt") return r[k] < val;
+      throw new Error(`시험이 모르는 조건 ${k}=${v}`);
+    }));
+    if (req.method === "POST") rows.push(...[body].flat().map((r) => ({ status: "new", created_at: new Date().toISOString(), ...r })));
+    if (req.method === "PATCH") hit.forEach((r) => Object.assign(r, body));
+    if (req.method === "DELETE") rows = rows.filter((r) => !hit.includes(r));
+    if (req.method === "POST") return json(null, 201);
+    return json(hit);
+  }
+  if (url.host === "api.tosspayments.com") return toss(req.method === "POST" ? "confirm" : "lookup", body);
+  throw new Error(`시험에서 바깥으로 나가려던 요청: ${req.url}`);
+};
+let ip = 0;
+beforeEach(() => {
+  rows = [];
+  bot = [];
+  down = { db: false, bot: false };
+  toss = () => { throw new Error("토스를 부르면 안 된다"); };
+  globalThis.IP = `10.0.0.${++ip}`; // 호출 제한에 안 걸리게 시험마다 다른 손님
+});
+console.error = () => {}; // 일부러 낸 실패의 기록은 숨긴다
+
+const load = (p) => import(pathToFileURL(path.join(SRC, p)).href);
+const post = async (handler, body) => {
+  const res = await handler(new Request("http://site.test/", { method: "POST", headers: { "x-forwarded-for": globalThis.IP }, body: JSON.stringify(body) }));
+  return { status: res.status, ...(await res.json()) };
+};
+
+// ── 견적·구독·행사 신청(서버 액션) ──
+const { createLead } = await load("app/quote/actions.ts");
+const form = (over = {}) => {
+  const f = new FormData();
+  for (const [k, v] of Object.entries({ kind: "quote", name: "홍길동", org: "가상시청", email: "a@example.com", phone: "01000000000", product: "여러 제품", message: "노란발자국 10세트", ...over })) f.set(k, v);
+  return f;
+};
+for (const kind of ["quote", "design_sub", "safety_sub", "festival"]) {
+  test(`${kind} 신청 — 저장되고 봇에도 간다`, async () => {
+    assert.deepEqual(await createLead({}, form({ kind })), { ok: true });
+    assert.equal(rows.length, 1);
+    assert.equal(rows[0].status, "new");
+    assert.match(bot[0].message, /노란발자국 10세트/);
+    assert.match(bot[0].contact, /a@example\.com/);
+  });
+}
+test("봇이 죽어도 저장됐으면 접수", async () => {
+  down.bot = true;
+  assert.deepEqual(await createLead({}, form()), { ok: true });
+  assert.equal(rows.length, 1);
+});
+test("저장소가 죽어도 봇이 받았으면 접수", async () => {
+  down.db = true;
+  assert.deepEqual(await createLead({}, form()), { ok: true });
+  assert.equal(bot.length, 1);
+});
+test("둘 다 죽으면 접수됐다고 하지 않고 브라우저 메일로 넘긴다", async () => {
+  down.db = down.bot = true;
+  const r = await createLead({}, form());
+  assert.equal(r.ok, undefined);
+  assert.equal(r.unsaved, true);
+  assert.match(r.error, /접수하지 못했습니다/);
+});
+test("이메일이 틀리면 저장도 알림도 없다", async () => {
+  const r = await createLead({}, form({ email: "없음" }));
+  assert.match(r.error, /이메일/);
+  assert.equal(r.unsaved, undefined);
+  assert.equal(rows.length + bot.length, 0);
+});
+
+// ── 문의·우리회사OS 상담(/contact) ──
+const { POST: inquiry } = await load("app/api/inquiry-relay/route.ts");
+const ask = { name: "홍길동", email: "a@example.com", phone: "", message: "[우리회사OS 구축 상담] 문의", utm: "" };
+test("문의 — 저장과 알림 결과를 따로 답한다", async () => {
+  assert.deepEqual(await post(inquiry, ask), { status: 200, saved: true, relayed: true });
+  down.bot = true;
+  assert.deepEqual(await post(inquiry, ask), { status: 200, saved: true, relayed: false });
+  down = { db: true, bot: false };
+  assert.deepEqual(await post(inquiry, ask), { status: 200, saved: false, relayed: true });
+  down = { db: true, bot: true };
+  assert.deepEqual(await post(inquiry, ask), { status: 200, saved: false, relayed: false });
+});
+test("빈 문의·틀린 이메일은 영업 채널을 울리지 않는다", async () => {
+  assert.equal((await post(inquiry, {})).status, 400);
+  assert.equal((await post(inquiry, { ...ask, email: "x" })).status, 400);
+  assert.equal(rows.length + bot.length, 0);
+});
+test("긴 문의(4,000자)도 잘리지 않고 남는다", async () => {
+  await post(inquiry, { ...ask, message: "가".repeat(4000) });
+  assert.equal(rows[0].message.length, 4000);
+});
+
+// ── 결제 ──
+const pay = await load("lib/pay-products.ts");
+const { POST: prepare } = await load("app/api/payments/prepare/route.ts");
+const { POST: confirm } = await load("app/api/payments/confirm/route.ts");
+const buyer = { name: "홍길동", phone: "010-0000-0000", email: "a@example.com" };
+const order = () => {
+  const orderId = pay.newOrderId("quote");
+  const total = pay.orderFromOrderId(orderId).total;
+  const paid = { status: "DONE", orderId, totalAmount: total, method: "카드" };
+  return { orderId, total, paid, req: { paymentKey: "pk1", orderId, amount: total } };
+};
+test("주문서 → 승인 → 신규 신청으로 올라가고 알림은 한 번", async () => {
+  const o = order();
+  assert.equal((await post(prepare, { orderId: o.orderId, ...buyer })).ok, true);
+  assert.equal(rows[0].status, "closed"); // 결제 전에는 신청 감시기에 안 뜬다
+  toss = () => json(o.paid);
+  assert.equal((await post(confirm, o.req)).ok, true);
+  assert.equal(rows[0].status, "new");
+  assert.match(rows[0].message, /\[온라인 결제 완료\][\s\S]*1,980,000원/);
+  toss = (kind) => (kind === "confirm" ? json({ code: "ALREADY_PROCESSED_PAYMENT" }, 400) : json(o.paid));
+  const again = await post(confirm, o.req);
+  assert.equal(again.already, true);
+  assert.equal(bot.length, 1);
+});
+test("승인 응답이 끊겨도 조회해서 알린다", async () => {
+  const o = order();
+  await post(prepare, { orderId: o.orderId, ...buyer });
+  toss = (kind) => { if (kind === "confirm") throw new Error("timeout"); return json(o.paid); };
+  assert.equal((await post(confirm, o.req)).ok, true);
+  assert.equal(bot.length, 1);
+});
+test("첫 응답 때 서버가 죽었어도 새로 고침에서 알린다", async () => {
+  const o = order();
+  await post(prepare, { orderId: o.orderId, ...buyer });
+  toss = (kind) => (kind === "confirm" ? json({ code: "ALREADY_PROCESSED_PAYMENT" }, 400) : json(o.paid));
+  assert.equal((await post(confirm, o.req)).ok, true);
+  assert.equal(rows[0].status, "new");
+  assert.equal(bot.length, 1);
+});
+test("봇 알림이 실패해도 결제된 주문은 신규 신청으로 남는다", async () => {
+  const o = order();
+  await post(prepare, { orderId: o.orderId, ...buyer });
+  down.bot = true;
+  toss = () => json(o.paid);
+  assert.equal((await post(confirm, o.req)).ok, true);
+  assert.equal(rows[0].status, "new");
+});
+test("주문서가 없으면 토스를 부르지 않고 거절한다", async () => {
+  const o = order();
+  assert.equal((await post(confirm, o.req)).code, "ORDER_NOT_FOUND");
+});
+test("승인되지 않은 결제를 승인됐다고 하지 않는다", async () => {
+  const o = order();
+  await post(prepare, { orderId: o.orderId, ...buyer });
+  toss = (kind) => (kind === "confirm" ? json({ code: "FAILED_INTERNAL", message: "오류" }, 500) : json({ ...o.paid, status: "IN_PROGRESS" }));
+  assert.equal((await post(confirm, o.req)).ok, false);
+  assert.equal(bot.length, 0);
+});
+test("연락처가 빠진 주문서는 저장하지 않고 무엇이 빠졌는지 말한다", async () => {
+  const r = await post(prepare, { orderId: order().orderId, ...buyer, phone: "", email: "" });
+  assert.equal(r.message, "확인해 주세요: 연락처, 이메일");
+  assert.equal(rows.length, 0);
+});
+test("실물 상품은 우편번호·주소·도안까지 있어야 한다", () => {
+  const o = pay.priceOrder("fs-800x200", 1);
+  assert.deepEqual(pay.missingBuyerFields({ ...buyer, zip: "", addr: "", addr2: "", design: "" }, o), ["우편번호", "주소", "도안"]);
+  assert.deepEqual(pay.missingBuyerFields({ ...buyer, zip: "30151", addr: "한누리대로 2135", addr2: "", design: "금연구역" }, o), []);
+});
+test("하루 지난 미결제 주문서는 다음 주문 때 지운다", async () => {
+  rows.push({ id: "old", utm: "order:pending", created_at: "2020-01-01T00:00:00Z" }, { id: "lead", utm: null, created_at: "2020-01-01T00:00:00Z" });
+  await post(prepare, { orderId: order().orderId, ...buyer });
+  assert.deepEqual(rows.map((r) => r.id === "old"), [false, false]);
+});
+
+// ── 시설 관리 기간 ──
+test("8월 31일에 단 시설의 6개월 관리는 2월 말일에 끝난다", async () => {
+  const { maintenanceEnd, fmtDate } = await load("lib/facilities.ts");
+  const end = (installDate, maintenancePeriod) => fmtDate(maintenanceEnd({ installDate, maintenancePeriod }));
+  assert.equal(end("2026-08-31", "6개월"), "2027-02-28");
+  assert.equal(end("2026-03-15", "1년"), "2027-03-15");
+});

@@ -10,12 +10,14 @@ export async function GET(req: Request) {
   const t = new URL(req.url).searchParams.get("t");
   // 발송 토큰 형식(16진수 8~16자, 시험 발송은 test- 접두)일 때만 기록 — 임의 문자열로 쓸모없는 행이 쌓이지 않게.
   if (t && OUTREACH_TOKEN.test(t)) {
+    // 기록에 실패해도 픽셀은 항상 돌려준다(참고치). 다만 조용히 넘기지 않고 서버 기록에 남긴다.
     try {
-      await createAdminClient()
+      const { error } = await createAdminClient()
         .from("outreach_events")
         .insert({ token: t.slice(0, 64), kind: "open", ua: (req.headers.get("user-agent") ?? "").slice(0, 300) });
-    } catch {
-      // 기록 실패해도 픽셀은 항상 돌려준다(참고치)
+      if (error) throw new Error(error.message);
+    } catch (err) {
+      console.error("outreach open not recorded:", err);
     }
   }
   return new Response(GIF, {

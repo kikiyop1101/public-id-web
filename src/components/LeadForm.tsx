@@ -6,6 +6,7 @@ import { createLead, type LeadFormState } from '@/app/quote/actions'
 import LeadDone from '@/components/LeadDone'
 import { site } from '@/lib/site'
 import { gaEvent } from '@/lib/lead-event'
+import { LEAD_KINDS, type LeadKind } from '@/lib/leads'
 import { readUtm } from '@/lib/utm'
 
 const initial: LeadFormState = {}
@@ -18,32 +19,38 @@ const AGENT_FORM = {
 }
 
 // 서버 액션 호출 자체가 실패(오프라인·배포 교체 중)하면 던진다 — 오류 화면 대신 폼 안에서 안내한다.
+// 서버가 신청을 어디에도 못 남겼으면 회사 메일로 한 번 더 보내 본다. 그 메일이 간 것이 확인될 때만 접수됐다고 말한다.
 async function submitLead(prev: LeadFormState, data: FormData): Promise<LeadFormState> {
+  let res: LeadFormState
   try {
-    return await createLead(prev, data)
+    res = await createLead(prev, data)
   } catch {
-    return {
+    res = {
+      unsaved: true,
       error: `신청을 보내지 못했습니다. 인터넷 연결을 확인하고 다시 신청해 주세요. 계속 안 되면 ${site.email} 으로 보내 주세요.`,
     }
   }
+  if (res.ok) void sendEmailNotice(data)
+  else if (res.unsaved && (await sendEmailNotice(data))) return { ok: true }
+  return res
 }
 
 // 이메일 알림 — Web3Forms 무료 플랜은 브라우저 호출만 허용하므로(본사이트 문의폼과 동일 방식)
-// 접수 성공 후 클라이언트에서 발사한다. 공개용 클라이언트 키(노출 안전)를 빌드타임 env로 주입.
+// 접수 결과를 받은 뒤 클라이언트에서 보내고, 메일이 받아졌는지를 돌려준다. 공개용 클라이언트 키(노출 안전)를 빌드타임 env로 주입.
 const WEB3FORMS_KEY = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY
 
-function sendEmailNotice(data: FormData, kinds: { value: string; label: string }[]) {
-  if (!WEB3FORMS_KEY) return
+async function sendEmailNotice(data: FormData): Promise<boolean> {
+  if (!WEB3FORMS_KEY) return false
   const get = (key: string) => String(data.get(key) ?? '').trim()
-  if (!get('email')) return // 값이 못 잡힌 제출엔 빈 메일을 보내지 않는다
-  if (get('company')) return // 허니팟 — 서버가 성공한 척한 봇 제출엔 메일도 보내지 않는다
+  if (!get('email')) return false // 값이 못 잡힌 제출엔 빈 메일을 보내지 않는다
+  if (get('company')) return false // 허니팟 — 서버가 성공한 척한 봇 제출엔 메일도 보내지 않는다
 
-  const kindLabel = kinds.find((kind) => kind.value === get('kind'))?.label ?? get('kind')
+  const kindLabel = LEAD_KINDS[get('kind') as LeadKind] ?? get('kind')
   const org = get('org')
   const product = get('product')
   const message = get('message')
 
-  fetch('https://api.web3forms.com/submit', {
+  return fetch('https://api.web3forms.com/submit', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
     body: JSON.stringify({
@@ -65,7 +72,9 @@ function sendEmailNotice(data: FormData, kinds: { value: string; label: string }
         .filter(Boolean)
         .join('\n'),
     }),
-  }).catch(() => {}) // 실패해도 접수는 이미 완료 — 텔레그램·/admin 경로가 있다
+  })
+    .then(async (res) => res.ok && (await res.json()).success === true)
+    .catch(() => false)
 }
 
 type Props = {
@@ -85,7 +94,7 @@ type Props = {
 // 견적 회신에 늘 필요한데 묻지 않아 한 번 더 오가던 두 가지(2026-12-23). DB 칸은 늘리지 않고 요청 내용 끝에 붙여 보낸다.
 const WHEN = ['이번 달', '다음 달', '2~3개월 안', '아직 미정']
 const DOCS = ['견적서', '사업자등록증', '통장 사본', '시험성적서', '직접생산확인증명서']
-/** 서버가 요청 내용을 2,000자에서 자른다 — 뒤에 붙는 두 줄 몫을 남긴다 */
+/** 봇 알림·원장은 4,000자까지 받는다 — 뒤에 붙는 두 줄 몫을 남긴 넉넉한 상한 */
 const MESSAGE_MAX = 1800
 
 // 모바일 16px(iOS 입력 확대 방지) · sm부터 14px — 디자인 정본 C-5
@@ -112,12 +121,11 @@ export default function LeadForm({
   // 신청 종류가 견적이면 요청 내용이 필수(서버 validateLead와 같은 규칙) — 왕복 전에 브라우저가 알려준다.
   const messageRequired = kinds.length === 1 && kinds[0].value === 'quote'
 
-  // 접수 성공(state 갱신) 1회당 이메일 알림 1발 + 전환 이벤트 1발.
+  // 접수 성공(state 갱신) 1회당 전환 이벤트 1발.
   useEffect(() => {
     if (state.ok && lastSubmit.current && notifiedState.current !== state) {
       notifiedState.current = state
       const data = lastSubmit.current
-      sendEmailNotice(data, kinds)
       if (!data.get('company')) {
         track(`lead_${String(data.get('kind') ?? '')}`, {
           path: window.location.pathname,
@@ -127,7 +135,7 @@ export default function LeadForm({
       }
       lastSubmit.current = null
     }
-  }, [state, kinds])
+  }, [state])
 
   if (state.ok && sent) return <LeadDone {...sent} />
 

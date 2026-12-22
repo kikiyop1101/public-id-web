@@ -85,7 +85,7 @@ export default function Pricing() {
                 </div>
                 <div className="mt-6">
                   <Button
-                    href="/contact"
+                    href={`/contact?msg=${encodeURIComponent(`[디자인 구독 상담 · ${t.name}] `)}`}
                     variant={t.highlight ? "arch" : "outline"}
                     className="w-full"
                   >

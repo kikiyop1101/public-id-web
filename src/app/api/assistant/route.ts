@@ -13,7 +13,8 @@ const MAX_CHARS = 1500; // 메시지당 글자 상한
 // 간단 in-memory rate limit — 인스턴스 단위 best-effort(서버리스에선 인스턴스마다 별도). 공용 = src/lib/rate-limit.ts
 // 더 강한 제한이 필요하면 Vercel KV / Upstash Redis 등 공유 스토어로 교체.
 const RATE_MAX = 15; // IP당 분당 요청 수
-const DAILY_MAX = 500; // 인스턴스당 하루 상한(과금 보호) — IP 제한·본문 검증을 통과해 실제로 Claude 를 부르는 요청만 센다
+const IP_DAILY_MAX = 60; // IP당 하루 요청 수
+const DAILY_MAX = 200; // 인스턴스당 하루 상한(과금 보호) — 실제로 Claude 를 부르는 요청만 센다. 인스턴스가 늘면 상한도 그만큼 늘어 500에서 낮췄다(2026-12-23)
 
 export async function POST(request: Request) {
   const apiKey = process.env.ANTHROPIC_API_KEY;
@@ -27,7 +28,8 @@ export async function POST(request: Request) {
       { status: 429 },
     );
 
-  if (rateLimited(`assistant:${clientIp(request.headers)}`, RATE_MAX, 60_000)) return tooMany();
+  const ip = clientIp(request.headers);
+  if (rateLimited(`assistant:${ip}`, RATE_MAX, 60_000) || rateLimited(`assistant-day:${ip}`, IP_DAILY_MAX, 86_400_000)) return tooMany();
 
   let body: unknown;
   try {

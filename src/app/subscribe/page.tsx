@@ -36,7 +36,7 @@ export default function SubscribePage() {
             매달 새로운 브랜드 콘텐츠를 받는 구독과, 거리의 안전표지를 시공부터 관리까지 맡기는 구독입니다. 필요한 쪽만 고르셔도 됩니다.
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
-            <Button href="/contact" size="lg">상담 신청</Button>
+            <Button href={`/contact?msg=${encodeURIComponent("[구독 상담] ")}`} size="lg">상담 신청</Button>
             <Link href="#pricing" className="link-underline inline-flex min-h-11 items-center font-semibold text-teal-700">
               구독 플랜과 값 보기
             </Link>
@@ -72,7 +72,7 @@ export default function SubscribePage() {
             필요한 업무를 알려주시면 맞는 구독을 안내해 드립니다. 회사 일을 AI에 맡기고 싶으시면 우리회사OS도 살펴보세요.
           </p>
           <div className="mt-7 flex flex-wrap justify-center gap-3">
-            <Button href="/contact">상담 신청</Button>
+            <Button href={`/contact?msg=${encodeURIComponent("[구독 상담] ")}`}>상담 신청</Button>
             <Button href="/os" variant="navy">우리회사OS 보기</Button>
           </div>
         </Container>

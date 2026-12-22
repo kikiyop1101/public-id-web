@@ -113,7 +113,7 @@ export function validateLead(input: LeadInput): { error?: string; lead?: LeadRec
       email: email.slice(0, 100),
       phone: input.phone.trim().slice(0, 30) || null,
       product: input.product.trim().slice(0, 100) || null,
-      message: input.message.trim().slice(0, 2000) || null,
+      message: input.message.trim().slice(0, 4000) || null,
       utm: (input.utm ?? '').trim().slice(0, 200) || null,
     },
   }

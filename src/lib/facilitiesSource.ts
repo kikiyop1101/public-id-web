@@ -42,12 +42,12 @@ function parseCSV(text: string): string[][] {
 
 export async function loadFacilities(): Promise<Facility[]> {
   const res = await fetch(SHEET_CSV, { next: { revalidate: SHEET_REVALIDATE } });
-  if (!res.ok) return [];
+  // 실패를 빈 목록으로 돌려주면 시설이 모두 사라진 것처럼 보이고 그 답이 캐시까지 된다 — 던져서 부르는 쪽이 오류로 답한다.
+  if (!res.ok) throw new Error(`시설 대장 조회 실패 ${res.status}`);
   const text = await res.text();
   const rows = parseCSV(text).filter((r) => r.some((c) => c.trim() !== ""));
-  if (rows.length < 2) return [];
-
-  const header = rows[0].map((h) => h.trim());
+  const header = (rows[0] ?? []).map((h) => h.trim());
+  if (!header.includes("종류")) throw new Error("시설 대장 머리줄을 찾지 못했습니다"); // 로그인 화면 같은 엉뚱한 답
   const at = (name: string) => header.indexOf(name);
   const col = {
     type: at("종류"),

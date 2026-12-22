@@ -69,7 +69,9 @@ export function maintenanceEnd(f: Facility): Date | null {
   const months = parsePeriodMonths(f.maintenancePeriod);
   if (months != null && f.installDate && f.installDate.trim()) {
     const d = new Date(`${f.installDate}T00:00:00`);
+    const day = d.getDate();
     d.setMonth(d.getMonth() + months);
+    if (d.getDate() !== day) d.setDate(0); // 8월 31일 + 6개월 = 2월 말일(그대로 두면 3월로 넘어간다)
     return d;
   }
   if (f.endDate && f.endDate.trim()) return new Date(`${f.endDate}T00:00:00`);
