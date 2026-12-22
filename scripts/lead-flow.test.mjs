@@ -12,7 +12,7 @@ const SRC = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "sr
 const STUB = {
   "next/headers": "export const headers = async () => new Headers({ 'x-forwarded-for': globalThis.IP })",
   "next/cache": "export const revalidatePath = () => {}",
-  "@/components/icons": "export const Footprint = 0, Bollard = 0, Sign = 0, Sparkle = 0, Banner = 0, MapPin = 0",
+  "@/components/icons": "export const Footprint = 0, Bollard = 0, Sign = 0, Flag = 0, Banner = 0, MapPin = 0",
 };
 const tsFile = (base) => [base, `${base}.ts`, `${base}.tsx`].find((f) => /\.tsx?$/.test(f) && existsSync(f));
 registerHooks({

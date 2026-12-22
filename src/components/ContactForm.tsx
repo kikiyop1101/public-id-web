@@ -34,8 +34,8 @@ export default function ContactForm({ children }: { children?: ReactNode }) {
   useEffect(() => {
     const msg = new URLSearchParams(window.location.search).get("msg");
     // 마운트 시 URL 쿼리(?msg=)를 1회 반영 — 클라이언트 전용 초기화라 의도된 패턴.
-    // eslint-disable-next-line react-hooks/set-state-in-effect
     if (msg) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setF((p) => ({ ...p, message: msg }));
       setQuoteHint(false);
     }
