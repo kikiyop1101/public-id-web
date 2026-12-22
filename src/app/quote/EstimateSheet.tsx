@@ -182,7 +182,7 @@ export default function EstimateSheet({ result, install, onClose }: { result: Es
           </div>
         </div>
       </dialog>
-      {createPortal(<div className="est-print" aria-hidden="true">{paper}</div>, document.body)}
+      {createPortal(<div className="est-print" aria-hidden="true"><style>{'@page { size: A4; margin: 0; }'}</style>{paper}</div>, document.body)}
     </>
   )
 }

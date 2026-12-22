@@ -28,8 +28,9 @@ const PRODUCT_BY_MATERIAL: Record<string, string> = {
   타이벡: '친환경 홍보판촉물',
 }
 const modelQuote = (name: string, size: string, code: string) => {
-  const material = PRODUCTS.flatMap((p) => p.groups).find((g) => g.items.some((i) => i.code === code))?.material ?? ''
-  return `/quote?items=${encodeURIComponent(`[벤처나라 지정 상품 ${code}]\n${name} ${size}\n설치 장소·수량: `)}&product=${encodeURIComponent(PRODUCT_BY_MATERIAL[material] ?? '')}#apply`
+  const group = PRODUCTS.flatMap((p) => p.groups).find((g) => g.items.some((i) => i.code === code))
+  const product = group?.key === 'foot' ? '친환경 그래픽 노면표시재 · 노란발자국' : PRODUCT_BY_MATERIAL[group?.material ?? '']
+  return `/quote?items=${encodeURIComponent(`[벤처나라 지정 상품 ${code}]\n${name} ${size}\n설치 장소·수량: `)}&product=${encodeURIComponent(product ?? '')}#apply`
 }
 
 const jsonLd = {

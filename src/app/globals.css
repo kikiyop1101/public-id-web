@@ -400,12 +400,13 @@ body.world-immersive > footer {
   }
 }
 
-/* 기준가 산출서(EstimateSheet) — 화면에서는 숨기고, 인쇄할 때는 이 종이 한 장만 남긴다 */
+/* 기준가 산출서(EstimateSheet) — 화면에서는 숨기고, 인쇄할 때는 이 종이 한 장만 남긴다.
+   종이 여백 0(@page)은 산출서가 열려 있을 때만 EstimateSheet가 넣는다 — 여기 두면 모든 쪽의 인쇄 여백이 사라진다 */
 .est-print { display: none; }
 @media print {
-  @page { size: A4; margin: 0; }
   body:has(> .est-print) { background: #fff; }
   body:has(> .est-print)::before,
   body:has(> .est-print) > *:not(.est-print) { display: none !important; }
   .est-print { display: block; }
+  .pi-assistant { display: none; } /* 떠 있는 도우미 버튼이 인쇄물 글자를 가렸다 */
 }

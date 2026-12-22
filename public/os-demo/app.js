@@ -406,7 +406,7 @@
   }
   function onField(e) {
     var el = e.target, path = el.getAttribute && el.getAttribute('data-path'); if (!path) return;
-    var val = el.type === 'number' ? (el.value === '' ? 0 : Number(el.value)) : el.value;
+    var val = el.type === 'number' ? Math.max(0, Number(el.value) || 0) : el.value;
     setPath(path, val); save();
     if (path === 'company.name') refreshBrand();
     if (path.indexOf('quotes.') === 0) refreshCalc();
@@ -415,7 +415,8 @@
   document.addEventListener('input', onField);
   document.addEventListener('change', function (e) {
     var el = e.target;
-    if (el.getAttribute && el.getAttribute('data-path') && el.tagName !== 'INPUT') { onField(e); if (el.getAttribute('data-rerender')) render(); else if (el.getAttribute('data-path').indexOf('quotes.') === 0) refreshCalc(); }
+    if (el.getAttribute && el.getAttribute('data-path') && el.tagName === 'SELECT') { /* 글상자는 input에서 이미 저장 — 여기서 또 그리면 비고를 쓴 뒤 첫 클릭(이 안으로 확정)이 사라진다 */ onField(e); if (el.getAttribute('data-rerender')) render(); }
+    if (el.type === 'number' && Number(el.value) < 0) el.value = 0; // 음수는 0으로 저장되니 칸에 보이는 값도 0으로
     var a = el.getAttribute && el.getAttribute('data-act-change'); if (a) changeAct(a, el);
     if (el.getAttribute && el.getAttribute('data-up')) upload(el);
   });
@@ -484,7 +485,7 @@
     else if (a === 'addOpt') { S.options.push({ id: uid('o'), name: '새 옵션', type: 'pct', value: 10 }); save(); render(); }
     else if (a === 'delOpt') { var oid = S.options[i].id; S.options.splice(i, 1); S.items.forEach(function (x) { if (x.rec === oid) x.rec = ''; }); save(); render(); }
     else if (a === 'addClient') { S.clients.push({ id: uid('c'), name: '새 거래처', contact: '', tel: '', addr: '' }); save(); render(); }
-    else if (a === 'delClient') { if (confirm('이 거래처를 삭제할까요?')) { S.clients.splice(i, 1); save(); render(); } }
+    else if (a === 'delClient') { var used = S.quotes.filter(function (x) { return x.clientId === S.clients[i].id; }).length; if (used) toast('이 거래처로 만든 견적이 ' + used + '건 있어 삭제할 수 없습니다.'); else if (confirm('이 거래처를 삭제할까요?')) { S.clients.splice(i, 1); save(); render(); } }
     else if (a === 'clearImg') { S.company[b.dataset.k] = ''; save(); render(); }
   });
   window.addEventListener('hashchange', route);

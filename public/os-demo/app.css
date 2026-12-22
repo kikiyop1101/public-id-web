@@ -219,7 +219,8 @@ table.tbl{width:100%;border-collapse:collapse}
   .shell{display:block}
   .main{padding:0;max-width:none}
   .sheet-wrap{overflow:visible;height:auto!important}
-  .sheet{zoom:1!important;transform:none!important;width:auto;min-height:0;border:0;padding:0;margin:0}
+  .sheet{zoom:1!important;transform:none!important;width:auto;min-height:0;border:0;padding:0 1px;margin:0} /* 1px = 표 오른쪽 선이 종이 끝에서 잘리지 않게 */
+  .items tfoot{display:table-row-group} /* 여러 쪽일 때 합계가 쪽마다 되풀이되지 않게 */
   .sheet-area{display:block!important}
   .sheet th{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .sheet .tot td,.sheet .tot th{-webkit-print-color-adjust:exact;print-color-adjust:exact}
