@@ -2,7 +2,7 @@ import type { ComponentProps, ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
 export const INPUT =
-  "h-11 w-full min-w-0 rounded-xl border border-line-input bg-white px-3 text-base text-ink placeholder:text-[#8a969c] focus:border-teal-700 focus:ring-1 focus:ring-teal-700 focus-visible:rounded-xl! focus-visible:outline-none! xl:text-[15px]";
+  "h-11 w-full min-w-0 rounded-xl border border-line-input bg-white px-3 text-base text-ink placeholder:text-[#6b7780] focus:border-teal-700 focus:ring-1 focus:ring-teal-700 focus-visible:rounded-xl! focus-visible:outline-none! xl:text-[15px]";
 /** 글자만 있는 버튼 — 보이는 건 글자, 누르는 자리는 44px */
 export const TEXT_BTN =
   "inline-flex min-h-11 items-center text-[15px] font-semibold text-teal-700 underline underline-offset-4 hover:no-underline";

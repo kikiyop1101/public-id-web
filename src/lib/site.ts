@@ -95,6 +95,8 @@ export const site = {
         { label: "우리회사OS (AI 업무 시스템)", href: "/os" },
         { label: "견적시스템 써 보기", href: "/os/demo" },
         { label: "3분 무료 진단", href: "/os#scan" },
+        { label: "거래명세서 만들기 (무료)", href: "/tools/statement" },
+        { label: "견적서 만들기 (무료)", href: "/tools/quote" },
         { label: "디자인 구독", href: "/subscribe" },
         { label: "디자인 시스템", href: "/design" },
         { label: "안전관리 지도", href: "/safety-map" },

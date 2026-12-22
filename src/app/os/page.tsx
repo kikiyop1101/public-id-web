@@ -284,6 +284,16 @@ export default function OsPage() {
             )
           })}
         </ul>
+        <p className="text-ink-soft mt-8 break-keep text-[15px] leading-loose">
+          지금 서류 한 장이 급하시면 가입 없이 쓰는 도구부터 써 보세요.{' '}
+          <Link href="/tools/statement" className="text-teal-700 font-semibold underline underline-offset-4 hover:no-underline">
+            거래명세서 만들기
+          </Link>{' '}
+          ·{' '}
+          <Link href="/tools/quote" className="text-teal-700 font-semibold underline underline-offset-4 hover:no-underline">
+            견적서 만들기
+          </Link>
+        </p>
       </section>
 
       {/* 다른 점 세 가지 */}

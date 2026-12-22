@@ -30,7 +30,9 @@ const routes = ["", "/subscribe", "/design", "/guide", "/about", "/credibility",
   // 2026-09-27 AI 답변 인용용 질문 답변 목록(개별 /answers/[slug]는 아래 answerEntries)
   "/answers",
   // 2026-10-03 노란발자국 캠페인 게임
-  "/campaign-game"];
+  "/campaign-game",
+  // 2026-12-23 가입 없이 쓰는 문서 도구
+  "/tools/statement", "/tools/quote"];
 
 // 쿠키 없는 anon 클라이언트 — RLS가 공개분만 반환.
 function anonClient() {

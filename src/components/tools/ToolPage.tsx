@@ -6,7 +6,7 @@ import { DOC_TOOLS } from "@/lib/doc-tools";
 import type { DocKind } from "@/lib/doc-sheet";
 import { site } from "@/lib/site";
 import DocMaker from "./DocMaker";
-import { FormLink, OsLink } from "./ToolLinks";
+import { OsLink } from "./ToolLinks";
 
 /** 무료 문서 도구 한 쪽 — 첫 화면에서 바로 쓰고, 다 쓴 뒤에 우리회사OS 길 하나와 자주 묻는 것을 만난다 */
 export default function ToolPage({ kind }: { kind: DocKind }) {
@@ -45,16 +45,6 @@ export default function ToolPage({ kind }: { kind: DocKind }) {
         </DocMaker>
 
         <p className="mt-2 border-t border-line pt-7 text-[15px] leading-loose text-ink-soft">
-          빈 양식만 필요하시면{" "}
-          {tool.forms.map((f, i) => (
-            <span key={f.href}>
-              {i > 0 && " · "}
-              <FormLink tool={kind} href={f.href} file={f.file}>
-                {f.label}
-              </FormLink>
-            </span>
-          ))}
-          <br />
           짝이 되는 도구:{" "}
           <Link href={pair.path} className="font-semibold text-teal-700 underline underline-offset-4 hover:no-underline">
             {pair.h1}

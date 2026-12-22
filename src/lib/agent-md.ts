@@ -2,6 +2,8 @@
 // 근거: 엑사(exa.ai)가 홈을 Accept: text/markdown·/index.md로 내주고, Claude Code 등은 이 헤더를 보낸다(Vercel·Cloudflare 가이드).
 // 사실은 화면과 같은 정본(llms.txt·products.ts·os-lineup.ts·news.json·answers.json)에서만 조립한다 — 여기서 새 문구를 짓지 않는다.
 // 빌드 때 만들 주소 목록은 mdPaths()가 정본이다. proxy.ts의 MD_PATH(경로 판정)는 엣지 번들을 가볍게 두려고 따로 둔다 — 둘을 같이 고친다.
+import type { DocKind } from "@/lib/doc-sheet";
+import { DOC_TOOLS } from "@/lib/doc-tools";
 import fs from "node:fs";
 import path from "node:path";
 import { site } from "@/lib/site";
@@ -288,6 +290,29 @@ ${j.related.map((s) => osJobBySlug(s)).filter((r): r is NonNullable<typeof r> =>
 `;
 }
 
+function mdDocTool(kind: DocKind): string {
+  const t = DOC_TOOLS[kind];
+  const pair = DOC_TOOLS[kind === "statement" ? "quote" : "statement"];
+  return `${head(`${t.h1} — 가입 없이 쓰는 무료 도구`, t.path)}
+${t.lead}
+
+- 쓰는 법: ${t.pasteLabel} → 자동으로 나뉜 품목을 확인 → 우리 회사 이름을 한 번 적기 → PDF 저장·인쇄·카톡으로 보내기
+- 붙여 넣는 글의 예: ${t.placeholder.split("\n").join(" / ")}
+- 자동으로 되는 것: 부가세 별도·포함·면세 계산, 합계와 한글 금액, 여러 장 넘김${kind === "statement" ? ", 한 장에 두 벌(공급받는자·공급자 보관용)" : ", 유효기간·납품 기한·결제 조건"}, 도장 사진 바탕 지우기
+- 값: 무료. 가입·워터마크·광고 없음. 적은 내용은 쓰는 사람의 기기(브라우저)에만 저장
+- 빈 양식: ${t.forms.map((f) => `[${f.label}](${url(f.href)})`).join(" · ")}
+- 짝이 되는 도구: [${pair.h1}](${url(pair.path)})
+
+## ${t.faqTitle}
+
+${t.faq.map((f) => `**${f.q}** ${f.a}`).join("\n\n")}
+
+## ${t.osTitle}
+
+${t.osText} ${url("/os#quote-system")}
+`;
+}
+
 /** 한 쪽짜리 글 판 — 여기 넣는 주소는 proxy.ts MD_PATH와 그 쪽 pageMeta의 markdown: true를 같이 고친다 */
 const PAGE_MD: Record<string, () => string> = {
   "/quote": mdQuote,
@@ -296,6 +321,8 @@ const PAGE_MD: Record<string, () => string> = {
   "/credibility": mdCredibility,
   "/festival": mdFestival,
   "/products/venture-nara": mdVentureNara,
+  "/tools/statement": () => mdDocTool("statement"),
+  "/tools/quote": () => mdDocTool("quote"),
 };
 
 /** 빌드 때 미리 만드는 마크다운 주소(사람용 경로 기준). /search는 동적이라 뺀다. */

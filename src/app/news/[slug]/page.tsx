@@ -120,6 +120,18 @@ export default async function NewsDetailPage({
                 </Link>
               </p>
             ) : null}
+            {isOldOs || item.slug.startsWith("our-company-os-") ? (
+              <p className="mt-4 break-keep text-sm leading-relaxed text-ink-soft">
+                가입 없이 바로 쓰는 도구:{" "}
+                <Link href="/tools/statement" className="font-semibold text-teal-700 underline underline-offset-2 hover:text-teal">
+                  거래명세서 만들기
+                </Link>{" "}
+                ·{" "}
+                <Link href="/tools/quote" className="font-semibold text-teal-700 underline underline-offset-2 hover:text-teal">
+                  견적서 만들기
+                </Link>
+              </p>
+            ) : null}
 
             <div className="mt-8 space-y-5 border-t border-line pt-8">
               {item.body.map((p, pi) => (

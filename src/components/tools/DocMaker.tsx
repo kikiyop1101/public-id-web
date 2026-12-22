@@ -11,11 +11,14 @@ import { printAs, stampFromPhoto, toPdf, toPng, warmExport } from "@/lib/doc-exp
 import { DOC_TOOLS } from "@/lib/doc-tools";
 import { Field, INPUT, More, Part, PILL, TEXT_BTN, TextField } from "./fields";
 import SheetSvg from "./SheetSvg";
+import { FormLink } from "./ToolLinks";
 
 const VATS: [Vat, string][] = [["ex", "별도"], ["in", "포함"], ["free", "없음(면세)"]];
 const EXPORTS = { pdf: "tool_pdf", share: "tool_share", print: "tool_print", image: "tool_image" } as const;
 const MAIN_BTN =
   "inline-flex h-12 items-center justify-center rounded-full bg-arch px-6 text-[15px] font-semibold text-white shadow-[var(--shadow-lg)] transition hover:brightness-105 disabled:opacity-60";
+const PUT_BTN =
+  "inline-flex h-12 items-center justify-center rounded-full bg-teal-700 px-6 text-[15px] font-semibold text-white transition hover:bg-teal-600";
 const LINE_BTN =
   "inline-flex h-12 items-center justify-center rounded-full border border-line-input bg-white px-5 text-[15px] font-semibold text-ink transition hover:border-teal-700 hover:text-teal-700 disabled:opacity-60";
 
@@ -58,7 +61,7 @@ export default function DocMaker({ kind, children }: { kind: DocKind; children: 
   const [failed, setFailed] = useState(false);
   const [inApp, setInApp] = useState<InApp>(null);
   const [canShare, setCanShare] = useState(false);
-  const [canRead, setCanRead] = useState(false);
+  const [canRead, setCanRead] = useState(true); // 거의 모든 브라우저가 된다 — 처음부터 그려 두어 화면이 밀리지 않게
   const [zoom, setZoom] = useState(false);
   const [picture, setPicture] = useState("");
   const [askClear, setAskClear] = useState(false);
@@ -248,6 +251,11 @@ export default function DocMaker({ kind, children }: { kind: DocKind; children: 
       ))}
     </p>
   );
+  const doneLine = saved === doc && (
+    <p role="status" className="py-2 text-[14px] text-ink-soft">
+      다 됐습니다. 우리 회사와 이 거래처는 다음에 채워져 있습니다.
+    </p>
+  );
   const failLine = failed && (
     <p role="alert" className="py-2 text-[14px] text-danger-deep">
       파일을 만들지 못했습니다. 인터넷 연결을 확인하고 다시 눌러 주세요.
@@ -286,12 +294,12 @@ export default function DocMaker({ kind, children }: { kind: DocKind; children: 
         />
         <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2">
           {paste.trim() ? (
-            <button type="button" onClick={() => read(paste, "paste")} className={filled ? LINE_BTN : MAIN_BTN}>
+            <button type="button" onClick={() => read(paste, "paste")} className={filled ? LINE_BTN : PUT_BTN}>
               품목으로 넣기
             </button>
           ) : (
             canRead && (
-              <button type="button" onClick={readCopied} className={filled ? LINE_BTN : MAIN_BTN}>
+              <button type="button" onClick={readCopied} className={filled ? LINE_BTN : PUT_BTN}>
                 복사한 글 붙여 넣기
               </button>
             )
@@ -302,6 +310,19 @@ export default function DocMaker({ kind, children }: { kind: DocKind; children: 
             </button>
           )}
         </div>
+        {!filled && (
+          <p className="mt-3 text-[15px] leading-relaxed text-ink-soft">
+            빈 양식만 필요하시면{" "}
+            {tool.forms.map((f, i) => (
+              <span key={f.href}>
+                {i > 0 && " · "}
+                <FormLink tool={kind} href={f.href} file={f.file}>
+                  {f.label}
+                </FormLink>
+              </span>
+            ))}
+          </p>
+        )}
         <div ref={noteBox} aria-live="polite" className="scroll-mt-24">
           {note && (
             <div className="mt-3 rounded-2xl bg-teal-100/70 px-4 py-2 text-[15px] leading-relaxed text-ink">
@@ -361,6 +382,7 @@ export default function DocMaker({ kind, children }: { kind: DocKind; children: 
               {filled && missingLine}
             </div>
             {failLine}
+            {doneLine}
             <div className="max-h-[calc(100dvh-11.5rem)] overflow-y-auto pb-5">
               <div className="grid gap-4" style={{ maxWidth: "max(26rem, calc((100dvh - 13rem) * 0.707))" }}>
                 {pages.map((p, i) => (
@@ -721,6 +743,7 @@ export default function DocMaker({ kind, children }: { kind: DocKind; children: 
             )}
           </div>
           {failLine}
+          {doneLine}
         </div>
       </dialog>
 

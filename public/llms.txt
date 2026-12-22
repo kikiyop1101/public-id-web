@@ -6,7 +6,7 @@
 
 ### AI 에이전트 안내
 
-- 이 사이트의 페이지는 같은 주소에 `Accept: text/markdown`을 보내면 마크다운으로 받습니다. 주소 끝에 `.md`를 붙여도 됩니다(홈 = https://www.public-id.co.kr/index.md). 마크다운 판이 있는 곳: /, /os, /os/jobs/<일>, /products, /products/venture-nara, /quote, /contact, /subscribe, /credibility, /festival, /news/<글>, /answers/<질문>.
+- 이 사이트의 페이지는 같은 주소에 `Accept: text/markdown`을 보내면 마크다운으로 받습니다. 주소 끝에 `.md`를 붙여도 됩니다(홈 = https://www.public-id.co.kr/index.md). 마크다운 판이 있는 곳: /, /os, /os/jobs/<일>, /products, /products/venture-nara, /quote, /contact, /subscribe, /credibility, /festival, /tools/statement, /tools/quote, /news/<글>, /answers/<질문>.
 - 전체 문서 한 파일(제품·우리회사OS·소식·질문 답변): https://www.public-id.co.kr/llms-full.txt
 - 사이트 검색: https://www.public-id.co.kr/search?q=검색어 (Accept: text/markdown이면 마크다운 결과)
 - 브라우저 에이전트용 WebMCP 도구(읽기 전용): publicid_search_site · publicid_read_page · publicid_company_overview
@@ -60,6 +60,11 @@
 - [우리회사OS 재고발주 상세](https://www.public-id.co.kr/os/jobs/stock)
 - [우리회사OS 일감찾기 상세](https://www.public-id.co.kr/os/jobs/leads)
 - [우리회사OS 사장비서 상세](https://www.public-id.co.kr/os/jobs/assistant)
+
+## 가입 없이 쓰는 무료 도구
+
+- [거래명세서 만들기](https://www.public-id.co.kr/tools/statement): 카톡·문자·엑셀의 주문 글을 붙여 넣으면 거래명세서 A4 한 장 — 부가세·합계·한글 금액 자동, PDF 저장·인쇄·공유, 가입·워터마크·광고 없음, 내용은 쓰는 사람 기기에만 저장, 빈 엑셀·PDF 양식
+- [견적서 만들기](https://www.public-id.co.kr/tools/quote): 품목과 단가를 붙여 넣으면 견적서 A4 한 장 — 유효기간·납품 기한·결제 조건·도장, PDF 저장·인쇄·공유, 가입·워터마크·광고 없음, 빈 엑셀·PDF 양식
 
 ## 상담·견적
 

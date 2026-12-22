@@ -66,7 +66,13 @@ export default async function OsJobPage({ params }: { params: Promise<{ slug: st
       ? {
           name: '무료로 써 보기',
           text: '지금 바로 써 볼 수 있습니다.',
-          links: [{ href: job.paths.free, label: demo ? '견적시스템 써 보기' : '3분 무료 진단' }],
+          links: demo
+            ? [
+                { href: job.paths.free, label: '견적시스템 써 보기' },
+                { href: '/tools/quote', label: '견적서 만들기' },
+                { href: '/tools/statement', label: '거래명세서 만들기' },
+              ]
+            : [{ href: job.paths.free, label: '3분 무료 진단' }],
         }
       : {
           name: '무료로 써 보기',
