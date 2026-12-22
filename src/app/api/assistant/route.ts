@@ -6,6 +6,7 @@ import { clientIp, dailyCapExceeded, rateLimited } from "@/lib/rate-limit";
 
 type Msg = { role: "user" | "assistant"; content: string };
 
+const HANDOFF = "아래 '이 대화로 문의하기'를 누르시거나 070-4150-1172로 전화 주시면 이어서 도와드릴게요.";
 const MAX_TURNS = 12; // 한 대화에 허용하는 메시지 수
 const MAX_CHARS = 1500; // 메시지당 글자 상한
 
@@ -67,7 +68,7 @@ export async function POST(request: Request) {
       },
       body: JSON.stringify({
         model: "claude-haiku-5-5",
-        max_tokens: 900, // Haiku 5.5 는 생각(thinking)이 max_tokens 를 먹는다 — 낮추면 답이 중간에 잘린다
+        max_tokens: 2000, // Haiku 5.5 는 생각(thinking)이 max_tokens 를 먹는다 — 낮추면 답이 중간에 잘린다(2026-12-23 900에서 올림)
         output_config: { effort: "low" },
         system: [
           { type: "text", text: ASSISTANT_SYSTEM, cache_control: { type: "ephemeral" } },
@@ -87,7 +88,7 @@ export async function POST(request: Request) {
     );
   }
 
-  let data: { content?: { type: string; text?: string }[] };
+  let data: { content?: { type: string; text?: string }[]; stop_reason?: string };
   try {
     data = (await res.json()) as typeof data;
   } catch {
@@ -97,8 +98,12 @@ export async function POST(request: Request) {
     );
   }
   const reply = data.content?.find((b) => b.type === "text")?.text?.trim();
-  if (!reply) {
-    return Response.json({ error: "답변이 비어 있어요. 문의로 도와드릴게요." }, { status: 502 });
+  // 답이 비었거나(길이 상한을 생각에 다 씀) 모델이 답을 거절하면 사람 상담으로 잇는다
+  if (!reply || data.stop_reason === "refusal") {
+    return Response.json({ reply: `이 질문은 담당자가 직접 답해 드리는 게 좋겠어요. ${HANDOFF}` });
+  }
+  if (data.stop_reason === "max_tokens") {
+    return Response.json({ reply: `${reply}…\n\n답이 길어 여기서 끊겼어요. ${HANDOFF}` });
   }
 
   return Response.json({ reply });

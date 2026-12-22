@@ -441,7 +441,7 @@ async function main() {
       if (f.status !== 200) problems.push({ kind: "llms-txt-link", page: "public/llms.txt", detail: `${p} → ${f.status}` });
     }
     const kitPages = inv.pages.filter((p) => /^\/os\/[^/]+$/.test(p) && !SITEMAP_EXCLUDED.some(([re]) => re.test(p)));
-    for (const p of kitPages) if (!llmsTxt.includes(`${SITE}${p}\n`) && !llmsTxt.includes(`${SITE}${p} `)) problems.push({ kind: "llms-txt-kit", page: p, detail: "public/llms.txt 킷 목록에 없음" });
+    for (const p of kitPages) if (!llmsTxt.includes(`(${SITE}${p})`)) problems.push({ kind: "llms-txt-kit", page: p, detail: "public/llms.txt 킷 목록에 없음" });
 
     // ───────── 출력 ─────────
     const byKind = {};

@@ -7,11 +7,12 @@ import ScanClient from '@/components/ScanClient'
 import BreadcrumbLd from '@/components/BreadcrumbLd'
 import FullViewLink from '@/components/FullViewLink'
 import { OS_JOB_DETAILS } from '@/lib/os-jobs'
+import { site } from '@/lib/site'
 import { paymentsEnabled } from '@/lib/pay-products'
 
 // 2026-12-04 대표 확정 — 키트 47종 목록을 10가지 일 + 가격 세 단(무료 · 견적시스템 · 전체 구축)으로.
 // 시안 A안(휴대폰 화면 중심, public-greensign.com/2026-12-04/os-page-10/)을 옮겼다. 문구·값 정본 = src/lib/os-lineup.ts.
-// 화면 구성: 첫 화면 → 10가지 일 → 다른 점 → 견적시스템 → 전체 구축 → 가격 → 업종별 → 진행 순서 → 3분 진단 → 질문 → 마지막 띠
+// 화면 구성: 첫 화면 → 10가지 일 → 다른 점 → 견적시스템 → 가격 → 전체 구축 → 업종별 → 진행 순서 → 3분 진단 → 질문 → 마지막 띠
 export const metadata: Metadata = pageMeta({
   title: '우리회사OS — 회사 일 10가지를 우리 회사 방식대로',
   description: OS_SUMMARY,
@@ -93,32 +94,17 @@ const QUOTE_SHOTS = [
 ]
 
 const BUILD_SHOTS = [
-  { src: '/os/layer1-sheet.webp', w: 1600, h: 1146, alt: '퍼블릭아이디 자체 운영의 기록 화면 — 오늘의 브리핑과 업무 상태(예시 데이터)', cap: '퍼블릭아이디 자체 운영의 기록 화면(예시)' },
-  { src: '/os/layer3-board.webp', w: 1600, h: 956, alt: '퍼블릭아이디 자체 운영의 작업보드(카드 내용은 가림)', cap: '퍼블릭아이디 자체 운영의 작업보드(예시, 구축 기본 구성에는 들어 있지 않음)' },
-  { src: '/os/layer2-brief.webp', w: 1200, h: 682, alt: '아침에 받는 브리핑 — 오늘의 경보와 할 일(예시 데이터)', cap: '아침에 받는 브리핑' },
+  { src: '/os/layer1-sheet.webp', w: 1600, h: 1146, alt: '퍼블릭아이디 자체 운영의 기록 화면 — 오늘의 브리핑과 업무 상태(예시 데이터)', cap: '하루 기록(예시 자료)' },
+  { src: '/os/layer3-board.webp', w: 1600, h: 956, alt: '퍼블릭아이디 자체 운영의 작업보드(카드 내용은 가림)', cap: '작업보드(구축 구성에는 들어 있지 않습니다)' },
+  { src: '/os/layer2-brief.webp', w: 1200, h: 682, alt: '아침에 받는 브리핑 — 오늘의 경보와 할 일(예시 데이터)', cap: '아침에 받는 브리핑(예시 자료)' },
 ]
 
-// 2026-12-08 구조 칸 — 퍼블릭아이디 전체와 우리회사OS로 옮긴 것을 해부도 두 장으로(옛 10-25 입체도 /embed/ai-anatomy.html 대신).
-// 두 쪽의 원본 = 볼트 Agent/관리본부/윤결-시스템-소개(build.mjs·build-os.mjs), 숫자 = 2026-12-08 실측·설치 묶음 0.9.4.
-const ANATOMY_CARDS = [
-  {
-    href: SYSTEM_ANATOMY_URL,
-    img: '/system-anatomy/og.jpg',
-    alt: '퍼블릭아이디OS 해부도 첫 화면 — 바탕·기억과 정본·장치·봇 다섯·윤결·대표 여섯 층이 벌어진 입체 그림',
-    title: '퍼블릭아이디가 쓰는 전체',
-    desc: 'AI 작업 파트너와 봇 다섯, 자동 작업 188건, 기억과 지킴 장치까지 — 우리 회사가 일하는 구조 전부입니다.',
-    cta: '퍼블릭아이디OS 해부도',
-  },
-  {
-    href: ANATOMY_URL,
-    img: '/os-anatomy/og.jpg',
-    alt: '우리회사OS 해부도 첫 화면 — 사장님 PC·회사 정보와 기억·지킴 장치·기능 16가지·비서·사장님 여섯 층이 벌어진 입체 그림',
-    title: '우리회사OS로 옮긴 것',
-    desc: 'Claude 계정 하나로 도는 비서와 기능 16가지, 정해진 시간 일 43가지 — 회사 PC 한 대에 들어가는 만큼입니다.',
-    cta: '우리회사OS 해부도',
-  },
+// 구축으로 받는 것·까는 순서·따로 드는 것 — 사실 정본 = os-lineup.ts(OS_TIERS·OS_FAQ)
+const BUILD_PARTS: [string, string[]][] = [
+  ['받는 것', ['회사 PC 안의 개인 AI 비서', '말로 시키는 10가지 일과 정해 둔 시간에 알아서 하는 일', '골라 켜고 끄는 기능 16가지(8가지는 처음부터 켜짐)', '자주 하는 우리 가게 일을 가르쳐 만드는 새 할 일']],
+  ['까는 순서', ['쓰시던 양식·단가표·로고를 받습니다', '회사 PC에 비서를 깔고 처음 설정을 함께합니다', '비서가 첫 만남과 수업으로 쓰는 법을 가르치고, 쉬운 설명서를 드립니다']],
+  ['따로 드는 것', ['귀사 이름의 Claude 구독료(월 3만 원 안팎부터). 이미 쓰고 계시면 추가 비용이 없습니다']],
 ]
-
 
 export default function OsPage() {
   const jsonLd = {
@@ -134,12 +120,43 @@ export default function OsPage() {
     })),
   }
 
+  // 값이 있는 두 상품을 검색·AI가 값 그대로 읽게(2026-12-23) — 화면 가격 칸과 같은 OS_PRICE
+  const appJsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': (
+      [
+        ['우리회사OS 견적시스템', OS_PRICE.quote, OS_TIERS[1].items, `${site.url}/os#quote-system`],
+        ['우리회사OS 구축', OS_PRICE.build, OS_TIERS[2].items, `${site.url}/os#build`],
+      ] as const
+    ).map(([name, price, items, url]) => ({
+      '@type': 'SoftwareApplication',
+      name,
+      url,
+      applicationCategory: 'BusinessApplication',
+      featureList: items,
+      publisher: { '@id': `${site.url}/#organization` },
+      offers: {
+        '@type': 'Offer',
+        url: `${site.url}/os#price`,
+        price,
+        priceCurrency: 'KRW',
+        priceSpecification: { '@type': 'PriceSpecification', price, priceCurrency: 'KRW', valueAddedTaxIncluded: true },
+        availability: 'https://schema.org/InStock',
+        seller: { '@id': `${site.url}/#organization` },
+      },
+    })),
+  }
+
   return (
     <>
       <BreadcrumbLd trail={[{ name: '구독 서비스', path: '/subscribe' }, { name: '우리회사OS', path: '/os' }]} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(appJsonLd).replace(/</g, '\\u003c') }}
       />
       {/* 화면의 질문을 FAQPage로도 낸다(같은 배열) */}
       <script
@@ -178,6 +195,11 @@ export default function OsPage() {
           </div>
           <p className="text-ink-soft mt-5 break-keep text-sm">
             써 보기는 가입 없이 바로 됩니다. 입력한 내용은 내 브라우저에만 저장됩니다.
+          </p>
+          <p className="mt-2">
+            <a href={CONTACT_URL} className="text-teal-700 inline-flex min-h-11 items-center text-[15px] font-semibold underline underline-offset-4 hover:no-underline">
+              바로 상담하기
+            </a>
           </p>
         </div>
         <div className="flex items-start justify-start gap-5 px-5 pb-14 sm:px-8 lg:items-center lg:justify-center lg:gap-6 lg:px-6 lg:py-16">
@@ -353,6 +375,9 @@ export default function OsPage() {
           <a href={DEMO_URL} className={BTN_MAIN}>
             견적시스템 써 보기
           </a>
+          <a href={QUOTE_CONTACT_URL} className={BTN_SUB}>
+            견적시스템 상담
+          </a>
           <a href={QUOTE_ANATOMY_URL} className={BTN_ARCH}>
             견적시스템 해부도
           </a>
@@ -362,83 +387,9 @@ export default function OsPage() {
         </div>
       </section>
 
-      {/* 전체 구축 — 우리 회사가 매일 쓰는 AI 운영 구조(입체도는 2026-10-25 대표 "홈페이지에 걸고" 그대로 둔다) */}
-      <section id="build" className="cv-defer bg-cloud border-line scroll-mt-24 border-y">
-        <div className={WRAP}>
-          <h2 className={`${SECTION_H2} max-w-[26ch]`}>퍼블릭아이디가 매일 쓰는 구조에서, 회사 PC 한 대로 도는 것을 옮겨 드립니다</h2>
-          <p className="text-ink-soft mt-6 max-w-[44em] break-keep text-lg leading-relaxed">
-            퍼블릭아이디는 직원 몇 명이 B2G 입찰부터 시공·콘텐츠 발행까지 굴리는 회사입니다. 사람을 늘리는 대신
-            반복 업무를 하나씩 AI에 넘겼고, 그 구조를 하나씩 따져 다른 회사 PC 한 대에서도 그대로 도는 것을 다듬어
-            우리회사OS로 냅니다.
-          </p>
-          <p className="text-ink mt-4 break-keep text-base font-semibold">
-            퍼블릭아이디 자체 운영 기록입니다. 자동 작업 188건이 시간표대로 돌고, 봇 다섯이 메일·조달 소식·공식
-            계정·리드·보고를 나눠 맡습니다(2026년 12월 8일 기준).
-          </p>
-
-          <div className="mt-10 grid gap-6 md:grid-cols-2">
-            {ANATOMY_CARDS.map((c) => (
-              <article key={c.href} className="border-line flex flex-col overflow-hidden rounded-3xl border bg-white">
-                <a href={c.href} tabIndex={-1} aria-hidden="true" className="border-line block border-b">
-                  <Image
-                    src={c.img}
-                    width={1200}
-                    height={630}
-                    sizes="(min-width: 768px) 560px, 100vw"
-                    alt={c.alt}
-                    className="h-auto w-full"
-                  />
-                </a>
-                <div className="flex flex-1 flex-col p-6 sm:p-8">
-                  <h3 className="text-ink text-xl font-bold tracking-[-0.011em]">{c.title}</h3>
-                  <p className="text-ink-soft mt-2 break-keep text-[15px] leading-relaxed">{c.desc}</p>
-                  <div className="mt-auto pt-6">
-                    <a href={c.href} className={BTN_ARCH}>
-                      {c.cta}
-                    </a>
-                  </div>
-                </div>
-              </article>
-            ))}
-          </div>
-          <p className="text-ink-soft mt-6 break-keep text-[15px]">
-            퍼블릭아이디가 쓰는 할 일 88가지 가운데 42가지는 그대로, 16가지는 일부만 옮겼습니다. 이 회사에만 맞는 것,
-            특정 사이트·계정에 묶인 것, 봇 다섯은 옮기지 않았습니다(2026년 12월 7일 설치 묶음 0.9.4 기준).
-          </p>
-
-          <div className="mt-14 grid gap-6 md:grid-cols-3">
-            {BUILD_SHOTS.map((s) => (
-              <figure key={s.src}>
-                <div className={SHOT_FRAME}>
-                  <Image
-                    src={s.src}
-                    width={s.w}
-                    height={s.h}
-                    sizes="(min-width: 768px) 370px, 100vw"
-                    alt={s.alt}
-                    className="h-auto w-full"
-                  />
-                </div>
-                <figcaption className="text-ink-soft mt-3 break-keep text-sm">{s.cap}</figcaption>
-              </figure>
-            ))}
-          </div>
-          <p className="text-ink border-line mt-10 break-keep border-t pt-6 text-base">
-            우리회사OS는 말하듯 써서 시키면 일해 주는, 우리 회사 PC 안의 개인 AI 비서입니다. 우리 회사 정보를 한 번
-            알려 주면 모든 일에 쓰고, 정해 둔 시간에는 알아서 일하며, 보내기·돈·지우기는 꼭 먼저 묻습니다. 골라 켜고
-            끄는 기능이 16가지이고 8가지는 처음부터 켜져 있습니다. 이름·말투·캐릭터 색은 내 취향대로 바꾸고, 자주 하는 우리 가게만의 일은 말로 가르쳐 비서의 새 할 일로 만듭니다. 비서가
-            첫 만남과 수업으로 직접 가르치고, 쉬운 설명서가 함께 갑니다. 설치와 교육은 퍼블릭아이디가 하고 1년 동안
-            이용하실 수 있습니다.
-          </p>
-          <p className="text-ink-soft break-keep mt-4 text-sm">
-            비서는 Claude로 돌아가므로 귀사 이름의 Claude 구독이 따로 필요합니다. 메일·문자 보내기와 사이트에 직접
-            올리기는 들어 있지 않고(초안과 파일까지), 휴대폰에서 시키는 기능은 실제 연결 시험을 아직 하지 못했습니다.
-          </p>
-        </div>
-      </section>
-
       {/* 가격 — 가는 선으로 나눈 세 칸 */}
-      <section id="price" className={`cv-defer scroll-mt-24 ${WRAP}`}>
+      <section id="price" className="cv-defer border-line scroll-mt-24 border-t">
+        <div className={WRAP}>
         <h2 className={SECTION_H2}>무료로 써 보고, 필요한 만큼만</h2>
         <div className="border-line-strong mt-12 grid border-t md:grid-cols-3">
           {OS_TIERS.map((t, i) => (
@@ -490,10 +441,88 @@ export default function OsPage() {
         <p className="text-ink-soft mt-8 break-keep text-[15px]">
           따로 드는 것은 AI 구독료뿐입니다(구축의 비서는 Claude로 돌아가 귀사 이름의 Claude 구독이 필요합니다. 월 3만 원 안팎부터이며 값은 앤트로픽이 정하고 바뀔 수 있습니다. 이미 쓰고 계시면 추가 비용 없음).
         </p>
+        </div>
+      </section>
+
+      {/* 전체 구축 — 받는 것 · 까는 순서 · 따로 드는 것. 못 하는 것은 자주 묻는 질문에(2026-12-23 — 종전엔 우리 운영 숫자와 내부 기록이 값보다 먼저 나왔다) */}
+      <section id="build" className="cv-defer bg-cloud border-line scroll-mt-24 border-y">
+        <div className={WRAP}>
+          <h2 className={`${SECTION_H2} max-w-[24ch]`}>회사 PC에 우리 회사만의 AI 비서를 깔아 드립니다</h2>
+          <p className="text-ink-soft mt-5 max-w-[42em] break-keep text-lg leading-relaxed">
+            말하듯 써서 시키면 일합니다. 우리 회사 정보는 한 번만 알려 주면 되고, 보내기·돈·지우기는 꼭 먼저 묻습니다.
+          </p>
+
+          <div className="mt-12 grid items-start gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-14">
+            <figure>
+              <a href={ANATOMY_URL} tabIndex={-1} aria-hidden="true" className={`${SHOT_FRAME} block aspect-[11/10]`}>
+                <Image
+                  src="/os-anatomy/og.jpg"
+                  width={1200}
+                  height={630}
+                  sizes="(min-width: 1024px) 1000px, 180vw"
+                  alt=""
+                  className="h-full w-full object-cover object-right"
+                />
+              </a>
+              <figcaption className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3">
+                <a href={ANATOMY_URL} className={BTN_ARCH}>
+                  우리회사OS 해부도
+                </a>
+                <span className="text-ink-soft break-keep text-sm">회사 PC 한 대에 들어가는 것을 돌려 보며 볼 수 있습니다.</span>
+              </figcaption>
+            </figure>
+            <dl className="border-line-strong border-t">
+              {BUILD_PARTS.map(([t, items]) => (
+                <div key={t} className="border-line grid gap-x-6 gap-y-3 border-b py-6 sm:grid-cols-[7.5rem_1fr]">
+                  <dt className="text-ink text-lg font-bold">{t}</dt>
+                  <dd>
+                    <ul className="text-ink-soft space-y-2 text-[15px] leading-relaxed">
+                      {items.map((x) => (
+                        <li key={x} className="break-keep">{x}</li>
+                      ))}
+                    </ul>
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+
+          <div className="border-line-strong mt-16 border-t pt-10">
+            <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-5">
+              <div>
+                <h3 className="text-ink break-keep text-2xl font-extrabold tracking-[-0.02em]">퍼블릭아이디가 매일 쓰는 방식입니다</h3>
+                <p className="text-ink-soft mt-3 max-w-[36em] break-keep text-base leading-relaxed">
+                  직원 몇 명이 입찰부터 시공, 콘텐츠까지 해내려고 반복 업무를 하나씩 AI에 넘겼습니다. 그 가운데 회사 PC
+                  한 대로 되는 것을 다듬어 우리회사OS로 냅니다.
+                </p>
+              </div>
+              <a href={SYSTEM_ANATOMY_URL} className={BTN_ARCH}>
+                퍼블릭아이디OS 해부도
+              </a>
+            </div>
+            <div className="mt-8 grid gap-6 md:grid-cols-3">
+              {BUILD_SHOTS.map((s) => (
+                <figure key={s.src}>
+                  <div className={`${SHOT_FRAME} aspect-[7/4]`}>
+                    <Image
+                      src={s.src}
+                      width={s.w}
+                      height={s.h}
+                      sizes="(min-width: 768px) 370px, 100vw"
+                      alt={s.alt}
+                      className="h-full w-full object-cover object-top"
+                    />
+                  </div>
+                  <figcaption className="text-ink-soft mt-3 break-keep text-sm">{s.cap}</figcaption>
+                </figure>
+              ))}
+            </div>
+          </div>
+        </div>
       </section>
 
       {/* 업종별 */}
-      <section id="industry" className="cv-defer bg-cloud border-line scroll-mt-24 border-y">
+      <section id="industry" className="cv-defer scroll-mt-24">
         <div className={WRAP}>
           <h2 className={SECTION_H2}>업종별로 먼저 쓰는 세 가지</h2>
           <ul className="border-line-strong mt-10 max-w-[52em] border-t">
@@ -508,7 +537,8 @@ export default function OsPage() {
       </section>
 
       {/* 진행 순서 */}
-      <section className={`cv-defer ${WRAP}`}>
+      <section className="cv-defer bg-cloud border-line border-t">
+        <div className={WRAP}>
         <h2 className={SECTION_H2}>이렇게 진행합니다</h2>
         <ol className="mt-12 grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-5">
           {OS_STEPS.map(([t, d], i) => (
@@ -519,6 +549,7 @@ export default function OsPage() {
             </li>
           ))}
         </ol>
+        </div>
       </section>
 
       {/* 3분 무료 진단 — 구 /scan 주소는 301 → /os#scan */}
@@ -568,6 +599,14 @@ export default function OsPage() {
             >
               구축 상담
             </a>
+            <a
+              href={`tel:${site.tel}`}
+              className="inline-flex h-14 items-center justify-center rounded-full border border-white/40 px-7 text-[15px] font-semibold text-white transition hover:border-white"
+            >
+              전화 {site.tel}
+            </a>
+          </div>
+          <div className="mt-3 flex flex-wrap items-center gap-3">
             <a href={ANATOMY_URL} className={BTN_ARCH}>
               우리회사OS 해부도
             </a>

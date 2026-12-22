@@ -140,7 +140,11 @@
   }
   function foot() {
     // 데모 안에서 홈페이지로 돌아가는 길이 없었다(12-04 검수) — 같은 창으로 /os
-    return '<p class="foot">우리 회사 단가 규칙으로 맞춘 견적시스템을 만들어 드립니다. <a href="' + CONTACT_URL + '" target="_blank" rel="noopener">견적시스템 상담</a> · <a href="/os">우리회사OS 안내로 돌아가기</a></p>';
+    return ask() + '<p class="foot"><a href="/os">우리회사OS 안내로 돌아가기</a></p>';
+  }
+  // 써 본 사람이 다음으로 갈 큰 버튼 — 화면마다 맨 아래, 견적서 화면은 종이 아래(2026-12-23 전에는 작은 글자 링크뿐)
+  function ask() {
+    return '<aside class="ask"><div><b>우리 회사 양식과 단가로 맞춰 드립니다</b><span>견적시스템 1,980,000원(부가세 포함)</span></div><a class="ask-btn" href="' + CONTACT_URL + '" target="_blank" rel="noopener">우리 회사 양식으로 받기</a></aside>';
   }
   function refreshBrand() { $('#brandName').textContent = S.company.name || '우리 회사'; document.title = (S.company.name || '우리 회사') + ' 견적시스템 써 보기(데모)'; }
 
@@ -340,7 +344,7 @@
     h += '<div class="note-box"><b>비고</b><br>' + esc(q.note).replace(/\n/g, '<br>') + '</div>';
     h += '<table style="margin-top:5mm"><tr>' + (stmt ? '' : '<th>유효기간</th><td>견적일부터 ' + esc(q.validDays) + '일 (' + kdate(C.addDays(q.date, Number(q.validDays) || 0)) + '까지)</td>') + '<th>입금 계좌</th><td>' + esc(co.bank) + '</td></tr></table>';
     h += '<p class="sheet-foot">이 문서는 우리회사OS 견적시스템 데모에서 만든 예시입니다.</p>';
-    return h + '</div></div></div>';
+    return h + '</div></div></div>' + ask();
   }
   function fitSheet() {
     var w = $('#sheetWrap'), s = $('#sheet'); if (!w || !s) return;

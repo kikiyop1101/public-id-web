@@ -12,6 +12,11 @@ import { OS_JOB_DETAILS, osJobBySlug } from "@/lib/os-jobs";
 import { news, getNews } from "@/lib/news";
 import { answers, getAnswer } from "@/lib/answers";
 import { searchSite } from "@/lib/site-search";
+import { QUOTE_FAQ, UNIT, won } from "@/lib/estimate";
+import { clients, credentialGroups, credibility } from "@/lib/credibility";
+import { SUBSCRIBE_FAQ, SUBSCRIBE_PLANS } from "@/lib/subscribe";
+import { FESTIVAL_PROCESS, FESTIVAL_PRODUCTS } from "@/lib/festival";
+import { ALL_ITEMS, FACTS, PRODUCTS as VN_PRODUCTS, VENTURE_NARA_URL } from "@/data/venture-nara";
 
 const url = (p: string) => `${site.url}${p === "/" ? "" : p}`;
 const cell = (s: string) => s.replace(/\|/g, "\\|").replace(/\n/g, " ");
@@ -61,7 +66,7 @@ ${OS_SUMMARY}
 
 - 견적시스템 써 보기(가입 없음, 입력 내용은 브라우저에만 저장): ${url("/os/demo")}
 - 3분 무료 진단: ${url("/os#scan")}
-- 구축 상담: ${url("/contact")}
+- 구축 상담: ${url("/contact")} · 전화 ${site.tel}
 - 따로 드는 것: AI 구독료(월 3만 원 안팎부터, 값은 앤트로픽이 정하며 바뀔 수 있음, 이미 쓰고 있으면 추가 비용 없음)
 
 ## 맡길 수 있는 일 10가지
@@ -128,6 +133,105 @@ ${actions}
 `;
 }
 
+const faqMd = (items: { q: string; a: string }[]) => `## 자주 묻는 질문\n\n${items.map((f) => `### ${f.q}\n${f.a}`).join("\n\n")}`;
+
+function mdQuote(): string {
+  return `${head("맞춤 견적 · 기준가 계산", "/quote")}
+가격은 모두 기준가(부가세 포함)이며 시공비·출장비와 디자인비는 별도입니다. 정식 견적서는 신청하면 담당자가 확인해 이메일로 보냅니다.
+
+## 공개 기준가
+
+| 품목 | 기준가(부가세 포함) |
+|---|---|
+| 친환경 그래픽 노면표시재 | ${won(UNIT.roadmark)}/㎡ |
+| 친환경 그래픽 직물시트 | ${won(UNIT.fabric)}/㎡ |
+| 노란발자국 전면형 | ${won(UNIT.footprintFront)}~/세트 |
+| 노란발자국 우측면형 | ${won(UNIT.footprintSide)}~/세트 |
+| 아이타존 전체형 | ${won(UNIT.aitazone)}~/세트 |
+
+## 신청하는 길
+
+- 기준가 계산(규격·수량을 넣으면 합계, 산출서 A4 PDF 저장): ${url("/quote#simulator")}
+- 견적 신청서(성함·이메일 필수, 관심 제품·희망 시기·함께 필요한 서류 선택): ${url("/quote#apply")}
+- 전화 ${site.tel} · 이메일 ${site.email} · 카카오톡 채널 ${site.kakao}
+
+${faqMd(QUOTE_FAQ)}
+`;
+}
+
+function mdContact(): string {
+  return `${head("상담·견적 문의", "/contact")}
+- 전화: ${site.tel}
+- 카카오톡 채널: ${site.kakao}
+- 이메일: ${site.email}
+- 팩스: ${site.fax}
+- 주소: (${site.zip}) ${site.address.replace("\n", " ")}
+- 시공·제품 견적: ${url("/quote")}
+- 우리회사OS: ${url("/os")}
+`;
+}
+
+function mdSubscribe(): string {
+  const plans = SUBSCRIBE_PLANS.map((t) => `### ${t.name} — ${t.price}${t.price.endsWith("원") ? `${t.period}(부가세 포함 기준가)` : ""}\n\n${t.tagline}\n\n${[...t.features, `${t.kit.label}: ${t.kit.items.join(" / ")}`].map((x) => `- ${x}`).join("\n")}`).join("\n\n");
+  return `${head("디자인 구독·안전시설관리 구독", "/subscribe")}
+마스코트·매월 웹툰·디자인 시스템·홈페이지 제작을 담은 디자인 구독과, 시공 후 1년 동안 관리하는 안전시설관리 구독입니다. 상담 ${url("/contact")}
+
+## 디자인 구독 요금
+
+${plans}
+
+${faqMd(SUBSCRIBE_FAQ)}
+`;
+}
+
+function mdCredibility(): string {
+  const c = credibility;
+  const pct = (rows: readonly { label: string; pct: number }[]) => rows.map((r) => `- ${r.label}: ${r.pct}%`).join("\n");
+  return `${head("실적·인증", "/credibility")}
+${c.period} 실제 실행 이력 기준 집계입니다.
+
+- 누적 프로젝트: ${c.totalProjects}건
+- 함께한 거래처: ${c.totalClients}곳(공공기관·지자체 ${c.publicOrgs}곳)
+- 재거래율: ${c.repeatRatePct}%
+
+## 고객 구성(건수 비중)
+
+${pct(c.segmentMix)}
+
+## 사업영역 구성(건수 비중)
+
+${pct(c.lineDistribution)}
+
+## 주요 고객
+
+${clients.map((x) => `- ${x.label}: ${x.names}`).join("\n")}
+
+${credentialGroups.map((g) => `## ${g.label}\n\n${g.items.map((i) => `- ${i.t}: ${i.d}`).join("\n")}`).join("\n\n")}
+`;
+}
+
+function mdFestival(): string {
+  return `${head("축제·행사 공간 브랜딩 — 바닥·벽 그래픽", "/festival")}
+행사장 바닥·계단·벽면에 붙이는 친환경 그래픽과 타이벡 현수막·홍보판촉물을 디자인부터 제작·부착 시공·철거까지 한 번에 진행합니다. 신청 ${url("/festival#apply")}
+
+${FESTIVAL_PRODUCTS.map((p) => `## ${p.name}\n\n- 쓰는 곳: ${p.where}\n- 가격: ${p.price} (${p.priceNote})\n${p.points.map((x) => `- ${x}`).join("\n")}`).join("\n\n")}
+
+## 진행 순서
+
+${FESTIVAL_PROCESS.map((s, i) => `${i + 1}. ${s.step} — ${s.desc}`).join("\n")}
+`;
+}
+
+function mdVentureNara(): string {
+  const groups = VN_PRODUCTS.map((p) => `## ${p.name} ${p.count}\n\n${p.desc}\n\n| 모델명 | 상품 | 규격 | 소재 |\n|---|---|---|---|\n${p.groups.flatMap((g) => g.items.map((i) => `| ${i.code} | ${cell(i.name)} | ${i.size} | ${g.material} |`)).join("\n")}`).join("\n\n");
+  return `${head(`조달청 벤처나라 지정 상품 ${ALL_ITEMS.length}종`, "/products/venture-nara")}
+${FACTS.round} 벤처나라제품 지정 · ${FACTS.ours} · 지정 기간 ${FACTS.period}
+${VENTURE_NARA_URL ? `벤처나라 주문: ${VENTURE_NARA_URL}` : `모델명과 수량으로 견적을 신청하세요: ${url("/quote#apply")} · 전화 ${site.tel}`}
+
+${groups}
+`;
+}
+
 /** 검색 결과 — /search?q= 를 마크다운으로(동적) */
 export function mdSearch(q: string): string {
   // 제목에 반영하는 검색어는 줄바꿈·마크다운 기호를 빼 가짜 공지·링크 삽입을 막는다(보안 스캔 F2)
@@ -176,12 +280,23 @@ ${j.related.map((s) => osJobBySlug(s)).filter((r): r is NonNullable<typeof r> =>
 `;
 }
 
+/** 한 쪽짜리 글 판 — 여기 넣는 주소는 proxy.ts MD_PATH와 그 쪽 pageMeta의 markdown: true를 같이 고친다 */
+const PAGE_MD: Record<string, () => string> = {
+  "/quote": mdQuote,
+  "/contact": mdContact,
+  "/subscribe": mdSubscribe,
+  "/credibility": mdCredibility,
+  "/festival": mdFestival,
+  "/products/venture-nara": mdVentureNara,
+};
+
 /** 빌드 때 미리 만드는 마크다운 주소(사람용 경로 기준). /search는 동적이라 뺀다. */
 export function mdPaths(): string[] {
   return [
     "/",
     "/products",
     "/os",
+    ...Object.keys(PAGE_MD),
     ...OS_JOB_DETAILS.map((j) => `/os/jobs/${j.slug}`),
     ...news.map((n) => `/news/${n.slug}`),
     ...answers.map((a) => `/answers/${a.slug}`),
@@ -193,6 +308,7 @@ export function mdFor(pagePath: string): string | null {
   if (pagePath === "/") return mdHome();
   if (pagePath === "/products") return mdProducts();
   if (pagePath === "/os") return mdOsHub();
+  if (PAGE_MD[pagePath]) return PAGE_MD[pagePath]();
   const job = pagePath.match(/^\/os\/jobs\/([^/]+)$/);
   if (job) return mdOsJob(decodeURIComponent(job[1]));
   const m = pagePath.match(/^\/(news|answers)\/([^/]+)$/);

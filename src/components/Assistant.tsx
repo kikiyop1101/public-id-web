@@ -8,8 +8,11 @@ type Msg = { role: "user" | "assistant"; content: string };
 const GREETING: Msg = {
   role: "assistant",
   content:
-    "안녕하세요! 퍼블릭아이디 도우미예요. 어떤 공간에 어떤 게 필요하신가요? (예: 어린이보호구역 보행안전, 주차장 노면표시, 브랜드 디자인 구독) 맞는 제품과 대략 견적을 알려드릴게요.",
+    "안녕하세요! 퍼블릭아이디 도우미예요. 회사 일을 AI에 맡기는 우리회사OS부터 노란발자국, 주차장 바닥 표시까지 맞는 것과 대략 견적을 알려드릴게요.",
 };
+
+// 처음 열었을 때 누르면 바로 묻는 질문(2026-12-23 — 빈 입력칸만 있어 무엇을 물을지 막막했다)
+const STARTERS = ["우리회사OS가 뭔가요?", "노란발자국 가격", "주차장 바닥 표시", "견적서는 어떻게 받나요?"];
 
 // **굵게** 마크다운만 가볍게 굵은 글씨로 렌더(말풍선에 별표가 그대로 보이지 않게).
 function renderText(text: string) {
@@ -172,6 +175,20 @@ export default function Assistant() {
             </p>
           </div>
         ))}
+        {messages.length === 1 && !loading && (
+          <div className="flex flex-wrap gap-2 pt-1">
+            {STARTERS.map((q) => (
+              <button
+                key={q}
+                type="button"
+                onClick={() => send(q)}
+                className="min-h-11 rounded-full border border-teal-700 px-4 text-[13px] font-semibold text-teal-700 transition hover:bg-teal-700 hover:text-white"
+              >
+                {q}
+              </button>
+            ))}
+          </div>
+        )}
         {loading && (
           <div className="flex justify-start">
             <p className="rounded-2xl bg-neutral-100 px-3.5 py-2 text-[13px] text-ink-soft">답변 작성 중…</p>
