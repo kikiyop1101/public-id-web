@@ -54,11 +54,15 @@ export default function Footer() {
               </div>
               <div className="flex gap-3">
                 <dt className="w-12 shrink-0 text-white/65">전화</dt>
-                <dd>{site.tel}</dd>
+                <dd>
+                  <a href={`tel:${site.tel}`} className="-my-3 inline-block py-3 transition hover:text-white">{site.tel}</a>
+                </dd>
               </div>
               <div className="flex gap-3">
                 <dt className="w-12 shrink-0 text-white/65">메일</dt>
-                <dd>{site.email}</dd>
+                <dd>
+                  <a href={`mailto:${site.email}`} className="-my-3 inline-block py-3 transition hover:text-white">{site.email}</a>
+                </dd>
               </div>
               {/* 주소는 아래 법정 표기 한 곳에만(2026-12-04 — 같은 주소가 두 번 나왔다) */}
             </dl>
@@ -152,7 +156,7 @@ export default function Footer() {
             전화 {site.tel} · 팩스 {site.fax} · 메일 {site.email}
           </p>
           <p className="pt-2 text-white/55">
-            © 2026 {site.legalName}. All rights reserved. ·{" "}
+            © {new Date().getFullYear()} {site.legalName}. All rights reserved. ·{" "}
             <Link href="/privacy" className="hover:text-white">
               개인정보처리방침
             </Link>

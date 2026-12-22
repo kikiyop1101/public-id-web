@@ -2,6 +2,7 @@
 // 단가는 공개 "기준가"(부가세 포함) 그대로이며 출처는 assistant-knowledge.ts·products.ts 한 곳이다.
 // 시공·출장비·디자인비는 현장 견적이라 여기서 계산하지 않는다(결과 화면에 반드시 명시).
 // 자동 견적 규칙(대표 확정): 1장 총액 1,000만 원 미만 + 전 항목이 단가표 안 → 자동 발행 대상.
+// 단 홈페이지 신청에는 자동 발행이 아직 이어져 있지 않다(메일 회신 경로에만) — 화면 문구는 '담당자가 확인해 보내 드립니다'로 쓴다(2026-12-23).
 
 export const AUTO_QUOTE_LIMIT = 10_000_000
 
@@ -194,6 +195,31 @@ export function won(n: number): string {
   return `${Math.round(n).toLocaleString('ko-KR')}원`
 }
 
+/** 한글 금액 — '일금 이백오십이만원정' */
+export function wonHangul(n: number): string {
+  const digit = ['', '일', '이', '삼', '사', '오', '육', '칠', '팔', '구']
+  const small = ['', '십', '백', '천']
+  const four = (x: number) =>
+    [3, 2, 1, 0].map((i) => { const d = Math.floor(x / 10 ** i) % 10; return d ? digit[d] + small[i] : '' }).join('')
+  const v = Math.round(n)
+  const parts = [['억', Math.floor(v / 1e8)], ['만', Math.floor(v / 1e4) % 1e4], ['', v % 1e4]] as const
+  return `일금 ${parts.map(([u, x]) => (x ? four(x) + u : '')).join('') || '영'}원정`
+}
+
+/** 신청서 '관심 제품' 값 — products.ts 이름과 같아야 선택칸에 맞는다. 여러 제품이면 '여러 제품' */
+export const MULTI_PRODUCT = '여러 제품'
+const PRODUCT_NAME: Record<keyof EstimateInput, string> = {
+  roadmark: '친환경 그래픽 노면표시재',
+  sign: '친환경 그래픽 노면표시재',
+  aitazone: '친환경 그래픽 노면표시재',
+  footprint: '친환경 그래픽 노면표시재 · 노란발자국',
+  fabric: '친환경 그래픽 직물시트',
+}
+export function productOf(r: EstimateResult): string {
+  const names = [...new Set(r.lines.map((l) => PRODUCT_NAME[l.id]))]
+  return names.length > 1 ? MULTI_PRODUCT : (names[0] ?? '')
+}
+
 /** 견적 신청 폼 message 기본값·복사용 요약(사람이 읽는 텍스트) */
 /** 시공 방식 — 셀프 부착(자재만) / 전문 시공 요청(시공·출장비는 현장 실측 후 별도 산정, 공개 단가 없음) */
 export type InstallMode = 'self' | 'pro'
@@ -214,3 +240,23 @@ export function summaryText(r: EstimateResult, install: InstallMode = 'self'): s
     '※ 디자인비 별도, 정확한 금액은 검토 후 회신',
   ].join('\n')
 }
+
+// 견적 쪽 FAQ(2026-09-27) — 화면(/quote)과 AI용 글 판(agent-md)이 같이 쓴다 — 단가 정본 = 이 파일·assistant-knowledge.ts. 가격은 항상 "기준가".
+export const QUOTE_FAQ: { q: string; a: string }[] = [
+  {
+    q: '노면표시재 1㎡ 가격은 얼마인가요?',
+    a: '친환경 그래픽 노면표시재는 기준가 132,000원/㎡입니다. 직물시트는 88,000원/㎡, 노란발자국은 전면형 600,000원부터·우측면형 400,000원부터이고, 안전표지는 132,000원/㎡ 기준으로 규격별 계산합니다. 모두 부가세 포함입니다. 정확한 견적은 수량·규격·현장 조건에 따라 달라지니 문의로 안내해 드립니다.',
+  },
+  {
+    q: '기준가 계산 금액이 최종 견적인가요?',
+    a: '아니요, 공개 기준가(부가세 포함)로 계산한 자재 합계입니다. 시공·디자인비는 거리·바닥 상태·문구 유무에 따라 달라져 신청 후 현장 견적으로 함께 안내합니다.',
+  },
+  {
+    q: '견적서는 바로 받을 수 있나요?',
+    a: '공개 단가표 안의 품목이고 총액이 1,000만 원 미만이면 담당자가 금액만 확인해 견적서를 이메일로 보내 드립니다. 그 밖의 구성은 규격·현장 조건을 검토한 뒤 안내해 드립니다. 내부 검토용으로는 계산 결과에서 기준가 산출서(A4 PDF)를 바로 저장하실 수 있습니다.',
+  },
+  {
+    q: '예산에 맞춰 가능한 물량을 계산할 수 있나요?',
+    a: '네. "예산으로 역산"을 고르고 예산을 정하면, 예산 전액을 한 품목에 쓸 때 가능한 물량을 기준가(부가세 포함, 시공비 제외)로 보여 드립니다.',
+  },
+]

@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { track } from '@vercel/analytics'
 import { cn } from '@/lib/cn'
+import EstimateSheet from './EstimateSheet'
 import {
   AUTO_QUOTE_LIMIT,
   LIMITS,
@@ -11,6 +12,7 @@ import {
   UNIT,
   budgetPlan,
   calc,
+  productOf,
   signUnitPrice,
   summaryText,
   won,
@@ -181,6 +183,7 @@ export default function EstimateClient() {
   const [input, setInput] = useState<Required<EstimateInput>>(DEFAULT)
   const [budget, setBudget] = useState(5_000_000)
   const [copied, setCopied] = useState(false)
+  const [sheet, setSheet] = useState(false)
   // 시공 방식 — 대표 지시 2026-09-08 "시공 요청이 들어오면 시공비가 따로, 작게 말고 잘 보이게".
   const [install, setInstall] = useState<InstallMode>('pro')
 
@@ -200,7 +203,7 @@ export default function EstimateClient() {
 
   const summary = summaryText(result, install)
   // 2026-11-17 시뮬레이터가 견적 쪽(/quote) 안으로 들어왔다 — 같은 쪽 아래 신청서(#apply)로 구성 요약을 넘긴다.
-  const quoteHref = summary ? `/quote?items=${encodeURIComponent(summary)}#apply` : '/quote#apply'
+  const quoteHref = summary ? `/quote?items=${encodeURIComponent(summary)}&product=${encodeURIComponent(productOf(result))}#apply` : '/quote#apply'
   const cta = (to: string) => track('estimate_cta', { to, total_band: result.band })
 
   const copy = async () => {
@@ -517,6 +520,7 @@ export default function EstimateClient() {
               onCta={cta}
               onCopy={copy}
               copied={copied}
+              onSheet={() => setSheet(true)}
             />
           </aside>
         </div>
@@ -566,9 +570,12 @@ export default function EstimateClient() {
             onCta={cta}
             onCopy={copy}
             copied={copied}
+            onSheet={() => setSheet(true)}
           />
         </div>
       )}
+
+      {sheet && <EstimateSheet result={result} install={install} onClose={() => setSheet(false)} />}
     </div>
   )
 }
@@ -583,6 +590,7 @@ function SummaryCard({
   onCta,
   onCopy,
   copied,
+  onSheet,
 }: {
   lines: ReturnType<typeof calc>['lines']
   total: number
@@ -593,6 +601,7 @@ function SummaryCard({
   onCta: (to: string) => void
   onCopy: () => void
   copied: boolean
+  onSheet: () => void
 }) {
   const empty = lines.length === 0
   return (
@@ -661,9 +670,9 @@ function SummaryCard({
         >
           {autoQuote
             ? install === 'pro'
-              ? '자재는 자동 견적 — 시공비는 담당자가 현장 확인 후 합산해 회신드립니다'
-              : '자동 견적 대상 — 신청하면 바로 견적서가 나갑니다'
-            : '담당자 검토 견적 — 신청 후 검토해 회신드립니다'}
+              ? '자재는 공개 단가, 시공비는 담당자가 현장 확인 후 합산해 회신드립니다'
+              : '공개 단가 구성입니다. 담당자가 확인해 견적서를 이메일로 보내 드립니다'
+            : '물량이 큰 구성입니다. 담당자가 조건을 검토해 회신드립니다'}
           <span className="mt-1 block text-xs font-normal">
             {autoQuote
               ? `자재 총액 ${won(AUTO_QUOTE_LIMIT)} 미만이고 모든 품목이 공개 단가표 안입니다.`
@@ -695,16 +704,27 @@ function SummaryCard({
         >
           상담 문의
         </Link>
+      </div>
+      {/* 신청 전에 내부 검토용으로 들고 갈 종이 — 상담 버튼과 섞이지 않게 선으로 나눈다 */}
+      <div className="mt-5 grid grid-cols-2 gap-2 border-t border-line pt-4">
+        <button
+          type="button"
+          onClick={onSheet}
+          disabled={empty}
+          className="inline-flex h-11 items-center justify-center whitespace-nowrap rounded-full bg-teal-100 px-3 text-sm font-semibold text-teal-700 transition hover:bg-teal-700 hover:text-white disabled:opacity-40"
+        >
+          산출서 PDF 저장
+        </button>
         <button
           type="button"
           onClick={onCopy}
           disabled={empty}
-          className="inline-flex h-11 items-center justify-center rounded-full px-6 text-sm font-semibold text-teal-700 transition hover:bg-cloud disabled:opacity-40"
+          className="inline-flex h-11 items-center justify-center whitespace-nowrap rounded-full px-3 text-sm font-semibold text-teal-700 transition hover:bg-cloud disabled:opacity-40"
         >
           {copied ? '복사했습니다' : '구성 요약 복사'}
         </button>
       </div>
-      <p className="mt-2 text-center text-xs text-ink-soft">{rawTotal > 0 ? '요약을 붙여넣어 내부 보고에 쓰실 수 있습니다.' : ''}</p>
+      <p className="mt-2 text-xs text-ink-soft">{rawTotal > 0 ? '내부 보고나 예산안에 붙이실 A4 한 장입니다.' : ''}</p>
     </div>
   )
 }

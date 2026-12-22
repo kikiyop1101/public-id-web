@@ -1,6 +1,6 @@
 import { createHmac } from "node:crypto";
 
-// 헤르메스 영업봇(라온) 웹훅 중계 — 문의폼(inquiry-relay)과 결제 완료 알림(payments/confirm)이 같이 쓴다. 서버 전용.
+// 헤르메스 영업봇(라온) 웹훅 중계 — 문의폼(inquiry-relay)·구독·견적 신청(notify.ts)·결제 완료 알림(payments/confirm)이 같이 쓴다. 서버 전용.
 // 시크릿(HERMES_WEBHOOK_SECRET)이 없으면 보내지 않고 false. 실패해도 던지지 않는다(알림은 보조 경로).
 const WEBHOOK_URL =
   process.env.HERMES_WEBHOOK_URL ?? "https://kanban.public-id.co.kr/webhooks/inquiry";

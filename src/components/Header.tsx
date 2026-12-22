@@ -169,6 +169,12 @@ export default function Header() {
         </div>
 
         <div className="flex items-center gap-1 lg:hidden">
+        {/* 2026-12-23 데스크톱에만 있던 '상담·견적'을 휴대폰 머리에도 — 보이는 높이 36px, 누르는 높이 44px */}
+        <Link href="/contact" onClick={() => setOpen(false)} className="group flex h-11 items-center">
+          <span className="inline-flex h-9 items-center whitespace-nowrap rounded-full bg-teal-700 px-3.5 text-[13px] font-semibold text-white transition group-hover:bg-teal">
+            상담·견적
+          </span>
+        </Link>
         <button
           type="button"
           onClick={() => setSearchOpen(true)}
@@ -263,6 +269,16 @@ export default function Header() {
               </div>
             </div>
           ))}
+          <div className="mt-2 grid shrink-0 grid-cols-2 gap-2 border-t border-line pt-4">
+            <a href={`tel:${site.tel}`} className="flex min-h-14 flex-col items-center justify-center rounded-xl border border-line text-ink">
+              <span className="text-sm font-semibold">전화</span>
+              <span className="font-display text-[13px] text-ink-soft">{site.tel}</span>
+            </a>
+            <a href={site.kakao} target="_blank" rel="noopener noreferrer" className="flex min-h-14 flex-col items-center justify-center rounded-xl border border-line text-ink">
+              <span className="text-sm font-semibold">카카오톡</span>
+              <span className="text-[13px] text-ink-soft">채널에서 상담</span>
+            </a>
+          </div>
         </nav>
         )}
       </div>

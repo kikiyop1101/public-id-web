@@ -4,11 +4,13 @@ import Link from 'next/link'
 import { PRODUCTS } from '@/lib/products'
 import PageHero from '@/components/PageHero'
 import Container from '@/components/Container'
-import LeadForm from '@/components/LeadForm'
 import OpenAssistantButton from '@/components/OpenAssistantButton'
 import BreadcrumbLd from '@/components/BreadcrumbLd'
-import FaqBlock, { type FaqItem } from '@/components/FaqBlock'
+import FaqBlock from '@/components/FaqBlock'
+import PublicBuying from '@/components/PublicBuying'
+import { MULTI_PRODUCT, QUOTE_FAQ } from '@/lib/estimate'
 import EstimateClient from './EstimateClient'
+import QuoteApply from './QuoteApply'
 
 // 맞춤 견적 = 시뮬레이터(#simulator) + 신청서(#apply) 한 쪽.
 // 2026-11-17 견적 시뮬레이터(/estimate, 09-08 신설)를 이 쪽으로 합쳤다 — 대표 "페이지가 너무 많은 느낌".
@@ -19,27 +21,8 @@ export const metadata: Metadata = pageMeta({
   description:
     '노면표시재·노란발자국·안전표지·직물시트의 공개 기준가 합계를 슬라이더로 바로 계산하고, 그 구성 그대로 맞춤 견적을 신청하세요. 예산으로 가능한 물량도 역산해 드립니다.',
   path: '/quote',
+  markdown: true,
 })
-
-// 견적 FAQ (2026-09-27) — 단가 정본 = src/lib/estimate.ts·assistant-knowledge.ts. 가격은 항상 "기준가".
-const QUOTE_FAQ: FaqItem[] = [
-  {
-    q: '노면표시재 1㎡ 가격은 얼마인가요?',
-    a: '친환경 그래픽 노면표시재는 기준가 132,000원/㎡입니다. 직물시트는 88,000원/㎡, 노란발자국은 전면형 600,000원부터·우측면형 400,000원부터이고, 안전표지는 132,000원/㎡ 기준으로 규격별 계산합니다. 모두 부가세 포함입니다. 정확한 견적은 수량·규격·현장 조건에 따라 달라지니 문의로 안내해 드립니다.',
-  },
-  {
-    q: '기준가 계산 금액이 최종 견적인가요?',
-    a: '아니요, 공개 기준가(부가세 포함)로 계산한 자재 합계입니다. 시공·디자인비는 거리·바닥 상태·문구 유무에 따라 달라져 신청 후 현장 견적으로 함께 안내합니다.',
-  },
-  {
-    q: '견적서는 바로 받을 수 있나요?',
-    a: '모든 품목이 공개 단가표 안이고 총액이 1,000만 원 미만이면 신청 즉시 견적서가 발행됩니다. 그 밖의 구성은 검토 후 안내해 드립니다.',
-  },
-  {
-    q: '예산에 맞춰 가능한 물량을 계산할 수 있나요?',
-    a: '네. "예산으로 역산"을 고르고 예산을 정하면, 예산 전액을 한 품목에 쓸 때 가능한 물량을 기준가(부가세 포함, 시공비 제외)로 보여 드립니다.',
-  },
-]
 
 const NOTES = [
   {
@@ -51,20 +34,12 @@ const NOTES = [
     d: '거리·바닥 상태·문구 유무에 따라 달라져 여기서는 계산하지 않습니다. 신청하시면 검토 후 함께 안내합니다.',
   },
   {
-    t: '1,000만 원 미만은 자동 견적',
-    d: '모든 품목이 공개 단가표 안이고 총액이 1,000만 원 미만이면 신청 즉시 견적서가 발행됩니다.',
+    t: '공개 단가 품목은 확인만 거칩니다',
+    d: '총액 1,000만 원 미만이면 담당자가 금액을 확인해 견적서를 이메일로 보내 드립니다.',
   },
 ]
 
-// ?items= — 위 시뮬레이터가 넘기는 구성 요약(사람이 읽는 텍스트, 2,000자 컷)
-export default async function QuotePage({
-  searchParams,
-}: {
-  searchParams: Promise<{ items?: string | string[] }>
-}) {
-  const sp = await searchParams
-  const raw = Array.isArray(sp.items) ? sp.items[0] : sp.items
-  const items = raw ? raw.slice(0, 2000) : undefined
+export default function QuotePage() {
   return (
     <>
       <BreadcrumbLd trail={[{ name: '맞춤 견적', path: '/quote' }]} />
@@ -77,7 +52,7 @@ export default async function QuotePage({
             그대로 견적 신청
           </>
         }
-        description="규격과 수량을 움직이면 기준가 합계가 바로 바뀝니다. 공개 단가 품목으로 1,000만 원 미만이면 신청 즉시 견적서를, 그 밖은 담당자가 검토해 이메일로 보내 드립니다."
+        description="규격과 수량을 움직이면 기준가 합계가 바로 바뀝니다. 그 구성 그대로 신청하시면 담당자가 확인해 견적서를 이메일로 보내 드립니다."
       />
 
       <section id="simulator" className="scroll-mt-24 bg-paper">
@@ -95,7 +70,7 @@ export default async function QuotePage({
       </section>
 
       <section className="border-t border-line bg-white py-20 sm:py-28">
-        <Container className="grid gap-10 lg:grid-cols-12 lg:gap-16">
+        <Container className="grid gap-10 lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:gap-x-16 lg:gap-y-12">
           <div className="lg:col-span-5">
             <h2 className="break-keep text-3xl font-extrabold leading-[1.2] tracking-tight text-ink sm:text-4xl">
               견적 신청
@@ -127,22 +102,17 @@ export default async function QuotePage({
             </p>
           </div>
           {/* #apply = 신청서 칸. 휴대폰에서는 왼쪽 글(제목·도우미 안내)이 먼저 쌓이므로 섹션이 아니라 여기로 내려온다 */}
-          <div id="apply" className="scroll-mt-24 lg:col-span-7">
-            {items && (
-              <p className="mb-4 break-keep rounded-xl bg-teal-100 px-4 py-3 text-sm font-medium text-teal-700">
-                고르신 내용을 아래 &lsquo;요청 내용&rsquo;에 넣어 두었습니다. 빈칸을 채우고 성함과 이메일을 적으면 신청됩니다.
-              </p>
-            )}
-            <LeadForm
+          <div id="apply" className="scroll-mt-24 lg:col-span-7 lg:row-span-2">
+            <QuoteApply
               kinds={[{ value: 'quote', label: '맞춤 견적' }]}
-              products={[...PRODUCTS.map((product) => product.name), '기타·잘 모르겠어요']}
+              products={[...PRODUCTS.map((product) => product.name), MULTI_PRODUCT, '기타·잘 모르겠어요']}
               messagePlaceholder={
                 '필요한 내용을 적어주세요. 예)\n· 설치 장소: ○○초등학교 정문 앞 보도\n· 규격·수량: 노란발자국 10세트\n· 원하는 문구·그래픽이 있다면 함께 적어주세요.'
               }
-              defaultMessage={items}
               submitLabel="견적 신청하기"
             />
           </div>
+          <PublicBuying className="lg:col-span-5" />
         </Container>
       </section>
 

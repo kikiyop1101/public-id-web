@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState, type ChangeEvent, type FormEvent, type InvalidEvent } from "react";
+import { useEffect, useState, type ChangeEvent, type FormEvent, type InvalidEvent } from "react";
+import LeadDone from "@/components/LeadDone";
 import { site } from "@/lib/site";
 import { track } from "@vercel/analytics";
 import { gaEvent } from "@/lib/lead-event";
@@ -26,12 +27,6 @@ export default function ContactForm() {
   const [status, setStatus] = useState<Status>("idle");
   const [botcheck, setBotcheck] = useState(false);
   const [errs, setErrs] = useState<Partial<Record<keyof Fields, string>>>({});
-  const doneRef = useRef<HTMLDivElement>(null);
-
-  // 전송 완료로 폼이 사라지면 포커스가 날아가므로 완료 문구로 옮긴다.
-  useEffect(() => {
-    if (status === "sent") doneRef.current?.focus();
-  }, [status]);
 
   // 홈페이지 도우미에서 넘어온 상담 내용(?msg=)을 문의 내용에 미리 채운다.
   useEffect(() => {
@@ -127,27 +122,7 @@ export default function ContactForm() {
     }
   };
 
-  if (status === "sent") {
-    return (
-      <div
-        ref={doneRef}
-        tabIndex={-1}
-        role="status"
-        aria-live="polite"
-        className="rounded-3xl border border-line bg-white p-8 text-center shadow-sm outline-none sm:p-12"
-      >
-        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-arch text-white">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M20 6 9 17l-5-5" />
-          </svg>
-        </div>
-        <h3 className="mt-5 text-xl font-bold text-ink">문의가 접수되었습니다</h3>
-        <p className="mt-2 text-ink-soft">
-          빠르게 확인 후 답변드리겠습니다. 감사합니다.
-        </p>
-      </div>
-    );
-  }
+  if (status === "sent") return <LeadDone email={f.email} phone={f.phone} message={f.message} />;
 
   return (
     <form

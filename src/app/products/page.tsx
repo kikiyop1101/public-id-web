@@ -8,7 +8,7 @@ import ProductSection from '@/components/ProductSection'
 import PageHero from '@/components/PageHero'
 import FaqBlock, { type FaqItem } from '@/components/FaqBlock'
 import Image from 'next/image'
-import ProposalLink from '@/components/ProposalLink'
+import ProposalLink, { ProposalConsult } from '@/components/ProposalLink'
 import { CONTENT_PROPOSALS } from '@/lib/content-proposals'
 
 // 제품 FAQ (2026-09-08 AEO 감사) — 답변엔진이 "가격·설치·차이" 질문에 우리 페이지를 인용하도록.
@@ -251,6 +251,7 @@ export default function ProductsPage() {
                 <ProposalLink
                   kind="download"
                   code={c.code}
+                  title={c.title}
                   href={c.file}
                   downloadName={c.name}
                   className="group block bg-[#e9eeef] p-3 sm:p-4"
@@ -277,6 +278,7 @@ export default function ProductsPage() {
                   <ProposalLink
                     kind="download"
                     code={c.code}
+                  title={c.title}
                     href={c.file}
                     downloadName={c.name}
                     className="mt-auto flex flex-col items-start gap-0.5 pt-4 text-sm font-semibold text-teal-700 hover:text-teal sm:flex-row sm:items-center sm:justify-between sm:gap-2"
@@ -291,14 +293,7 @@ export default function ProductsPage() {
             ))}
           </ul>
           {/* 2026-12-04 정리: 카드마다 있던 '이 제안서로 상담 요청'(8개)을 격자 아래 하나로 */}
-          <ProposalLink
-            kind="consult"
-            code="ALL"
-            href={`/contact?msg=${encodeURIComponent('[콘텐츠별 제안서 상담] 제안서를 보고 상담을 요청드립니다.\n관심 콘텐츠·장소·예산(대략): ')}`}
-            className="mt-8 inline-flex h-11 items-center justify-center rounded-full bg-teal-700 px-6 text-sm font-semibold text-white transition hover:bg-teal"
-          >
-            제안서 보고 상담 요청
-          </ProposalLink>
+          <ProposalConsult className="mt-8 inline-flex min-h-11 items-center justify-center rounded-full bg-teal-700 px-6 py-2 text-center text-sm font-semibold text-white transition hover:bg-teal" />
           <p className="text-ink-soft mt-6 text-xs leading-relaxed">
             제안서의 금액은 부가세 포함 기준가이며, 정확한 견적은 현장·수량에 맞춰 안내드립니다. 표지의
             로고 칸은 받으시는 기업·기관 로고를 넣는 자리입니다.

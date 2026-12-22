@@ -21,6 +21,10 @@ const COLLECTION = artworks.filter((a) => a.grade === 'B' || a.grade === 'B-')
 // 확장 컬렉션은 앞 12점만 펼쳐 두고 나머지는 <details>로 접는다 — 접힌 그림도 HTML에 남아 검색 로봇이 읽는다(2026-12-04 정리)
 const PREVIEW = 12
 
+/** 작품 이름이 채워진 견적 신청(2026-12-23) */
+const artQuote = (a: Artwork) =>
+  `/quote?items=${encodeURIComponent(`[명화 컬렉션 출력]\n작품: ${a.artist ? `${a.artist} — ` : ''}${a.title}\n벽면 폭×높이·설치 장소: `)}&product=${encodeURIComponent('친환경 그래픽 직물시트')}#apply`
+
 function ArtCard({ art, compact = false }: { art: Artwork; compact?: boolean }) {
   return (
     <figure className="group overflow-hidden rounded-2xl border border-line bg-white shadow-sm">
@@ -45,6 +49,15 @@ function ArtCard({ art, compact = false }: { art: Artwork; compact?: boolean }) 
         {!compact && (
           <p className="mt-1 text-xs text-ink-soft">{art.institution}</p>
         )}
+        {/* 그림이 132점이라 미리 받기는 끈다 */}
+        <Link
+          href={artQuote(art)}
+          prefetch={false}
+          aria-label={`${art.title} 견적 받기`}
+          className="-mb-2 inline-flex min-h-11 items-center text-sm font-semibold text-teal-700 underline underline-offset-4 hover:no-underline"
+        >
+          이 그림 견적
+        </Link>
       </figcaption>
     </figure>
   )

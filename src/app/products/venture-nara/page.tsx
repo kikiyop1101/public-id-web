@@ -5,6 +5,7 @@ import { pageMeta } from '@/lib/seo'
 import { site } from '@/lib/site'
 import PageHero from '@/components/PageHero'
 import Container from '@/components/Container'
+import PublicBuying from '@/components/PublicBuying'
 import { ALL_ITEMS, FACTS, PRODUCTS, VENTURE_NARA_URL, type VnGroup, type VnItem } from '@/data/venture-nara'
 
 // 2026-12-10 대표 "A안으로 해주고 … 홈페이지에 게시" — 벤처나라 지정 홍보물 A안(공문 기록형)을 웹 쪽으로 옮긴 페이지.
@@ -15,10 +16,21 @@ export const metadata: Metadata = pageMeta({
   description:
     '조달청 2026년 11월 벤처나라제품으로 지정된 퍼블릭아이디의 실사출력인쇄스티커 30종과 현수막 2종. 노란발자국·안전놀이표지·생활안전 노면표지·이미지월·타이벡 현수막의 모델명과 규격을 확인하세요.',
   path: '/products/venture-nara',
+  markdown: true,
   images: [{ url: '/venture-nara/og.jpg', width: 1080, height: 1350, alt: '조달청 벤처나라제품으로 지정되었습니다 — 퍼블릭아이디' }],
 })
 
 const QUOTE_HREF = `/quote?items=${encodeURIComponent('[벤처나라 지정 상품]\n모델명·수량: ')}#apply`
+/** 모델마다 그 이름과 규격이 채워진 견적 신청(2026-12-23) */
+const PRODUCT_BY_MATERIAL: Record<string, string> = {
+  노면표시재: '친환경 그래픽 노면표시재',
+  직물시트: '친환경 그래픽 직물시트',
+  타이벡: '친환경 홍보판촉물',
+}
+const modelQuote = (name: string, size: string, code: string) => {
+  const material = PRODUCTS.flatMap((p) => p.groups).find((g) => g.items.some((i) => i.code === code))?.material ?? ''
+  return `/quote?items=${encodeURIComponent(`[벤처나라 지정 상품 ${code}]\n${name} ${size}\n설치 장소·수량: `)}&product=${encodeURIComponent(PRODUCT_BY_MATERIAL[material] ?? '')}#apply`
+}
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -62,6 +74,20 @@ function Thumb({ it, sizes }: { it: VnItem; sizes: string }) {
   )
 }
 
+// 모델이 32개라 미리 받기는 끈다(같은 /quote를 주소만 달리해 서른 번 받는다)
+function ModelQuote({ it, className }: { it: VnItem; className?: string }) {
+  return (
+    <Link
+      href={modelQuote(it.name, it.size, it.code)}
+      prefetch={false}
+      aria-label={`${it.name} ${it.size}(${it.code}) 견적 받기`}
+      className={`inline-flex min-h-11 items-center text-sm font-semibold text-teal-700 underline underline-offset-4 hover:no-underline ${className ?? ''}`}
+    >
+      이 모델 견적
+    </Link>
+  )
+}
+
 function Tile({ it }: { it: VnItem }) {
   return (
     <figure>
@@ -71,6 +97,7 @@ function Tile({ it }: { it: VnItem }) {
         <p className="mt-0.5 text-sm text-ink-soft">
           {it.size} <span className="whitespace-nowrap text-teal-700">{it.code}</span>
         </p>
+        <ModelQuote it={it} />
       </figcaption>
     </figure>
   )
@@ -110,9 +137,12 @@ function Group({ g }: { g: VnGroup }) {
                 <span className="ml-2 text-sm font-normal text-teal-700 sm:ml-0 sm:block">PI-{r}</span>
               </p>
               {cols.map(([c, cs]) => (
-                <div
+                <Link
                   key={c}
-                  className="relative h-24 overflow-hidden rounded-xl border border-line-strong bg-white sm:h-32"
+                  href={modelQuote(rn, cs, `PI-${r}${c}`)}
+                  prefetch={false}
+                  aria-label={`${rn} ${cs}(PI-${r}${c}) 견적 받기`}
+                  className="relative h-24 overflow-hidden rounded-xl border border-line-strong bg-white transition hover:border-teal-700 sm:h-32"
                 >
                   <Image
                     src={`/venture-nara/PI-${r}${c}.jpg`}
@@ -121,11 +151,12 @@ function Group({ g }: { g: VnGroup }) {
                     sizes="(max-width: 640px) 30vw, 300px"
                     className="object-contain p-[8%]"
                   />
-                </div>
+                </Link>
               ))}
             </div>
           ))}
         </div>
+        <p className="mt-4 text-sm text-ink-soft">그림을 누르면 그 모델로 견적을 신청하실 수 있습니다.</p>
       </div>
     )
   }
@@ -139,6 +170,7 @@ function Group({ g }: { g: VnGroup }) {
           <p className="mt-3 text-sm text-ink-soft">
             {it.size} <span className="block whitespace-nowrap text-teal-700 sm:inline">{it.code}</span>
           </p>
+          <ModelQuote it={it} />
         </div>
       </div>
     )
@@ -246,6 +278,12 @@ export default function VentureNaraPage() {
               )}
             </div>
           </div>
+        </Container>
+      </section>
+
+      <section className="border-t border-line bg-cloud">
+        <Container className="py-16 sm:py-20">
+          <PublicBuying wide />
         </Container>
       </section>
 

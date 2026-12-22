@@ -1,13 +1,21 @@
 'use client'
 
-import { startTransition, useActionState, useEffect, useRef } from 'react'
+import { startTransition, useActionState, useEffect, useRef, useState } from 'react'
 import { track } from '@vercel/analytics'
 import { createLead, type LeadFormState } from '@/app/quote/actions'
+import LeadDone from '@/components/LeadDone'
 import { site } from '@/lib/site'
 import { gaEvent } from '@/lib/lead-event'
 import { readUtm } from '@/lib/utm'
 
 const initial: LeadFormState = {}
+
+// 선언형 WebMCP(크롬 시험 기능) — 브라우저 AI가 신청서 칸을 채워 줄 수 있게 이름과 쓰임을 단다. 지원하지 않는 브라우저는 무시한다.
+// 칸 설명은 라벨 글자를 그대로 쓴다. toolautosubmit은 넣지 않는다 — 보내기는 사람이 누른다(2026-12-23, developer.chrome.com/docs/ai/webmcp/declarative-api).
+const AGENT_FORM = {
+  toolname: 'publicid_request_quote',
+  tooldescription: '퍼블릭아이디에 견적이나 상담을 신청하는 양식을 채웁니다. 채운 뒤 사용자가 내용을 확인하고 직접 보냅니다.',
+}
 
 // 서버 액션 호출 자체가 실패(오프라인·배포 교체 중)하면 던진다 — 오류 화면 대신 폼 안에서 안내한다.
 async function submitLead(prev: LeadFormState, data: FormData): Promise<LeadFormState> {
@@ -69,8 +77,16 @@ type Props = {
   messagePlaceholder?: string
   /** 요청 내용 기본값 — 견적 시뮬레이터(/quote#simulator)가 구성 요약을 ?items= 로 넘길 때 채운다 */
   defaultMessage?: string
+  /** 관심 제품 기본값 — 제품 쪽 '이 제품 견적 받기' 등이 ?product= 로 넘긴 이름 */
+  defaultProduct?: string
   submitLabel?: string
 }
+
+// 견적 회신에 늘 필요한데 묻지 않아 한 번 더 오가던 두 가지(2026-12-23). DB 칸은 늘리지 않고 요청 내용 끝에 붙여 보낸다.
+const WHEN = ['이번 달', '다음 달', '2~3개월 안', '아직 미정']
+const DOCS = ['견적서', '사업자등록증', '통장 사본', '시험성적서', '직접생산확인증명서']
+/** 서버가 요청 내용을 2,000자에서 자른다 — 뒤에 붙는 두 줄 몫을 남긴다 */
+const MESSAGE_MAX = 1800
 
 // 모바일 16px(iOS 입력 확대 방지) · sm부터 14px — 디자인 정본 C-5
 const inputCls =
@@ -83,11 +99,13 @@ export default function LeadForm({
   products,
   messagePlaceholder = '요청 내용을 입력해 주세요.',
   defaultMessage,
+  defaultProduct = '',
   submitLabel = '신청하기',
 }: Props) {
   const [state, formAction, pending] = useActionState(submitLead, initial)
   // 제출 "순간"의 폼 값 — 서버 액션 성공 후에는 React가 폼을 비워버리므로 여기서 잡아둔다.
   const lastSubmit = useRef<FormData | null>(null)
+  const [sent, setSent] = useState<{ email: string; phone: string; product: string; message: string } | null>(null)
   const notifiedState = useRef<LeadFormState | null>(null)
   const utmInput = useRef<HTMLInputElement | null>(null)
 
@@ -111,33 +129,37 @@ export default function LeadForm({
     }
   }, [state, kinds])
 
-  if (state.ok) {
-    return (
-      <div
-        role="status"
-        aria-live="polite"
-        className="rounded-2xl border border-line bg-white p-8 text-center shadow-sm"
-      >
-        <p className="text-ink text-lg font-bold">접수됐습니다</p>
-        <p className="text-ink-soft mt-2 text-sm">입력하신 이메일로 회신드리겠습니다.</p>
-      </div>
-    )
-  }
+  if (state.ok && sent) return <LeadDone {...sent} />
 
   return (
+    <>
+    {defaultMessage && (
+      <p className="mb-4 break-keep rounded-xl bg-teal-100 px-4 py-3 text-sm font-medium text-teal-700">
+        고르신 내용을 아래 &lsquo;요청 내용&rsquo;에 넣어 두었습니다. 빈칸을 채우고 성함과 이메일을 적으면 신청됩니다.
+      </p>
+    )}
     <form
       action={formAction}
+      {...AGENT_FORM}
       onSubmit={(event) => {
         // 기본 form action은 서버 응답 뒤 입력을 비운다 — 검증 오류가 나도 입력이 남도록 직접 보낸다.
         event.preventDefault()
         // 유입 꼬리표(2026-09-27) — 제출 순간 값을 숨김 필드에 넣어 서버 액션(leads.utm)으로
         if (utmInput.current) utmInput.current.value = readUtm()
         const data = new FormData(event.currentTarget)
+        const docs = data.getAll('docs').join(', ')
+        const extra = [
+          data.get('when') ? `[희망 시기] ${data.get('when')}` : '',
+          docs ? `[함께 필요한 서류] ${docs}` : '',
+        ].filter(Boolean)
+        const message = String(data.get('message') ?? '')
+        if (extra.length) data.set('message', [message.trimEnd(), '', ...extra].join('\n'))
         lastSubmit.current = data
+        setSent({ email: String(data.get('email') ?? ''), phone: String(data.get('phone') ?? ''), product: String(data.get('product') ?? ''), message })
         startTransition(() => formAction(data))
       }}
       aria-describedby={state.error ? 'lead-form-error' : undefined}
-      className="rounded-2xl border border-line bg-white p-6 shadow-sm"
+      className="rounded-2xl border border-line bg-white p-6 shadow-sm sm:p-8"
     >
       <input ref={utmInput} type="hidden" name="utm" defaultValue="" />
       {/* 허니팟(사람에겐 숨김) */}
@@ -153,7 +175,7 @@ export default function LeadForm({
       {kinds.length === 1 ? (
         <input type="hidden" name="kind" value={kinds[0].value} />
       ) : (
-        <fieldset>
+        <fieldset className="mb-4">
           <legend className="text-ink text-sm font-semibold">신청 종류</legend>
           <div className="mt-2 flex flex-wrap gap-4">
             {kinds.map((kind, i) => (
@@ -172,7 +194,7 @@ export default function LeadForm({
         </fieldset>
       )}
 
-      <div className="mt-4 grid gap-4 sm:grid-cols-2">
+      <div className="grid gap-4 sm:grid-cols-2">
         <label className="block">
           <span className={labelCls}>성함(담당자명)</span>
           <input
@@ -224,7 +246,7 @@ export default function LeadForm({
       {products && products.length > 0 && (
         <label className="mt-4 block">
           <span className={labelCls}>관심 제품 {optional}</span>
-          <select name="product" defaultValue="" className={inputCls}>
+          <select key={defaultProduct} name="product" defaultValue={defaultProduct} className={inputCls}>
             <option value="">선택 안 함</option>
             {products.map((product) => (
               <option key={product} value={product}>
@@ -245,13 +267,41 @@ export default function LeadForm({
           placeholder={messagePlaceholder}
           defaultValue={defaultMessage}
           rows={defaultMessage ? 8 : 5}
-          maxLength={2000}
+          maxLength={MESSAGE_MAX}
           required={messageRequired}
           className={inputCls}
         />
       </label>
 
-      <p className="text-ink-soft mt-3 text-xs">
+      {messageRequired && (
+        <div className="mt-4 grid gap-4 sm:grid-cols-[minmax(0,11rem)_1fr]">
+          <label className="block">
+            <span className={labelCls}>희망 시기 {optional}</span>
+            <select name="when" defaultValue="" className={inputCls}>
+              <option value="">선택 안 함</option>
+              {WHEN.map((w) => (
+                <option key={w}>{w}</option>
+              ))}
+            </select>
+          </label>
+          <fieldset>
+            <legend className={labelCls}>함께 필요한 서류 {optional}</legend>
+            <div className="flex flex-wrap gap-2">
+              {DOCS.map((d) => (
+                <label
+                  key={d}
+                  className="flex min-h-11 cursor-pointer items-center gap-2 rounded-full border border-line px-3.5 text-sm text-ink transition has-[:checked]:border-teal-700 has-[:checked]:bg-teal-100 has-[:checked]:font-semibold has-[:checked]:text-teal-700 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-teal/40"
+                >
+                  <input type="checkbox" name="docs" value={d} className="accent-teal-700 h-4 w-4 outline-none" />
+                  {d}
+                </label>
+              ))}
+            </div>
+          </fieldset>
+        </div>
+      )}
+
+      <p className="text-ink-soft mt-4 text-xs">
         남겨주신 정보는 상담·회신 목적으로만 사용합니다.
       </p>
 
@@ -264,10 +314,11 @@ export default function LeadForm({
       <button
         type="submit"
         disabled={pending}
-        className="bg-teal-700 hover:bg-teal-600 mt-4 inline-flex h-12 items-center justify-center rounded-full px-6 text-[15px] font-semibold text-white transition-colors disabled:opacity-50"
+        className="bg-arch mt-4 inline-flex h-12 w-full items-center justify-center rounded-full px-8 text-[15px] font-semibold text-white transition hover:brightness-105 disabled:opacity-50 sm:w-auto"
       >
         {pending ? '접수 중…' : submitLabel}
       </button>
     </form>
+    </>
   )
 }

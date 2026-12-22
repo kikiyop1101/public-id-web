@@ -12,12 +12,14 @@ export const metadata: Metadata = pageMeta({
   description:
     "우리회사OS 구축, 디자인 구독, 제품·시공 견적까지 전화(070-4150-1172)·이메일·문의 폼으로 퍼블릭아이디에 편하게 문의하세요.",
   path: "/contact",
+  markdown: true,
 });
 
 const info: [string, string][] = [
   ["전화", site.tel],
-  ["팩스", site.fax],
+  ["카카오톡", "퍼블릭아이디 채널"],
   ["이메일", site.email],
+  ["팩스", site.fax],
   ["주소", `(${site.zip}) ${site.address}`],
 ];
 
@@ -67,6 +69,10 @@ export default function ContactPage() {
                   <dd className="whitespace-pre-line text-sm leading-relaxed text-ink">
                     {k === "전화" ? (
                       <a href={`tel:${v.replace(/[^0-9+]/g, "")}`} className="-my-3 inline-block py-3 transition hover:text-teal-700">
+                        {v}
+                      </a>
+                    ) : k === "카카오톡" ? (
+                      <a href={site.kakao} target="_blank" rel="noopener noreferrer" className="-my-3 inline-block py-3 transition hover:text-teal-700">
                         {v}
                       </a>
                     ) : k === "이메일" ? (
