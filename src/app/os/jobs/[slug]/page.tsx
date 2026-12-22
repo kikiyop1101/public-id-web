@@ -106,11 +106,11 @@ export default async function OsJobPage({ params }: { params: Promise<{ slug: st
       <section className="bg-white">
         <div className="mx-auto grid max-w-[1200px] px-5 pb-14 pt-6 sm:px-8 sm:pb-20 sm:pt-10 lg:grid-cols-12 lg:grid-rows-[1fr_auto_auto_1fr] lg:gap-x-10">
           <div className="lg:col-span-5 lg:row-start-2">
-            <p className="text-teal-700 text-[15px] font-bold">
+            <p className="text-teal-700 break-keep text-[15px] font-bold">
               <Link href="/os" className="hover:underline">
                 우리회사OS
               </Link>{' '}
-              · {job.name}
+              · {job.name} <span className="text-ink-soft ml-1 inline-block text-sm font-medium">내 PC에 받아 쓰는 AI 도구</span>
             </p>
             <h1 className="text-ink mt-2 break-keep text-[28px] font-extrabold leading-[1.2] tracking-[-0.03em] min-[400px]:text-[30px] sm:mt-4 sm:text-[40px]">
               {lines.map((l, i) => (
@@ -132,6 +132,12 @@ export default async function OsJobPage({ params }: { params: Promise<{ slug: st
               <p className="border-line-strong mt-7 flex flex-wrap items-baseline gap-x-2.5 gap-y-1 border-t pt-6">
                 <b className="text-ink text-[32px] font-extrabold leading-none tracking-[-0.02em]">{won(job.price)}원</b>
                 <span className="text-ink-soft break-keep text-[15px]">부가세 포함 · 한 번 사면 월 이용료 없음</span>
+              </p>
+            )}
+            {/* '월 이용료 없음' 바로 옆에서 따로 드는 것을 밝힌다 — 아래 구매 칸에만 있어 사고 나서야 알 수 있었다(2026-12-23) */}
+            {buy && (
+              <p className="text-ink-soft mt-2.5 break-keep text-[15px] leading-relaxed">
+                윈도우 PC에서 씁니다. 말로 시키시려면 클로드 구독이나 코덱스가 따로 필요합니다.
               </p>
             )}
             <div className="mt-6 flex flex-wrap items-center gap-3">

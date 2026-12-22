@@ -7,7 +7,7 @@ export type OsJob = { name: string; line: string; href?: string; linkLabel?: str
 /** 맡길 수 있는 일 10가지 — 지금 바로 써 볼 수 있는 두 가지에만 링크가 있다(나머지는 써 보기가 열리면 붙인다). */
 export const OS_JOBS: OsJob[] = [
   { name: '업무진단', line: '우리 회사에서 AI에 맡길 일의 순서', href: '#scan', linkLabel: '지금 진단하기' },
-  { name: '견적청구', line: '견적 3안부터 명세서·계약서 확인·수금 문자까지', href: '/os/demo', linkLabel: '견적시스템에서 써 보기' },
+  { name: '견적청구', line: '견적 3안부터 명세서, 계약서 확인, 수금 문자까지', href: '/os/demo', linkLabel: '견적시스템에서 써 보기' },
   { name: '돈관리', line: '이번 달 마감, 90일 잔액, 새는 고정비, 남는 장사인지' },
   { name: '사람관리', line: '채용 공고, 알바 근태·주휴수당, 인수인계' },
   { name: '손님응대', line: '리뷰 답글·문의 답변·예약 문자를 가게 말투로' },

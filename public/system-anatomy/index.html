@@ -162,6 +162,14 @@ table.tbl{width:100%;border-collapse:collapse;font-size:14px;min-width:720px}
 .dark-band .tbl th,.dark-band .tbl td{border-color:rgba(255,255,255,.12)}
 .dark-band .tbl thead th{background:rgba(255,255,255,.05);color:#b7c3c9}
 .dark-band .tbl td small{color:#9fb0b8}
+/* 휴대폰: 옆으로 밀어야 보이던 표를 줄마다 한 묶음으로 편다. 머리글은 칸 앞 이름표로(표에 .t-bots · .t-funcs) */
+@media (max-width:639px){
+table.tbl{min-width:0}.tbl thead{display:none}.tbl tbody tr{display:block;padding:16px;border-bottom:1px solid var(--line)}.tbl tbody tr:last-child{border-bottom:0}
+.tbl tbody td{display:grid;grid-template-columns:84px 1fr;gap:0 12px;padding:4px 0;border:0;text-align:left}.tbl td:first-child{display:block;font-size:16px;padding-top:0}.tbl td:first-child small{display:inline;margin-left:8px}
+.tbl td::before{color:var(--mute);font-family:var(--font,inherit);font-size:13px;font-weight:500;line-height:1.7}.dark-band .tbl td::before{color:#9fb0b8}.dark-band .tbl tbody tr{border-color:rgba(255,255,255,.12)}
+.t-bots td:nth-child(2)::before{content:"맡은 칸"}.t-bots td:nth-child(3)::before{content:"하루 일과"}.t-bots td:nth-child(4)::before{content:"혼자 하는 것"}.t-bots td:nth-child(5)::before{content:"넘기는 곳"}
+.t-funcs td:nth-child(2)::before{content:"처음 상태"}.t-funcs td:nth-child(3)::before{content:"하는 일"}.t-funcs td:nth-child(4)::before{content:"정해진 시간"}table.t-funcs td.num-c{text-align:left}
+}
 
 .flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 4px;margin-top:16px;font-size:14px;font-weight:600}
 .flow span{padding:6px 0}
@@ -505,7 +513,7 @@ table.tbl{width:100%;border-collapse:collapse;font-size:14px;min-width:720px}
       <li><b>윤결 → 대표</b>결정할 것만</li>
     </ul>
     <div class="tbl-wrap gap-m">
-      <table class="tbl">
+      <table class="tbl t-bots">
         <thead><tr><th>이름</th><th>맡은 칸</th><th>하루 일과</th><th>혼자 하는 것</th><th>넘기는 곳</th></tr></thead>
         <tbody>
           <tr><td>윤결<small>대표 PC</small></td><td>오케스트레이터 — 만들고 고치고 검증하고 보고</td><td>대화로 일하고, 예약 작업 134건을 맡음</td><td>대표 승인 목록 밖의 모든 일</td><td>대표</td></tr>

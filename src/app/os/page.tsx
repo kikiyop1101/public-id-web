@@ -243,7 +243,7 @@ export default function OsPage() {
 
       {/* 10가지 일 — 예전 #kits 주소로 들어와도 여기에 닿는다 */}
       <section id="kits" className={`cv-defer scroll-mt-24 ${WRAP}`}>
-        <h2 className={SECTION_H2}>맡길 수 있는 일은 10가지입니다</h2>
+        <h2 className={SECTION_H2}>AI에 맡길 수 있는 일은 10가지입니다</h2>
         <p className="text-ink-soft mt-5 max-w-[42em] break-keep text-lg leading-relaxed">
           우리 회사에 필요한 것만 골라 회사 양식과 말투에 맞춰 넣어 드립니다. 이렇게 한마디로 시키면 됩니다.
         </p>
