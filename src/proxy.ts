@@ -30,6 +30,14 @@ function prefersMarkdown(accept: string | null): boolean {
   return best === 'text/markdown'
 }
 
+function decodePath(p: string): string {
+  try {
+    return decodeURIComponent(p)
+  } catch {
+    return p // 글자가 중간에 잘린 주소 — 퍼센트 기호에서 자른다
+  }
+}
+
 export function proxy(req: NextRequest) {
   const host = req.headers.get('host')?.toLowerCase() ?? ''
   const { pathname, search } = req.nextUrl
@@ -62,6 +70,15 @@ export function proxy(req: NextRequest) {
     const base = mdBase ?? pathname
     url.pathname = base === '/' ? '/md' : `/md${base}`
     return NextResponse.rewrite(url)
+  }
+
+  // 메일·메신저가 주소 뒤에 붙은 글자까지 링크로 묶어 '/os%C2%A0에서…'·'/products를'로 들어온다(2026-12-23 404 기록).
+  // 우리 주소는 영문·숫자뿐이라 그 밖의 글자가 처음 나오는 데서 잘라 바른 쪽으로 보낸다(/pis는 다른 앱이라 뺀다).
+  const cut = /^((?:\/[\w-]+)+|\/(?=\s))\/?(?:[^\w\-/.~]|\.(?![A-Za-z0-9]))/u.exec(decodePath(pathname))
+  if (cut && !/^\/(?:pis|api)(?:\/|$)/.test(cut[1])) {
+    const url = req.nextUrl.clone()
+    url.pathname = cut[1]
+    return NextResponse.redirect(url, 301)
   }
 
   // /admin/* 보호. 로그인 페이지는 예외. 쿠키 토큰이 서버 토큰과 일치해야 통과.

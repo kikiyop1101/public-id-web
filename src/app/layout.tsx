@@ -226,7 +226,7 @@ export default function RootLayout({
         <Assistant />
         {/* 방문자 측정 — 어느 경로로 들어와 어디서 이탈하는지 실측(2026-08-20 신설). 쿠키 없음. */}
         <Analytics />
-        {/* 체류시간 시계(2026-09-08): GA4·Clarity는 env ID가 있을 때만, 참여시간 비콘(30·60·180초)은 항상. */}
+        {/* 체류시간 시계(2026-09-08): GA4는 env ID가 있을 때만, 참여시간 비콘(30·60·180초)은 항상. */}
         <SiteAnalytics />
         {/* WebMCP(2026-10-08) — 이 페이지를 연 브라우저 에이전트가 사이트 검색·마크다운 읽기를 도구로 쓴다. 지원 안 하는 브라우저에선 아무 일도 안 한다 */}
         <Script src="/webmcp.js" strategy="lazyOnload" />

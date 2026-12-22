@@ -9,13 +9,12 @@ import { captureUtm, readUtm } from "@/lib/utm";
 
 // 체류시간 "시계" (2026-09-08 체류시간 기획안 0주차).
 // 1) GA4 — NEXT_PUBLIC_GA_ID(G-XXXX)가 있을 때만 로드. 참여시간·참여율 정본.
-// 2) Microsoft Clarity — NEXT_PUBLIC_CLARITY_ID가 있을 때만 로드. 히트맵·세션 녹화.
-// 3) EngagementBeacon — 계정 없이도 도는 자체 시계. 화면이 보이는 동안만 초를 세어
+// 2) EngagementBeacon — 계정 없이도 도는 자체 시계. 화면이 보이는 동안만 초를 세어
 //    30초·60초·180초 문턱을 넘을 때 Vercel Analytics 커스텀 이벤트를 한 번씩 보낸다.
 //    → 대시보드에서 engaged_60s / 전체 방문 = "1분 넘게 머문 비율"을 바로 읽는다.
-// 4) LeadClicks — 전화·카카오톡·우리회사OS 상담 링크를 누른 횟수(2026-12-23). 폼 접수만 남고 이 셋은 하나도 안 남았다.
+// 3) LeadClicks — 전화·카카오톡·우리회사OS 상담 링크를 누른 횟수(2026-12-23). 폼 접수만 남고 이 셋은 하나도 안 남았다.
 const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
-const CLARITY_ID = process.env.NEXT_PUBLIC_CLARITY_ID;
+// Microsoft Clarity(화면 녹화)는 걷었다(2026-12-23) — 석 달 동안 우리 보고·봇·점검 어디서도 안 읽었고, 휴대폰에서 멈칫만 늘렸다.
 
 const THRESHOLDS = [30, 60, 180] as const;
 
@@ -89,11 +88,6 @@ export default function SiteAnalytics() {
             {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${GA_ID}',{anonymize_ip:true});`}
           </Script>
         </>
-      )}
-      {CLARITY_ID && (
-        <Script id="ms-clarity" strategy="lazyOnload">
-          {`(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","${CLARITY_ID}");`}
-        </Script>
       )}
       <EngagementBeacon />
       <LeadClicks />

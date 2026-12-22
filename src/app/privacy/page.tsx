@@ -13,7 +13,7 @@ export const metadata: Metadata = pageMeta({
 });
 
 // 시행일 — 머리 라벨과 맨 아래 고지 두 곳이 같은 값을 쓴다(개정 때 여기 하나만 바꾼다)
-const EFFECTIVE = "2026년 12월 22일";
+const EFFECTIVE = "2026년 12월 23일";
 const OFFICER_H = "11. 개인정보 보호책임자";
 
 const sections: { h: string; body: (string | string[])[] }[] = [
@@ -64,12 +64,12 @@ const sections: { h: string; body: (string | string[])[] }[] = [
       "서비스 운영을 위해 다음 업무를 외부 전문 업체에 위탁하고 있으며, 위탁 계약 시 개인정보 보호 관련 법규 준수를 요구하고 있습니다.",
       [
         "웹사이트 호스팅과 방문 통계: Vercel Inc.",
-        "데이터베이스·파일 저장(문의·신청 내용, 제보 내용과 사진): Supabase Inc.",
+        "데이터베이스·파일 저장(문의·신청 내용, 온라인 결제 주문서, 제보 내용과 사진): Supabase Inc.",
         "문의·신청·제보 접수 메일 전송: Web3Forms(운영사 Web3Creative)",
         "전자결제 대행(우리회사OS·상품 구매 결제 처리): 주식회사 토스페이먼츠",
         "상품 배송(받는 분 이름·연락처·배송지 전달): 로젠택배",
         "AI 도우미 응답 처리: Anthropic PBC (입력한 대화 내용 처리)",
-        "방문·이용 통계 분석: Google LLC(Google Analytics 4), Microsoft Corporation(Clarity)",
+        "방문·이용 통계 분석: Google LLC(Google Analytics 4)",
         "담당자 접수 알림 전달(신청·제보): Telegram Messenger Inc.(메신저 알림)",
         "문의 접수 자동 처리(내용 분류와 응대 준비): Hostinger International Ltd.(회사 업무 자동화 서버 호스팅), OpenAI OpCo, LLC(AI 처리 — 보조·예비로 Anthropic PBC, Groq LLC, OpenRouter, Inc.)",
       ],
@@ -81,10 +81,9 @@ const sections: { h: string; body: (string | string[])[] }[] = [
       "위 5번의 위탁 업체 중 주식회사 토스페이먼츠(국내 사업자)를 뺀 나머지는 국외 사업자이므로, 「개인정보 보호법」 제28조의8에 따라 이전 내용을 다음과 같이 알립니다. 개인정보는 이용자가 양식을 제출하거나 사이트를 이용하는 시점에 암호화된 통신(HTTPS)으로 전송됩니다.",
       [
         "Vercel Inc.(미국 사업자, 서버 처리는 호주 시드니 지역, 문의 privacy@vercel.com): 접속 기록, 양식에 입력한 내용 — 웹사이트 호스팅과 서버 처리",
-        "Supabase Inc.(호주 시드니 소재 클라우드 서버, 문의 privacy@supabase.com): 문의·신청 내용, 제보 내용과 사진 — 저장·보관",
+        "Supabase Inc.(호주 시드니 소재 클라우드 서버, 문의 privacy@supabase.com): 문의·신청 내용, 온라인 결제 주문서(이름·연락처·이메일·배송지), 제보 내용과 사진 — 저장·보관",
         "Anthropic PBC(미국, 문의 privacy@anthropic.com): AI 도우미에 입력한 내용 — 답변 생성",
         "Google LLC(미국, 문의 googlekrsupport@google.com): 쿠키, 방문한 페이지와 머문 시간 등 이용 행태 정보(IP 주소는 일부를 가려 처리) — 방문 통계 분석",
-        "Microsoft Corporation(미국, 문의 https://go.microsoft.com/fwlink/?linkid=2126612): 화면 이용 행태 정보(클릭·스크롤 등) — 이용 방식 분석",
         "Web3Forms(운영사 Web3Creative, 인도 소재 — Amazon Web Services 등 여러 지역의 클라우드 서버에서 처리, 문의 support@web3forms.com): 문의·신청에 입력한 이름, 연락처, 내용과 안전 리포트 제보의 이름·위치·내용 — 접수 메일 전송(사업자 방침상 제출 내용은 최대 3년 뒤 자동 삭제)",
         "Telegram Messenger Inc.(서버 소재 국가는 사업자가 공개하지 않음, 문의 절차 https://telegram.org/privacy): 신청·제보 접수 알림에 담긴 이름, 연락처, 내용 — 담당자 알림",
         "Hostinger International Ltd.(말레이시아 쿠알라룸푸르 소재 서버, 문의 gdpr@hostinger.com): 문의 양식에 입력한 이름, 연락처, 내용 — 회사 업무 자동화 서버 운영",
@@ -99,9 +98,8 @@ const sections: { h: string; body: (string | string[])[] }[] = [
     body: [
       "회사는 방문 통계를 내기 위해 쿠키와 브라우저 저장소를 사용합니다.",
       [
-        "Google Analytics 4: 방문한 페이지, 머문 시간 등을 쿠키로 집계합니다(IP 주소는 일부를 가려 처리).",
+        "Google Analytics 4: 방문한 페이지, 머문 시간, 누른 버튼 등을 쿠키로 집계합니다(IP 주소는 일부를 가려 처리).",
         "Vercel Analytics: 쿠키 없이 방문한 페이지와 머문 시간 구간을 집계합니다.",
-        "Microsoft Clarity: 화면을 어떻게 이용하는지(클릭·스크롤 등) 분석합니다.",
         "브라우저 저장소: 유입 경로(처음 들어온 링크의 꼬리표, 30일 보관), 위험 찾기 게임 기록, 안전 점수 진단 결과를 저장합니다. 게임 기록과 진단 결과는 이용자의 브라우저에만 남고 서버로 보내지 않습니다.",
       ],
       "브라우저 설정에서 쿠키 저장을 거부하거나 삭제할 수 있고, Google Analytics는 Google이 제공하는 차단 부가 기능(https://tools.google.com/dlpage/gaoptout)으로 거부할 수 있습니다. 거부하셔도 사이트 이용에는 제한이 없습니다.",
@@ -202,8 +200,8 @@ export default function PrivacyPage() {
                 </dl>
                 <p className="mt-4 text-sm leading-relaxed text-ink-soft">
                   본 방침은 {EFFECTIVE}부터 시행됩니다(이전 방침 시행일:
-                  2026년 12월 21일, 2026년 11월 18일, 2026년 11월 5일, 2026년 9월 30일, 2026년 7월 24일).
-                  2026년 12월 22일 개정에서 상품 구매에 필요한 배송지 항목과 배송 위탁(로젠택배)을 더했습니다. 2026년 12월 21일 개정에서 우리회사OS 온라인 결제를 위해 구매 정보 항목과
+                  2026년 12월 22일, 2026년 12월 21일, 2026년 11월 18일, 2026년 11월 5일, 2026년 9월 30일, 2026년 7월 24일).
+                  2026년 12월 23일 개정에서 화면 이용 분석 도구(Microsoft Clarity)를 떼고 그 위탁과 국외 이전을 뺐으며, 온라인 결제 주문서를 저장하는 곳을 적었습니다. 2026년 12월 22일 개정에서 상품 구매에 필요한 배송지 항목과 배송 위탁(로젠택배)을 더했습니다. 2026년 12월 21일 개정에서 우리회사OS 온라인 결제를 위해 구매 정보 항목과
                   전자결제 대행(주식회사 토스페이먼츠) 위탁을 더했습니다. 2026년 11월 18일
                   개정에서 소통 게시판 운영을 끝내고 관련 항목을 뺐습니다. 게시판에 남아 있던 글과
                   답글은 삭제했고, 백업 사본은 8주 안에 차례로 지워집니다. 내용이 변경되는 경우 본
