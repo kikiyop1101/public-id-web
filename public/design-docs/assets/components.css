@@ -162,6 +162,8 @@
   margin: 0;
 }
 
+.pi-card__media { display: block; width: 100%; border-radius: max(var(--radius-sm), calc(var(--card-radius) - var(--card-pad))); margin-bottom: var(--space-4); }
+
 .pi-card--accent { border-top: var(--border-thick) solid var(--card-accent-border); }
 
 .pi-card--dark { background: var(--card-dark-bg); border-color: transparent; }

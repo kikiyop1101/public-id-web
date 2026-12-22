@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="light">
 <title>Card (카드) — 퍼블릭아이디 디자인시스템</title>
 <meta name="description" content="정보를 한 덩어리로 묶는 기본 컨테이너. 기본 / 액센트(상단 틸 보더) / 다크(네이비) 3변형.">
 <link rel="canonical" href="https://www.public-id.co.kr/design-docs/components/card.html">
@@ -51,7 +51,7 @@
 <div class="site-body">
 <nav class="site-nav" aria-label="문서 목차">
 <div class="nav-group"><div class="nav-group-title">시작</div><ul><li><a href="../index.html">홈 · 원칙</a></li></ul></div>
-<div class="nav-group"><div class="nav-group-title">기초</div><ul><li><a href="../foundations/color.html">Color</a></li><li><a href="../foundations/typography.html">Typography</a></li><li><a href="../foundations/spacing.html">Spacing</a></li><li><a href="../foundations/motion.html">Motion</a></li><li><a href="../foundations/layout.html">Layout</a></li></ul></div>
+<div class="nav-group"><div class="nav-group-title">기초</div><ul><li><a href="../foundations/color.html">Color</a></li><li><a href="../foundations/typography.html">Typography</a></li><li><a href="../foundations/spacing.html">Spacing</a></li><li><a href="../foundations/motion.html">Motion</a></li><li><a href="../foundations/chart.html">Chart</a></li><li><a href="../foundations/media.html">Media</a></li><li><a href="../foundations/layout.html">Layout</a></li></ul></div>
 <div class="nav-group"><div class="nav-group-title">컴포넌트 — 액션</div><ul><li><a href="../components/button.html">Button</a></li><li><a href="../components/link.html">Link</a></li></ul></div>
 <div class="nav-group"><div class="nav-group-title">컴포넌트 — 컨테이너</div><ul><li><a href="../components/card.html" class="active" aria-current="page">Card</a></li><li><a href="../components/callout-alert.html">Callout · Alert</a></li><li><a href="../components/accordion.html">Accordion · Disclosure</a></li></ul></div>
 <div class="nav-group"><div class="nav-group-title">컴포넌트 — 내비게이션</div><ul><li><a href="../components/tab.html">Tab</a></li><li><a href="../components/breadcrumb.html">Breadcrumb</a></li><li><a href="../components/pagination.html">Pagination</a></li><li><a href="../components/skip-link.html">Skip Link</a></li><li><a href="../components/step-indicator.html">Step Indicator</a></li></ul></div>
@@ -80,7 +80,7 @@
   <line x1="94" y1="104" x2="94" y2="176" stroke="currentColor" stroke-dasharray="4 3"/>
   <text x="100" y="182" font-size="12" fill="currentColor">③ 콘텐츠(패딩 안)</text>
 </svg>
-<div class="table-wrap"><table><thead><tr><th>부위</th><th>토큰</th></tr></thead><tbody><tr><td>① 컨테이너</td><td>bg <code>--card-bg</code> · 보더 <code>--card-border</code>(1px) · 모서리 <code>--card-radius</code> · 그림자 <code>--card-shadow</code></td></tr><tr><td>② 액센트 보더(선택)</td><td><code>--card-accent-border</code> 상단 3px — Accent 변형에서만</td></tr><tr><td>③ 콘텐츠</td><td>패딩 <code>--card-pad</code>, 제목 <code>--text-h4</code>, 본문 <code>--text-body</code></td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>부위</th><th>토큰</th></tr></thead><tbody><tr><td>① 컨테이너</td><td>bg <code>--card-bg</code> · 보더 <code>--card-border</code>(1px) · 모서리 <code>--card-radius</code> · 그림자 <code>--card-shadow</code></td></tr><tr><td>② 액센트 보더(선택)</td><td><code>--card-accent-border</code> 상단 3px — Accent 변형에서만</td></tr><tr><td>③ 콘텐츠</td><td>패딩 <code>--card-pad</code>, 제목 <code>--text-h4</code>, 본문 <code>--text-body</code></td></tr><tr><td>④ 사진(선택)</td><td>안쪽 둥글기 = <code>--card-radius</code> − <code>--card-pad</code>, 가장 작아도 <code>--radius-sm</code> — 바깥 곡선과 나란히 간다</td></tr></tbody></table></div>
 <h2 id="변형">변형</h2>
 <div class="table-wrap"><table><thead><tr><th>변형</th><th>용도</th></tr></thead><tbody><tr><td>기본</td><td>일반 정보 그룹(목록·소개·요약)</td></tr><tr><td>Accent</td><td>먼저 읽힐 카드(상단 틸 보더) — 여러 장에 쓰면 강조가 사라진다</td></tr><tr><td>Dark</td><td>네이비 면 위 반전 카드(표지·CTA 구역) — 제목 흰색, 본문 <code>--card-dark-fg</code></td></tr></tbody></table></div>
 <h2 id="상태">상태</h2>
@@ -146,6 +146,8 @@
   margin: 0;
 }
 
+.pi-card__media { display: block; width: 100%; border-radius: max(var(--radius-sm), calc(var(--card-radius) - var(--card-pad))); margin-bottom: var(--space-4); }
+
 .pi-card--accent { border-top: var(--border-thick) solid var(--card-accent-border); }
 
 .pi-card--dark { background: var(--card-dark-bg); border-color: transparent; }
@@ -163,7 +165,7 @@ a.pi-card:focus-visible { outline: none; box-shadow: var(--focus-ring); }
   a.pi-card { transition: none; }
 }</code></pre></div>
 <h2 id="changelog">Changelog</h2>
-<div class="table-wrap"><table><thead><tr><th>날짜</th><th>변경</th></tr></thead><tbody><tr><td>2026-12-22</td><td>링크 카드 호버를 테두리 색 하나로(떠오름·그림자 뺌, design.md §8)</td></tr><tr><td>2026-07-15</td><td>문서 계약(10섹션) 적용 — Anatomy 도해·링크 카드 상태·콘텐츠 규칙·키보드·코드 신설, 기존 규격 승계</td></tr></tbody></table></div></article>
+<div class="table-wrap"><table><thead><tr><th>날짜</th><th>변경</th></tr></thead><tbody><tr><td>2026-12-23</td><td>카드 안 사진의 둥글기를 바깥 둥글기에서 계산(안팎 곡선이 나란히)</td></tr><tr><td>2026-12-22</td><td>링크 카드 호버를 테두리 색 하나로(떠오름·그림자 뺌, design.md §8)</td></tr><tr><td>2026-07-15</td><td>문서 계약(10섹션) 적용 — Anatomy 도해·링크 카드 상태·콘텐츠 규칙·키보드·코드 신설, 기존 규격 승계</td></tr></tbody></table></div></article>
 </main>
 </div>
 <footer class="site-footer">

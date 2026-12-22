@@ -4,7 +4,7 @@
 html { scroll-behavior: smooth; }
 body {
   margin: 0;
-  /* 표면 — 회사 표면 정본(design.md 부록 D). 문서는 오래 읽는 화면이라
+  /* 표면 — 회사 표면 정본(매체/화면.md 부록 D). 문서는 오래 읽는 화면이라
      홈페이지(0.42)보다 훨씬 은은하게 깐다. */
   background: var(--color-bg-paper);
   color: var(--color-text-primary);
@@ -32,9 +32,6 @@ body::before {
 body > * { position: relative; z-index: 1; }
 /* 어두운 테마에서 overlay는 결을 때처럼 탁하게 만든다 → soft-light로 바꾸고 더 낮춘다 */
 [data-theme="dark"] body::before { mix-blend-mode: soft-light; opacity: 0.12; }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) body::before { mix-blend-mode: soft-light; opacity: 0.12; }
-}
 
 /* ── 건너뛰기 링크 (PI-DS skip-link 규격 그대로) ── */
 .pi-skiplink {
@@ -62,10 +59,6 @@ body > * { position: relative; z-index: 1; }
 .site-brand .logo--on-dark { display: none; }
 [data-theme="dark"] .site-brand .logo--on-light { display: none; }
 [data-theme="dark"] .site-brand .logo--on-dark { display: block; }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .site-brand .logo--on-light { display: none; }
-  :root:not([data-theme="light"]) .site-brand .logo--on-dark { display: block; }
-}
 .brand-label {
   font-family: var(--font-family-display);
   font-weight: var(--font-weight-semibold);
@@ -182,7 +175,7 @@ body > * { position: relative; z-index: 1; }
 }
 .hero .doc-eyebrow { position: relative; }
 .hero h1 { position: relative; margin-bottom: var(--space-5); }
-.hero-lead { position: relative; font: var(--text-body-lg); color: var(--color-text-secondary); max-width: 46em; margin: 0; }
+.hero-lead { position: relative; font: var(--text-lead); color: var(--color-text-secondary); max-width: 46em; margin: 0; }
 
 /* ── 문서 타이포 (순화 리디자인 2026-07-15: 면 채움 최소, 색은 포인트에만) ── */
 .doc h1 { font: var(--text-h1); letter-spacing: var(--text-h1-letter-spacing); color: var(--color-text-heading); margin: 0 0 var(--space-4); text-wrap: balance; }
@@ -258,6 +251,28 @@ body > * { position: relative; z-index: 1; }
   color: var(--color-text-faint);
 }
 
+/* ── 매체 틀 (세로·가로 영상의 글자리) ── */
+.mf-row { display: grid; grid-template-columns: 1fr 2.4fr; gap: var(--space-6); align-items: start; margin: 0 0 var(--space-6); }
+.mf { margin: 0; }
+.mf-pic { position: relative; container-type: inline-size; }
+.mf-pic img { display: block; width: 100%; height: auto; border-radius: var(--radius-lg); }
+.mf-pic i {
+  position: absolute; border: var(--border-medium) dashed var(--color-navy-500); outline: var(--border-thin) solid var(--color-white);
+  color: var(--color-navy-500); font-style: normal; font-weight: var(--font-weight-black); font-size: 6.4cqw; line-height: var(--font-lh-tight); letter-spacing: var(--font-ls-tight);
+}
+.mf-pic .top-right { text-align: right; }
+.mf figcaption { font: var(--text-body-sm); color: var(--color-text-secondary); margin-top: var(--space-2); }
+
+/* ── 차트 보기 ── */
+.bars { --at: 26%; position: relative; margin: 0 0 var(--space-4); padding: var(--space-6); background: var(--color-bg-canvas); border: var(--border-thin) solid var(--color-border-default); border-radius: var(--radius-xl); }
+.bar { display: grid; grid-template-columns: 5.5em minmax(0, 1fr); align-items: center; font: var(--text-body); color: var(--color-text-secondary); }
+.bar-track { position: relative; display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3) 0; }
+.bar-track::before { content: ""; position: absolute; inset: 0 auto 0 var(--at); border-left: var(--border-medium) dashed var(--color-navy-500); }
+.bar-track i { height: var(--space-8); }
+.bar-track b { position: relative; background: var(--color-bg-canvas); white-space: nowrap; font-family: var(--font-family-num); font-weight: var(--font-weight-medium); color: var(--color-text-heading); }
+.bar-track b.on { font-weight: var(--font-weight-extrabold); }
+.bars figcaption { font: var(--text-body-sm); color: var(--color-text-secondary); margin: var(--space-3) 0 0 5.5em; }
+
 /* ── 코드 블록 (네이비 바 제거 — 라벨은 작은 글자로) ── */
 .code-block { margin: 0 0 var(--space-5); border-radius: var(--radius-lg); overflow: hidden; border: var(--border-thin) solid var(--color-border-subtle); background: var(--color-bg-subtle); }
 .code-lang {
@@ -301,7 +316,7 @@ body > * { position: relative; z-index: 1; }
     position: fixed; inset: 69px 30% 0 0; height: auto;
     background: var(--color-bg-canvas); z-index: var(--z-overlay);
     transform: translateX(-105%);
-    transition: transform var(--duration-moderate) var(--easing-out);
+    transition: transform var(--duration-base) var(--easing-out);
     box-shadow: var(--shadow-4);
   }
   body.nav-open .site-nav { transform: translateX(0); }
@@ -309,6 +324,8 @@ body > * { position: relative; z-index: 1; }
   .site-main { padding: var(--space-6) var(--space-5) var(--space-12); }
   .dd-pair { grid-template-columns: 1fr; }
   .site-search { max-width: none; }
+  .mf-row { grid-template-columns: 1fr; }
+  .mf:first-child { max-width: 62%; }
 }
 
 @media (prefers-reduced-motion: reduce) {

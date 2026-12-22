@@ -1,0 +1,97 @@
+<!doctype html>
+<!-- 자동 생성(build/build-site.mjs) — 직접 고치지 말 것: components·guidelines·tokens를 고치고 다시 빌드한다 -->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Chart (차트) — 퍼블릭아이디 디자인시스템</title>
+<meta name="description" content="말하려는 값 하나만 청록이고 나머지는 회색이다. 대부분의 차트는 이 두 색으로 끝난다.">
+<link rel="canonical" href="https://www.public-id.co.kr/design-docs/foundations/chart.html">
+<meta property="og:title" content="Chart (차트) — 퍼블릭아이디 디자인시스템">
+<meta property="og:description" content="말하려는 값 하나만 청록이고 나머지는 회색이다. 대부분의 차트는 이 두 색으로 끝난다.">
+<meta property="og:url" content="https://www.public-id.co.kr/design-docs/foundations/chart.html">
+<meta property="og:site_name" content="퍼블릭아이디">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://www.public-id.co.kr/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="퍼블릭아이디 — 우리회사OS · 디자인 구독 · 안전시설 관리">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Chart (차트) — 퍼블릭아이디 디자인시스템">
+<meta name="twitter:description" content="말하려는 값 하나만 청록이고 나머지는 회색이다. 대부분의 차트는 이 두 색으로 끝난다.">
+<meta name="twitter:image" content="https://www.public-id.co.kr/og.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.css" integrity="sha384-y9k2lBaj/ETgBd4674Kql3098euvZU5fWlBcBBrlROBI6c2KDmjWhd508Rfsx9R/" crossorigin="anonymous">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="../assets/tokens.css">
+<link rel="stylesheet" href="../assets/components.css">
+<link rel="stylesheet" href="../assets/site.css">
+<script>(function(){var t=localStorage.getItem("pids-theme");if(t){document.documentElement.setAttribute("data-theme",t);var m=document.querySelector('meta[name="color-scheme"]');if(m)m.content=t;}})();</script>
+</head>
+<body>
+<a class="pi-skiplink" href="#main">본문 바로가기</a>
+<div class="arch-strip" aria-hidden="true"></div>
+<header class="site-header">
+  <button class="nav-toggle" type="button" aria-label="메뉴 열기" aria-expanded="false">☰</button>
+  <a class="site-brand" href="../index.html" aria-label="퍼블릭아이디 디자인시스템 홈">
+    <img class="logo logo--on-light" src="../assets/logo-teal.png" alt="퍼블릭아이디">
+    <img class="logo logo--on-dark" src="../assets/logo-white.png" alt="퍼블릭아이디">
+    <span class="brand-label">Design System</span>
+  </a>
+  <div class="site-search">
+    <input type="search" id="search" placeholder="검색 (컴포넌트·토큰·규칙)" aria-label="문서 검색" autocomplete="off">
+    <div class="search-results" id="search-results" hidden></div>
+  </div>
+  <button class="theme-toggle" type="button" aria-label="라이트/다크 전환">◐</button>
+  <a class="home-link" href="https://www.public-id.co.kr">홈페이지</a>
+</header>
+<div class="site-body">
+<nav class="site-nav" aria-label="문서 목차">
+<div class="nav-group"><div class="nav-group-title">시작</div><ul><li><a href="../index.html">홈 · 원칙</a></li></ul></div>
+<div class="nav-group"><div class="nav-group-title">기초</div><ul><li><a href="../foundations/color.html">Color</a></li><li><a href="../foundations/typography.html">Typography</a></li><li><a href="../foundations/spacing.html">Spacing</a></li><li><a href="../foundations/motion.html">Motion</a></li><li><a href="../foundations/chart.html" class="active" aria-current="page">Chart</a></li><li><a href="../foundations/media.html">Media</a></li><li><a href="../foundations/layout.html">Layout</a></li></ul></div>
+<div class="nav-group"><div class="nav-group-title">컴포넌트 — 액션</div><ul><li><a href="../components/button.html">Button</a></li><li><a href="../components/link.html">Link</a></li></ul></div>
+<div class="nav-group"><div class="nav-group-title">컴포넌트 — 컨테이너</div><ul><li><a href="../components/card.html">Card</a></li><li><a href="../components/callout-alert.html">Callout · Alert</a></li><li><a href="../components/accordion.html">Accordion · Disclosure</a></li></ul></div>
+<div class="nav-group"><div class="nav-group-title">컴포넌트 — 내비게이션</div><ul><li><a href="../components/tab.html">Tab</a></li><li><a href="../components/breadcrumb.html">Breadcrumb</a></li><li><a href="../components/pagination.html">Pagination</a></li><li><a href="../components/skip-link.html">Skip Link</a></li><li><a href="../components/step-indicator.html">Step Indicator</a></li></ul></div>
+<div class="nav-group"><div class="nav-group-title">컴포넌트 — 폼</div><ul><li><a href="../components/input.html">Input</a></li><li><a href="../components/select-controls.html">Checkbox · Radio · Toggle · Select</a></li><li><a href="../components/file-upload.html">File Upload</a></li></ul></div>
+<div class="nav-group"><div class="nav-group-title">컴포넌트 — 데이터</div><ul><li><a href="../components/table.html">Table</a></li><li><a href="../components/kpi.html">KPI / Stat</a></li><li><a href="../components/chip-badge.html">Chip · Badge</a></li></ul></div>
+<div class="nav-group"><div class="nav-group-title">컴포넌트 — 오버레이</div><ul><li><a href="../components/modal.html">Modal</a></li><li><a href="../components/toast.html">Toast</a></li><li><a href="../components/tooltip.html">Tooltip</a></li></ul></div>
+<div class="nav-group"><div class="nav-group-title">컴포넌트 — 피드백</div><ul><li><a href="../components/spinner.html">Spinner</a></li></ul></div>
+<div class="nav-group"><div class="nav-group-title">콘텐츠</div><ul><li><a href="../content/ux-writing.html">UX Writing</a></li></ul></div>
+
+</nav>
+<main class="site-main" id="main">
+<article class="doc"><p class="doc-eyebrow">기초</p><h1>Chart (차트)</h1>
+<p>말하려는 값 하나만 청록이고 나머지는 회색이다. 대부분의 차트는 이 두 색으로 끝난다.</p>
+<figure class="bars" style="--at:26.47058823529412%"><div class="bar"><span>네이비</span><span class="bar-track"><i style="width:81.17647058823529%;background:var(--chart-2)"></i><b>13.8</b></span></div><div class="bar"><span>진한 청록</span><span class="bar-track"><i style="width:35.88235294117647%;background:var(--chart-1)"></i><b class="on">6.1</b></span></div><div class="bar"><span>청록</span><span class="bar-track"><i style="width:18.823529411764707%;background:var(--chart-2)"></i><b>3.2</b></span></div><div class="bar"><span>라임</span><span class="bar-track"><i style="width:8.823529411764707%;background:var(--chart-2)"></i><b>1.5</b></span></div><figcaption>점선 = 본문 글자 기준 4.5</figcaption></figure>
+<p>흰 바탕에서 우리 색을 글자로 썼을 때의 대비다. 링크와 강조 글자에 진한 청록을 쓰는 까닭이 막대 하나로 보인다.</p>
+<h2>색 순서</h2>
+<div class="table-wrap"><table><thead><tr><th>차례</th><th>토큰</th><th>값</th><th>쓰는 때</th></tr></thead><tbody>
+<tr><td>1</td><td><code>--chart-1</code></td><td><span class="sw-dot" style="background:#0B6C7D"></span><code>#0B6C7D</code></td><td>말하려는 값</td></tr>
+<tr><td>2</td><td><code>--chart-2</code></td><td><span class="sw-dot" style="background:#9AA7AE"></span><code>#9AA7AE</code></td><td>견주는 값 전부</td></tr>
+<tr><td>3</td><td><code>--chart-3</code></td><td><span class="sw-dot" style="background:#E2842F"></span><code>#E2842F</code></td><td>세 번째로 갈라야 할 때</td></tr>
+<tr><td>4</td><td><code>--chart-4</code></td><td><span class="sw-dot" style="background:#16303D"></span><code>#16303D</code></td><td>네 번째</td></tr>
+</tbody></table></div>
+<h2>읽히게 하는 규칙</h2>
+<ul>
+<li>넷을 넘으면 색을 늘리지 않고 차트를 나눈다.</li>
+<li>이름은 범례로 빼지 않고 막대 옆이나 선 끝에 적는다. 색을 지워도 읽힌다.</li>
+<li>막대는 0에서 시작한다. 눈금선은 가늘게 가로만 둔다.</li>
+<li>라임과 노랑은 흰 바탕에서 대비가 1.5라 선과 막대에 쓰지 않는다.</li>
+</ul></article>
+</main>
+</div>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <img src="../assets/logo-white.png" alt="퍼블릭아이디" class="footer-logo">
+    <p>주식회사 퍼블릭아이디 — 사회적기업 · 산업디자인전문회사 · NEW Advertising, Good Campaign</p>
+    <p><a href="https://www.public-id.co.kr">www.public-id.co.kr</a></p>
+  </div>
+</footer>
+<script>window.PIDS_REL="../";</script>
+<script src="../assets/site.js"></script>
+
+</body>
+</html>

@@ -1,10 +1,10 @@
 /* ============================================================
    퍼블릭아이디 디자인시스템 (PI-DS) — GENERATED, 직접 수정 금지
    소스: _design-system/tokens/*.json · 생성: build/build-tokens.mjs
-   색 정본: ../BRAND_CONSTANTS.md (verify-tokens.mjs가 일치 검사)
+   색 정본: ../BRAND_CONSTANTS.md (verify.mjs가 일치 검사)
    ============================================================ */
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
   /* — Tier1 Primitive — */
   --color-white: #FFFFFF;
   --color-black: #000000;
@@ -23,7 +23,7 @@
   --color-lime-100: #EEF6C0;
   --color-lime-200: #E2ED8E;
   --color-lime-300: #D7E34D;
-  --color-lime-400: #CADA1F;
+  --color-lime-400: #D1DF37;
   --color-lime-500: #CADA1F;
   --color-lime-600: #A9B81B;
   --color-lime-700: #879417;
@@ -45,6 +45,7 @@
   --color-navy-200: #9FB3BB;
   --color-navy-300: #6B8893;
   --color-navy-400: #3D5E6B;
+  --color-navy-450: #274654;
   --color-navy-500: #16303D;
   --color-navy-600: #122631;
   --color-navy-700: #0F2530;
@@ -56,6 +57,7 @@
   --color-gray-300: #CDD5D8;
   --color-gray-400: #9AA7AE;
   --color-gray-500: #6B7780;
+  --color-gray-550: #57636B;
   --color-gray-600: #58595B;
   --color-gray-700: #3C4A52;
   --color-gray-800: #283238;
@@ -75,6 +77,7 @@
   --color-state-danger-bg: #FBEEEE;
   --color-state-danger-border: #F0CBCA;
   --color-paper: #F1F1F0;
+  --color-canvas-soft: #F5F8F8;
   --gradient-arch: linear-gradient(95deg, #CADA1F 0%, #7CC63F 42%, #069CBB 100%);
   --space-0: 0;
   --space-1: 2px;
@@ -91,6 +94,7 @@
   --space-12: 80px;
   --space-13: 96px;
   --space-14: 112px;
+  --space-section: clamp(5rem, 4.257rem + 3.048vw, 7rem);
   --radius-none: 0;
   --radius-sm: 4px;
   --radius-md: 6px;
@@ -103,10 +107,10 @@
   --border-medium: 2px;
   --border-thick: 3px;
   --shadow-0: none;
-  --shadow-1: 0 1px 2px 0 rgba(0,0,0,0.05);
-  --shadow-2: 0 2px 8px rgba(15,23,42,0.08), 0 4px 12px rgba(15,23,42,0.06);
-  --shadow-3: 0 8px 24px rgba(15,23,42,0.10), 0 4px 8px rgba(15,23,42,0.06);
-  --shadow-4: 0 16px 48px rgba(15,23,42,0.14), 0 8px 16px rgba(15,23,42,0.08);
+  --shadow-1: 0 1px 2px 0 rgba(22,48,61,0.07), 0 1px 1px 0 rgba(22,48,61,0.04);
+  --shadow-2: 0 6px 16px -4px rgba(22,48,61,0.12), 0 2px 4px -1px rgba(22,48,61,0.06);
+  --shadow-3: 0 18px 40px -12px rgba(22,48,61,0.22), 0 4px 10px -4px rgba(22,48,61,0.1);
+  --shadow-4: 0 28px 64px -16px rgba(22,48,61,0.28), 0 8px 20px -8px rgba(22,48,61,0.12);
   --shadow-focus: 0 0 0 3px rgba(6,156,187,0.35);
   --duration-instant: 0ms;
   --duration-fast: 100ms;
@@ -148,6 +152,9 @@
   --font-ls-tight: -0.025em;
   --font-ls-normal: -0.011em;
   --font-ls-label: 0.01em;
+  --font-fluid-display: clamp(2.25rem, 1.6rem + 2.667vw, 4rem);
+  --font-fluid-h1: clamp(1.875rem, 1.736rem + 0.571vw, 2.25rem);
+  --font-fluid-h2: clamp(1.5rem, 1.407rem + 0.381vw, 1.75rem);
   --opacity-disabled: 0.4;
   --opacity-muted: 0.7;
   --opacity-hover: 0.92;
@@ -178,7 +185,7 @@
   --color-text-heading: var(--color-ink);
   --color-text-primary: var(--color-gray-900);
   --color-text-secondary: var(--color-gray-700);
-  --color-text-muted: var(--color-gray-500);
+  --color-text-muted: var(--color-gray-550);
   --color-text-faint: var(--color-gray-400);
   --color-text-inverse: #EAF1F2;
   --color-text-brand: var(--color-teal-500);
@@ -287,6 +294,10 @@
   --text-eyebrow-sm-line-height: var(--font-lh-normal);
   --text-eyebrow-sm-letter-spacing: var(--font-ls-label);
   --text-eyebrow-sm: var(--font-weight-semibold) var(--font-size-xs)/var(--font-lh-normal) var(--font-family-sans);
+  --chart-1: var(--color-teal-700);
+  --chart-2: var(--color-gray-400);
+  --chart-3: var(--color-state-warning);
+  --chart-4: var(--color-navy-500);
   /* — Tier3 Component — */
   --button-radius: var(--radius-full);
   --button-height-sm: 40px;
@@ -503,72 +514,4 @@
   --kpi-value-color: var(--color-white);
   --upload-bg-active: var(--color-teal-900);
   --toggle-track-off: var(--color-navy-300);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --color-bg-canvas: var(--color-navy-500);
-    --color-bg-subtle: var(--color-navy-600);
-    --color-bg-inverse: var(--color-gray-50);
-    --color-bg-paper: var(--color-navy-500);
-    --color-surface-default: var(--color-navy-600);
-    --color-surface-raised: var(--color-navy-400);
-    --color-surface-sunken: var(--color-navy-700);
-    --color-surface-inverse: var(--color-white);
-    --color-surface-paper: var(--color-navy-500);
-    --color-text-heading: var(--color-white);
-    --color-text-primary: #EAF1F2;
-    --color-text-secondary: #B9CCD2;
-    --color-text-muted: #8FA8B0;
-    --color-text-faint: var(--color-navy-200);
-    --color-text-inverse: var(--color-ink);
-    --color-text-brand: var(--color-teal-300);
-    --color-text-link: var(--color-teal-300);
-    --color-text-on-brand: var(--color-navy-500);
-    --color-border-default: rgba(255,255,255,0.14);
-    --color-border-subtle: rgba(255,255,255,0.08);
-    --color-border-strong: rgba(255,255,255,0.28);
-    --color-border-focus: var(--color-teal-300);
-    --color-brand-primary: var(--color-teal-400);
-    --color-brand-primary-hover: var(--color-teal-300);
-    --color-brand-primary-active: var(--color-teal-200);
-    --color-brand-accent: var(--color-lime-400);
-    --color-brand-signature: var(--color-yellow-500);
-    --color-brand-anchor: var(--color-navy-700);
-    --color-interactive-default: var(--color-teal-400);
-    --color-interactive-hover: var(--color-teal-300);
-    --color-interactive-active: var(--color-teal-200);
-    --color-state-success-bg: #123528;
-    --color-state-warning-bg: #3A2A14;
-    --color-state-danger-bg: #3A1E1D;
-    --color-state-info-bg: var(--color-navy-600);
-    --color-state-success-fg: #B7E2C8;
-    --color-state-warning-fg: #F4D7BC;
-    --color-state-warning-text: #F4D7BC;
-    --color-state-danger-fg: #F0CBCA;
-    --color-state-info-fg: var(--color-teal-300);
-    --color-state-success-border: rgba(255,255,255,0.14);
-    --color-state-warning-border: rgba(255,255,255,0.14);
-    --color-state-danger-border: rgba(255,255,255,0.14);
-    --color-state-info-border: rgba(255,255,255,0.14);
-    --button-secondary-bg-hover: var(--color-teal-900);
-    --button-ghost-bg-hover: rgba(255,255,255,0.08);
-    --table-row-alt-bg: rgba(255,255,255,0.04);
-    --chip-bg: var(--color-navy-400);
-    --badge-bg: var(--color-teal-900);
-    --badge-fg: var(--color-teal-200);
-    --callout-bg: var(--color-navy-600);
-    --step-bg-pending: var(--color-navy-400);
-    --spinner-track: rgba(255,255,255,0.18);
-    --toast-bg: var(--color-navy-400);
-    --toast-fg: var(--color-gray-50);
-    --tooltip-bg: var(--color-navy-400);
-    --tooltip-fg: var(--color-gray-50);
-    --skiplink-bg: var(--color-navy-400);
-    --skiplink-fg: var(--color-gray-50);
-    --card-dark-bg: var(--color-navy-700);
-    --kpi-value-color: var(--color-white);
-    --upload-bg-active: var(--color-teal-900);
-    --toggle-track-off: var(--color-navy-300);
-  }
 }
