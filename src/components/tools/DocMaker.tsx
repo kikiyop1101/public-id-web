@@ -133,9 +133,10 @@ export default function DocMaker({ kind, children }: { kind: DocKind; children: 
     const rows = got.rows.map(recall);
     if (rows.length) setDoc((d) => ({ ...d, rows: [...d.rows.filter(rowUsed), ...rows], buyer: got.buyer ? { ...d.buyer, name: got.buyer } : d.buyer }));
     const priceless = rows.filter((r) => !r.price).length;
+    const many = rows.some((r) => r.price && num(r.qty) !== 1);
     setNote({
       text: rows.length
-        ? `품목 ${rows.length}줄을 넣었습니다.${priceless ? ` 단가가 없는 ${priceless}줄은 아래에서 채워 주세요.` : ""}`
+        ? `품목 ${rows.length}줄을 넣었습니다.${many ? " 적힌 금액은 하나 값(단가)으로 읽었습니다." : ""}${priceless ? ` 단가가 없는 ${priceless}줄은 아래에서 채워 주세요.` : ""}`
         : "품목을 찾지 못했습니다. 한 줄에 하나씩 ‘품목 수량 단가’ 순서로 적어 주세요.",
       undo: rows.length ? doc : undefined,
       unread: got.unread,
