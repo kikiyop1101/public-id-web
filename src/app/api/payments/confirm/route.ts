@@ -1,24 +1,23 @@
 import { clientIp, rateLimited } from "@/lib/rate-limit";
 import { relayToHermes } from "@/lib/hermes-relay";
-import { goodsEnabled, paymentsEnabled, orderFromOrderId, type PricedOrder } from "@/lib/pay-products";
+import { createAdminClient } from "@/lib/supabase/admin";
+import { ORDER_APPROVED, ORDER_PENDING } from "@/lib/order-ledger";
+import { goodsEnabled, paymentsEnabled, orderFromOrderId, orderLine, orderUuid, type PricedOrder } from "@/lib/pay-products";
 import { SHOP_SPEC_INDEX } from "@/lib/shop-catalog";
 import { won } from "@/lib/os-lineup";
 import { bankName } from "@/lib/bank-codes";
 
 // 토스페이먼츠 결제 승인(서버) — 성공 주소(/os/pay/success)가 받은 paymentKey·orderId·amount를 여기로 보낸다.
 // ① 주문번호의 <규격 id>_<수량>으로 금액(상품+배송비)을 서버 표에서 다시 계산해 보낸 금액과 다르면 토스를 부르기 전에 거절한다.
-// ② 승인 호출은 시크릿 키(TOSS_SECRET_KEY, 서버 env 전용)로만. ③ 승인되면 문의폼과 같은 헤르메스 릴레이로 회사에 알린다.
-// DB 테이블은 두지 않는다 — 결제 원장은 토스 상점관리자, 알림은 릴레이.
+// ② 결제 전에 저장한 주문서(/api/payments/prepare — 연락처·배송지)가 없으면 승인하지 않는다.
+// ③ 승인 호출은 시크릿 키(TOSS_SECRET_KEY, 서버 env 전용)로만. ④ 승인되면 주문서를 '신규 신청'으로 올리고 헤르메스 릴레이로도 알린다 —
+// 응답이 끊겨 새로 고침으로 다시 들어와도 주문서가 아직 '결제 전'이면 그때 알린다(한 주문에 한 번).
 
 const TOSS_API = "https://api.tosspayments.com/v1/payments";
 const RATE_MAX = 10;
 
 const fail = (status: number, code: string, message: string) =>
   Response.json({ ok: false, code, message }, { status });
-
-// 알림 본문에 줄이 끼어들지 못하게 제어문자를 공백으로 바꾼다
-const clip = (v: unknown, max: number) =>
-  typeof v === "string" ? v.replace(/[\u0000-\u001f\u007f]+/g, " ").slice(0, max).trim() : "";
 
 type TossPayment = {
   status?: string;
@@ -28,7 +27,6 @@ type TossPayment = {
   totalAmount?: number;
   approvedAt?: string;
   paymentKey?: string;
-  metadata?: Record<string, unknown> | null;
   receipt?: { url?: string };
   virtualAccount?: { bankCode?: string; accountNumber?: string; dueDate?: string; customerName?: string };
   card?: { company?: string };
@@ -61,6 +59,24 @@ function publicView(p: TossPayment, o: PricedOrder) {
   };
 }
 
+// 승인이 끝난 결제가 아닌 상태 — 이 상태로 조회되면 승인된 것으로 치지 않는다
+const NOT_APPROVED = new Set(["READY", "IN_PROGRESS", "ABORTED", "EXPIRED"]);
+
+/** 승인 응답을 못 받았거나 이미 처리된 결제를 토스에서 다시 확인한다. 이 주문의 승인된 결제가 아니면 null. */
+async function lookup(secret: string, paymentKey: string, orderId: string, total: number): Promise<TossPayment | null> {
+  try {
+    const g = await fetch(`${TOSS_API}/${encodeURIComponent(paymentKey)}`, {
+      headers: { Authorization: authHeader(secret) },
+      signal: AbortSignal.timeout(10_000),
+    });
+    const p = (await g.json()) as TossPayment;
+    return g.ok && p.orderId === orderId && p.totalAmount === total && !NOT_APPROVED.has(p.status ?? "") ? p : null;
+  } catch (err) {
+    console.error("toss lookup failed:", err);
+    return null;
+  }
+}
+
 export async function POST(request: Request) {
   const secret = process.env.TOSS_SECRET_KEY;
   if (!paymentsEnabled() || !secret) return fail(404, "DISABLED", "결제를 지금은 받지 않습니다.");
@@ -81,8 +97,9 @@ export async function POST(request: Request) {
   const amount = typeof b.amount === "number" ? b.amount : Number(b.amount);
 
   const order = orderFromOrderId(orderId);
+  const ledgerId = orderUuid(orderId);
   if (order?.kind === "goods" && !goodsEnabled()) return fail(404, "DISABLED", "결제를 지금은 받지 않습니다.");
-  if (!order || !/^[A-Za-z0-9_-]{1,200}$/.test(paymentKey)) {
+  if (!order || !ledgerId || !/^[A-Za-z0-9_-]{1,200}$/.test(paymentKey)) {
     return fail(400, "INVALID_ORDER", "주문 정보가 올바르지 않습니다.");
   }
   // 금액 검증 — 승인 호출 전에. 토스에는 서버가 계산한 금액만 보낸다.
@@ -91,75 +108,68 @@ export async function POST(request: Request) {
     return fail(400, "AMOUNT_MISMATCH", "결제 금액이 상품 가격과 달라 승인하지 않았습니다.");
   }
 
-  let res: Response;
+  // 결제 전에 저장한 주문서 — 연락처·배송지가 없으면 돈을 받지 않는다(승인하지 않은 결제는 토스가 저절로 버린다).
+  const db = createAdminClient();
+  const { data: saved, error: ledgerError } = await db
+    .from("leads")
+    .select("name, email, phone, product, message, utm")
+    .eq("id", ledgerId)
+    .in("utm", [ORDER_PENDING, ORDER_APPROVED])
+    .maybeSingle();
+  if (ledgerError) {
+    console.error("order ledger read failed:", ledgerError.message);
+    return fail(502, "LEDGER_UNAVAILABLE", "주문서를 확인하지 못했습니다. 잠시 뒤 이 화면을 새로 고쳐 주세요.");
+  }
+  if (!saved || saved.product !== orderLine(order)) {
+    return fail(400, "ORDER_NOT_FOUND", "받는 분 정보가 담긴 주문서를 찾지 못해 결제를 승인하지 않았습니다. 상품 화면에서 다시 주문해 주세요.");
+  }
+
+  let paid: TossPayment | null = null;
+  let already = false;
   try {
-    res = await fetch(`${TOSS_API}/confirm`, {
+    const res = await fetch(`${TOSS_API}/confirm`, {
       method: "POST",
       headers: { Authorization: authHeader(secret), "Content-Type": "application/json" },
       body: JSON.stringify({ paymentKey, orderId, amount: order.total }),
       signal: AbortSignal.timeout(15_000),
     });
-  } catch (err) {
-    console.error("toss confirm request failed:", err);
-    return fail(502, "UPSTREAM_UNAVAILABLE", "결제 승인 서버에 연결하지 못했습니다. 잠시 뒤 이 화면을 새로 고쳐 주세요.");
-  }
-
-  const body = (await res.json().catch(() => ({}))) as TossPayment & { code?: string; message?: string };
-
-  if (!res.ok) {
-    // 새로 고침 등으로 이미 승인된 주문이면 조회해 보여 준다(알림은 다시 보내지 않는다).
-    if (body.code === "ALREADY_PROCESSED_PAYMENT") {
-      try {
-        const g = await fetch(`${TOSS_API}/${encodeURIComponent(paymentKey)}`, {
-          headers: { Authorization: authHeader(secret) },
-          signal: AbortSignal.timeout(10_000),
-        });
-        const p = (await g.json()) as TossPayment;
-        if (g.ok && p.orderId === orderId && p.totalAmount === order.total) {
-          return Response.json({ ok: true, already: true, payment: publicView(p, order) });
-        }
-      } catch (err) {
-        console.error("toss lookup failed:", err);
-      }
+    const body = (await res.json().catch(() => ({}))) as TossPayment & { code?: string; message?: string };
+    if (res.ok) {
+      paid = body;
+    } else {
+      // 새로 고침으로 이미 승인된 주문이거나 토스 쪽 오류면, 실제로 승인됐는지 조회해 본다
+      if (body.code === "ALREADY_PROCESSED_PAYMENT" || res.status >= 500) paid = await lookup(secret, paymentKey, orderId, order.total);
+      if (!paid) return fail(res.status >= 500 ? 502 : 400, body.code ?? "TOSS_ERROR", body.message ?? "결제 승인에 실패했습니다.");
+      already = true;
     }
-    return fail(res.status >= 500 ? 502 : 400, body.code ?? "TOSS_ERROR", body.message ?? "결제 승인에 실패했습니다.");
+  } catch (err) {
+    // 응답만 끊기고 승인은 됐을 수 있다
+    console.error("toss confirm request failed:", err);
+    paid = await lookup(secret, paymentKey, orderId, order.total);
+    if (!paid) return fail(502, "UPSTREAM_UNAVAILABLE", "결제 승인 서버에 연결하지 못했습니다. 잠시 뒤 이 화면을 새로 고쳐 주세요.");
   }
 
   // 승인 직후 한 번 더 — 토스가 돌려준 금액·주문번호가 서버 계산과 같은지
-  if (body.orderId !== orderId || body.totalAmount !== order.total) {
-    console.error("payment response mismatch:", orderId, body.orderId, body.totalAmount);
+  if (paid.orderId !== orderId || paid.totalAmount !== order.total) {
+    console.error("payment response mismatch:", orderId, paid.orderId, paid.totalAmount);
     return fail(502, "RESPONSE_MISMATCH", "승인 결과가 주문과 맞지 않습니다. 문의해 주세요.");
   }
 
-  const md = body.metadata ?? {};
-  const buyer = {
-    name: clip(md.buyerName, 50),
-    email: clip(md.buyerEmail, 100),
-    phone: clip(md.buyerPhone, 30),
-  };
-  const waiting = body.status === "WAITING_FOR_DEPOSIT";
-  const va = body.virtualAccount;
-  const goods = order.kind === "goods";
-  const hit = SHOP_SPEC_INDEX.get(order.id);
-  const designRaw = clip(md.design, 30);
-  const design = hit?.product.designs?.includes(designRaw) ? designRaw : "";
-  const shipTo = clip(md.shipTo, 320);
-  // 상품·규격·수량·금액은 주문번호에서 서버가 계산한 값이고, 받는 분·주소·도안만 브라우저가 보낸 metadata다.
-  const relayed = await relayToHermes({
-    name: buyer.name || "(이름 없음)",
-    contact: [buyer.phone, buyer.email].filter(Boolean).join(" / "),
-    message: [
+  if (saved.utm === ORDER_PENDING) {
+    const waiting = paid.status === "WAITING_FOR_DEPOSIT";
+    const va = paid.virtualAccount;
+    const goods = order.kind === "goods";
+    const message = [
       waiting ? "[온라인 결제 · 가상계좌 입금 대기]" : "[온라인 결제 완료]",
       `상품: ${order.name}`,
       goods ? `규격: ${order.specLabel}` : "",
-      goods && hit?.product.designs ? `도안: ${design || "(확인 필요)"}` : "",
-      goods ? `수량: ${order.qty}${hit?.product.unit ?? "개"} (단가 ${won(order.unitPrice)}원)` : "",
+      goods ? `수량: ${order.qty}${SHOP_SPEC_INDEX.get(order.id)?.product.unit ?? "개"} (단가 ${won(order.unitPrice)}원)` : "",
       goods ? `상품 금액: ${won(order.goodsAmount)}원` : "",
       goods ? `배송비: ${order.shippingFee ? `${won(order.shippingFee)}원` : "무료"}` : "",
       `결제 금액: ${won(order.total)}원(부가세 포함)`,
-      goods ? `받는 분: ${buyer.name || "(없음)"} / ${buyer.phone || "(연락처 없음)"}` : "",
-      goods ? `배송지: ${shipTo || "(배송지 없음 — 구매자에게 확인 필요)"}` : "",
-      `결제수단: ${body.method ?? ""}`,
+      `${goods ? "받는 분" : "구매하신 분"}: ${saved.name} / ${saved.phone}`,
+      saved.message, // 도안·배송지(주문서에 저장한 줄)
+      `결제수단: ${paid.method ?? ""}`,
       `주문번호: ${orderId}`,
       waiting && va ? `가상계좌: ${bankName(va.bankCode ?? "")} ${va.accountNumber ?? ""} (입금기한 ${va.dueDate ?? ""})` : "",
       waiting
@@ -169,11 +179,26 @@ export async function POST(request: Request) {
           : "담당자가 연락해 회사 자료를 받고 설치·교육 일정을 정합니다.",
     ]
       .filter(Boolean)
-      .join("\n"),
-    source: "public-id.co.kr 결제",
-  });
-  // 알림이 못 갔어도 결제는 이미 승인됐다 — 로그에 남겨 토스 상점관리자에서 주문번호로 찾게 한다.
-  if (!relayed) console.error("ORDER NOT RELAYED — 토스 상점관리자에서 확인:", orderId, order.total);
+      .join("\n");
 
-  return Response.json({ ok: true, already: false, payment: publicView(body, order) });
+    // 주문서를 '신규 신청'으로 올린다 — 먼저 올린 쪽만 알린다(새로 고침이 겹쳐도 한 번). 릴레이가 실패해도 신규로 남아 신청 감시기가 집는다.
+    const { data: claimed, error: claimError } = await db
+      .from("leads")
+      .update({ utm: ORDER_APPROVED, status: "new", message })
+      .eq("id", ledgerId)
+      .eq("utm", ORDER_PENDING)
+      .select("id");
+    if (claimError) console.error("ORDER NOT MARKED — 토스 상점관리자에서 확인:", orderId, claimError.message);
+    if (claimError || claimed.length > 0) {
+      const relayed = await relayToHermes({
+        name: saved.name,
+        contact: [saved.phone, saved.email].filter(Boolean).join(" / "),
+        message,
+        source: "public-id.co.kr 결제",
+      });
+      if (!relayed) console.error("ORDER NOT RELAYED — 관리자 화면 신규 신청에 남아 있음:", orderId, order.total);
+    }
+  }
+
+  return Response.json({ ok: true, already, payment: publicView(paid, order) });
 }

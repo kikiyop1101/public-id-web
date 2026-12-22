@@ -4,7 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ANONYMOUS, loadTossPayments, type TossPaymentsWidgets } from "@tosspayments/tosspayments-sdk";
-import { FREE_SHIPPING_FROM, MAX_QTY, SHIPPING_FEE, newOrderId, priceOrder } from "@/lib/pay-products";
+import { FREE_SHIPPING_FROM, MAX_QTY, SHIPPING_FEE, missingBuyerFields, newOrderId, priceOrder } from "@/lib/pay-products";
+import { saveOrder } from "@/lib/save-order";
 import type { ShopProduct } from "@/lib/shop-catalog";
 import { won } from "@/lib/os-lineup";
 import { site } from "@/lib/site";
@@ -71,12 +72,9 @@ export default function ShopOrderClient({ clientKey, product, initialSpec }: { c
   }, [ready, total]);
 
   const phoneDigits = phone.replace(/\D/g, "");
-  const valid =
-    name.trim().length >= 2 &&
-    /^\d{9,11}$/.test(phoneDigits) &&
-    /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()) &&
-    /^\d{5}$/.test(zip.trim()) &&
-    addr.trim().length >= 4;
+  const buyer = { name, phone, email, zip, addr, addr2, design };
+  const missing = order ? missingBuyerFields(buyer, order) : [];
+  const valid = missing.length === 0;
   const canPay = ready && !!order && valid && agreed && !busy;
 
   const setQty = (n: number) => setQtyText(String(Math.min(MAX_QTY, Math.max(1, n))));
@@ -93,29 +91,20 @@ export default function ShopOrderClient({ clientKey, product, initialSpec }: { c
         { id: order.id, name: `${order.name} ${order.specLabel}`, code: order.id, unitPrice: order.unitPrice, quantity: order.qty },
         ...(order.shippingFee ? [{ id: "shipping", name: "배송비", code: "shipping", unitPrice: order.shippingFee, quantity: 1 }] : []),
       ];
+      const orderId = newOrderId(order.id, order.qty);
+      await saveOrder(orderId, buyer);
       await widgets.requestPayment({
-        orderId: newOrderId(order.id, order.qty),
+        orderId,
         orderName: `${order.name} ${order.specLabel} ${order.qty}${unit}`,
         successUrl: `${window.location.origin}/shop/success`,
         failUrl: `${window.location.origin}/shop/fail`,
         customerName: name.trim(),
-        customerEmail: email.trim() || undefined,
+        customerEmail: email.trim(),
         customerMobilePhone: phoneDigits,
         // 배송하는 상품이라 계좌이체·가상계좌는 에스크로(구매안전서비스)로만 받는다(전자상거래법 제24조 제2항). 카드는 해당 없음.
         // 인자 = 토스 결제위젯 SDK v2 requestPayment의 transfer·virtualAccount .useEscrow/.escrowProducts (docs.tosspayments.com/sdk/v2/js/payment-widget)
         transfer: { useEscrow: true, escrowProducts },
         virtualAccount: { useEscrow: true, escrowProducts },
-        // metadata는 토스 규칙상 최대 5칸이라 배송지는 한 칸(shipTo)으로 합친다.
-        // 승인 결과(서버)에 그대로 실려 와 회사 알림에 쓰인다 — 상품·규격·수량·금액은 주문번호에서 서버가 다시 만든다
-        metadata: Object.fromEntries(
-          Object.entries({
-            buyerName: name.trim(),
-            buyerEmail: email.trim(),
-            buyerPhone: phoneDigits,
-            shipTo: `(${zip.trim()}) ${addr.trim()} ${addr2.trim()}`.trim(),
-            design,
-          }).filter(([, v]) => v),
-        ),
       });
     } catch (e) {
       const err = e as { code?: string; message?: string };
@@ -333,7 +322,7 @@ export default function ShopOrderClient({ clientKey, product, initialSpec }: { c
           >
             {busy ? "결제창을 여는 중" : order ? `${won(order.total)}원 결제하기` : "수량을 확인해 주세요"}
           </button>
-          {!valid && <p className="text-ink-soft text-sm">받는 분, 연락처, 우편번호, 주소를 알맞게 적어 주세요.</p>}
+          {!valid && <p className="text-ink-soft text-sm">확인해 주세요: {missing.join(", ")}</p>}
           {valid && !agreed && <p className="text-ink-soft text-sm">약관 동의에 체크해 주세요.</p>}
         </div>
         {error && (

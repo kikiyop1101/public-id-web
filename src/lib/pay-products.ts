@@ -104,9 +104,34 @@ export function priceOrder(id: unknown, qty: unknown): PricedOrder | null {
   }
 }
 
-/** 주문번호 = `<규격 id>_<수량>_<무작위>` — DB 없이 서버가 금액을 다시 계산할 수 있게 규격·수량을 앞에 둔다(토스 규칙: 6~64자, 영문·숫자·-·_). */
+/** 주문번호 = `<규격 id>_<수량>_<무작위>` — 서버가 금액을 다시 계산할 수 있게 규격·수량을 앞에 둔다(토스 규칙: 6~64자, 영문·숫자·-·_). */
 export function newOrderId(id: string, qty = 1): string {
   return `${id}_${qty}_${crypto.randomUUID()}`
+}
+
+/** 주문번호 끝의 무작위 값(UUID) — 주문서(leads 한 줄)의 id로 쓴다. 형식이 어긋나면 null. */
+export function orderUuid(orderId: unknown): string | null {
+  const m = typeof orderId === 'string' && /_([0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12})$/.exec(orderId)
+  return m ? m[1] : null
+}
+
+/** 주문서와 알림에 적는 상품 한 줄 — 결제 전에 저장한 주문서와 승인할 주문이 같은지도 이 줄로 맞춘다 */
+export const orderLine = (o: PricedOrder) => [o.name, o.specLabel, `× ${o.qty}`].filter(Boolean).join(' ')
+
+export type Buyer = { name: string; phone: string; email: string; zip: string; addr: string; addr2: string; design: string }
+
+/** 주문서에서 덜 적었거나 잘못 적은 칸 이름 — 화면(왜 결제 단추가 안 눌리나)과 서버(결제창을 열기 전 저장)가 같은 검사를 쓴다. */
+export function missingBuyerFields(b: Buyer, order: PricedOrder): string[] {
+  const goods = order.kind === 'goods'
+  const designs = SHOP_SPEC_INDEX.get(order.id)?.product.designs
+  return [
+    b.name.trim().length < 2 && (goods ? '받는 분' : '이름 또는 회사명'),
+    !/^\d{9,11}$/.test(b.phone.replace(/\D/g, '')) && '연락처',
+    !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(b.email.trim()) && '이메일',
+    goods && !/^\d{5}$/.test(b.zip.trim()) && '우편번호',
+    goods && b.addr.trim().length < 4 && '주소',
+    goods && designs && !designs.includes(b.design) && '도안',
+  ].filter((x): x is string => Boolean(x))
 }
 
 /** 주문번호에서 상품·수량을 되살려 금액까지 계산한다. 형식이 어긋나면 null(수량은 선행 0·부호·소수 없는 1~2자리 정수만). */

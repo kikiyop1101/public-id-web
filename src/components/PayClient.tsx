@@ -4,7 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ANONYMOUS, loadTossPayments, type TossPaymentsWidgets } from "@tosspayments/tosspayments-sdk";
-import { PAY_PRODUCT_LIST, PAY_PRODUCTS, newOrderId, type PayProductId } from "@/lib/pay-products";
+import { PAY_PRODUCT_LIST, PAY_PRODUCTS, missingBuyerFields, newOrderId, priceOrder, type PayProductId } from "@/lib/pay-products";
+import { saveOrder } from "@/lib/save-order";
 import { won } from "@/lib/os-lineup";
 import { site } from "@/lib/site";
 
@@ -60,8 +61,10 @@ export default function PayClient({ clientKey, initial }: { clientKey: string; i
   }, [ready, product.amount]);
 
   const phoneDigits = phone.replace(/\D/g, "");
-  const valid =
-    name.trim().length >= 2 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()) && /^\d{9,11}$/.test(phoneDigits);
+  const buyer = { name, phone, email, zip: "", addr: "", addr2: "", design: "" };
+  const order = priceOrder(productId, 1);
+  const missing = order ? missingBuyerFields(buyer, order) : [];
+  const valid = missing.length === 0;
   const canPay = ready && valid && agreed && !busy;
 
   async function pay() {
@@ -71,16 +74,16 @@ export default function PayClient({ clientKey, initial }: { clientKey: string; i
     setError("");
     try {
       await widgets.setAmount({ currency: "KRW", value: product.amount });
+      const orderId = newOrderId(product.id);
+      await saveOrder(orderId, buyer);
       await widgets.requestPayment({
-        orderId: newOrderId(product.id),
+        orderId,
         orderName: product.name,
         successUrl: `${window.location.origin}/os/pay/success`,
         failUrl: `${window.location.origin}/os/pay/fail`,
         customerName: name.trim(),
         customerEmail: email.trim(),
         customerMobilePhone: phoneDigits,
-        // 승인 결과(서버)에 그대로 실려 와 회사 알림에 쓰인다
-        metadata: { buyerName: name.trim(), buyerEmail: email.trim(), buyerPhone: phoneDigits },
       });
     } catch (e) {
       const err = e as { code?: string; message?: string };
@@ -239,7 +242,7 @@ export default function PayClient({ clientKey, initial }: { clientKey: string; i
           >
             {busy ? "결제창을 여는 중" : `${won(product.amount)}원 결제하기`}
           </button>
-          {!valid && <p className="text-ink-soft text-sm">이름, 연락처, 이메일을 모두 알맞게 적어 주세요.</p>}
+          {!valid && <p className="text-ink-soft text-sm">확인해 주세요: {missing.join(", ")}</p>}
           {valid && !agreed && <p className="text-ink-soft text-sm">약관 동의에 체크해 주세요.</p>}
         </div>
         {error && (
