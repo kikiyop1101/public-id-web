@@ -7,7 +7,7 @@ import { notFound } from "next/navigation";
 import Container from "@/components/Container";
 import BreadcrumbLd from "@/components/BreadcrumbLd";
 import { site } from "@/lib/site";
-import { news, getNews, newsKind } from "@/lib/news";
+import { news, getNews, newsKind, newsProduct } from "@/lib/news";
 
 // 보도자료 개별 페이지 — 데이터는 src/content/news.json(정적)이라 빌드 시 전부 생성한다.
 export const dynamicParams = false;
@@ -33,6 +33,9 @@ export async function generateMetadata({
   });
 }
 
+// 닫는 따옴표 뒤의 조사가 다음 줄 맨 앞으로 떨어지지 않게(예: ‘노란발자국’ / 으로) — 화면에만, 자료 글자는 그대로
+const glue = (s: string) => s.replace(/([’”」])(?=[가-힣])/g, "$1\u2060");
+
 export default async function NewsDetailPage({
   params,
 }: {
@@ -50,11 +53,17 @@ export default async function NewsDetailPage({
   // 옛 상품 구성으로 쓴 글(sme-ai-*)은 머리에 한 줄 안내를 붙이고 다음 행동을 /os로 보낸다. 보임 글(boim-*)은 보임으로.
   const isOldOs = item.slug.startsWith("sme-ai-");
   const isBoim = item.slug.startsWith("boim-");
+  const product = newsProduct(item);
   const primary = isOldOs
     ? { href: "/os", label: "우리회사OS 보기" }
     : isBoim
       ? { href: site.boim, label: "보임 바로가기" }
-      : { href: "/quote", label: "맞춤 견적 받기" };
+      : product
+        ? {
+            href: `/quote?items=${encodeURIComponent(`[${product.name}]\n설치 장소·규격·수량: `)}&product=${encodeURIComponent(product.name)}#apply`,
+            label: `${product.short} 견적 받기`,
+          }
+        : { href: "/quote", label: "맞춤 견적 받기" };
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -107,10 +116,10 @@ export default async function NewsDetailPage({
               {newsKind(item)}
             </p>
             <h1 className="mt-3 break-keep text-3xl font-extrabold leading-[1.22] tracking-tight text-ink sm:text-[34px]">
-              {item.title}
+              {glue(item.title)}
             </h1>
             <p className="mt-4 break-keep text-lg font-medium leading-relaxed text-ink-soft">
-              {item.subtitle}
+              {glue(item.subtitle)}
             </p>
             {isOldOs ? (
               <p className="mt-6 break-keep rounded-2xl border border-line bg-cloud/50 px-5 py-4 text-sm leading-relaxed text-ink">
@@ -131,6 +140,31 @@ export default async function NewsDetailPage({
                   견적서 만들기
                 </Link>
               </p>
+            ) : null}
+
+            {/* 글이 다루는 제품 — 검색으로 바로 들어온 손님이 첫 화면에서 제품과 값을 본다(2026-12-23) */}
+            {product ? (
+              <Link
+                href={product.anchor}
+                className="group mt-7 flex items-center gap-4 rounded-2xl border border-line bg-white p-3 pr-5 transition hover:border-teal-700/40 print:hidden"
+              >
+                <Image
+                  src={product.cases[0].src}
+                  alt={product.cases[0].alt}
+                  width={224}
+                  height={168}
+                  className="h-[84px] w-[112px] shrink-0 rounded-xl object-cover"
+                />
+                <span className="min-w-0 break-keep">
+                  <span className="block text-base font-bold text-ink">{product.short}</span>
+                  {product.basePrice ? (
+                    <span className="mt-0.5 block text-sm leading-snug text-ink-soft">{product.basePrice.split(" — ")[0].replace("(부가세 포함)", " (부가세\u00a0포함)")}</span>
+                  ) : null}
+                  <span className="mt-1.5 block text-sm font-semibold text-teal-700 underline underline-offset-4 group-hover:no-underline">
+                    제품과 시공 사진 보기
+                  </span>
+                </span>
+              </Link>
             ) : null}
 
             <div className="mt-8 space-y-5 border-t border-line pt-8">
@@ -181,7 +215,7 @@ export default async function NewsDetailPage({
                 <Link href="/contact" className="font-semibold text-teal-700">
                   문의
                 </Link>
-                {" "}또는 {site.email} 로 부탁드립니다.
+                {" "}또는 {site.email}으로 부탁드립니다.
               </p>
               {/* 다음 행동 하나 — 글 주제에 맞춰(공공안전 = 견적, 옛 우리회사OS 글 = /os, 보임 글 = 보임). 문의는 위 글 속 링크 */}
               <div className="mt-6 print:hidden">

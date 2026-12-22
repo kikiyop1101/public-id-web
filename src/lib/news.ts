@@ -4,6 +4,7 @@
 //   게시물에 날짜는 넣지 않는다(대표 확정 2026-09-08 — 종전 "연도까지만"도 폐지). 정렬 = 배열 순서.
 // 사실은 정본(BRAND_CONSTANTS) 준수. 본문은 플레인 텍스트(마크다운 굵게 없음). "### "로 시작하는 문단은 소제목으로 렌더.
 import data from "@/content/news.json";
+import { PRODUCTS, type Product } from "@/lib/products";
 
 export type NewsItem = {
   slug: string;
@@ -34,6 +35,20 @@ export const headline: NewsItem | undefined =
 
 export function getNews(slug: string): NewsItem | undefined {
   return news.find((n) => n.slug === slug);
+}
+
+/** 글이 다루는 제품 — 검색으로 글에 바로 들어온 손님이 제품과 값으로 갈 길. 우리회사OS·보임 글과 제품이 아닌 글은 없음. */
+export function newsProduct(n: NewsItem): Product | undefined {
+  if (/^(sme-ai|boim|our-company-os)-/.test(n.slug)) return undefined;
+  const head = `${n.title} ${n.subtitle}`;
+  const id = /노란발자국/.test(head + n.summary) || /스쿨존|통학로|어린이보호구역|학교 앞|횡단보도/.test(head)
+    ? "footprint"
+    : /직물시트/.test(head)
+      ? "fabric"
+      : /노면표시|바닥/.test(head)
+        ? "roadmark"
+        : undefined;
+  return PRODUCTS.find((p) => p.id === id);
 }
 
 export function newsKind(n: NewsItem): string {

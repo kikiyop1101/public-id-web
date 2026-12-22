@@ -200,7 +200,15 @@ export default function OsPage() {
           <p className="text-ink-soft mt-5 break-keep text-sm">
             써 보기는 가입 없이 바로 됩니다. 입력한 내용은 내 브라우저에만 저장됩니다.
           </p>
-          <p className="mt-2">
+          {/* 값 한 줄 — 휴대폰에서 가격 칸이 아홉 화면 아래라 첫 화면에서 값을 알고 바로 갈 수 있게(2026-12-23) */}
+          <p className="border-line text-ink mt-6 max-w-[32em] break-keep border-t pt-5 text-[15px] leading-relaxed">
+            견적시스템 <b className="font-bold">{won(OS_PRICE.quote)}원</b> · 구축 <b className="font-bold">{won(OS_PRICE.build)}원</b>{' '}
+            <span className="text-ink-soft">(부가세 포함)</span>
+          </p>
+          <p className="flex flex-wrap gap-x-6">
+            <a href="#price" className="text-teal-700 inline-flex min-h-11 items-center text-[15px] font-semibold underline underline-offset-4 hover:no-underline">
+              값 비교하기
+            </a>
             <a href={CONTACT_URL} className="text-teal-700 inline-flex min-h-11 items-center text-[15px] font-semibold underline underline-offset-4 hover:no-underline">
               바로 상담하기
             </a>
