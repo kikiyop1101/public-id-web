@@ -6,7 +6,7 @@ import ScrollDepth from "@/components/ScrollDepth";
 import Link from "next/link";
 import HeroAsk from "@/components/HeroAsk";
 import ArchVideo from "@/components/ArchVideo";
-import { news } from "@/lib/news";
+import { headline } from "@/lib/news";
 
 // 아치 창 안에서 도는 실제 시공 현장 영상(2026-11-19) — 첫 화면이 다 뜬 뒤에 받아 사진 위에 겹친다(ArchVideo). 사진이 여전히 LCP.
 const HERO_VIDEO = "/hero/arch.mp4";
@@ -107,7 +107,7 @@ function ArchSvg({
 //  · 스태거 텍스트 리빌(Stripe/Apple식 순차 등장 — 과한 연출 대신 절제)
 // 심볼 = 로고의 다리(아치) 그라디언트. 창작 도형 없음.
 export default function Hero() {
-  const latest = news[0];
+  const latest = headline;
   // 2026-09-03 스크롤 깊이 레이어(design.md §5 스크롤 연동 ①, ▶FFWtxjvW2ts 대조): 3층 —
   //  전경 아치(−28px, 빠르게) · 창 너머 사진(+44, 느리게 — ArchSvg 안) · 바닥 글로우(+40px). transform 만, reduced-motion 정지.
   return (
@@ -141,7 +141,7 @@ export default function Hero() {
       </div>
       <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
         <div className="flex min-h-[76vh] flex-col justify-center py-20 sm:py-24">
-          {/* 새 소식 한 줄(2026-10-08, 엑사 홈 맨 위 안내 띠의 우리 판) — news.json 맨 앞 글이 주 3회 자동으로 바뀐다 */}
+          {/* 새 소식 한 줄(2026-10-08, 엑사 홈 맨 위 안내 띠의 우리 판) — 고정 글(pinUntil)이 있으면 그것, 없으면 news.json 맨 앞 글(주 3회 자동으로 바뀐다) */}
           {latest && (
             <Link
               href={`/news/${latest.slug}`}
@@ -155,7 +155,7 @@ export default function Hero() {
           <h1 className="max-w-3xl break-keep text-4xl font-extrabold leading-[1.08] tracking-tight text-ink sm:text-6xl lg:text-[76px]">
             <span className="hero-rise block" style={{ animationDelay: "0.15s" }}>
               일상과 안전을 잇는
-            </span>
+            </span>{" "}
             <span className="hero-rise block" style={{ animationDelay: "0.3s" }}>
               디자인 다리를 놓습니다.
             </span>

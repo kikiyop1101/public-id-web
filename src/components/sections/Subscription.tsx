@@ -126,7 +126,7 @@ export default function Subscription({
                   className="object-cover"
                 />
               </div>
-              <span className="inline-flex items-center gap-2 rounded-full bg-teal-100 px-3 py-1 text-xs font-semibold text-teal-700">
+              <span className="inline-flex items-center gap-2 self-start rounded-full bg-teal-100 px-3 py-1 text-xs font-semibold text-teal-700">
                 소상공인 등 중소기업 추천
               </span>
               <h3 className="mt-5 text-2xl font-bold text-ink">디자인 구독</h3>
@@ -215,7 +215,7 @@ export default function Subscription({
               id="safety"
               className="relative flex h-full scroll-mt-24 flex-col overflow-hidden rounded-3xl border border-navy bg-navy p-8 text-white sm:p-10"
             >
-              <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs font-semibold text-teal-100">
+              <span className="inline-flex items-center gap-2 self-start rounded-full bg-white/10 px-3 py-1 text-xs font-semibold text-teal-100">
                 관공서 · 공공기관 · 학교 · 비영리단체(NGO) 등 추천
               </span>
               <h3 className="mt-5 text-2xl font-bold">안전시설관리 구독</h3>

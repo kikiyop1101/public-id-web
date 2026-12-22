@@ -127,7 +127,7 @@ export default function ProofSection() {
             <div id="proof-panel-eco" className="hidden group-has-[#proof-r-eco:checked]/proof:block">
               <h3 className="break-keep text-xl font-bold text-ink sm:text-2xl">아이들이 밟고 서는 곳이라, 소재부터 시험합니다</h3>
               <p className="mt-2 break-keep text-[15px] text-ink-soft">
-                국내외 공인기관 시험성적서 30여 종을 갖고 있고, 수치는 기관·연도와 함께 밝힙니다.
+                국내외 공인기관 시험성적서 30여 종을 갖고 있고, 수치는 시험기관 이름과 함께 밝힙니다.
               </p>
               <div className="mt-6">
                 <Rows rows={ECO} />

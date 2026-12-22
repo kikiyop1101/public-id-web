@@ -18,6 +18,8 @@ export type NewsItem = {
   kind?: "보도자료" | "소식";
   /** true면 목록·사이트맵·상세·검색에서 뺀다(주소는 404). 원본은 JSON에 남긴다 — 대표 12-19 보임 입찰 건. */
   hidden?: boolean;
+  /** 홈 첫 화면 '새 소식' 줄에 이 날짜까지 먼저 세우는 글(ISO 날짜) — 우리 회사 소식이 보도자료에 밀리지 않게(2026-12-23) */
+  pinUntil?: string;
   /** 자사 실제 시공 사진(09-24 대표 지시 "너무 AI만") — after = 몇 번째 문단 뒤(0부터) */
   photos?: NewsPhoto[];
 };
@@ -25,6 +27,10 @@ export type NewsItem = {
 export type NewsPhoto = { src: string; w: number; h: number; caption: string; after: number };
 
 export const news: NewsItem[] = (data as NewsItem[]).filter((n) => !n.hidden);
+
+/** 홈 첫 화면 '새 소식' 한 줄 — 기한이 남은 고정 글, 없으면 맨 앞 글. 소식을 올릴 때마다(주 3회) 다시 빌드되며 정해진다. */
+export const headline: NewsItem | undefined =
+  news.find((n) => n.pinUntil && n.pinUntil >= new Date().toISOString().slice(0, 10)) ?? news[0];
 
 export function getNews(slug: string): NewsItem | undefined {
   return news.find((n) => n.slug === slug);

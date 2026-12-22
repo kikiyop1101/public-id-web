@@ -1,20 +1,20 @@
 import Link from "next/link";
 import Container from "@/components/Container";
-import { news, newsKind } from "@/lib/news";
+import { headline, news, newsKind } from "@/lib/news";
 
 // 2026-08-26 신설 — 홈에 최신 소식 노출(리서치 권고: 최신 활동은 "살아있는 회사" 신호이자
 // 네이버 유입 보강). 정적 news 데이터만 사용해 실패 지점이 없다. 슬림 리스트 1개 섹션.
 // 2026-09-08: 날짜 표기 폐지(대표 확정) — 연도 자리에 게시물 종류(보도자료)를 보여 주고 개별 페이지로 링크.
-// 2026-12-04: 맨 앞 글은 히어로 '새 소식' 줄(Hero.tsx news[0])에 이미 있어 2~4번째 글을 보여 준다.
+// 2026-12-04: 맨 앞 글은 히어로 '새 소식' 줄(Hero.tsx headline)에 이미 있어 빼고 다음 세 편을 보여 준다.
 export default function NewsStrip() {
-  const latest = news.slice(1, 4);
+  const latest = news.filter((n) => n !== headline).slice(0, 3);
   return (
     <section className="cv-defer bg-white">
       <Container className="py-20 sm:py-28">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <h2 className="break-keep text-3xl font-extrabold leading-[1.2] tracking-tight text-ink sm:text-4xl">
-              현장에서 온 최신 소식
+              퍼블릭아이디 소식
             </h2>
           </div>
           <div className="flex flex-wrap gap-x-5 text-sm font-semibold">
