@@ -118,7 +118,7 @@ export async function POST(request: Request) {
     .maybeSingle();
   if (ledgerError) {
     console.error("order ledger read failed:", ledgerError.message);
-    return fail(502, "LEDGER_UNAVAILABLE", "주문서를 확인하지 못했습니다. 잠시 뒤 이 화면을 새로 고쳐 주세요.");
+    return fail(502, "LEDGER_UNAVAILABLE", "주문서를 확인하지 못했습니다.");
   }
   if (!saved || saved.product !== orderLine(order)) {
     return fail(400, "ORDER_NOT_FOUND", "받는 분 정보가 담긴 주문서를 찾지 못해 결제를 승인하지 않았습니다. 상품 화면에서 다시 주문해 주세요.");
@@ -146,7 +146,7 @@ export async function POST(request: Request) {
     // 응답만 끊기고 승인은 됐을 수 있다
     console.error("toss confirm request failed:", err);
     paid = await lookup(secret, paymentKey, orderId, order.total);
-    if (!paid) return fail(502, "UPSTREAM_UNAVAILABLE", "결제 승인 서버에 연결하지 못했습니다. 잠시 뒤 이 화면을 새로 고쳐 주세요.");
+    if (!paid) return fail(502, "UPSTREAM_UNAVAILABLE", "결제 승인 서버에 연결하지 못했습니다.");
   }
 
   // 승인 직후 한 번 더 — 토스가 돌려준 금액·주문번호가 서버 계산과 같은지

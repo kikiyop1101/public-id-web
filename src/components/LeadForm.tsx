@@ -1,6 +1,6 @@
 'use client'
 
-import { startTransition, useActionState, useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { track } from '@vercel/analytics'
 import { createLead, type LeadFormState } from '@/app/quote/actions'
 import LeadDone from '@/components/LeadDone'
@@ -18,12 +18,15 @@ const AGENT_FORM = {
   tooldescription: '퍼블릭아이디에 견적이나 상담을 신청하는 양식을 채웁니다. 채운 뒤 사용자가 내용을 확인하고 직접 보냅니다.',
 }
 
-// 서버 액션 호출 자체가 실패(오프라인·배포 교체 중)하면 던진다 — 오류 화면 대신 폼 안에서 안내한다.
+// 서버 액션 호출 자체가 실패(오프라인·배포 교체 중)하면 던지고, 답 없이 멈추면 20초 뒤 실패로 본다 — 오류 화면 대신 폼 안에서 안내한다.
 // 서버가 신청을 어디에도 못 남겼으면 회사 메일로 한 번 더 보내 본다. 그 메일이 간 것이 확인될 때만 접수됐다고 말한다.
-async function submitLead(prev: LeadFormState, data: FormData): Promise<LeadFormState> {
+async function submitLead(data: FormData): Promise<LeadFormState> {
   let res: LeadFormState
   try {
-    res = await createLead(prev, data)
+    res = await Promise.race([
+      createLead(initial, data),
+      new Promise<never>((_, reject) => setTimeout(reject, 20_000)),
+    ])
   } catch {
     res = {
       unsaved: true,
@@ -72,6 +75,7 @@ async function sendEmailNotice(data: FormData): Promise<boolean> {
         .filter(Boolean)
         .join('\n'),
     }),
+    signal: AbortSignal.timeout(20_000),
   })
     .then(async (res) => res.ok && (await res.json()).success === true)
     .catch(() => false)
@@ -111,7 +115,9 @@ export default function LeadForm({
   defaultProduct = '',
   submitLabel = '신청하기',
 }: Props) {
-  const [state, formAction, pending] = useActionState(submitLead, initial)
+  // useActionState로 묶으면 서버가 멈췄을 때 20초 뒤 결과까지 화면에 못 나온다(전환이 서버 응답을 기다린다) — 상태를 직접 든다.
+  const [state, setState] = useState(initial)
+  const [pending, setPending] = useState(false)
   // 제출 "순간"의 폼 값 — 서버 액션 성공 후에는 React가 폼을 비워버리므로 여기서 잡아둔다.
   const lastSubmit = useRef<FormData | null>(null)
   const [sent, setSent] = useState<{ email: string; phone: string; product: string; message: string } | null>(null)
@@ -147,11 +153,12 @@ export default function LeadForm({
       </p>
     )}
     <form
-      action={formAction}
+      action={() => {}} // 화면이 깨어나기 전에 눌러도 적은 값이 주소창으로 나가지 않게 — 보내기는 onSubmit이 한다
       {...AGENT_FORM}
       onSubmit={(event) => {
         // 기본 form action은 서버 응답 뒤 입력을 비운다 — 검증 오류가 나도 입력이 남도록 직접 보낸다.
         event.preventDefault()
+        if (pending) return
         // 유입 꼬리표(2026-09-27) — 제출 순간 값을 숨김 필드에 넣어 서버 액션(leads.utm)으로
         if (utmInput.current) utmInput.current.value = readUtm()
         const data = new FormData(event.currentTarget)
@@ -164,7 +171,11 @@ export default function LeadForm({
         if (extra.length) data.set('message', [message.trimEnd(), '', ...extra].join('\n'))
         lastSubmit.current = data
         setSent({ email: String(data.get('email') ?? ''), phone: String(data.get('phone') ?? ''), product: String(data.get('product') ?? ''), message })
-        startTransition(() => formAction(data))
+        setPending(true)
+        void submitLead(data).then((res) => {
+          setState(res)
+          setPending(false)
+        })
       }}
       aria-describedby={state.error ? 'lead-form-error' : undefined}
       className="rounded-2xl border border-line bg-white p-6 shadow-sm sm:p-8"

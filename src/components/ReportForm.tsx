@@ -1,6 +1,6 @@
 'use client'
 
-import { useActionState, useEffect, useRef, useState } from 'react'
+import { startTransition, useActionState, useEffect, useRef, useState } from 'react'
 import dynamic from 'next/dynamic'
 import { createReport, type ReportFormState } from '@/app/safety-report/actions'
 import { compressPhoto } from '@/lib/photo'
@@ -11,6 +11,10 @@ const SafetyMap = dynamic(() => import('@/components/SafetyMap'), { ssr: false }
 const initial: ReportFormState = {}
 const inputCls = 'rounded-xl border border-line px-3 py-2 text-sm'
 const MAX_PHOTOS = 3
+
+// 서버 호출 자체가 실패(오프라인·배포 교체 중)해도 오류 화면 대신 폼 안에서 안내한다.
+const submitReport = (prev: ReportFormState, data: FormData): Promise<ReportFormState> =>
+  createReport(prev, data).catch(() => ({ error: '제보를 보내지 못했습니다. 인터넷 연결을 확인하고 다시 보내 주세요.' }))
 
 // 이메일 알림 — 리드와 동일하게 접수 성공 후 브라우저에서 발사(Web3Forms 공개 키).
 const WEB3FORMS_KEY = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY
@@ -42,9 +46,10 @@ function sendEmailNotice(data: FormData) {
 }
 
 export default function ReportForm() {
-  const [state, formAction, pending] = useActionState(createReport, initial)
+  const [state, formAction, pending] = useActionState(submitReport, initial)
   const [photos, setPhotos] = useState<File[]>([])
   const [pin, setPin] = useState<{ lat: number; lng: number } | null>(null)
+  const formEl = useRef<HTMLFormElement | null>(null)
   const lastSubmit = useRef<FormData | null>(null)
   const notifiedState = useRef<ReportFormState | null>(null)
 
@@ -53,6 +58,7 @@ export default function ReportForm() {
       notifiedState.current = state
       sendEmailNotice(lastSubmit.current)
       lastSubmit.current = null
+      formEl.current?.reset()
       setPhotos([])
       setPin(null)
     }
@@ -73,7 +79,11 @@ export default function ReportForm() {
 
   return (
     <form
-      action={(formData) => {
+      ref={formEl}
+      onSubmit={(event) => {
+        // 기본 form action은 오류가 나도 적은 글을 비운다 — 직접 보내고 접수됐을 때만 비운다(LeadForm과 같은 방식).
+        event.preventDefault()
+        const formData = new FormData(event.currentTarget)
         // 파일 input 원본 대신 압축본을 싣는다
         formData.delete('photos')
         for (const photo of photos) formData.append('photos', photo)
@@ -82,7 +92,7 @@ export default function ReportForm() {
           formData.set('lng', String(pin.lng))
         }
         lastSubmit.current = formData
-        return formAction(formData)
+        startTransition(() => formAction(formData))
       }}
       className="rounded-2xl border border-line bg-white p-6 shadow-sm"
     >

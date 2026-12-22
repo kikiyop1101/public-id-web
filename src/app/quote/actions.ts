@@ -41,7 +41,7 @@ export async function createLead(
   // leads 테이블은 RLS 정책이 없어 anon이 접근할 수 없다 — service_role로만 쓴다.
   // 클라이언트 생성(env 누락)까지 try 안에 둔다 — 던지면 폼 대신 오류 화면이 떠서 입력이 사라진다.
   try {
-    const { error: dbError } = await createAdminClient().from('leads').insert(lead)
+    const { error: dbError } = await createAdminClient().from('leads').insert(lead).abortSignal(AbortSignal.timeout(6000)) // 저장소가 멈춰도 봇 알림까지 간다
     if (dbError) throw new Error(dbError.message)
   } catch (err) {
     console.error('lead save failed:', err)

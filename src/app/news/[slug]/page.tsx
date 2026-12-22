@@ -93,12 +93,12 @@ export default async function NewsDetailPage({
         }}
       />
 
-      <section className="py-16 sm:py-24">
+      <section className="py-16 sm:py-24 print:pb-0 print:pt-6">
         <Container>
           <article className="mx-auto max-w-3xl">
             <Link
               href="/news"
-              className="text-sm font-semibold text-teal-700 transition hover:text-teal"
+              className="text-sm font-semibold text-teal-700 transition hover:text-teal print:hidden"
             >
               ← 소식 목록
             </Link>
@@ -146,14 +146,14 @@ export default async function NewsDetailPage({
                   {item.photos
                     ?.filter((ph) => ph.after === pi)
                     .map((ph) => (
-                      <figure key={ph.src} className="py-3">
+                      <figure key={ph.src} className="break-inside-avoid py-3">
                         <Image
                           src={ph.src}
                           width={ph.w}
                           height={ph.h}
                           alt={ph.caption}
                           sizes="(max-width: 768px) 100vw, 768px"
-                          className="max-h-[720px] w-full rounded-2xl object-cover"
+                          className="max-h-[720px] w-full rounded-2xl object-cover print:w-3/5"
                         />
                         <figcaption className="mt-3 flex items-start gap-2 break-keep text-sm leading-relaxed text-ink-soft">
                           <span className="mt-[7px] h-2 w-2 shrink-0 rounded-full bg-teal" />
@@ -165,7 +165,7 @@ export default async function NewsDetailPage({
               ))}
             </div>
 
-            <div className="mt-12 rounded-3xl border border-line bg-cloud/50 p-7 sm:p-9">
+            <div className="mt-12 break-inside-avoid rounded-3xl border border-line bg-cloud/50 p-7 sm:p-9 print:mt-6 print:p-5">
               <p className="text-sm font-semibold tracking-normal text-teal-700">
                 회사 소개
               </p>
@@ -184,7 +184,7 @@ export default async function NewsDetailPage({
                 {" "}또는 {site.email} 로 부탁드립니다.
               </p>
               {/* 다음 행동 하나 — 글 주제에 맞춰(공공안전 = 견적, 옛 우리회사OS 글 = /os, 보임 글 = 보임). 문의는 위 글 속 링크 */}
-              <div className="mt-6">
+              <div className="mt-6 print:hidden">
                 {primary.href.startsWith("http") ? (
                   <a
                     href={primary.href}
@@ -205,7 +205,7 @@ export default async function NewsDetailPage({
               </div>
             </div>
 
-            <nav className="mt-10 grid gap-3 sm:grid-cols-2">
+            <nav className="mt-10 grid gap-3 sm:grid-cols-2 print:hidden">
               {prev ? (
                 <Link
                   href={`/news/${prev.slug}`}

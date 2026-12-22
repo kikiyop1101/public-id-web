@@ -41,7 +41,7 @@ export async function POST(request: Request) {
   // 일반 문의도 leads 원장에 남긴다(2026-09-27) — 메일·텔레그램을 놓치면 복구할 곳이 없었다.
   let saved = false;
   try {
-    const { error } = await createAdminClient().from("leads").insert(lead);
+    const { error } = await createAdminClient().from("leads").insert(lead).abortSignal(AbortSignal.timeout(6000));
     if (error) throw new Error(error.message);
     saved = true;
   } catch (err) {

@@ -67,6 +67,10 @@
 html {
   scroll-behavior: smooth;
 }
+/* 키보드로 옮긴 초점이 붙박이 헤더, 견적 쪽의 아래 막대와 그 위 도우미 버튼 밑에 숨지 않게 띄운다 */
+:where(a, button, input, select, textarea, summary) {
+  scroll-margin-block: 5.5rem 10.5rem;
+}
 
 body {
   /* 표면 바탕 — 타이벡 결(아래 body::before)과 한 쌍이다. 결은 overlay라 바탕이 흰색이면 보이지 않는다 */

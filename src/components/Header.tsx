@@ -94,7 +94,7 @@ export default function Header() {
     <header
       ref={headerRef}
       className={cn(
-        "sticky top-0 z-50 transition-all duration-300",
+        "sticky top-0 z-50 transition-all duration-300 print:static",
         scrolled
           ? "border-b border-line bg-white shadow-sm"
           : "border-b border-transparent bg-white",
@@ -144,7 +144,7 @@ export default function Header() {
           ))}
         </nav>
 
-        <div className="hidden items-center gap-2 lg:flex">
+        <div className="hidden items-center gap-2 lg:flex print:hidden">
           <button
             type="button"
             onClick={() => setSearchOpen(true)}
@@ -168,7 +168,7 @@ export default function Header() {
           </Link>
         </div>
 
-        <div className="flex items-center gap-1 lg:hidden">
+        <div className="flex items-center gap-1 lg:hidden print:hidden">
         {/* 2026-12-23 데스크톱에만 있던 '상담·견적'을 휴대폰 머리에도 — 보이는 높이 36px, 누르는 높이 44px */}
         <Link href="/contact" onClick={() => setOpen(false)} className="group flex h-11 items-center">
           <span className="inline-flex h-9 items-center whitespace-nowrap rounded-full bg-teal-700 px-3.5 text-[13px] font-semibold text-white transition group-hover:bg-teal">

@@ -90,6 +90,7 @@ export default function ContactForm({ children }: { children?: ReactNode }) {
             utm,
             message: f.message,
           }),
+          signal: AbortSignal.timeout(20_000),
         })
           .then((res) => (res.ok ? res.json() : null))
           .then((data) => data?.saved === true || data?.relayed === true)
@@ -109,13 +110,14 @@ export default function ContactForm({ children }: { children?: ReactNode }) {
         phone: f.phone,
         message: f.message,
       }),
+      signal: AbortSignal.timeout(20_000),
     })
       .then(async (res) => res.ok && (await res.json()).success === true)
       .catch(() => false);
 
-    // 하나라도 확인되면 접수 완료 — 모두 실패일 때만 오류로 안내한다.
-    const [got, mailed] = await Promise.all([received, mail]);
-    if (got || mailed) {
+    // 먼저 확인된 하나로 바로 접수 완료(다른 쪽은 뒤에서 마저 간다) — 모두 실패하거나 20초 안에 답이 없을 때만 오류로 안내한다.
+    const sure = (p: Promise<boolean>) => p.then((ok) => ok || Promise.reject());
+    if (await Promise.any([sure(received), sure(mail)]).catch(() => false)) {
       if (!botcheck) {
         track("lead_contact", { path: window.location.pathname, utm: utm || "(none)" });
         gaEvent("generate_lead", { lead_source: "contact" });

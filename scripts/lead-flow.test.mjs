@@ -46,6 +46,7 @@ globalThis.fetch = async (input, init = {}) => {
     return json({});
   }
   if (url.host === "db.test") {
+    if (down.db === "hang") return new Promise((_, no) => init.signal?.addEventListener("abort", () => no(init.signal.reason))); // 답 없이 멈춤
     if (down.db) return json({ message: "db down" }, 503);
     const hit = rows.filter((r) => [...url.searchParams].every(([k, v]) => {
       const [op, ...rest] = v.split(".");
@@ -137,6 +138,13 @@ test("빈 문의·틀린 이메일은 영업 채널을 울리지 않는다", asy
   assert.equal((await post(inquiry, {})).status, 400);
   assert.equal((await post(inquiry, { ...ask, email: "x" })).status, 400);
   assert.equal(rows.length + bot.length, 0);
+});
+test("저장소가 답 없이 멈춰도 견적·문의 모두 봇이 받아 접수된다", async () => {
+  down.db = "hang";
+  const [lead, contact] = await Promise.all([createLead({}, form()), post(inquiry, ask)]);
+  assert.deepEqual(lead, { ok: true });
+  assert.deepEqual(contact, { status: 200, saved: false, relayed: true });
+  assert.equal(bot.length, 2);
 });
 test("긴 문의(4,000자)도 잘리지 않고 남는다", async () => {
   await post(inquiry, { ...ask, message: "가".repeat(4000) });
