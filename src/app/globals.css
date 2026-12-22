@@ -370,8 +370,9 @@ body.world-immersive > footer {
 /* ── 홈 히어로 모션(2026-08-25 리서치 반영): 스태거 리빌 + 아치 1회 draw-in.
    무한 반복 금지·reduced-motion 존중 — 커뮤니티 실측에서 호평받는 조합. ── */
 @keyframes hero-rise {
-  from { opacity: 0; transform: translateY(22px); }
-  to { opacity: 1; transform: none; }
+  /* opacity 는 넣지 않는다 — 투명하게 시작하면 크롬이 첫 화면 글자를 LCP로 세지 않아 휴대폰 LCP가 0.9초 → 6.5초가 됐다(2026-12-22 실측) */
+  from { transform: translateY(22px); }
+  to { transform: none; }
 }
 @keyframes arch-draw {
   from { stroke-dashoffset: 1; }
@@ -399,4 +400,14 @@ body.world-immersive > footer {
   body:has(.pi-estimate-bar) .pi-assistant {
     bottom: calc(1.25rem + 76px);
   }
+}
+
+/* 기준가 산출서(EstimateSheet) — 화면에서는 숨기고, 인쇄할 때는 이 종이 한 장만 남긴다 */
+.est-print { display: none; }
+@media print {
+  @page { size: A4; margin: 0; }
+  body:has(> .est-print) { background: #fff; }
+  body:has(> .est-print)::before,
+  body:has(> .est-print) > *:not(.est-print) { display: none !important; }
+  .est-print { display: block; }
 }

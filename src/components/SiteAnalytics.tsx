@@ -79,8 +79,8 @@ export default function SiteAnalytics() {
     <>
       {GA_ID && (
         <>
-          {/* lazyOnload(2026-09-28): afterInteractive는 head에 preload를 실어 176KB 태그가 첫 화면 CSS·히어로와 대역폭을 다퉜다
-              (모바일 Lighthouse 51점·LCP 8.9s 실측). load 이후 idle에 받아도 페이지뷰·참여시간 집계는 같다. */}
+          {/* lazyOnload(2026-09-28): afterInteractive는 head에 preload를 실어 176KB 태그가 첫 화면 CSS·히어로와 대역폭을 다퉜다.
+              load 이후 idle에 받아도 페이지뷰·참여시간 집계는 같다. (홈 휴대폰 LCP가 늦던 진짜 원인은 globals.css hero-rise의 opacity였다 — 2026-12-22) */}
           <Script
             src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}
             strategy="lazyOnload"
