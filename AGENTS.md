@@ -1,6 +1,6 @@
 <!-- BEGIN:nextjs-agent-rules -->
 
-# This is NOT the Next.js you know
+## This is NOT the Next.js you know
 
 This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
 
@@ -54,3 +54,11 @@ Next.js 16.4.x(정확한 버전은 package.json의 next). `node_modules/next/dis
 - apex→www 308 redirect·보안헤더 5종은 의도적 유지.
 - `vercel.json` `regions: ["syd1"]` = 함수를 DB(Supabase, 호주 시드니) 옆에서 돌린다(2026-11-05 운영 실측 TTFB 중앙값 /safety-report·/board(2026-11-17 없앰)·/blog: iad1 1.49·0.99·0.99초 → icn1 0.78·0.56·0.57초 → syd1 0.45·0.30·0.34초). 지역을 바꾸면 개인정보처리방침 6번 Vercel 서버 처리 지역도 같은 커밋에서 고친다.
 - `.env*`·`.omc/`·`_세션복원-홈페이지.md`·`안전관리지도-운영가이드.md`·`.vercel`은 gitignore 유지(절대 커밋·추적 금지).
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->

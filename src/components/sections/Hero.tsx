@@ -131,12 +131,14 @@ export default function Hero() {
           <ArchVideo src={HERO_VIDEO} className="h-full w-full object-cover" />
         </div>
       </div>
-      {/* 바닥 글로우 — 아치가 바닥에 비치는 빛 */}
+      {/* 바닥 글로우 — 아치가 바닥에 비치는 빛. 옅기(10%)는 안쪽 칸에 둔다: arch-fade가 끝나면 바깥 칸의 opacity가 1이 된다 */}
       <div
         aria-hidden
-        className="arch-fade depth pointer-events-none absolute -bottom-24 right-[6%] h-[280px] w-[420px] rounded-full bg-arch opacity-[0.10] blur-[100px]"
+        className="arch-fade depth pointer-events-none absolute -bottom-24 right-[6%] h-[280px] w-[420px]"
         style={{ "--d": "40px" } as CSSProperties}
-      />
+      >
+        <div className="h-full w-full rounded-full bg-arch opacity-[0.10] blur-[100px]" />
+      </div>
       <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
         <div className="flex min-h-[76vh] flex-col justify-center py-20 sm:py-24">
           {/* 새 소식 한 줄(2026-10-08, 엑사 홈 맨 위 안내 띠의 우리 판) — news.json 맨 앞 글이 주 3회 자동으로 바뀐다 */}
