@@ -236,7 +236,7 @@ function mdVentureNara(): string {
   const groups = VN_PRODUCTS.map((p) => `## ${p.name} ${p.count}\n\n${p.desc}\n\n| 모델명 | 상품 | 규격 | 소재 | 벤처나라 등록가(원, 부가세 포함) | 주문 화면 |\n|---|---|---|---|---|---|\n${p.groups.flatMap((g) => g.items.map((i) => `| ${i.code} | ${cell(i.name)} | ${i.size} | ${g.material} | ${vnPrice(i.code)} | ${vnOrderUrl(i.code)} |`)).join("\n")}`).join("\n\n");
   return `${head(`조달청 벤처나라 바로 주문 ${ALL_ITEMS.length}종`, "/products/venture-nara")}
 ${FACTS.round} 벤처나라제품 지정 · ${FACTS.ours} · 지정 기간 ${FACTS.period}
-조달청 벤처나라에서 바로 주문합니다(기관 계정 로그인): ${VENTURE_NARA_URL}
+조달청 벤처나라에서 바로 주문합니다. 아래 표의 주문 화면을 열면 로그인 안내창이 먼저 뜨는데, '아니요'를 누르면 상품과 값이 보이고 기관 계정으로 로그인하면 주문할 수 있습니다. 벤처나라 첫 화면(${VENTURE_NARA_URL}) 검색칸에 '퍼블릭아이디'를 넣어도 32개 모델이 모두 나옵니다. 휴대폰에서는 나라장터 앱 설치 안내로 넘어가니 PC에서 엽니다.
 규격 변경·시공 포함 견적: ${url("/quote#apply")} · 전화 ${site.tel}. 부착 시공비는 등록가와 따로 안내합니다.
 
 ${groups}

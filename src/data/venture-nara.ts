@@ -4,8 +4,12 @@
 // 벤처나라 마크는 사용 조건을 확인하기 전까지 쓰지 않는다.
 
 // 2026-12-23 32개 모델이 벤처나라에 공개돼 주문할 수 있다(대표 12-10 "상품주소와 벤처나라바로주문 문구와 버튼").
-// 아래 주소는 벤처나라의 [URL 복사]가 주는 형식이다 — 새 창에서 바로 열리는 것까지 확인했다.
-export const VENTURE_NARA_URL = `https://venture.g2b.go.kr/link/GVCB001_01/?scwd=${encodeURIComponent("퍼블릭아이디")}`;
+// 로그인하지 않은 손님으로 열어 본 결과(2026-12-23 오후):
+//  - 검색 주소(/link/GVCB001_01/?scwd=)는 로그인 안내창 뒤에 빈 목록만 나와 손님에게 주지 않는다.
+//  - 모델 주소(vnOrderUrl, 벤처나라 [URL 복사] 형식)는 안내창에서 '아니요'를 누르면 상품과 값이 나온다. 주문은 기관 로그인.
+//  - 첫 화면 검색칸에 '퍼블릭아이디'를 넣으면 로그인 없이 32건이 모두 나온다.
+//  - 휴대폰은 어느 주소든 나라장터 앱 설치 안내로 넘어간다 → 손님은 우리 모델 자리(/products/venture-nara#models)로 먼저 보낸다.
+export const VENTURE_NARA_URL = "https://venture.g2b.go.kr/";
 export const vnOrderUrl = (code: string) => `https://venture.g2b.go.kr/link/GVCB002_01/?itemIdnfNo=${VN_LISTING[code][0]}`;
 export const vnPrice = (code: string) => VN_LISTING[code][1].toLocaleString("ko-KR");
 

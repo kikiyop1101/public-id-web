@@ -158,7 +158,8 @@ export const site = {
       label: "쿠팡",
       href: "https://shop.coupang.com/publicid/129466?platform=p&source=brandstore_sdp_atf&pid=7881558209&viid=88608367140&ocid=20063148&checkBatchDelivery=true&brandId=0",
     },
-    { label: "조달청 벤처나라", href: `https://venture.g2b.go.kr/link/GVCB001_01/?scwd=${encodeURIComponent("퍼블릭아이디")}` },
+    // 벤처나라 검색 주소는 로그인 전 손님에게 빈 목록이 나온다 → 우리 모델 자리로(2026-12-23, data/venture-nara.ts 머리말)
+    { label: "조달청 벤처나라", href: "/products/venture-nara#models" },
     { label: "e-store 36.5 (가치장터)", href: "https://www.sepp.or.kr/store365" },
   ],
 } as const;

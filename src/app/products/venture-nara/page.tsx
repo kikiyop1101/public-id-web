@@ -34,6 +34,25 @@ const modelQuote = (name: string, size: string, code: string) => {
   return `/quote?items=${encodeURIComponent(`[벤처나라 지정 상품 ${code}]\n${name} ${size}\n설치 장소·수량: `)}&product=${encodeURIComponent(product ?? '')}#apply`
 }
 
+const ORDER_HELP: [string, React.ReactNode][] = [
+  ['로그인 안내창이 먼저 뜨면', '‘아니요’를 누르세요. 상품과 값이 바로 보입니다. 주문하기 단추는 기관 계정으로 로그인하면 켜집니다.'],
+  ['휴대폰으로 보고 계시면', '벤처나라가 나라장터 앱 설치 안내로 넘어갑니다. 주문은 PC에서 여시고, 휴대폰에서는 ‘견적 받기’를 눌러 주세요.'],
+  [
+    '벤처나라에서 직접 찾으시려면',
+    <>
+      <a
+        href={VENTURE_NARA_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="font-semibold text-teal-700 underline underline-offset-4 hover:no-underline"
+      >
+        벤처나라 첫 화면
+      </a>{' '}
+      검색칸에 ‘퍼블릭아이디’를 넣으시면 32개 모델이 모두 나옵니다.
+    </>,
+  ],
+]
+
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'CollectionPage',
@@ -233,16 +252,14 @@ export default function VentureNaraPage() {
             바로 주문하세요
           </>
         }
-        description="노란발자국, 놀이 바닥 표지, 금연구역 표지, 타이벡 현수막까지 32개 모델이 조달청 벤처나라에 올라 있습니다. 기관 계정으로 로그인하면 주문하기가 열립니다."
+        description="노란발자국, 놀이 바닥 표지, 금연구역 표지, 타이벡 현수막까지 32개 모델이 조달청 벤처나라에 올라 있습니다. 모델을 고르시면 그 상품의 벤처나라 주문 화면이 열립니다."
         src="/work/cases/place-footprint.webp"
         alt="횡단보도 앞 보도에 붙인 노란발자국과 노란 정지선"
         position="50% 80%"
       >
-        <Button href={VENTURE_NARA_URL} external>
-          벤처나라에서 바로 주문
-        </Button>
-        <a href="#models" className="link-underline inline-flex min-h-11 items-center font-semibold text-teal-700">
-          모델과 값 보기
+        <Button href="#models">모델 고르고 주문하기</Button>
+        <a href="#how" className="link-underline inline-flex min-h-11 items-center font-semibold text-teal-700">
+          주문 화면 여는 법
         </a>
       </PhotoHero>
 
@@ -303,6 +320,15 @@ export default function VentureNaraPage() {
           <p className="mt-4 max-w-2xl leading-relaxed text-ink-soft">
             조달청 물품식별번호를 받은 규격 완제품입니다. 값은 벤처나라 등록가(부가세 포함)이고, 부착 시공이 필요하면 시공비를 따로 안내합니다.
           </p>
+          {/* 로그인 안내창·휴대폰 앱 안내에서 손님이 돌아서지 않게(2026-12-23 실제로 열어 보고 넣음) */}
+          <dl id="how" className="scroll-mt-28 mt-8 grid gap-x-10 gap-y-5 rounded-2xl border border-line bg-cloud p-6 sm:p-7 md:grid-cols-3">
+            {ORDER_HELP.map(([t, d]) => (
+              <div key={t}>
+                <dt className="font-bold text-ink">{t}</dt>
+                <dd className="mt-1.5 text-[15px] leading-relaxed text-ink-soft">{d}</dd>
+              </div>
+            ))}
+          </dl>
           <nav aria-label="모델 갈래" className="mt-7 flex flex-wrap gap-2">
             {PRODUCTS.flatMap((p) => p.groups).map((g) => (
               <a

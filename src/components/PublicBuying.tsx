@@ -1,5 +1,4 @@
 import Link from 'next/link'
-import { VENTURE_NARA_URL } from '@/data/venture-nara'
 import { cn } from '@/lib/cn'
 import { site } from '@/lib/site'
 
@@ -12,7 +11,7 @@ export default function PublicBuying({ className, wide }: { className?: string; 
   const rows: [string, React.ReactNode][] = [
     [
       '벤처나라',
-      <>노란발자국과 바닥 표지 등 32개 모델을 <a key="v" href={VENTURE_NARA_URL} target="_blank" rel="noopener noreferrer" className={LINK}>벤처나라에서 바로 주문</a>하실 수 있습니다.{wide ? '' : <> <Link href="/products/venture-nara" className={LINK}>모델과 값 보기</Link></>}</>,
+      <>노란발자국과 바닥 표지 등 32개 모델을 벤처나라에서 바로 주문하실 수 있습니다. <Link key="v" href={wide ? '#models' : '/products/venture-nara#models'} className={LINK}>모델 고르고 주문하기</Link></>,
     ],
     ['1인 견적 수의계약', '추정가격 2천만 원 이하면 견적서 한 장으로 계약하실 수 있습니다.'],
     ['가치장터', <>사회적경제 상품 몰 <a key="e" href={ESTORE?.href} target="_blank" rel="noopener noreferrer" className={LINK}>e-store 36.5</a>에서도 구매하실 수 있습니다.</>],
