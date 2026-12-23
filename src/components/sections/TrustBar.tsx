@@ -36,7 +36,7 @@ export default function TrustBar() {
             <strong className="font-display font-bold text-navy">
               <CountUp to={c.totalProjects} from={0} />건
             </strong>
-            을 함께했습니다 · 그중 {B2G}%가 공공기관·지자체
+            을 함께했습니다 · 맡은 일의 {B2G}%가 공공기관·지자체
           </p>
           <Link href="/credibility" className="text-sm font-semibold text-teal-700 transition hover:text-teal">
             실적·인증 보기

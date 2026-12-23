@@ -35,7 +35,8 @@ export function searchSite(q: string, limit = 12): SiteHit[] {
     const compact = hay.replace(/\s+/g, "");
     if (!tokens.every((t) => hay.includes(t) || compact.includes(t))) continue;
     const label = d.label.toLowerCase();
-    const score = tokens.filter((t) => label.includes(t)).length;
+    // 소식은 제목에 낱말이 많아 제품을 밀어낸다 — 제품·안내·답변 뒤에 둔다
+    const score = d.group === "소식" ? -1 : tokens.filter((t) => label.includes(t)).length;
     scored.push({ hit: { label: d.label, href: d.href, group: d.group, desc: d.desc, external: d.external }, score });
   }
   return scored

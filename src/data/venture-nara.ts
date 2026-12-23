@@ -75,7 +75,7 @@ export const PRODUCTS: VnProduct[] = [
     groups: [
       {
         key: "foot", title: "노란발자국", material: "노면표시재",
-        note: "횡단보도 앞 보도의 대기 자리를 알려 주는 노란 정지선과 발자국 한 세트",
+        note: "횡단보도 앞 보도의 대기 자리를 알려 주는 표지입니다. 한 세트에 횡단보도 양쪽 보도분(정지선 2줄, 발자국 14족)이 들어 있습니다",
         items: [
           { code: "PI-YF24F", name: "노란발자국 전면형", size: "4,800×1,500mm", img: "/venture-nara/PI-YF24F-layout.jpg" },
           { code: "PI-YF24R", name: "노란발자국 우측면형", size: "2,400×1,500mm", img: "/venture-nara/PI-YF24R-layout.jpg" },

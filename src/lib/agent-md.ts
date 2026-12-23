@@ -147,8 +147,8 @@ function mdQuote(): string {
 |---|---|
 | 친환경 그래픽 노면표시재 | ${won(UNIT.roadmark)}/㎡ |
 | 친환경 그래픽 직물시트 | ${won(UNIT.fabric)}/㎡ |
-| 노란발자국 전면형 | ${won(UNIT.footprintFront)}~/세트 |
-| 노란발자국 우측면형 | ${won(UNIT.footprintSide)}~/세트 |
+| 노란발자국 전면형(1세트 = 횡단보도 한 곳 양쪽) | ${won(UNIT.footprintFront)}~/세트 |
+| 노란발자국 우측면형(1세트 = 횡단보도 한 곳 양쪽) | ${won(UNIT.footprintSide)}~/세트 |
 | 아이타존 전체형 | ${won(UNIT.aitazone)}~/세트 |
 
 ## 신청하는 길

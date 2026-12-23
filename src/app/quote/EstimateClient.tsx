@@ -30,7 +30,7 @@ type Mode = 'build' | 'budget'
 const DEFAULT: Required<EstimateInput> = {
   roadmark: { on: true, sqm: 10 },
   fabric: { on: false, sqm: 10 },
-  footprint: { on: true, type: 'front', sets: 2 },
+  footprint: { on: true, type: 'front', sets: 1 },
   aitazone: { on: false, sets: 1 },
   sign: { on: false, spec: 's450x600', qty: 10 },
 }
@@ -382,7 +382,7 @@ export default function EstimateClient() {
                 onChange={(e) => patch('footprint', { sets: Number(e.target.value) })}
                 className={rangeCls}
               />
-              <p className="text-xs text-ink-soft">횡단보도 한 곳 = 양쪽 보도 2세트가 기본입니다.</p>
+              <p className="text-xs text-ink-soft">1세트 = 횡단보도 한 곳, 양쪽 보도에 붙이는 정지선 2줄과 발자국 14족입니다.</p>
             </ItemCard>
 
             <ItemCard

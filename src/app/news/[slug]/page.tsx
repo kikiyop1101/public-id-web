@@ -123,7 +123,7 @@ export default async function NewsDetailPage({
             </p>
             {isOldOs ? (
               <p className="mt-6 break-keep rounded-2xl border border-line bg-cloud/50 px-5 py-4 text-sm leading-relaxed text-ink">
-                이 글은 지난 상품 구성 기준입니다. 지금의 우리회사OS는 &lsquo;10가지 일 · 견적시스템 · 구축&rsquo;입니다.{" "}
+                이 글은 지난 상품 구성 기준이며, 글에 나온 상품 판매와 모집은 끝났습니다. 지금의 우리회사OS는 &lsquo;10가지 일 · 견적시스템 · 구축&rsquo;입니다.{" "}
                 <Link href="/os" className="font-semibold text-teal-700 underline underline-offset-2 hover:text-teal">
                   우리회사OS 보기
                 </Link>
