@@ -19,9 +19,9 @@ export type PayProduct = {
 
 const quoteTier = OS_TIERS.find((t) => t.name === '우리회사OS 견적시스템')
 const QUOTE_IMAGE = {
-  src: '/os/demo-items.webp',
+  src: '/os/demo2-items.webp',
   w: 1600,
-  h: 962,
+  h: 1008,
   alt: '견적시스템 품목 줄 화면 — 가로·세로를 넣으면 면적과 금액이 계산됩니다(예시 데이터)',
 }
 

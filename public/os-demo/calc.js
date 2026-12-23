@@ -11,12 +11,16 @@
     return Math.max(up, Number(minArea) || 0);
   }
 
-  // 줄 계산. item: {rule:'qty'|'area', price, minArea}, input: {qty, w, h}, opts: [{type:'pct'|'fix', value}]
+  // 줄 계산. item: {rule:'qty'|'area'|'length', price, minArea}, input: {qty, w, h}, opts: [{type:'pct'|'fix', value}]
   function lineCalc(item, input, opts) {
     var qty = Number(input.qty) || 0;
     var area = 0, base = 0;
     if (item.rule === 'area') {
       area = areaM2(input.w, input.h, item.minArea);
+      base = area * item.price * qty;
+    } else if (item.rule === 'length') { // 가로(mm) → m, 소수 둘째 자리 올림, 최소 길이 적용
+      var w = Number(input.w) || 0;
+      area = w > 0 ? Math.max(Math.ceil(Math.round(w * 100) / 1000) / 100, Number(item.minArea) || 0) : 0;
       base = area * item.price * qty;
     } else {
       base = qty * item.price;

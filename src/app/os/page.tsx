@@ -78,19 +78,19 @@ const DIFFS: [string, string][] = [
 // 견적시스템 화면 — 전부 데모(/os/demo)의 실제 화면, 예시 데이터
 const QUOTE_SHOTS = [
   {
-    src: '/os/demo-items.webp',
+    src: '/os/demo2-items.webp',
     w: 1600,
-    h: 962,
-    m: { src: '/os/demo-m-item1.webp', h: 1120 },
+    h: 1008,
+    m: { src: '/os/demo2-m-item1.webp', h: 1120 },
     alt: '견적시스템 품목 줄 — 가로·세로를 넣으면 면적과 금액이 계산되고 야간 시공 옵션이 붙은 화면(예시 데이터)',
     title: '면적과 옵션까지 계산합니다',
     desc: '가로·세로를 넣으면 면적으로 계산합니다. 야간 시공이나 철거 같은 추가 비용도 품목 줄마다 붙습니다.',
   },
   {
-    src: '/os/demo-3an.webp',
+    src: '/os/demo2-3an.webp',
     w: 1600,
-    h: 448,
-    m: { src: '/os/demo-m-3an.webp', h: 1848 },
+    h: 444,
+    m: { src: '/os/demo2-m-3an.webp', h: 1848 },
     alt: '견적 세 가지 안(실속·기본·추천)의 공급가액과 합계를 나란히 비교하는 화면(예시 데이터)',
     title: '세 가지 안을 나란히 비교합니다',
     desc: '같은 견적을 실속·기본·추천 세 안으로 만들어 금액을 비교하고 하나를 고릅니다.',
@@ -217,7 +217,7 @@ export default function OsPage() {
         <div className="flex items-start justify-start gap-5 px-5 pb-14 sm:px-8 lg:items-center lg:justify-center lg:gap-6 lg:px-6 lg:py-16">
           <div className={`${PHONE_FRAME} w-[260px] flex-none lg:w-[280px]`}>
             <Image
-              src="/os/demo-m-items.webp"
+              src="/os/demo2-m-items.webp"
               width={780}
               height={1328}
               loading="eager"
@@ -229,9 +229,9 @@ export default function OsPage() {
           </div>
           <div className={`${PHONE_FRAME} hidden w-[280px] flex-none lg:mt-[60px] lg:block`}>
             <Image
-              src="/os/demo-m-sms-2.webp"
+              src="/os/demo2-m-sms.webp"
               width={780}
-              height={1102}
+              height={1066}
               loading="eager"
               sizes="280px"
               alt="견적시스템 휴대폰 화면 — 입금이 늦어진 날수에 맞춘 수금 문자 문구(예시 데이터)"
@@ -357,9 +357,9 @@ export default function OsPage() {
           <div className="grid items-center gap-8 lg:grid-cols-[1fr_1.35fr] lg:gap-14">
             <figure className="border-line mx-auto w-full max-w-[440px] border bg-white lg:mx-0">
               <Image
-                src="/os/demo-sheet.webp"
+                src="/os/demo2-sheet.webp"
                 width={1200}
-                height={1697}
+                height={1698}
                 sizes="(min-width: 1024px) 440px, 90vw"
                 alt="로고와 도장이 찍힌 견적서 A4 — 공급자 표, 품목, 합계와 한글 금액(예시 데이터)"
                 className="h-auto w-full"
@@ -378,9 +378,9 @@ export default function OsPage() {
             <div className="lg:order-2">
               <div className={`${PHONE_FRAME} w-[280px] max-w-full`}>
                 <Image
-                  src="/os/demo-m-sms-2.webp"
+                  src="/os/demo2-m-sms.webp"
                   width={780}
-                  height={1102}
+                  height={1066}
                   sizes="280px"
                   alt="입금 기록 아래에 늦어진 날수에 맞춘 수금 문자 문구가 나온 휴대폰 화면(예시 데이터)"
                   className="h-auto w-full rounded-[30px]"
@@ -408,7 +408,7 @@ export default function OsPage() {
             견적시스템 해부도
           </a>
           <p className="text-ink-soft break-keep text-sm">
-            휴대폰에서도 같은 화면으로 됩니다. 화면의 회사와 금액은 예시입니다.
+            우리 회사 양식으로 맞춘 견적청구·돈관리 AI 기능과 교육, 1년 이용이 함께 들어 있습니다. 화면의 회사와 금액은 예시입니다.
           </p>
         </div>
       </section>

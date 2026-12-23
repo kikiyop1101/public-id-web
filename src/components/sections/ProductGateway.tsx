@@ -60,7 +60,7 @@ export default function ProductGateway() {
               <Image src="/os/layer1-sheet.webp" alt="회사 기록을 한곳에 모은 우리회사OS 화면(예시 데이터)" width={1600} height={1146} sizes="800px" className="w-full" />
             </div>
             <div className="absolute bottom-[-46px] right-5 w-[148px] rotate-[2.5deg] overflow-hidden rounded-[3px] shadow-[0_18px_40px_-10px_rgba(0,0,0,.65)] sm:right-12 sm:w-[210px] lg:bottom-[-70px] lg:right-12 lg:w-[250px]">
-              <Image src="/os/demo-sheet.webp" alt="우리회사OS가 만든 견적서(예시 업체)" width={1200} height={1697} sizes="250px" className="w-full" />
+              <Image src="/os/demo2-sheet.webp" alt="우리회사OS가 만든 견적서(예시 업체)" width={1200} height={1698} sizes="250px" className="w-full" />
             </div>
           </div>
         </div>

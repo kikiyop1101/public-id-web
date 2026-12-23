@@ -19,60 +19,64 @@
   function m2(n) { return (Math.round(n * 100) / 100).toFixed(2); }
   function toast(msg) { var t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(function () { t.classList.remove('on'); }, 2200); }
 
-  /* ---------- 초기 데이터(전부 가상) ---------- */
+  /* ---------- 초기 데이터(전부 가상) ----------
+   * 옵션·품목·거래처·견적 다섯 건은 손님이 받는 견본(os-quote-standard/tenant.config.json)과 같다 — 한쪽을 고치면 다른 쪽도 고친다 */
+  var SEED_DAY = '2026-12-23';
+  var SEED_QUOTES = [
+    {id: 'q1', no: 'Q-2026-0005', clientId: 'c1', site: '본관 1층 로비 바닥 시공', date: '2026-12-21', status: 'draft', lines: [{item: 'i1', qty: 1, w: 4200, h: 3100, opts: ['o4']}, {item: 'i11', qty: 2, w: 4200, h: 0, opts: []}, {item: 'i7', qty: 1, opts: []}]},
+    {id: 'q2', no: 'Q-2026-0004', clientId: 'c3', site: '매장 내부 유리 시트지 시공', date: '2026-12-16', status: 'sent', sentDate: '2026-12-16', lines: [{item: 'i4', qty: 2, w: 1800, h: 1200, opts: ['o1']}, {item: 'i10', qty: 1, opts: []}]},
+    {id: 'q3', no: 'Q-2026-0001', clientId: 'c2', site: '지하주차장 안내 표지 정비', date: '2026-11-18', status: 'won', sentDate: '2026-11-19', wonDate: '2026-11-25', lines: [{item: 'i3', qty: 3, w: 2400, h: 600, opts: []}, {item: 'i9', qty: 6, opts: []}, {item: 'i8', qty: 4, opts: ['o5']}], payments: [{amt: 642000, date: '2026-12-08'}]},
+    {id: 'q4', no: 'Q-2026-0002', clientId: 'c4', site: '복도 직물 시트 부착', date: '2026-12-02', status: 'won', sentDate: '2026-12-03', wonDate: '2026-12-07', lines: [{item: 'i2', qty: 1, w: 3600, h: 1500, opts: ['o2', 'o4']}, {item: 'i5', qty: 1, w: 3600, h: 1500, opts: []}], payments: [{amt: 390016, date: '2026-12-14'}]},
+    {id: 'q5', no: 'Q-2026-0003', clientId: 'c1', site: '2층 회의실 안내 표지', date: '2026-12-10', status: 'lost', sentDate: '2026-12-10', lostDate: '2026-12-15', lines: [{item: 'i9', qty: 3, opts: []}, {item: 'i10', qty: 1, opts: []}]}
+  ];
   function seed() {
-    var t = today();
+    var t = today(), gap = C.daysBetween(SEED_DAY, t);
+    // 견본 견적의 날짜는 여는 날에 맞춰 옮기고, 이번 달 견적은 월초에 열어도 이번 달에 남긴다
+    function day(x) {
+      if (!x) return '';
+      var d = C.addDays(x, gap), first = t.slice(0, 8) + '01';
+      return x.slice(0, 7) === SEED_DAY.slice(0, 7) && d < first ? first : d;
+    }
     var options = [
-      { id: 'o1', name: '야간 시공', type: 'pct', value: 20 },
-      { id: 'o2', name: '방염 처리', type: 'pct', value: 10 },
-      { id: 'o3', name: '표면 코팅', type: 'pct', value: 8 },
-      { id: 'o4', name: '기존 시트 철거', type: 'fix', value: 50000 },
-      { id: 'o5', name: '고소 작업', type: 'fix', value: 30000 }
+      {id: 'o1', name: '야간 시공', type: 'pct', value: 20},
+      {id: 'o2', name: '방염 처리', type: 'pct', value: 10},
+      {id: 'o3', name: '표면 코팅', type: 'pct', value: 8},
+      {id: 'o4', name: '기존 시트 철거', type: 'fix', value: 50000},
+      {id: 'o5', name: '고소 작업', type: 'fix', value: 30000}
     ];
     var items = [
-      { id: 'i1', name: '친환경 바닥 필름 시공', spec: '두께 0.5mm', unit: '매', rule: 'area', price: 66000, minArea: 1, rec: 'o3' },
-      { id: 'i2', name: '직물 시트 부착', spec: '롤 1,200mm 폭', unit: '매', rule: 'area', price: 44000, minArea: 1, rec: 'o2' },
-      { id: 'i3', name: '간판 출력(현수막형)', spec: '고해상도 출력', unit: '매', rule: 'area', price: 18000, minArea: 0.5, rec: 'o3' },
-      { id: 'i4', name: '유리 시트지 컷팅 시공', spec: '시트지 컷팅', unit: '매', rule: 'area', price: 35000, minArea: 1, rec: 'o3' },
-      { id: 'i5', name: '기존 마감재 철거', spec: '바닥·벽면', unit: '매', rule: 'area', price: 8000, minArea: 2, rec: '' },
-      { id: 'i6', name: '부자재 및 하드웨어', spec: '고정구·마감 부자재', unit: '식', rule: 'qty', price: 5500, minArea: 0, rec: '' },
-      { id: 'i7', name: '현장 실측', spec: '방문 1회', unit: '회', rule: 'qty', price: 60000, minArea: 0, rec: '' },
-      { id: 'i8', name: '로고 부착 작업', spec: '개소당', unit: '개소', rule: 'qty', price: 85000, minArea: 0, rec: 'o5' },
-      { id: 'i9', name: '안내 표지판 제작', spec: '400×300mm', unit: '개', rule: 'qty', price: 120000, minArea: 0, rec: '' },
-      { id: 'i10', name: '디자인·시안 작업', spec: '수정 2회 포함', unit: '건', rule: 'qty', price: 300000, minArea: 0, rec: '' }
+      {id: 'i1', name: '친환경 바닥 필름 시공', spec: '두께 0.5mm', unit: '매', rule: 'area', price: 66000, minArea: 1, rec: 'o3'},
+      {id: 'i2', name: '직물 시트 부착', spec: '롤 1,200mm 폭', unit: '매', rule: 'area', price: 44000, minArea: 1, rec: 'o2'},
+      {id: 'i3', name: '간판 출력(현수막형)', spec: '고해상도 출력', unit: '매', rule: 'area', price: 18000, minArea: 0.5, rec: 'o3'},
+      {id: 'i4', name: '유리 시트지 컷팅 시공', spec: '시트지 컷팅', unit: '매', rule: 'area', price: 35000, minArea: 1, rec: 'o3'},
+      {id: 'i5', name: '기존 마감재 철거', spec: '바닥·벽면', unit: '매', rule: 'area', price: 8000, minArea: 2, rec: ''},
+      {id: 'i6', name: '부자재 및 하드웨어', spec: '고정구·마감 부자재', unit: '식', rule: 'qty', price: 5500, minArea: 0, rec: ''},
+      {id: 'i7', name: '현장 실측', spec: '방문 1회', unit: '회', rule: 'qty', price: 60000, minArea: 0, rec: ''},
+      {id: 'i8', name: '로고 부착 작업', spec: '개소당', unit: '개소', rule: 'qty', price: 85000, minArea: 0, rec: 'o5'},
+      {id: 'i9', name: '안내 표지판 제작', spec: '400×300mm', unit: '개', rule: 'qty', price: 120000, minArea: 0, rec: ''},
+      {id: 'i10', name: '디자인·시안 작업', spec: '수정 2회 포함', unit: '건', rule: 'qty', price: 300000, minArea: 0, rec: ''},
+      {id: 'i11', name: '테두리 몰딩 시공', spec: '알루미늄 몰딩', unit: '줄', rule: 'length', price: 15000, minArea: 1, rec: ''}
     ];
     var clients = [
-      { id: 'c1', name: '하늘상사(가상)', contact: '담당자 A(가상)', tel: '000-0000-0001', addr: '가상시 가상구 예시로 11' },
-      { id: 'c2', name: '푸른마을 관리사무소(가상)', contact: '담당자 B(가상)', tel: '000-0000-0002', addr: '가상시 샘플구 연습길 22' },
-      { id: 'c3', name: '모아카페(가상)', contact: '담당자 C(가상)', tel: '000-0000-0003', addr: '가상시 예시구 시험로 33' },
-      { id: 'c4', name: '새봄학원(가상)', contact: '담당자 D(가상)', tel: '000-0000-0004', addr: '가상시 샘플구 가나길 44' },
-      { id: 'c5', name: '으뜸제조(가상)', contact: '담당자 E(가상)', tel: '000-0000-0005', addr: '가상시 가상구 다라로 55' }
+      {id: 'c1', name: '하늘상사(가상)', contact: '담당자 A(가상)', tel: '000-0000-0001', addr: '가상시 가상구 예시로 11'},
+      {id: 'c2', name: '푸른마을 관리사무소(가상)', contact: '담당자 B(가상)', tel: '000-0000-0002', addr: '가상시 샘플구 연습길 22'},
+      {id: 'c3', name: '모아카페(가상)', contact: '담당자 C(가상)', tel: '000-0000-0003', addr: '가상시 예시구 시험로 33'},
+      {id: 'c4', name: '새봄학원(가상)', contact: '담당자 D(가상)', tel: '000-0000-0004', addr: '가상시 샘플구 가나길 44'}
     ];
     S = {
-      v: 1, seq: 5,
+      v: 1, seq: SEED_QUOTES.length,
       company: { name: '가나다인테리어(가상)', bizno: '000-00-00000', ceo: '김대표(가상)', addr: '가상시 가상구 샘플로 1, 101호', tel: '000-0000-0000', email: 'sample@example.com', bank: '가상은행 000-000-000000', logo: '', seal: '' },
       options: options, items: items, clients: clients, quotes: []
     };
-    function mk(itemId, qty, w, h, optIds) {
-      var it = items.filter(function (x) { return x.id === itemId; })[0];
-      var l = lineFromItem(it); l.qty = qty; l.w = w || 0; l.h = h || 0;
-      l.opts = (optIds || []).map(function (id) { return optSnap(id); });
-      return l;
-    }
-    function mq(no, cid, site, offset, status, lines, extra) {
-      var q = { id: uid('q'), no: 'Q-' + new Date().getFullYear() + '-' + ('000' + no).slice(-4), clientId: cid, site: site, date: C.addDays(t, offset), validDays: 30, lines: lines, discount: 0, note: '', plan: '', status: status, sentDate: '', wonDate: '', lostDate: '', payments: [] };
-      for (var k in (extra || {})) q[k] = extra[k];
-      S.quotes.push(q); return q;
-    }
-    mq(1, 'c1', '본관 1층 로비 바닥 시공', 0, 'draft', [mk('i1', 1, 4200, 3100, ['o3']), mk('i6', 1, 0, 0, []), mk('i7', 1, 0, 0, [])]);
-    var dom = Number(t.slice(8)) - 1; // 이번 달 안에 두기 위한 최대 거슬러 올라갈 일수
-    function inMonth(k) { return -Math.min(k, dom); }
-    mq(2, 'c3', '매장 내부 유리 시트지 시공', inMonth(3), 'sent', [mk('i4', 2, 1800, 1200, ['o1']), mk('i10', 1, 0, 0, [])], { sentDate: C.addDays(t, inMonth(3)) });
-    var q3 = mq(3, 'c2', '지하주차장 안내 표지 정비', -30, 'won', [mk('i3', 3, 2400, 600, []), mk('i9', 6, 0, 0, []), mk('i8', 4, 0, 0, ['o5'])], { sentDate: C.addDays(t, -29), wonDate: C.addDays(t, -20) });
-    var q4 = mq(4, 'c4', '복도 직물 시트 부착', inMonth(6), 'won', [mk('i2', 1, 3600, 1500, ['o2', 'o4']), mk('i5', 1, 3600, 1500, [])], { sentDate: C.addDays(t, inMonth(6)), wonDate: t });
-    mq(5, 'c5', '공장 통로 바닥 표시', -25, 'lost', [mk('i1', 1, 8000, 2500, ['o1'])], { sentDate: C.addDays(t, -24), lostDate: C.addDays(t, -15) });
-    var t3 = qcalc(q3, 'B').t.total; q3.payments.push({ id: uid('p'), amt: Math.round(t3 / 2 / 1000) * 1000, date: C.addDays(t, -12) });
-    var t4 = qcalc(q4, 'B').t.total; q4.payments.push({ id: uid('p'), amt: t4, date: t });
+    SEED_QUOTES.forEach(function (sq) {
+      var lines = sq.lines.map(function (x) {
+        var l = lineFromItem(items.filter(function (i) { return i.id === x.item; })[0]);
+        l.qty = x.qty; l.w = x.w || 0; l.h = x.h || 0; l.opts = (x.opts || []).map(optSnap).filter(Boolean);
+        return l;
+      });
+      S.quotes.push({ id: sq.id, no: sq.no.replace(/^Q-\d{4}/, 'Q-' + day(sq.date).slice(0, 4)), clientId: sq.clientId, site: sq.site, date: day(sq.date), validDays: 30, lines: lines, discount: 0, note: '', plan: '', status: sq.status,
+        sentDate: day(sq.sentDate), wonDate: day(sq.wonDate), lostDate: day(sq.lostDate), payments: (sq.payments || []).map(function (p) { return { id: uid('p'), amt: p.amt, date: day(p.date) }; }) });
+    });
   }
 
   function optSnap(id) { var o = S.options.filter(function (x) { return x.id === id; })[0]; return o ? { id: o.id, name: o.name, type: o.type, value: o.value } : null; }
@@ -106,6 +110,8 @@
   function client(id) { return S.clients.filter(function (c) { return c.id === id; })[0]; }
   function clientName(q) { var c = client(q.clientId); return c ? c.name : '(거래처 없음)'; }
   function optText(o) { return o.name + (o.type === 'pct' ? ' +' + o.value + '%' : ' +' + won(o.value) + '원'); }
+  function ru(l) { return l.rule === 'area' ? '㎡' : l.rule === 'length' ? 'm' : ''; } // 재는 품목의 단위
+  function minNote(l, r) { return r.area === Number(l.minArea) && l.minArea ? (l.rule === 'area' ? '(최소 면적)' : '(최소)') : ''; }
   var STATUS = { draft: '작성 중', sent: '발송', won: '수주', lost: '실주' };
   function chip(q) { return '<span class="chip ' + q.status + '">' + STATUS[q.status] + '</span>'; }
   function getQuote(id) { return S.quotes.filter(function (q) { return q.id === id; })[0]; }
@@ -140,11 +146,11 @@
   }
   function foot() {
     // 데모 안에서 홈페이지로 돌아가는 길이 없었다(12-04 검수) — 같은 창으로 /os
-    return ask() + '<p class="foot"><a href="/os">우리회사OS 안내로 돌아가기</a></p>';
+    return ask() + '<p class="foot"><a href="/os">우리회사OS 안내로 돌아가기</a><button class="btn text sm" data-act="reset">처음 상태로 되돌리기</button></p>';
   }
   // 써 본 사람이 다음으로 갈 큰 버튼 — 화면마다 맨 아래, 견적서 화면은 종이 아래(2026-12-23 전에는 작은 글자 링크뿐)
   function ask() {
-    return '<aside class="ask"><div><b>우리 회사 양식과 단가로 맞춰 드립니다</b><span>견적시스템 1,980,000원(부가세 포함)</span></div><a class="ask-btn" href="' + CONTACT_URL + '" target="_blank" rel="noopener">우리 회사 양식으로 받기</a></aside>';
+    return '<aside class="ask"><div><b>우리 회사 양식과 단가로 맞춰 드립니다</b><span>견적시스템 1,980,000원(부가세 포함). 견적·청구와 돈관리 AI 기능, 교육, 1년 이용이 들어 있습니다.</span></div><a class="ask-btn" href="' + CONTACT_URL + '" target="_blank" rel="noopener">우리 회사 양식으로 받기</a></aside>';
   }
   function refreshBrand() { $('#brandName').textContent = S.company.name || '우리 회사'; document.title = (S.company.name || '우리 회사') + ' 견적시스템 써 보기(데모)'; }
 
@@ -156,17 +162,18 @@
     var rate = won_ + lost ? Math.round(won_ / (won_ + lost) * 100) + '%' : '-';
     var due = S.quotes.filter(function (q) { return q.status === 'won'; }).reduce(function (a, q) { return a + Math.max(0, qcalc(q, 'B').t.total - paidOf(q)); }, 0);
     var recent = S.quotes.slice().sort(function (a, b) { return a.date < b.date ? 1 : -1; }).slice(0, 5);
+    var done = S.quotes.filter(function (q) { return q.status === 'sent' || q.status === 'won'; })[0];
     return '<section class="intro"><h1>우리회사OS 견적시스템 써 보기</h1>' +
-      '<p class="muted">가상의 회사로 견적 작성, 견적서 인쇄, 입금 확인, 수금 문자까지 직접 만져 보는 데모입니다. 입력한 내용은 이 브라우저에만 저장되고 서버로 보내지 않습니다.</p>' +
+      '<p class="muted">가상의 회사로 견적 작성, 견적서 인쇄, 입금 확인, 수금 문자까지 직접 만져 보세요. 입력한 내용은 이 브라우저에만 저장됩니다.</p>' +
       '<div class="brandfield"><div class="field"><label for="brandIn">우리 회사 이름 넣어 보기</label>' +
       '<input type="text" id="brandIn" data-path="company.name" value="' + esc(S.company.name) + '" autocomplete="organization">' +
-      '<span class="hint">입력하는 즉시 화면과 견적서의 회사 이름이 바뀝니다.</span></div>' +
-      '<button class="btn" data-act="reset">처음 상태로</button></div></section>' +
+      '<span class="hint">화면과 견적서의 회사 이름이 바로 바뀝니다.</span></div></div>' +
+      '<div class="go"><button class="btn primary" data-act="tryQuote">견적 하나 만들어 보기</button>' + (done ? '<a class="btn" href="#view/' + done.id + '">완성된 견적서 보기</a>' : '') + '</div></section>' +
       '<div class="stats"><div><b>' + month + '건</b><span>이번 달 견적 수</span></div><div><b>' + rate + '</b><span>수주율(수주 건 ÷ 수주·실주 결정 건)</span></div><div><b>' + won(due) + '원</b><span>미수금 합계(부가세 포함)</span></div></div>' +
       '<section class="sec"><h2>이렇게 써 보세요</h2><ol class="steps">' +
-      '<li><a href="#quotes">견적</a>에서 「새 견적」을 만들고, 면적 품목에 가로·세로(mm)를 넣어 보세요. 옵션을 켜고 「3안 만들기」를 눌러 비교합니다.</li>' +
-      '<li>견적서 보기에서 로고와 도장이 들어간 A4 견적서를 확인하고 「PDF로 저장」을 눌러 보세요.</li>' +
-      '<li>발송, 수주로 상태를 바꾸고 입금을 기록하면 남은 금액과 수금 문자 문구가 나옵니다.</li>' +
+      '<li>「견적 하나 만들어 보기」를 누르고 가로·세로(mm)를 바꿔 보세요. 금액과 옵션을 달리한 세 가지 안이 바로 따라 바뀝니다.</li>' +
+      '<li>「견적서 보기」에서 도장이 찍힌 A4 견적서를 보고 「PDF로 저장」을 눌러 보세요.</li>' +
+      '<li>같은 견적 맨 아래에서 발송, 수주로 상태를 바꾸고 입금을 적으면 남은 금액과 수금 문자가 나옵니다.</li>' +
       '<li><a href="#company">회사 정보</a>에서 로고·도장 이미지를 올리면 견적서에 그대로 반영됩니다.</li></ol></section>' +
       '<section class="sec"><h2>최근 견적</h2>' + quoteTable(recent) + '</section>';
   }
@@ -197,13 +204,13 @@
     var q = getQuote(cur.id); if (!q) return '<p class="empty">견적을 찾을 수 없습니다. <a href="#quotes">견적 목록으로</a></p>';
     var qi = S.quotes.indexOf(q), p = 'quotes.' + qi;
     var h = '<div class="page-head"><div><h1>' + esc(q.no) + ' ' + chip(q) + '</h1><p><a href="#quotes">견적 목록</a>으로 돌아가기' + (q.plan ? ' · 확정안: ' + q.plan + '안' : '') + '</p></div><div class="row">' +
-      '<a class="btn" href="#view/' + q.id + '">견적서 보기</a>' +
+      '<a class="btn primary" href="#view/' + q.id + '">견적서 보기</a>' +
       (q.status === 'won' ? '<a class="btn" href="#stmt/' + q.id + '">거래명세서 보기</a>' : '') +
       '<button class="btn danger" data-act="delQuote" data-id="' + q.id + '">삭제</button></div></div>';
     h += '<section class="sec"><h2>기본 정보</h2><div class="grid">' +
       '<div class="field"><label for="qc">거래처</label><select id="qc" data-path="' + p + '.clientId">' + S.clients.map(function (c) { return '<option value="' + c.id + '"' + (c.id === q.clientId ? ' selected' : '') + '>' + esc(c.name) + '</option>'; }).join('') + '</select><span class="hint"><a href="#clients">거래처 관리</a></span></div>' +
       fld('현장명', 'qs', p + '.site', q.site) + fld('견적일', 'qd', p + '.date', q.date, 'date') + fld('유효기간(일)', 'qv', p + '.validDays', q.validDays, 'number', 'min="1" inputmode="numeric"') + '</div></section>';
-    h += '<section class="sec"><h2>품목</h2>';
+    h += '<section class="sec"><h2>품목</h2><p class="lead">가로·세로나 옵션을 바꾸면 금액과 아래 세 가지 안이 바로 따라 바뀝니다.</p>';
     if (!q.lines.length) h += '<p class="empty">아래에서 품목을 골라 줄을 추가해 주세요.</p>';
     q.lines.forEach(function (l, i) { h += lineHtml(q, l, i, p + '.lines.' + i); });
     h += '<div class="row" style="margin-top:12px"><div class="field" style="min-width:240px;flex:1;max-width:360px"><label for="addItem">추가할 품목</label><select id="addItem">' + S.items.map(function (it) { return '<option value="' + it.id + '">' + esc(it.name) + '</option>'; }).join('') + '</select></div><button class="btn" data-act="addLine" data-id="' + q.id + '">품목 줄 추가</button></div></section>';
@@ -219,9 +226,9 @@
       (S.items.some(function (it) { return it.id === l.itemId; }) ? '' : '<option value="' + esc(l.itemId) + '" selected>' + esc(l.name) + ' (삭제된 품목)</option>') + '</select></div>' +
       '<button class="btn text danger" data-act="delLine" data-i="' + i + '" aria-label="품목 ' + (i + 1) + ' 줄 삭제">줄 삭제</button></div>';
     h += '<div class="line-in">';
-    if (l.rule === 'area') {
+    if (ru(l)) {
       h += '<div class="field"><label for="lw' + i + '">가로(mm)</label><input id="lw' + i + '" type="number" min="0" inputmode="numeric" data-path="' + p + '.w" value="' + esc(l.w) + '"></div>' +
-        '<div class="field"><label for="lh' + i + '">세로(mm)</label><input id="lh' + i + '" type="number" min="0" inputmode="numeric" data-path="' + p + '.h" value="' + esc(l.h) + '"></div>' +
+        (l.rule === 'length' ? '' : '<div class="field"><label for="lh' + i + '">세로(mm)</label><input id="lh' + i + '" type="number" min="0" inputmode="numeric" data-path="' + p + '.h" value="' + esc(l.h) + '"></div>') +
         '<div class="field"><label for="lq' + i + '">수량(' + esc(l.unit) + ')</label><input id="lq' + i + '" type="number" min="1" inputmode="numeric" data-path="' + p + '.qty" value="' + esc(l.qty) + '"></div>';
     } else {
       h += '<div class="field"><label for="lq' + i + '">수량(' + esc(l.unit) + ')</label><input id="lq' + i + '" type="number" min="0" inputmode="numeric" data-path="' + p + '.qty" value="' + esc(l.qty) + '"></div>';
@@ -249,7 +256,7 @@
       if (a) a.textContent = won(x.r.amount) + '원';
       if (f) {
         var parts = [];
-        if (x.l.rule === 'area') parts.push(x.r.area ? '면적 ' + m2(x.r.area) + '㎡' + (x.r.area === Number(x.l.minArea) && x.l.minArea ? '(최소 면적)' : '') + ' × ' + won(x.l.price) + '원/㎡' : '가로·세로를 넣어 주세요');
+        if (ru(x.l)) parts.push(x.r.area ? (x.l.rule === 'area' ? '면적 ' : '') + m2(x.r.area) + ru(x.l) + minNote(x.l, x.r) + ' × ' + won(x.l.price) + '원/' + ru(x.l) : x.l.rule === 'area' ? '가로·세로를 넣어 주세요' : '가로를 넣어 주세요');
         else parts.push(won(x.l.price) + '원 × ' + (Number(x.l.qty) || 0));
         if (x.r.pctAmt) parts.push('비율 옵션 +' + won(x.r.pctAmt) + '원');
         if (x.r.fixAmt) parts.push('정액 옵션 +' + won(x.r.fixAmt) + '원');
@@ -333,9 +340,9 @@
     h += '<table class="items"><thead><tr><th>품목</th><th>규격</th><th>수량</th><th>단가</th><th>금액</th></tr></thead><tbody>';
     c.rows.forEach(function (x) {
       var l = x.l, os = lineOpts(l, 'B'), spec = esc(l.spec);
-      if (l.rule === 'area') spec += '<span class="sub">' + won(l.w) + '×' + won(l.h) + 'mm · ' + m2(x.r.area) + '㎡' + (x.r.area === Number(l.minArea) && l.minArea ? '(최소 면적)' : '') + '</span>';
+      if (ru(l)) spec += '<span class="sub">' + won(l.w) + (l.rule === 'area' ? '×' + won(l.h) : '') + 'mm · ' + m2(x.r.area) + ru(l) + minNote(l, x.r) + '</span>';
       var opt = os.length ? '<span class="sub">옵션: ' + os.map(function (o) { return esc(optText(o)); }).join(', ') + '</span>' : '';
-      h += '<tr><td>' + esc(l.name) + opt + '</td><td>' + spec + '</td><td class="c">' + (Number(l.qty) || 0) + ' ' + esc(l.unit) + '</td><td class="r">' + won(l.price) + (l.rule === 'area' ? '/㎡' : '') + '</td><td class="r">' + won(x.r.amount) + '</td></tr>';
+      h += '<tr><td>' + esc(l.name) + opt + '</td><td>' + spec + '</td><td class="c">' + (Number(l.qty) || 0) + ' ' + esc(l.unit) + '</td><td class="r">' + won(l.price) + (ru(l) ? '/' + ru(l) : '') + '</td><td class="r">' + won(x.r.amount) + '</td></tr>';
     });
     if (!c.rows.length) h += '<tr><td colspan="5" class="c">품목이 없습니다.</td></tr>';
     h += '</tbody><tfoot class="tot"><tr><th colspan="4">품목 합계</th><td class="r">' + won(t.sum) + '</td></tr>' + (t.discount ? '<tr><th colspan="4">할인</th><td class="r">-' + won(t.discount) + '</td></tr>' : '') +
@@ -354,15 +361,15 @@
 
   /* ---------- 품목·단가 ---------- */
   function vItems() {
-    var h = '<div class="page-head"><div><h1>품목·단가</h1><p>수량형은 수량 × 단가, 면적형은 가로·세로(mm)로 구한 ㎡ × ㎡ 단가로 계산합니다. 면적은 소수 둘째 자리에서 올림하고 최소 면적을 적용합니다.</p></div><button class="btn primary" data-act="addItem">품목 추가</button></div>';
-    h += '<section class="sec"><h2>품목</h2><table class="tbl stack"><thead><tr><th>품목명</th><th>규격</th><th>단위</th><th>계산 방식</th><th class="r">단가(원)</th><th class="r">최소 면적(㎡)</th><th>추천 옵션</th><th></th></tr></thead><tbody>';
+    var h = '<div class="page-head"><div><h1>품목·단가</h1><p>수량형은 수량 × 단가, 면적형은 가로·세로(mm)로 구한 ㎡ × ㎡ 단가, 길이형은 가로(mm)로 구한 m × m 단가로 계산합니다. 소수 둘째 자리에서 올림하고 최소 양을 적용합니다.</p></div><button class="btn primary" data-act="addItem">품목 추가</button></div>';
+    h += '<section class="sec"><h2>품목</h2><table class="tbl stack"><thead><tr><th>품목명</th><th>규격</th><th>단위</th><th>계산 방식</th><th class="r">단가(원)</th><th class="r">최소 양(㎡·m)</th><th>추천 옵션</th><th></th></tr></thead><tbody>';
     S.items.forEach(function (it, i) {
-      var p = 'items.' + i, ar = it.rule === 'area';
+      var p = 'items.' + i, ar = ru(it);
       h += '<tr><td data-label="품목명"><input type="text" aria-label="품목명" data-path="' + p + '.name" value="' + esc(it.name) + '"></td><td data-label="규격"><input type="text" aria-label="규격" data-path="' + p + '.spec" value="' + esc(it.spec) + '"></td>' +
         '<td data-label="단위"><input class="w-s" type="text" aria-label="단위" data-path="' + p + '.unit" value="' + esc(it.unit) + '"></td>' +
-        '<td data-label="계산 방식"><select aria-label="계산 방식" data-path="' + p + '.rule" data-rerender="1"><option value="qty"' + (ar ? '' : ' selected') + '>수량형(수량 × 단가)</option><option value="area"' + (ar ? ' selected' : '') + '>면적형(㎡ × ㎡ 단가)</option></select></td>' +
-        '<td class="r" data-label="' + (ar ? '㎡ 단가(원)' : '단가(원)') + '"><input class="w-m" type="number" min="0" inputmode="numeric" aria-label="단가" data-path="' + p + '.price" value="' + esc(it.price) + '"></td>' +
-        '<td class="r" data-label="최소 면적(㎡)"><input class="w-s" type="number" min="0" step="0.1" aria-label="최소 면적" data-path="' + p + '.minArea" value="' + esc(it.minArea) + '"' + (ar ? '' : ' disabled') + '></td>' +
+        '<td data-label="계산 방식"><select aria-label="계산 방식" data-path="' + p + '.rule" data-rerender="1"><option value="qty"' + (ar ? '' : ' selected') + '>수량형(수량 × 단가)</option><option value="area"' + (it.rule === 'area' ? ' selected' : '') + '>면적형(㎡ × ㎡ 단가)</option><option value="length"' + (it.rule === 'length' ? ' selected' : '') + '>길이형(m × m 단가)</option></select></td>' +
+        '<td class="r" data-label="' + (ar ? ar + ' 단가(원)' : '단가(원)') + '"><input class="w-m" type="number" min="0" inputmode="numeric" aria-label="단가" data-path="' + p + '.price" value="' + esc(it.price) + '"></td>' +
+        '<td class="r" data-label="최소 양(' + (ar || '㎡') + ')"><input class="w-s" type="number" min="0" step="0.1" aria-label="최소 양" data-path="' + p + '.minArea" value="' + esc(it.minArea) + '"' + (ar ? '' : ' disabled') + '></td>' +
         '<td data-label="추천 옵션"><select aria-label="추천 옵션" data-path="' + p + '.rec"><option value="">없음</option>' + S.options.map(function (o) { return '<option value="' + o.id + '"' + (o.id === it.rec ? ' selected' : '') + '>' + esc(o.name) + '</option>'; }).join('') + '</select></td>' +
         '<td data-label=""><button class="btn text danger sm" data-act="delItem" data-i="' + i + '" aria-label="' + esc(it.name) + ' 삭제">삭제</button></td></tr>';
     });
@@ -450,9 +457,12 @@
     var b = e.target.closest('[data-act]'); if (!b) return;
     var a = b.dataset.act, q = getQuote(cur.id), i = Number(b.dataset.i);
     if (a === 'reset') { if (confirm('입력한 내용을 모두 지우고 처음 상태로 되돌릴까요?')) { try { localStorage.removeItem(KEY); } catch (er) { /* 무시 */ } seed(); save(); go('#home'); render(); toast('처음 상태로 되돌렸습니다.'); } }
-    else if (a === 'newQuote') {
+    else if (a === 'newQuote' || a === 'tryQuote') {
       var nq = { id: uid('q'), no: nextNo(), clientId: S.clients[0] ? S.clients[0].id : '', site: '', date: today(), validDays: 30, lines: [], discount: 0, note: '', plan: '', status: 'draft', sentDate: '', wonDate: '', lostDate: '', payments: [] };
       if (S.items[0]) nq.lines.push(lineFromItem(S.items[0]));
+      if (a === 'tryQuote' && nq.lines[0]) { // 처음 화면의 단추 — 0원이 아니라 고쳐 볼 숫자가 든 견적으로 연다
+        nq.site = '3층 상담실 바닥 시공'; nq.lines[0].w = 3000; nq.lines[0].h = 2000; nq.lines[0].opts = [optSnap('o1')].filter(Boolean);
+      }
       S.quotes.push(nq); save(); go('#quote/' + nq.id);
     }
     else if (a === 'delQuote') { if (confirm('이 견적을 삭제할까요?')) { S.quotes = S.quotes.filter(function (x) { return x.id !== b.dataset.id; }); save(); go('#quotes'); } }
