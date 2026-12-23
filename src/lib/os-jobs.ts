@@ -579,7 +579,7 @@ export const OS_JOB_DETAILS: OsJobDetail[] = [
         "pc": "/os/result/content-1-pc-v3.webp",
         "phone": "/os/result/content-1-m-v3.webp",
         "full": "/os/result/content-1-full-v3.webp",
-        "line": "인스타그램 카드와 스레드, 유튜브 쇼츠에 올릴 글을 채널마다 다르게 씁니다"
+        "line": "인스타그램 카드와 스레드, 유튜브 쇼츠에 올릴 글을 채널마다 다르게 씁니다. 빵 사진은 AI로 만든 예시이고 실제로는 찍으신 사진을 넣습니다"
       },
       {
         "name": "블로그",
@@ -606,7 +606,7 @@ export const OS_JOB_DETAILS: OsJobDetail[] = [
         "pc": "/os/result/content-4-pc-v3.webp",
         "phone": "/os/result/content-4-m-v3.webp",
         "full": "/os/result/content-4-full-v3.webp",
-        "line": "상품 이야기와 사진으로 스마트스토어에 올릴 상세페이지 그림을 만듭니다"
+        "line": "상품 이야기와 사진으로 스마트스토어에 올릴 상세페이지 그림을 만듭니다. 커피 사진은 AI로 만든 예시이고 실제로는 찍으신 사진을 넣습니다"
       }
     ],
     "tools": [
