@@ -111,7 +111,7 @@ const storyJsonLd = {
   thumbnailUrl: `${site.url}${STORY_FILM.poster}`,
   contentUrl: `${site.url}${STORY_FILM.src}`,
   uploadDate: "2026-12-21T00:00:00+09:00",
-  duration: "PT1M20S",
+  duration: "PT1M23S",
   inLanguage: "ko-KR",
   publisher: { "@id": `${site.url}/#organization` },
 };
@@ -156,7 +156,7 @@ export default function AboutPage() {
             </h2>
             <p className="mt-5 break-keep text-lg leading-relaxed text-ink-soft">
               횡단보도에서 사고를 당한 뒤, 아이들이 매일 건너는 길이 걱정되기 시작했습니다. 대표 조용민이
-              노란발자국을 붙이고 우리회사OS를 만들게 된 이야기를 80초 애니메이션에 담았습니다.
+              노란발자국을 붙이고 우리회사OS를 만들게 된 이야기를 83초 애니메이션에 담았습니다.
             </p>
           </div>
           <div className="lg:col-span-8">

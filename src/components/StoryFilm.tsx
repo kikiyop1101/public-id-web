@@ -5,7 +5,7 @@ import { useRef, useState } from "react";
 import { track } from "@vercel/analytics";
 import { STORY_FILM } from "@/lib/story-film";
 
-// 회사 이야기 애니메이션(80초) — 2026-12-21 대표 "홈페이지에 잘 배치해서 넣어줘. 근데 이야기했듯이 무겁지 않게".
+// 회사 이야기 애니메이션(83초) — 2026-12-21 대표 "홈페이지에 잘 배치해서 넣어줘. 근데 이야기했듯이 무겁지 않게".
 // LiteYouTube와 같은 방식: 누르기 전에는 표지 그림 한 장만 받고, 영상 주소는 누른 순간에만 붙인다(preload none + src 없음).
 // <video>를 미리 두고 누른 그 자리에서 play()를 부른다 — 누른 뒤 새로 그리면 아이폰이 소리 있는 재생을 막는다.
 export default function StoryFilm({ place, sizes }: { place: string; sizes: string }) {

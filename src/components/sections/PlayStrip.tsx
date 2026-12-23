@@ -114,7 +114,7 @@ export default function PlayStrip() {
               제가 왜 이 일을 하냐면요
             </p>
             <p className="mt-3 break-keep text-[15px] leading-relaxed text-ink-soft">
-              횡단보도에서 사고를 당한 대표가 아이들 길에 노란발자국을 붙이고, 우리회사OS를 만들게 된 이야기입니다. 80초 애니메이션.
+              횡단보도에서 사고를 당한 대표가 아이들 길에 노란발자국을 붙이고, 우리회사OS를 만들게 된 이야기입니다. 83초 애니메이션.
             </p>
             <Link href="/about" className="mt-3 inline-flex min-h-11 items-center text-sm font-semibold text-teal-700 transition hover:text-teal">
               회사소개 보기
