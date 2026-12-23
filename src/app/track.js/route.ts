@@ -1,4 +1,5 @@
 import { site } from "@/lib/site";
+import { STORE_HOSTS } from "@/lib/store-link";
 
 // 따로 된 정적 쪽(견적시스템 써 보기 /os/demo · 해부도 3장 · AI 노트 3장 · 디오라마 · 디자인 문서)의 방문과 누름을 GA4에 남긴다(2026-12-23).
 // 이 쪽들은 layout.tsx(SiteAnalytics)를 거치지 않아 하나도 안 남았다. 쪽마다 <script defer src="/track.js"></script> 한 줄만 둔다.
@@ -22,8 +23,8 @@ var msg=t.pathname==="/contact"?new URLSearchParams(t.search).get("msg")||"":"";
 if(t.protocol==="tel:")name="lead_tel";
 else if(t.href.indexOf("${site.kakao}")===0)name="lead_kakao";
 else if(msg.indexOf("[우리회사OS")===0)name="lead_os";
-else if(t.hostname==="www.latpeed.com")name="lead_store";
-what=what||(t.pathname===location.pathname?t.hash.split("/")[0]:t.pathname);
+else if(${JSON.stringify(STORE_HOSTS)}.indexOf(t.hostname)>=0)name="lead_store";
+what=what||(t.pathname===location.pathname?t.hash.split("/")[0]:name==="lead_store"?t.hostname+t.pathname:t.pathname);
 }
 if(!what)what=t.id||t.getAttribute("aria-controls")||t.className||"button";
 gtag("event",name,{path:location.pathname,what:String(what).slice(0,60)});

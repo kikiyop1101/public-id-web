@@ -85,6 +85,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--primary-strong);out
 .card .desc{font-size:15px;line-height:1.625;margin-top:16px;text-wrap:pretty}
 .card dl{margin-top:16px;display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:14px;line-height:1.5}
 .card dt{color:var(--ink-soft)}
+.card .buy{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;font-size:15px;font-weight:600;color:var(--primary-strong);text-underline-offset:4px}
 .card figure{margin-top:20px}
 .card figure img{width:100%;display:block;border-radius:16px;border:1px solid var(--hairline)}
 .card figure.print img{background:repeating-conic-gradient(#f1f4f5 0 25%,#fff 0 50%) 0 0/18px 18px;padding:14px;max-height:300px;object-fit:contain}
@@ -345,15 +346,22 @@ for (const s of data.spots) {
 // 카드
 const card = document.getElementById('card'), body = document.getElementById('cardBody');
 const quoteBtn = card.querySelector('a.btn-arch');
+// 한 장부터 스마트스토어에서 바로 사는 품목 — 품목 id → 상품 번호(2026-12-23). 값이 정해진 작은 스티커에 '견적 받기'만 있었다
+const BUY = {
+  foot: 4570163009, dropoff: 10031445456, corner: 9873926975, c02: 9887248908, c03: 9889723157, notrash: 9983447879, nosmoke: 9795338664, drain: 10448235067,
+  i_A01: 9749442088, i_A02: 9754314969, i_A03: 9754458767, i_A04: 9774753568, i_A05: 9775600410, i_A09: 9794214949, i_A14: 9924385461, i_A15: 9973822214,
+  i_A16: 9979135199, i_A18: 9988247706, i_A20: 10041692752, i_A23: 10120297788, i_A24: 10128512941, i_A27: 10168363688, i_A28: 10186852602, i_D08: 13872418316,
+};
 let cur = -1;
 function renderCard(s) {
   // '이 제품 견적 받기' — 지금 카드의 제품 이름을 견적 신청 칸에 미리 채운다(2026-12-05)
   quoteBtn.href = '/quote?items=' + encodeURIComponent(`[${s.title}]\n설치 장소·수량: `) + '#apply';
+  const buy = BUY[s.id] ? `<a class="buy" href="https://smartstore.naver.com/public-id/products/${BUY[s.id]}?nt_source=homepage&nt_medium=referral&nt_detail=diorama" target="_blank" rel="noopener noreferrer">스마트스토어에서 바로 사기</a>` : '';
   body.innerHTML = `
     <span class="eyebrow">${s.mat}</span>
     <h3>${s.title}</h3><p class="sub">${s.sub}</p>
     <p class="desc">${s.desc}</p>
-    <dl><dt>소재</dt><dd>${s.mat}</dd><dt>크기</dt><dd>${s.size}</dd></dl>
+    <dl><dt>소재</dt><dd>${s.mat}</dd><dt>크기</dt><dd>${s.size}</dd></dl>${buy}
     ${s.print ? `<figure class="print"><img src="${s.print}" alt="${s.title} 출력 원본 디자인" loading="lazy"><figcaption>출력 원본 디자인</figcaption></figure>` : ''}
     ${s.photo ? `<figure><img src="${s.photo}" alt="${s.photo_cap}" loading="lazy"><figcaption>${s.photo_cap}</figcaption></figure>` : ''}`;
   body.scrollTop = 0;

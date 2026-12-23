@@ -9,6 +9,7 @@ import path from "node:path";
 import { site } from "@/lib/site";
 import { PRODUCTS } from "@/lib/products";
 import { CONTENT_PROPOSALS } from "@/lib/content-proposals";
+import { smartstoreUrl, STICKER_FACT, STICKERS } from "@/lib/store-stickers";
 import { OS_FAQ, OS_INDUSTRY, OS_JOBS, OS_PRICE, OS_SUMMARY, OS_TIERS } from "@/lib/os-lineup";
 import { OS_JOB_DETAILS, osJobBySlug } from "@/lib/os-jobs";
 import { news, getNews } from "@/lib/news";
@@ -49,6 +50,12 @@ function mdProducts(): string {
 가격은 모두 기준가(부가세 포함)이며 정확한 견적은 규격·수량·현장 조건에 따라 문의로 안내합니다. 기준가 계산 ${url("/quote#simulator")} · 맞춤 견적 ${url("/quote")} · 전화 ${site.tel}
 
 ${body}
+
+## 한 장부터 사는 문구 스티커
+
+${STICKER_FACT}. 견적 없이 네이버 스마트스토어에서 바로 주문합니다.
+
+${STICKERS.map((s) => `- ${s.name} — ${s.place}: ${smartstoreUrl(s.no, "md")}`).join("\n")}
 
 ## 콘텐츠별 제안서 PDF
 

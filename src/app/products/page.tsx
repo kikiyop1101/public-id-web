@@ -10,6 +10,9 @@ import FaqBlock, { type FaqItem } from '@/components/FaqBlock'
 import Image from 'next/image'
 import ProposalLink, { ProposalConsult } from '@/components/ProposalLink'
 import { CONTENT_PROPOSALS } from '@/lib/content-proposals'
+import { FREE_SHIPPING_FROM } from '@/lib/pay-products'
+import { site } from '@/lib/site'
+import { smartstoreUrl, STICKER_FACT, STICKER_PRICE, STICKER_SIZE, STICKERS } from '@/lib/store-stickers'
 
 // 제품 FAQ (2026-09-08 AEO 감사) — 답변엔진이 "가격·설치·차이" 질문에 우리 페이지를 인용하도록.
 // 사실 정본 = src/lib/assistant-knowledge.ts(기준가·시공 조건·인증). 협력·제조 기관은 일반화, 가격은 "기준가".
@@ -21,6 +24,10 @@ const PRODUCT_FAQ: FaqItem[] = [
   {
     q: '노면표시재 가격은 얼마인가요?',
     a: '친환경 그래픽 노면표시재는 기준가 132,000원/㎡, 친환경 그래픽 직물시트는 88,000원/㎡입니다. 노란발자국은 전면형 600,000원부터, 우측면형 400,000원부터, 아이타존(승하차 안전구역)은 1,500,000원부터입니다. 모두 부가세 포함입니다. 수량·규격·현장 조건에 따라 달라지므로 정확한 금액은 맞춤 견적으로 안내해 드립니다.',
+  },
+  {
+    q: '문구 스티커를 한 장만 살 수도 있나요?',
+    a: `네. ${STICKERS.map((s) => s.name).join('·')} 같은 문구 스티커는 견적 없이 네이버 스마트스토어와 쿠팡에서 한 장부터 주문하실 수 있습니다. ${STICKER_FACT}합니다.`,
   },
   {
     q: '노란발자국은 어디에 설치하는 표시인가요?',
@@ -94,6 +101,8 @@ const PLACES = [
   { img: 'place-trail', place: '공원과 산책길', to: '콘텐츠 제안서', href: '#contents', pos: '50% 100%' },
   { img: 'place-festival', place: '축제와 행사장', to: '축제·행사 안내', href: '/festival', pos: '62% 100%' },
 ]
+
+const COUPANG = site.stores.find((s) => s.label === '쿠팡')
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -229,6 +238,51 @@ export default function ProductsPage() {
               다른 구매 방법
             </Link>
           </div>
+        </Container>
+      </section>
+
+      {/* 한 장부터 사는 문구 스티커(2026-12-23) — 두 가게에서 실제로 가장 많이 팔리는 것인데 이 쪽에는 ㎡ 값과 견적 길만 있었다 */}
+      <section id="stickers" aria-labelledby="stickers-title" className="scroll-mt-24">
+        <Container className="grid gap-x-12 gap-y-9 py-16 sm:py-20 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <h2 id="stickers-title" className="text-3xl font-extrabold leading-[1.2] tracking-tight text-ink sm:text-4xl">
+              한 장부터 사는
+              <br />
+              문구 스티커
+            </h2>
+            <p className="mt-4 max-w-md leading-relaxed text-ink-soft">
+              {STICKER_SIZE} 한 장에 <strong className="font-bold text-ink">{STICKER_PRICE.toLocaleString('ko-KR')}원</strong>(부가세 포함)입니다. 견적 없이 스토어에서 바로 주문하시면 5영업일 안에
+              택배로 보내고, {FREE_SHIPPING_FROM.toLocaleString('ko-KR')}원부터는 배송비가 없습니다.
+            </p>
+            <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+              <a
+                href={smartstoreUrl()}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex h-12 items-center justify-center rounded-full bg-teal-700 px-6 text-[15px] font-semibold text-white transition hover:bg-teal"
+              >
+                스마트스토어에서 모두 보기
+              </a>
+              <a href={COUPANG?.href} target="_blank" rel="noopener noreferrer" className="link-underline inline-flex min-h-11 items-center font-semibold text-teal-700">
+                쿠팡에서 사기
+              </a>
+            </div>
+          </div>
+          <ul className="grid gap-x-6 gap-y-6 sm:grid-cols-2 lg:col-span-8">
+            {STICKERS.map((s) => (
+              <li key={s.no}>
+                <a href={smartstoreUrl(s.no)} target="_blank" rel="noopener noreferrer" className="group block">
+                  <span className="block overflow-hidden rounded-[3px] shadow-[0_1px_2px_rgba(15,31,45,.18),0_8px_18px_-8px_rgba(15,31,45,.28)] transition duration-300 ease-out group-hover:-translate-y-0.5">
+                    <Image src={`/products/stickers/${s.img}.webp`} alt={`${s.name} 바닥 스티커 도안`} width={900} height={150} sizes="(min-width: 1024px) 370px, (min-width: 640px) 46vw, 92vw" className="block w-full" />
+                  </span>
+                  <span className="mt-2.5 flex flex-wrap items-baseline gap-x-2.5 text-[15px]">
+                    <span className="font-bold text-ink underline-offset-4 group-hover:underline">{s.name}</span>
+                    <span className="text-ink-soft">{s.place}</span>
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
         </Container>
       </section>
 

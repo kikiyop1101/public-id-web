@@ -67,6 +67,7 @@ export const SEARCH_INDEX: SearchEntry[] = [
   { label: "이용약관·환불정책", href: "/terms", group: "회사소개", desc: "상품·우리회사OS 구매 약관과 배송·교환·반품·환불 규정", keywords: "이용약관 약관 환불 환불정책 청약철회 취소 결제 반품 규정" },
   { label: "상담·견적 문의", href: "/contact", group: "회사소개", desc: "상담·견적 문의 — 영업일 기준 빠른 회신", keywords: "문의 상담 연락 전화 이메일 컨택" },
   // 스토어(외부)
+  { label: "문구 스티커 한 장부터 사기", href: "/products#stickers", group: "스토어", desc: "단차주의·계단주의·미끄럼주의 등 600×100mm 한 장 12,000원", keywords: "단차주의 계단주의 미끄럼주의 추락주의 신발장 뛰지마시오 금연 금연구역 흡연구역 지게차 바닥스티커 스티커 한장 낱장 낱개 구매 사기 논슬립 스토어 쿠팡 택배 발빠짐 손잡이 방화셔터" },
   { label: "네이버 스마트스토어", href: "https://smartstore.naver.com/public-id", group: "스토어", desc: "네이버에서 바로 구매", keywords: "스마트스토어 네이버 구매 쇼핑", external: true },
   { label: "네이버 블로그", href: "https://blog.naver.com/public-id", group: "소식", desc: "네이버 블로그 최신 글", keywords: "네이버 블로그", external: true },
 ];
