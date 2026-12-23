@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { track } from '@vercel/analytics'
 import { cn } from '@/lib/cn'
+import pins from './pins.module.css'
 import {
   QUESTIONS,
   STORAGE_KEY,
@@ -66,49 +67,54 @@ function useCountUp(target: number, run: boolean) {
   return v
 }
 
-/** 항목별 점수 레이더(8축) — teal 하나 + 회색 그리드 */
-function Radar({ values }: { values: number[] }) {
-  const n = values.length
-  const cx = 160, cy = 160, r = 120
-  const pt = (i: number, ratio: number) => {
-    const a = -Math.PI / 2 + (Math.PI * 2 * i) / n
-    return [cx + Math.cos(a) * r * ratio, cy + Math.sin(a) * r * ratio] as const
-  }
-  const ring = (ratio: number) =>
-    Array.from({ length: n }, (_, i) => pt(i, ratio).join(',')).join(' ')
-  const poly = values.map((v, i) => pt(i, Math.max(0.04, v / 100)).join(',')).join(' ')
+/** 점수 단계 색 — 아래 '먼저 손볼 곳'의 점수 색과 같은 기준(50·80) */
+const pinColor = (v: number) => (v < 50 ? '#b5322e' : v < 80 ? '#a4520f' : '#1e7a46')
+
+// 학교 앞 횡단보도 그림 속 여덟 자리(그림 안 %). 그림과 자리는 components/guide/render/render.mjs street가 함께 만든다
+const STREET = '/safety-score/street.webp'
+const PINS: Record<string, readonly [number, number]> = {
+  wait: [67.8, 63.7],
+  bollard: [54, 30.3],
+  marking: [47.9, 50.4],
+  sign: [30.8, 56.7],
+  parking: [18.7, 49.5],
+  night: [61.7, 13.2],
+  obstacle: [85.8, 52.5],
+  manage: [49.6, 70.5],
+}
+
+// 어두운 차도 위에서도 읽히게 글자 둘레에 두르는 흰 테
+const HALO = '2px 0 #fff,-2px 0 #fff,0 2px #fff,0 -2px #fff,1.4px 1.4px #fff,-1.4px 1.4px #fff,1.4px -1.4px #fff,-1.4px -1.4px #fff'
+
+/** 항목별 점수 — 학교 앞 횡단보도 그림 위, 그 항목을 살피는 자리에 점수를 꽂는다 */
+function StreetScore({ values }: { values: number[] }) {
   return (
-    <svg viewBox="0 0 320 320" className="mx-auto w-full max-w-[320px]" role="img" aria-label="항목별 점수 레이더 차트">
-      {[0.25, 0.5, 0.75, 1].map((k) => (
-        <polygon key={k} points={ring(k)} fill="none" stroke="#e4eaeb" strokeWidth="1" />
-      ))}
-      {Array.from({ length: n }, (_, i) => {
-        const [x, y] = pt(i, 1)
-        return <line key={i} x1={cx} y1={cy} x2={x} y2={y} stroke="#e4eaeb" strokeWidth="1" />
-      })}
-      <polygon points={poly} fill="#069CBB" fillOpacity="0.18" stroke="#0b6c7d" strokeWidth="2.5" strokeLinejoin="round" />
-      {values.map((v, i) => {
-        const [x, y] = pt(i, Math.max(0.04, v / 100))
-        return <circle key={i} cx={x} cy={y} r="4" fill="#0b6c7d" />
-      })}
-      {QUESTIONS.map((q, i) => {
-        const [x, y] = pt(i, 1.19)
-        return (
-          <text
-            key={q.id}
-            x={x}
-            y={y}
-            textAnchor="middle"
-            dominantBaseline="middle"
-            fontSize="11.5"
-            fontWeight="600"
-            fill="#57636b"
+    <div className="relative -mx-4 aspect-[5/4] sm:mx-0" role="img" aria-label="학교 앞 횡단보도 그림 위에 여덟 항목의 점수를 표시한 그림. 항목별 점수는 아래 목록과 같습니다.">
+      {/* 결과가 나온 뒤에만 뜨는 그림 한 장(100KB) */}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={STREET} alt="" width={1200} height={960} className="absolute inset-0 h-full w-full" />
+      {QUESTIONS.map((q, i) => (
+        <span
+          key={q.id}
+          className={cn(pins.pin, 'absolute flex -translate-x-1/2 -translate-y-full flex-col items-center')}
+          style={{ left: `${PINS[q.id][0]}%`, top: `${PINS[q.id][1]}%`, animationDelay: `${120 + i * 70}ms` }}
+        >
+          <span
+            className="whitespace-nowrap text-[11px] font-bold leading-none text-ink sm:text-[13px]"
+            style={{ textShadow: HALO }}
           >
             {q.axis}
-          </text>
-        )
-      })}
-    </svg>
+          </span>
+          <span
+            className="mt-1 grid h-7 min-w-7 place-items-center rounded-full px-1 font-display text-xs font-bold leading-none text-white ring-2 ring-white sm:h-9 sm:min-w-9 sm:text-sm"
+            style={{ background: pinColor(values[i]) }}
+          >
+            {values[i]}
+          </span>
+          <span className="-mt-px h-2 w-[3px] rounded-b-full sm:h-3" style={{ background: pinColor(values[i]) }} />
+        </span>
+      ))}
+    </div>
   )
 }
 
@@ -130,70 +136,90 @@ async function renderCard(score: number, grade: Grade, axes: number[]): Promise<
   grad.addColorStop(1, '#069CBB')
   g.fillStyle = grad
   g.fillRect(0, 0, W, 12)
-  // 로고(실패해도 카드는 만든다)
-  await new Promise<void>((res) => {
-    const img = new Image()
-    img.onload = () => {
-      const h = 46
-      g.drawImage(img, 72, 64, (img.width / img.height) * h, h)
-      res()
-    }
-    img.onerror = () => res()
-    img.src = '/logo.png'
-  })
-  g.fillStyle = '#0b6c7d'
-  g.font = `600 22px ${sans}`
-  g.fillText('SAFETY SCORE', 72, 168)
+  // 로고·그림(실패해도 카드는 만든다)
+  const load = (src: string) =>
+    new Promise<HTMLImageElement | null>((res) => {
+      const img = new Image()
+      img.onload = () => res(img)
+      img.onerror = () => res(null)
+      img.src = src
+    })
+  const [logo, street] = await Promise.all([load('/logo.png'), load(STREET)])
+  if (logo) g.drawImage(logo, 72, 60, (logo.width / logo.height) * 46, 46)
   g.fillStyle = '#0F172A'
   g.font = `800 60px ${sans}`
-  g.fillText('우리 동네 안전 점수', 72, 240)
-  // 점수
-  g.font = `800 220px ${sans}`
+  g.fillText('우리 동네 안전 점수', 72, 196)
+  // 점수와 등급
+  g.font = `800 200px ${sans}`
   g.fillStyle = GRADE_COLOR[grade.key].hex
-  g.fillText(String(score), 72, 470)
+  g.fillText(String(score), 66, 396)
   const scoreW = g.measureText(String(score)).width
   g.font = `700 44px ${sans}`
   g.fillStyle = '#57636b'
-  g.fillText('/ 100', 72 + scoreW + 18, 470)
-  // 등급 배지
+  g.fillText('/ 100', 72 + scoreW + 18, 396)
   g.font = `800 40px ${sans}`
   const label = grade.label
   const lw = g.measureText(label).width + 60
   g.fillStyle = GRADE_COLOR[grade.key].hex
   g.beginPath()
-  g.roundRect(72, 512, lw, 72, 36)
+  g.roundRect(72, 432, lw, 72, 36)
   g.fill()
   g.fillStyle = '#ffffff'
-  g.fillText(label, 102, 562)
-  // 항목 막대
-  const top = 660
-  const rowH = 66
+  g.fillText(label, 102, 482)
+  // 학교 앞 횡단보도 그림과 여덟 자리의 점수
+  const sx = 130, sy = 326, sw = 920, sh = 736
+  if (street) {
+    g.drawImage(street, sx, sy, sw, sh)
+    QUESTIONS.forEach((q, i) => {
+      const x = sx + (PINS[q.id][0] / 100) * sw
+      const y = sy + (PINS[q.id][1] / 100) * sh
+      g.fillStyle = pinColor(axes[i])
+      g.fillRect(x - 3, y - 18, 6, 18)
+      g.beginPath()
+      g.arc(x, y - 44, 32, 0, Math.PI * 2)
+      g.fillStyle = '#ffffff'
+      g.fill()
+      g.beginPath()
+      g.arc(x, y - 44, 28, 0, Math.PI * 2)
+      g.fillStyle = pinColor(axes[i])
+      g.fill()
+      g.textAlign = 'center'
+      g.fillStyle = '#ffffff'
+      g.font = `800 25px ${sans}`
+      g.fillText(String(axes[i]), x, y - 35)
+      g.font = `700 25px ${sans}`
+      g.lineWidth = 8
+      g.lineJoin = 'round'
+      g.strokeStyle = '#f1f1f0'
+      g.strokeText(q.axis, x, y - 86)
+      g.fillStyle = '#0F172A'
+      g.fillText(q.axis, x, y - 86)
+      g.textAlign = 'left'
+    })
+  }
+  // 항목 목록(두 줄로 네 개씩)
   QUESTIONS.forEach((q, i) => {
-    const y = top + i * rowH
+    const x = i < 4 ? 72 : 564
+    const y = 1064 + (i % 4) * 42
+    g.fillStyle = pinColor(axes[i])
+    g.beginPath()
+    g.arc(x + 9, y - 9, 9, 0, Math.PI * 2)
+    g.fill()
     g.fillStyle = '#0F172A'
     g.font = `600 28px ${sans}`
-    g.fillText(q.axis, 72, y + 30)
-    g.fillStyle = '#dde3e5'
-    g.beginPath()
-    g.roundRect(300, y + 8, 640, 26, 13)
-    g.fill()
-    g.fillStyle = '#069CBB'
-    g.beginPath()
-    g.roundRect(300, y + 8, Math.max(26, (640 * axes[i]) / 100), 26, 13)
-    g.fill()
-    g.fillStyle = '#57636b'
-    g.font = `700 26px ${sans}`
+    g.fillText(q.axis, x + 32, y)
+    g.font = `800 28px ${sans}`
     g.textAlign = 'right'
-    g.fillText(String(axes[i]), 1008, y + 30)
+    g.fillText(String(axes[i]), x + 444, y)
     g.textAlign = 'left'
   })
   // 푸터
   g.fillStyle = '#57636b'
   g.font = `500 26px ${sans}`
-  g.fillText('통학로 8개 항목 자가진단 · 퍼블릭아이디', 72, 1250)
+  g.fillText('통학로 8개 항목 자가진단 · 퍼블릭아이디', 72, 1262)
   g.fillStyle = '#0b6c7d'
   g.font = `700 28px ${sans}`
-  g.fillText('www.public-id.co.kr/safety-score', 72, 1294)
+  g.fillText('www.public-id.co.kr/safety-score', 72, 1304)
   return new Promise((res) => c.toBlob((b) => res(b), 'image/png'))
 }
 
@@ -503,11 +529,14 @@ export default function SafetyScoreClient() {
               )}
             </div>
             <div className="rounded-3xl border border-line bg-cloud/60 p-6 sm:p-8">
-              <Radar values={axes} />
+              <StreetScore values={axes} />
               <ul className="mt-4 grid grid-cols-2 gap-x-6 gap-y-2 text-sm sm:grid-cols-4 lg:grid-cols-2">
                 {QUESTIONS.map((q, i) => (
                   <li key={q.id} className="flex items-baseline justify-between gap-2 border-b border-line py-1.5">
-                    <span className="text-ink-soft">{q.axis}</span>
+                    <span className="text-ink-soft">
+                      <span className="mr-2 inline-block h-2.5 w-2.5 rounded-full" style={{ background: pinColor(axes[i]) }} aria-hidden />
+                      {q.axis}
+                    </span>
                     <span className="font-display font-semibold text-ink">{axes[i]}</span>
                   </li>
                 ))}

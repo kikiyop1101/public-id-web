@@ -1,0 +1,12 @@
+import { loadTex } from "./kit.js";
+import { scene, SIZE } from "./steps.js";
+let cur = null, last = -1;
+window.step = async (i, art) => { cur?.S.dispose(); cur = scene(i, await loadTex(art)); last = i; return { frames: cur.frames, size: SIZE }; };
+window.frame = (t, type = "image/jpeg", q = 0.95) => { cur.draw(t); return cur.S.shoot((g) => cur.over?.(g)).toDataURL(type, q); };
+window.run = async ({ i, ts, art, tiles }) => { if (tiles) return window.sheetOf(art); await window.step(i, art); const c = document.createElement("canvas"), n = ts.length; c.width = SIZE[0] * Math.min(n, 2); c.height = SIZE[1] * Math.ceil(n / 2); const g = c.getContext("2d"); for (let k = 0; k < n; k++) { if (cur.k !== undefined) for (let u = 0; u < ts[k]; u += 0.02) cur.draw(u); cur.draw(ts[k]); g.drawImage(cur.S.shoot((x) => cur.over?.(x)), (k % 2) * SIZE[0], Math.floor(k / 2) * SIZE[1]); } return c.toDataURL("image/png"); };
+import { tile, NAMES } from "./tiles.js";
+window.tiles = async (art) => { const a = await loadTex(art); return NAMES.map((n) => [n, tile(n, a).toDataURL("image/webp", 0.86)]); };
+window.sheetOf = async (art) => { const a = await loadTex(art), c = document.createElement("canvas"); c.width = 420 * 4; c.height = 380 * 4; const g = c.getContext("2d"); g.fillStyle = "#f7f9f8"; g.fillRect(0, 0, c.width, c.height); NAMES.forEach((n, i) => g.drawImage(tile(n, a), (i % 4) * 420, Math.floor(i / 4) * 380)); return c.toDataURL("image/png"); };
+import { street } from "./street.js";
+const font = async () => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"; document.head.append(l); await new Promise((r) => (l.onload = r)); };
+window.street = async () => { await font(); await document.fonts.load('800 100px "Pretendard Variable"', "어린이보호구역"); const { c, pins } = await street(); return { u: c.toDataURL("image/webp", 0.86), pins }; };

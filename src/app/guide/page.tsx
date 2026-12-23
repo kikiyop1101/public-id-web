@@ -5,6 +5,8 @@ import Container from "@/components/Container";
 import Reveal from "@/components/Reveal";
 import Button from "@/components/Button";
 import BreadcrumbLd from "@/components/BreadcrumbLd";
+import StepFigure from "@/components/guide/StepFigure";
+import ConditionFigure, { WinterFigure } from "@/components/guide/ConditionFigures";
 
 export const metadata: Metadata = pageMeta({
   title: "노면표시재 부착 가이드 — 시공 조건·4단계",
@@ -26,21 +28,25 @@ const steps = [
     n: "1단계",
     t: "위치 선정",
     d: "붙이기 전에 실제 자리에 대어 보고 보행 동선과 시선 방향을 확인합니다. 한 번 붙이면 옮기기 어려우므로 이 단계에서 충분히 결정하고, 가장자리에 표시를 남깁니다.",
+    alt: "장갑 낀 손으로 시트를 아스팔트 바닥에 대어 보며 자리를 맞추고, 네 귀퉁이에 분필로 ㄱ자 표시를 남기는 그림",
   },
   {
     n: "2단계",
     t: "청소",
     d: "모래·먼지·작은 돌을 쓸어내고 기름기는 닦아냅니다. 이물질이 남은 자리부터 들뜨기 시작하므로, 부착력의 대부분이 이 단계에서 결정됩니다.",
+    alt: "빗자루로 모래와 작은 돌을 쓸어내고, 다른 손은 헝겊으로 바닥의 기름기를 닦는 그림",
   },
   {
     n: "3단계",
     t: "이형지 제거 후 부착",
     d: "뒷면 이형지를 벗기고 표시해 둔 자리에 한쪽 끝부터 천천히 붙입니다. 가운데에서 바깥으로 쓸어내리듯 눌러 공기를 빼고, 큰 시트는 두 사람이 양쪽을 잡습니다.",
+    alt: "시트 뒷면의 이형지를 벗기면서 왼쪽 끝부터 손으로 눌러 붙여 가는 그림",
   },
   {
     n: "4단계",
     t: "고무망치 밀착",
     d: "노면의 요철을 따라 붙도록 두드립니다. 들뜸은 늘 가장자리에서 시작되므로 모서리와 가장자리를 특히 꼼꼼히 두드립니다.",
+    alt: "고무망치로 시트의 모서리와 가장자리를 두드리는 그림. 단면을 키운 원 안에서 시트가 노면의 요철을 따라 내려앉는다",
   },
 ];
 
@@ -172,9 +178,12 @@ export default function GuidePage() {
           <Reveal className="mt-12">
             <dl className="divide-y divide-line border-y border-line">
               {conditions.map((c) => (
-                <div key={c.k} className="grid gap-2 py-5 sm:grid-cols-[200px_1fr] sm:gap-8">
+                <div key={c.k} className="grid gap-2 py-6 sm:grid-cols-[200px_1fr] sm:gap-x-8 lg:grid-cols-[180px_minmax(0,1fr)_560px] lg:items-center">
                   <dt className="font-semibold text-ink">{c.k}</dt>
                   <dd className="leading-relaxed text-ink-soft">{c.v}</dd>
+                  <dd className="mt-3 sm:col-start-2 lg:col-start-3 lg:mt-0">
+                    <ConditionFigure k={c.k} />
+                  </dd>
                 </div>
               ))}
             </dl>
@@ -193,19 +202,15 @@ export default function GuidePage() {
               따뜻한 계절이라면 이 네 단계로 시공이 끝납니다.
             </p>
           </Reveal>
-          <ol className="mt-12 space-y-px">
+          <ol className="mt-12 grid gap-x-8 gap-y-14 md:grid-cols-2">
             {steps.map((s, i) => (
-              <Reveal
-                key={s.n}
-                as="li"
-                delay={i * 70}
-                className="grid gap-3 border-t border-line py-8 sm:grid-cols-[88px_1fr] sm:gap-10"
-              >
-                <span className="text-base font-bold text-teal-700">{s.n}</span>
-                <div>
-                  <h3 className="text-xl font-bold text-ink">{s.t}</h3>
-                  <p className="mt-3 max-w-3xl leading-relaxed text-ink-soft">{s.d}</p>
-                </div>
+              <Reveal key={s.n} as="li" delay={(i % 2) * 70}>
+                <StepFigure step={(i + 1) as 1 | 2 | 3 | 4} alt={s.alt} />
+                <h3 className="mt-6 flex items-baseline gap-3 text-xl font-bold text-ink">
+                  <span className="text-base text-teal-700">{s.n}</span>
+                  {s.t}
+                </h3>
+                <p className="mt-3 leading-relaxed text-ink-soft">{s.d}</p>
               </Reveal>
             ))}
           </ol>
@@ -226,9 +231,12 @@ export default function GuidePage() {
           <Reveal className="mt-12">
             <dl className="divide-y divide-line border-y border-line">
               {winter.map((w) => (
-                <div key={w.k} className="grid gap-2 py-5 sm:grid-cols-[200px_1fr] sm:gap-8">
+                <div key={w.k} className="grid grid-cols-[1fr_104px] gap-x-4 gap-y-2 py-5 sm:grid-cols-[200px_1fr_190px] sm:items-center sm:gap-8">
                   <dt className="font-semibold text-ink">{w.k}</dt>
-                  <dd className="leading-relaxed text-ink-soft">{w.v}</dd>
+                  <dd className="col-start-1 leading-relaxed text-ink-soft sm:col-start-2">{w.v}</dd>
+                  <dd className="col-start-2 row-span-2 row-start-1 self-center empty:hidden sm:col-start-3 sm:row-span-1">
+                    <WinterFigure k={w.k} />
+                  </dd>
                 </div>
               ))}
             </dl>

@@ -1,0 +1,100 @@
+// 부착 4단계 장면. scene(i, art) → { S, frames, draw(t 0~1) } — t=1이 정지 그림(움직임 줄이기에서도 이것만으로 읽힌다).
+import { T, C, V, mat, mesh, cyl, clamp, lerp, ease, seg, rng, canvas, hand, block, sheet, mallet, broom, stage } from "./kit.js";
+const W = 1120, H = 800, HX = 3, HZ = 0.5;   // 시트 반 길이·반 폭(600×100mm)
+const view = { size: 10.6, at: [0.1, 0.05, 0.42], az: 0.3, el: 0.86 };
+export const decal = (tex, w, d, x, z, y = 0.006, o = {}) => { const m = new T.Mesh(new T.PlaneGeometry(w, d), new T.MeshStandardMaterial({ map: tex, transparent: true, roughness: 0.95, polygonOffset: true, polygonOffsetFactor: -2, ...o })); m.rotation.x = -Math.PI / 2; m.position.set(x, y, z); m.receiveShadow = true; return m; };
+const flat = (g, x, y, z, yaw = 0, pitch = 0, roll = 0) => { g.rotation.order = "YZX"; g.rotation.set(roll, Math.PI / 2 + yaw, pitch); g.position.set(x, y, z); };
+export const clutch = (g, point, axis, hint, off = [0.6, -0.33]) => {   // 주먹으로 막대를 쥔다. axis = 엄지 쪽으로 나가는 막대 방향
+  const z = axis.clone().normalize().negate(), x = hint.clone().addScaledVector(z, -hint.dot(z)).normalize(), y = z.clone().cross(x); g.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(x, y, z)); g.position.copy(point).addScaledVector(x, -off[0]).addScaledVector(y, -off[1]); };
+
+/* 분필 표시: 시트 네 귀퉁이의 ㄱ자. k = 그어진 만큼 */
+function marks() {
+  const q = 150, one = (k, sx, sz) => { const g = one.c.getContext("2d"), r = rng(5 + sx * 3 + sz); g.clearRect(0, 0, q, q); g.fillStyle = "#fff"; const L = 104, a = clamp(k * 2) * L, b = clamp(k * 2 - 1) * L, o = 22; const dot = (x, y) => { if (r() < 0.86) { g.globalAlpha = 0.6 + r() * 0.4; g.fillRect(x + r() * 9 - 4.5, y + r() * 9 - 4.5, 1.5 + r() * 2.5, 1.5 + r() * 2.5); } }; for (let i = 0; i < a * 16; i++) dot(o + L - i / 16, o); for (let i = 0; i < b * 0.62 * 16; i++) dot(o, o + i / 16); };
+  return [[-1, -1], [-1, 1], [1, -1], [1, 1]].map(([sx, sz]) => { const c = document.createElement("canvas"); c.width = c.height = q; const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; const m = decal(t, 0.9, 0.9, sx * (HX + 0.12 - 0.31), sz * (HZ + 0.12 - 0.31) * 1); m.scale.set(-sx, -sz, 1); m.material.side = T.DoubleSide; m.position.x = sx * (HX + 0.1) - sx * 0.32; m.position.z = sz * (HZ + 0.1) - sz * 0.32; m.userData.set = (k) => { one.c = c; one(k, sx, sz); t.needsUpdate = true; m.visible = k > 0; }; m.userData.set(1); return m; });
+}
+function base(o = {}) { const S = stage(W, H, { ...view, ...o }); S.floor.position.y = -1.1; S.s.add(block("asphalt", 9.2, 1.1, 5.2)); return S; }
+
+const make = [
+  /* 1단계 위치 선정: 시트를 대어 보며 자리를 맞추고, 귀퉁이에 분필 표시 */
+  (art) => {
+    const S = base(), sh = sheet(art), g = new T.Group(); g.add(sh); S.s.add(g);
+    const L = hand("flat", { side: "L", arm: [-1, 0.34, 0.12] }), R = hand("pinch", { side: "R", arm: [-1, 0.3, -0.1] }), ck = cyl(0.07, 0.075, 1.0, mat("#fbfbf8", { roughness: 0.95 }), 0, 0, 0, 24), mk = marks(), cd = V(0.8, -0.58, -0.1).normalize(); S.s.add(L, R, ...mk); R.add(ck);
+    { const a = R.userData.tips[0], b = R.userData.tips[4], c = a.clone().lerp(b, 0.5); ck.position.copy(c).addScaledVector(cd, 0.24); ck.quaternion.setFromUnitVectors(V(0, -1, 0), cd); }
+    // 걸어오는 쪽 → 보는 쪽
+    const arrow = canvas(300, 760, (c) => { c.strokeStyle = "#fff"; c.lineWidth = 30; c.lineCap = "round"; c.lineJoin = "round"; c.setLineDash([70, 62]); c.beginPath(); c.moveTo(150, 730); c.lineTo(150, 130); c.stroke(); c.setLineDash([]); c.beginPath(); c.moveTo(60, 140); c.lineTo(150, 40); c.lineTo(240, 140); c.stroke(); }); const ar = [decal(arrow, 0.95, 2.4, 0.55, -1.35, 0.005, { color: C.teal, emissive: C.teal, emissiveIntensity: 0.35 })]; ar.forEach((a) => (a.renderOrder = 1)); S.s.add(...ar);
+    const tip = R.userData.tips[0].clone().lerp(R.userData.tips[4], 0.5).addScaledVector(cd, 0.74);
+    return { S, frames: 132, draw(t) {
+      const a = seg(t, 0.02, 0.3), b = seg(t, 0.24, 0.42), yaw = lerp(0.2, -0.035, a) + 0.035 * b, x = lerp(-0.75, 0.1, a) - 0.1 * b, z = lerp(0.62, -0.05, a) + 0.05 * b; g.rotation.y = yaw; g.position.set(x, 0.004, z);
+      const c = Math.cos(yaw), s = Math.sin(yaw), hx = -2.35, hz = 0.5; flat(L, x + hx * c + hz * s, 0.3, z - hx * s + hz * c + 0.28, -0.06 + yaw * 0.7, -0.03);
+      ar[0].material.opacity = seg(t, 0.3, 0.46); mk[0].userData.set(seg(t, 0.4, 0.5)); mk[1].userData.set(seg(t, 0.46, 0.56));
+      const k1 = clamp((t - 0.56) / 0.13), k2 = clamp((t - 0.77) / 0.13); mk[2].userData.set(k1); mk[3].userData.set(k2);   // 오른쪽 두 귀퉁이를 분필이 긋는다
+      const P = (sz, k) => { const X = HX + 0.1, Z = sz * (HZ + 0.1), q = clamp(k * 2), w = clamp(k * 2 - 1); return V(X - 0.62 * (1 - q), 0, Z - sz * 0.62 * w); };
+      const p = V(6.4, 1.6, 2.6), i = seg(t, 0.42, 0.56), m = seg(t, 0.69, 0.77), o = seg(t, 0.91, 1); let q = P(-1, k1).lerp(P(1, k2), m); q.y = Math.sin(m * Math.PI) * 0.35; q = p.lerp(q, i); q.y += Math.sin(i * Math.PI) * 0.4; q.add(V(0.34 * o, 0.16 * o, 0.3 * o));
+      flat(R, 0, 0, 0, 1.02, -0.16, -0.22); R.updateMatrixWorld(); const off = tip.clone().applyQuaternion(R.quaternion); R.position.copy(q.sub(off));
+    } };
+  },
+  /* 2단계 청소: 쓸어내고, 기름기는 닦아낸다 */
+  () => {
+    const S = base(), mk = marks(); S.s.add(...mk); const r = rng(8);
+    const c = document.createElement("canvas"); c.width = 1380; c.height = 780; const dt = new T.CanvasTexture(c); dt.colorSpace = T.SRGBColorSpace; dt.anisotropy = 8; const dust0 = document.createElement("canvas"); dust0.width = 1380; dust0.height = 780; { const g = dust0.getContext("2d"), q = rng(4); for (let i = 0; i < 260; i++) { const x = q() * 1380, y = q() * 780, s = 40 + q() * 130, a = g.createRadialGradient(x, y, 0, x, y, s); a.addColorStop(0, "rgba(206,186,150,.2)"); a.addColorStop(1, "rgba(206,186,150,0)"); g.fillStyle = a; g.fillRect(x - s, y - s, s * 2, s * 2); } for (let i = 0; i < 26000; i++) { g.fillStyle = ["rgba(226,208,174,.85)", "rgba(190,168,130,.8)", "rgba(240,228,204,.8)"][Math.floor(q() * 3)]; const s = 0.8 + q() * 2.2; g.fillRect(q() * 1380, q() * 780, s, s); } }
+    const film = decal(dt, 9.2, 5.2, 0, 0, 0.008, { roughness: 1 }); film.renderOrder = 2; S.s.add(film);
+    const oil = decal(canvas(256, 256, (g) => { const q = rng(2), a = g.createRadialGradient(128, 128, 20, 128, 128, 118); a.addColorStop(0, "rgba(10,16,22,.86)"); a.addColorStop(0.7, "rgba(8,12,18,.8)"); a.addColorStop(1, "rgba(8,12,18,0)"); g.fillStyle = a; g.beginPath(); for (let i = 0; i <= 40; i++) { const u = (i / 40) * 6.283, s = 92 + Math.sin(u * 3 + 1) * 14 + Math.sin(u * 5) * 8; g.lineTo(128 + Math.cos(u) * s, 128 + Math.sin(u) * s * 0.8); } g.fill(); }), 1.5, 1.35, -1.75, 0.02, 0.01, { roughness: 0.12, metalness: 0.3 }); oil.renderOrder = 3; S.s.add(oil);
+    const geo = new T.IcosahedronGeometry(1, 1), N = 190, st = []; for (let i = 0; i < N; i++) { const s = i < 26 ? 0.075 + r() * 0.07 : 0.022 + r() * 0.035; const m = mesh(geo, mat(["#b9b1a2", "#8e8a82", "#cfc4ae", "#a59a86", "#77787a"][i % 5], { roughness: 0.9 })); m.scale.set(s * (0.8 + r() * 0.5), s * (0.6 + r() * 0.3), s * (0.8 + r() * 0.5)); m.rotation.set(r() * 6, r() * 6, r() * 6); m.userData = { x: -4.2 + r() * 8.2, z: -2.3 + r() * 4.6, s, j: r(), j2: r(), sp: 1 + r() * 2 }; st.push(m); S.s.add(m); }
+    const lf = []; for (let i = 0; i < 3; i++) { const sp = new T.Shape(); sp.moveTo(0, -0.2); sp.bezierCurveTo(0.16, -0.08, 0.13, 0.13, 0, 0.23); sp.bezierCurveTo(-0.13, 0.13, -0.16, -0.08, 0, -0.2); const g = new T.ShapeGeometry(sp, 10), p = g.attributes.position; for (let k = 0; k < p.count; k++) p.setZ(k, p.getX(k) ** 2 * 2.6 + p.getY(k) ** 2 * 0.5); g.computeVertexNormals(); const m = mesh(g, mat(["#8a5a2c", "#a06a34", "#7b4a26"][i], { side: T.DoubleSide, roughness: 0.85 })); m.userData = { x: [-2.4, -0.6, 1.1, 0.4][i], z: [-0.45, 0.35, -0.2, 0.62][i], j: 0.2 + i * 0.2, r: i * 1.7 }; lf.push(m); S.s.add(m); }
+    const B = broom(), R = hand("fist", { side: "R", arm: [-1, 0.12, -0.1] }), L = hand("flat", { side: "L", arm: [-1, 0.34, 0.12] }); S.s.add(B, R, L);
+    const rag = mesh((() => { const g = new T.PlaneGeometry(1.75, 1.55, 60, 54), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), q = Math.max(Math.abs(x) / 0.875, Math.abs(y) / 0.775); p.setZ(i, 0.05 + (1 - q ** 4) * 0.045 + (Math.sin(x * 9 + y * 3) * 0.02 + Math.sin(y * 11 - x * 4) * 0.018) * q); p.setX(i, x + Math.sin(y * 7) * 0.035 * q); p.setY(i, y + Math.sin(x * 6) * 0.035 * q); } g.rotateX(-Math.PI / 2); g.computeVertexNormals(); return g; })(), mat("#7fc4d2", { side: T.DoubleSide, roughness: 0.96 })); S.s.add(rag);
+    const z0 = -1.25, z1 = 1.2;
+    return { S, frames: 138, draw(t) {
+      const sw = clamp((t - 0.04) / 0.72), n = 4, u = sw * n, i = Math.min(n - 1, Math.floor(u)), f = u - i, stroke = f < 0.62 ? ease(f / 0.62) : 1, back = f < 0.62 ? 0 : Math.sin(((f - 0.62) / 0.38) * Math.PI), X = (k) => lerp(-3.5, 3.05, k), hi = X((i + stroke) / n), done = sw >= 1, bx = hi - (done ? 0 : back * 0.9), up = done ? 0 : back * 0.32;
+      const g = c.getContext("2d"); g.globalCompositeOperation = "source-over"; g.clearRect(0, 0, 1380, 780); g.drawImage(dust0, 0, 0); g.globalCompositeOperation = "destination-out"; const px = (x) => ((x + 4.6) / 9.2) * 1380, pz = (z) => ((z + 2.6) / 5.2) * 780, q = rng(6); for (let k = 0; k < 120; k++) { const z = lerp(z0, z1, k / 119), e = 26 * q(), a = 1 - Math.max(0, Math.abs(k / 119 - 0.5) - 0.42) * 9; g.fillStyle = `rgba(0,0,0,${clamp(a) * 0.95})`; g.fillRect(0, pz(z), Math.max(0, px(hi) - e), 5.2); } dt.needsUpdate = true;
+      for (const o of [...st, ...lf]) { const d = o.userData, inB = d.z > z0 + 0.05 && d.z < z1 - 0.05, front = hi + 0.16 + d.j * 0.62, mv = inB && d.x < front; const x = mv ? front : d.x, tr = mv ? clamp((front - d.x) / 1.2) : 0; o.position.set(x, 0, mv ? lerp(d.z, d.z * 0.72, tr) : d.z); const hop = mv && !done && f < 0.62 ? Math.abs(Math.sin((x + (d.j2 ?? d.j) * 9) * 5)) * 0.12 : 0; if (d.s) { o.position.y = d.s * 0.4 + hop + (mv ? (1 - d.j) * 0.1 * tr : 0); o.rotation.z = x * d.sp * 3; } else { o.rotation.set(-Math.PI / 2 + 0.12 + hop * 2, 0, d.r + (mv ? (front - d.x) * 0.9 : 0)); o.position.y = 0.06 + hop * 1.4 + (mv ? 0.1 * tr : 0); } }
+      const rest = seg(t, 0.78, 0.92), dir = V(0.66 - 0.05 * back, 0.7, 0.36).normalize(), y = 1.44 + up; B.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(dir, V(1, -dir.x / dir.y, 0).normalize(), dir.clone().cross(V(1, -dir.x / dir.y, 0).normalize()))); B.position.copy(V(bx, 0, 0.02 - 0.05 * rest)).addScaledVector(dir, 1.62).add(V(0, up + 0.02, 0)); B.userData.sway(done ? -0.28 * (1 - rest) - 0.12 : f < 0.62 ? -0.62 * Math.sin(ease(f / 0.62) * Math.PI * 0.9) : 0.2 * back);
+      clutch(R, B.position.clone().addScaledVector(dir, 1.3), dir.clone().negate(), V(-0.35, -0.2, -1));
+      const wi = seg(t, 0.4, 0.52), wk = clamp((t - 0.5) / 0.42), an = wk * Math.PI * 6, rad = 0.26 * Math.sin(Math.min(1, wk * 1.02) * Math.PI) ** 0.5, hx = lerp(-3.6, -1.72, wi) + Math.cos(an) * rad, hz = lerp(4.4, 0.42, wi) + Math.sin(an) * rad * 0.8; flat(L, hx, 0.36 + (1 - wi) * 0.8, hz, -0.08, -0.03); rag.position.set(hx - 0.02, (1 - wi) * 0.8, hz - 0.42); rag.rotation.y = 0.12; oil.material.opacity = 1 - seg(wk, 0.1, 0.92); oil.visible = oil.material.opacity > 0.01;
+    } };
+  },
+  /* 3단계 이형지를 벗기며 한쪽 끝부터 */
+  (art) => {
+    const S = base(), mk = marks(); S.s.add(...mk); const sh = sheet(art), ln = sheet(null, { back: "#eef3ec", thick: 0.012, d: 1.0 }); S.s.add(sh, ln); ln.material = [mat("#f3f1e4", { roughness: 0.55 }), mat("#cfe6ea", { roughness: 0.5 })];
+    const L = hand("flat", { side: "L", arm: [-1, 0.34, 0.1] }), R = hand("pinch", { side: "R", arm: [-1, 0.5, -0.3] }); S.s.add(L, R);
+    const RR = 1.9, A = 0.42, ds = 0.01, tb = [], ang = (q, w) => lerp(Math.min(A, q / RR), q < 1.5 ? 0.5 * Math.sin((q / 1.5) * Math.PI) : -0.24 * ease(q - 1.5), w);
+    const fit = (f) => { const w = seg(f, 1.3, 2.5); let x = -HX + f, y = 0.006; tb.length = 0; for (let q = 0; q <= 6.02 - f; q += ds) { tb.push([x, y]); const a = ang(q + ds / 2, w); x += Math.cos(a) * ds; y = Math.max(0.03 * Math.min(1, q), y + Math.sin(a) * ds); } };   // 아직 안 붙은 쪽의 옆모습
+    const path = (s, f) => { if (s <= f) return [-HX + s, 0.006]; const u = Math.min(tb.length - 1.001, (s - f) / ds), i = Math.floor(u), a = tb[i], b = tb[i + 1]; return [lerp(a[0], b[0], u - i), lerp(a[1], b[1], u - i)]; };
+    return { S, frames: 126, draw(t) {
+      const k = clamp((t - 0.05) / 0.87), f = lerp(0.75, 3.35, k * k * (3 - 2 * k) * 0.4 + k * 0.6); fit(f);
+      sh.userData.bend((s) => path(s, f));
+      // 이형지: 아직 붙은 앞쪽은 시트 뒷면을 따라가고, 떨어진 자리에서 아래로 말려 오른쪽으로 끌려 나온다
+      const p = f + 1.25, r = 0.2, P0 = path(p, f), a0 = ang(p - f, seg(f, 1.3, 2.5)), len = Math.min(6, p), n = V(Math.sin(a0), -Math.cos(a0), 0);
+      ln.userData.bend((s) => { const q = 6 - s; /* q: 벗긴 끝에서부터 */ const free = p; // 벗겨진 길이 = p
+        if (s > free) { const [x, y] = path(s, f); return [x + n.x * 0.02, y - 0.02]; }
+        const d = free - s, turn = Math.PI - a0 * 0.0; if (d < turn * r) { const b = d / r; const cx = P0[0] + n.x * (r + 0.02), cy = P0[1] + n.y * (r + 0.02), ang = Math.atan2(-n.y, -n.x) + b; return [cx + Math.cos(ang) * r, cy + Math.sin(ang) * r]; }
+        const e = d - turn * r, cx = P0[0] + n.x * (r + 0.02), cy = P0[1] + n.y * (r + 0.02), ang = Math.atan2(-n.y, -n.x) + turn, sx = cx + Math.cos(ang) * r, sy = cy + Math.sin(ang) * r; const g = 0.05, HE = 4.42 - sx, dy = sy - g, down = a0 * 0.5; if (e > HE) { const o = e - HE, y0 = 0.05 + 0.28 * ease((HE - 1.2) / 2.4), h = 0.3; return o < h * 1.571 ? [sx + HE * 0.985 + h * Math.sin(o / h), y0 - h * (1 - Math.cos(o / h))] : [sx + HE * 0.985 + h, y0 - h - (o - h * 1.571)]; }   /* 손 너머로 남은 길이는 판 밖으로 늘어진다 */ return [sx + e * 0.985, Math.max(g + 0.28 * ease((e - 1.2) / 2.4), sy + Math.tan(down) * 0 - dy * ease(e / 1.6)) + Math.sin(e * 2.3) * 0.015]; });
+      const m = Math.sin(k * Math.PI * 8) * 0.3 * (1 - seg(t, 0.86, 0.94)); flat(L, -HX + f - 0.66, 0.3, 0.62 + m * 0.5, 0.06, -0.03);
+      const q = p - Math.PI * r; const e = Math.max(0.5, q - 0.12); const end = (() => { const cx = P0[0] + n.x * (r + 0.02), cy = P0[1] + n.y * (r + 0.02), ang = Math.atan2(-n.y, -n.x) + Math.PI, sx = cx + Math.cos(ang) * r, sy = cy + Math.sin(ang) * r; const h = Math.min(e, 4.42 - sx - 0.1); return V(sx + h * 0.985, Math.max(0.05 + 0.28 * ease((h - 1.2) / 2.4), sy - (sy - 0.05) * ease(h / 1.6)), 0.3); })();
+      flat(R, 0, 0, 0, 0.75, 0.02, 0.35); const tip = R.userData.tips[0].clone().lerp(R.userData.tips[4], 0.5).applyQuaternion(R.quaternion); R.position.copy(end.sub(tip));
+    } };
+  },
+  /* 4단계 고무망치: 가장자리와 모서리를 두드려 요철까지 밀착 */
+  (art) => {
+    const S = base(), mk = marks(); S.s.add(...mk); const sh = sheet(art); S.s.add(sh); const M = mallet(), R = hand("fist", { side: "R", arm: [-1, 0.3, -0.1] }), L = hand("flat", { side: "L", arm: [-1, 0.34, 0.12] }); S.s.add(M, R, L); flat(L, -2.35, 0.31, 0.74, -0.08, -0.03);
+    const hit = [[-0.35, 0.3], [0.7, 0.32], [1.75, 0.32], [2.68, 0.3], [2.7, -0.28]], ringT = canvas(256, 256, (g) => { g.strokeStyle = "#fff"; g.lineWidth = 10; g.beginPath(); g.arc(128, 128, 112, 0, 7); g.stroke(); }), rings = hit.map(([x, z]) => { const m = decal(ringT, 1, 1, x, z, 0.045); m.renderOrder = 5; m.material.depthTest = false; m.material.emissive = new T.Color("#ffffff"); m.material.emissiveIntensity = 0.5; S.s.add(m); return m; }), n = hit.length;
+    const bumps = [[-2, 7, 0.5], [7, 6, 0.9], [15, 5, 0.35], [23, 7, 1], [32, 4.6, 0.4], [40, 6.6, 0.85], [49, 5, 0.45], [58, 7, 0.95]], prof = Array.from({ length: 60 }, (_, i) => Math.max(-1, ...bumps.map(([c, w, h]) => { const d = (i - c) / w; return Math.abs(d) < 1 ? h - 1.1 + 1.1 * Math.sqrt(1 - d * d) : -1; }))), soft = prof.map((_, i) => { let a = 0, b = 0; for (let j = -9; j <= 9; j++) { const w = Math.exp(-(j * j) / 7), v = prof[clamp(i + j, 0, 59)]; a += v * w; b += w; } return Math.max(a / b, prof[i]); });
+    return { S, frames: 138, draw(t) {
+      const u = clamp((t - 0.05) / 0.84) * n, i = Math.min(n - 1, Math.floor(u)), f = u - i, now = u >= n ? n : i + (f > 0.55 ? 1 : 0);   // 맞은 수
+      const swing = u >= n ? 0.3 * seg(t, 0.9, 1) : f < 0.36 ? ease(f / 0.36) : f < 0.55 ? 1 - ((f - 0.36) / 0.19) ** 2.4 : 0.1 * Math.sin(((f - 0.55) / 0.45) * Math.PI), a = hit[Math.max(0, i - 1)], b = hit[i], mv = i ? ease(f / 0.4) : 1, hx = lerp(a[0], b[0], mv), hz = lerp(a[1], b[1], mv);
+      const an = 0.06 + swing * 0.62, yaw = 0.2, dir = V(-Math.cos(an) * Math.cos(yaw), -0.0 + Math.sin(an), -Math.cos(an) * Math.sin(yaw)), up = V(Math.sin(an) * Math.cos(yaw), Math.cos(an), Math.sin(an) * Math.sin(yaw)), grip = V(hx, 0.5, hz).add(V(2.55 * Math.cos(yaw) * Math.cos(0.06), -2.55 * Math.sin(0.06) + swing * 0.16 + 0.02, 2.55 * Math.sin(yaw)));
+      M.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(dir, up, dir.clone().cross(up))); M.position.copy(grip); clutch(R, grip.clone().addScaledVector(dir, 0.12), dir, V(-0.12, -0.05, -1));
+      const D = hit.map((_, k) => (k < now ? 1 : 0)), life = (x, j) => { let m = 0.02; const loose = j ? [0, 1, 2, 3] : [4], ex = clamp((x - 4.6) / 1.4); m += j ? 0.055 * (1 + Math.sin(x * 4)) * (x > 2 ? 1 : 0.25) * (1 - clamp(now / 4)) : 0.05 * (1 + Math.sin(x * 3 + 1)) * (1 - clamp(now / 5)); return m + ex ** 2 * 0.24 * (1 - clamp((now - (j ? 3 : 4)) / 1)); }; sh.userData.bend((s) => [s - HX, 0.004], life);
+      rings.forEach((r, k) => { const q = u + clamp((t - 0.89) / 0.11) * 0.6 - k - 0.55, o = q > 0 && q < 0.75 ? 1 - q / 0.75 : 0; r.visible = o > 0.01; r.scale.setScalar(0.7 + clamp(q / 0.75) * 0.9); r.material.opacity = o * 0.9; });
+      this.k = lerp(this.k ?? 0, now / n, t >= 1 ? 1 : 0.22);
+    }, over(g) {   // 단면 돋보기: 두드릴수록 시트가 바닥 요철을 따라 내려앉는다
+      const cx = 146, cy = 146, r = 126, k = ease(this.k ?? 1), p = S.project([-0.3, 0.04, -0.44]); g.save(); g.strokeStyle = "#fff"; g.lineWidth = 3; g.beginPath(); g.moveTo(p[0], p[1]); g.lineTo(cx + 116, cy + 48); g.stroke(); g.fillStyle = "#fff"; g.beginPath(); g.arc(p[0], p[1], 8, 0, 7); g.fill(); g.fillStyle = C.navy; g.beginPath(); g.arc(p[0], p[1], 4, 0, 7); g.fill();
+      g.shadowColor = "rgba(22,48,61,.28)"; g.shadowBlur = 26; g.shadowOffsetY = 10; g.fillStyle = "#fff"; g.beginPath(); g.arc(cx, cy, r, 0, 7); g.fill(); g.shadowColor = "transparent"; g.beginPath(); g.arc(cx, cy, r - 7, 0, 7); g.clip(); const b = g.createLinearGradient(0, cy - r, 0, cy + r); b.addColorStop(0, "#eaf3f5"); b.addColorStop(1, "#d3e3e7"); g.fillStyle = b; g.fillRect(cx - r, cy - r, r * 2, r * 2);
+      const X = (i) => cx - r + (i / 59) * r * 2, top = cy + 36, gy = (i) => top - prof[i] * 24, hull = (i) => { let m = -1e9; for (let a = 0; a <= i; a++) for (let c = i; c < 60; c++) { const v = a === c ? prof[i] : lerp(prof[a], prof[c], (i - a) / (c - a)); if (v > m) m = v; } return top - m * 24; };
+      g.fillStyle = "#4a5257"; g.beginPath(); g.moveTo(cx - r, cy + r); for (let i = 0; i < 60; i++) g.lineTo(X(i), gy(i)); g.lineTo(cx + r, cy + r); g.fill(); const q = rng(3); g.save(); g.clip(); for (let i = 0; i < 90; i++) { g.fillStyle = ["#6f777b", "#8b9396", "#5c6468", "#9ca2a2"][Math.floor(q() * 4)]; const x = cx - r + q() * r * 2, y = top - 22 + q() * 120, s = 4 + q() * 12; g.beginPath(); for (let j = 0; j < 6; j++) { const a = j * 1.047 + q() * 0.4; g.lineTo(x + Math.cos(a) * s, y + Math.sin(a) * s * 0.8); } g.fill(); } g.restore();
+      const Y = Array.from({ length: 60 }, (_, i) => lerp(hull(i) - 3, top - soft[i] * 24 - 1, k)), band = (o1, o2, c) => { g.fillStyle = c; g.beginPath(); for (let i = 0; i < 60; i++) g.lineTo(X(i), Y[i] - o1); for (let i = 59; i >= 0; i--) g.lineTo(X(i), Y[i] - o2); g.fill(); }; band(-1, 5, C.teal); band(5, 12, "#cfd6d8"); band(12, 22, "#ffe500"); g.restore(); g.strokeStyle = "#fff"; g.lineWidth = 7; g.beginPath(); g.arc(cx, cy, r - 3, 0, 7); g.stroke(); g.strokeStyle = C.navy; g.lineWidth = 2.5; g.beginPath(); g.arc(cx, cy, r + 0.5, 0, 7); g.stroke();
+    } };
+  },
+];
+export const scene = (i, art) => make[i](art);
+export const SIZE = [W, H];

@@ -1,0 +1,12 @@
+/* 결과 그림의 점수 핀 — 결과가 뜰 때 한 번 내려앉는다(움직임 줄임이면 처음부터 제자리) */
+@media (prefers-reduced-motion: no-preference) {
+  .pin {
+    animation: drop 0.42s cubic-bezier(0.2, 0.8, 0.3, 1.1) both;
+  }
+}
+@keyframes drop {
+  from {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+}

@@ -25,7 +25,7 @@ const items = [
     title: "노란발자국 캠페인",
     desc: "3D 동네에서 횡단보도 앞 인도를 쓸고, 고무망치로 두드려 노란발자국을 붙여 봅니다. 퍼이와 친구들이 함께합니다.",
     cta: "함께 붙이기",
-    img: "/games/yellow-footprint-thumb.webp",
+    img: "/games/yellow-footprint-thumb-v2.webp",
   },
   {
     href: "/safety-score",
