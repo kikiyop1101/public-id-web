@@ -173,7 +173,7 @@
       '<section class="sec"><h2>이렇게 써 보세요</h2><ol class="steps">' +
       '<li>「견적 하나 만들어 보기」를 누르고 가로·세로(mm)를 바꿔 보세요. 금액과 옵션을 달리한 세 가지 안이 바로 따라 바뀝니다.</li>' +
       '<li>「견적서 보기」에서 도장이 찍힌 A4 견적서를 보고 「PDF로 저장」을 눌러 보세요.</li>' +
-      '<li>같은 견적 맨 아래에서 발송, 수주로 상태를 바꾸고 입금을 적으면 남은 금액과 수금 문자가 나옵니다.</li>' +
+      '<li>같은 견적 맨 아래에서 발송, 수주로 상태를 바꾸고 입금을 적으면 남은 금액이 나옵니다. 돈이 늦어지면 보낼 수금 문자도 여기에 나옵니다.</li>' +
       '<li><a href="#company">회사 정보</a>에서 로고·도장 이미지를 올리면 견적서에 그대로 반영됩니다.</li></ol></section>' +
       '<section class="sec"><h2>최근 견적</h2>' + quoteTable(recent) + '</section>';
   }
@@ -297,9 +297,11 @@
     h += '<p style="margin-top:14px">합계 <b class="num">' + won(t.total) + '원</b> · 입금 <b class="num">' + won(paid) + '원</b> · <span class="chip ' + cls + '">' + ps.label + '</span>' + (ps.key === 'part' || ps.key === 'none' ? ' 남은 금액 <b class="num">' + won(ps.diff) + '원</b>' : '') + (ps.key === 'over' ? ' 초과 <b class="num">' + won(ps.diff) + '원</b>' : '') + '</p>';
     if (ps.diff > 0 && (ps.key === 'part' || ps.key === 'none')) {
       var days = C.daysBetween(baseDate(q), today()), stage = C.overdueStage(days);
-      h += '<h3 style="margin-top:20px">수금 문자</h3><p class="muted small">기준일(' + esc(baseDate(q)) + ')부터 ' + days + '일 지났습니다.</p>';
-      if (!stage) h += '<p class="muted" style="margin-top:6px">아직 기준일 전이라 수금 문자가 필요하지 않습니다.</p>';
-      else {
+      h += '<h3 style="margin-top:20px">수금 문자</h3>' + (stage ? '<p class="muted small">기준일(' + esc(baseDate(q)) + ')부터 ' + days + '일 지났습니다.</p>' : '');
+      if (!stage) {
+        var old = S.quotes.filter(function (x) { return x.status === 'won' && C.overdueStage(C.daysBetween(baseDate(x), today())) && qcalc(x, 'B').t.total > paidOf(x); })[0];
+        h += '<p class="muted" style="margin-top:6px">수주한 다음 날부터 보낼 문자가 여기에 나옵니다.' + (old ? ' 날이 지난 예시는 <a href="#quote/' + old.id + '">' + esc(old.no) + ' 견적</a> 맨 아래에 있습니다.' : '') + '</p>';
+      } else {
         var m = dunning(q, stage, days, ps.diff);
         h += '<p style="margin-top:6px"><span class="chip ' + (stage === 3 ? 'lost' : stage === 2 ? 'warn' : 'sent') + '">' + stage + '단계 ' + ['', '정중한 안내', '명확한 요청', '최후 안내'][stage] + '</span></p><div class="msg" id="dun">' + esc(m) + '</div><button class="btn" data-act="copy">복사</button>';
       }
