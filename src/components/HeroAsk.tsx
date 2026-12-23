@@ -109,7 +109,7 @@ export default function HeroAsk() {
             id="hero-q"
             name="q"
             value={q}
-            maxLength={60}
+            maxLength={mode === "ask" ? 300 : 60}
             autoComplete="off"
             onFocus={load}
             onChange={(e) => setQ(e.target.value)}
