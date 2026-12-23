@@ -376,15 +376,19 @@ async function go(id) {
   document.getElementById('sr').textContent = `${s.n}/${data.spots.length} ${s.title}`;
   const p = B(s.view.pos), t = B(s.view.target);
   frameOffset(p.distanceTo(t), true);
-  flyTo(p, t);
+  flyTo(p, t, s.zone === '생활안전관' ? p.distanceTo(t) * 0.55 : NEAR);
 }
 // 정해진 시간(1~2.2초)에 드론처럼 떠올랐다 내려앉는 비행 — 매 프레임 위치를 직접 놓는다
 let fly = null;
-function flyTo(p, t) {
+// 실내 제품은 문틀·벽이 바로 앞을 가려서, 내려앉은 뒤 카메라 가까운 쪽을 잘라 보여 준다(near)
+const NEAR = camera.near;
+function setNear(n) { if (camera.near !== n) { camera.near = n; camera.updateProjectionMatrix(); } }
+function flyTo(p, t, near = NEAR) {
+  setNear(REDUCED ? near : NEAR);
   const p0 = camera.position.clone(), t0 = new THREE.Vector3(); controls.getTarget(t0);
   const dist = p0.distanceTo(p);
   if (REDUCED) { controls.setLookAt(p.x, p.y, p.z, t.x, t.y, t.z, false); return; }
-  fly = { p0, t0, p1: p.clone(), t1: t.clone(), lift: Math.min(40, dist * 0.22), start: performance.now(),
+  fly = { p0, t0, p1: p.clone(), t1: t.clone(), near, lift: Math.min(40, dist * 0.22), start: performance.now(),
           dur: THREE.MathUtils.clamp(900 + dist * 9, 1000, 2200) };
 }
 function stepFly(now) {
@@ -394,9 +398,9 @@ function stepFly(now) {
   const pp = fly.p0.clone().lerp(fly.p1, k); pp.y += Math.sin(Math.PI * k) * fly.lift;
   const tt = fly.t0.clone().lerp(fly.t1, k);
   controls.setLookAt(pp.x, pp.y, pp.z, tt.x, tt.y, tt.z, false);
-  if (u >= 1) fly = null;
+  if (u >= 1) { setNear(fly.near); fly = null; }
 }
-canvas.addEventListener('pointerdown', () => { fly = null; });
+canvas.addEventListener('pointerdown', () => { fly = null; setNear(NEAR); });
 function frameOffset(d, card) {
   // 카드·목록이 가리는 쪽을 피해 제품을 남은 화면 가운데로(카메라 좌우·위아래 평행 이동)
   const h = 2 * d * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)), w = h * camera.aspect;
