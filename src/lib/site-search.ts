@@ -3,11 +3,19 @@
 import { SEARCH_INDEX } from "@/lib/search-index";
 import { answers } from "@/lib/answers";
 import { news } from "@/lib/news";
+import { osJobBySlug } from "@/lib/os-jobs";
+import { OS_UPDATES } from "@/lib/os-updates";
 
 export type SiteHit = { label: string; href: string; group: string; desc: string; external?: boolean };
 
+// 우리회사OS 업데이트 기록의 글도 찾는다("대체공휴일" → 사람관리) — 일마다 있는 쪽에, 그런 쪽이 없는 상품은 /os#updates에
+const updateText = (href: string) =>
+  OS_UPDATES.filter((p) => href === (osJobBySlug(p.slug) ? `/os/jobs/${p.slug}` : "/os#updates"))
+    .flatMap((p) => p.releases.flatMap((r) => r.changes))
+    .join(" ");
+
 const DOCS: (SiteHit & { hay: string })[] = [
-  ...SEARCH_INDEX.map((e) => ({ ...e, hay: `${e.label} ${e.desc} ${e.keywords} ${e.group}` })),
+  ...SEARCH_INDEX.map((e) => ({ ...e, hay: `${e.label} ${e.desc} ${e.keywords} ${e.group} ${updateText(e.href)}` })),
   ...answers.map((a) => ({
     label: a.question,
     href: `/answers/${a.slug}`,

@@ -34,6 +34,7 @@ export const SEARCH_INDEX: SearchEntry[] = [
   { label: "맞춤 견적 · 기준가 계산", href: "/quote#simulator", group: "제품", desc: "규격·수량 슬라이더로 기준가 합계 즉시 확인 · 예산으로 거꾸로 계산", keywords: "견적 계산기 시뮬레이터 예산 단가 가격 계산 얼마" },
   { label: "우리회사OS (AI 업무 시스템)", href: "/os", group: "우리회사OS", desc: "회사 일 10가지를 우리 회사 방식대로 — 무료 진단·견적시스템 써 보기부터", keywords: "os ai 자동화 업무 견적 수금 마감 돈관리 사람관리 손님응대 소상공인 진단 구축 챗gpt" },
   { label: "우리회사OS 견적시스템 써 보기", href: "/os/demo", group: "우리회사OS", desc: "가입 없이 바로 — 면적·옵션 계산, 견적 3안, 견적서 인쇄, 수금 문자", keywords: "견적 견적서 견적프로그램 견적시스템 데모 3안 거래명세서 수금 문자 면적 단가" },
+  { label: "우리회사OS 업데이트 기록", href: "/os#updates", group: "우리회사OS", desc: "상품마다 지금 버전과 날짜, 고친 것", keywords: "업데이트 버전 최신 변경 이력 바뀐 것 고친 것 수정 개선 새 기능 기록" },
   { label: "우리회사OS 3분 무료 진단", href: "/os#scan", group: "우리회사OS", desc: "15문항으로 AI에 먼저 맡길 일 세 가지를 3분 만에", keywords: "진단 무료진단 스캔 자가진단 진단테스트 업무진단 자동화 ai scan 3분" },
   { label: "거래명세서 만들기", href: "/tools/statement", group: "우리회사OS", desc: "주문 글을 붙여 넣으면 거래명세서 한 장 — 가입 없이 PDF 저장, 빈 엑셀·PDF 양식", keywords: "거래명세서 거래명세표 양식 만들기 무료 엑셀 pdf 다운로드 서식 납품서 부가세 계산" },
   { label: "견적서 만들기", href: "/tools/quote", group: "우리회사OS", desc: "품목과 단가를 붙여 넣으면 견적서 한 장 — 가입 없이 PDF 저장, 빈 엑셀·PDF 양식", keywords: "견적서 양식 만들기 무료 엑셀 pdf 다운로드 서식 부가세 유효기간 도장" },

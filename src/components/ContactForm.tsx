@@ -134,6 +134,7 @@ export default function ContactForm({ children }: { children?: ReactNode }) {
     <>
     {quoteHint && children}
     <form
+      action={() => {}} // 화면이 깨어나기 전에 눌러도 적은 값이 주소창으로 나가지 않게 — 보내기는 onSubmit이 한다
       onSubmit={onSubmit}
       className="rounded-3xl border border-line bg-white p-6 shadow-sm sm:p-8"
     >

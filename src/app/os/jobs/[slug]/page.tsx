@@ -4,6 +4,9 @@ import { notFound } from 'next/navigation'
 import { pageMeta } from '@/lib/seo'
 import { OS_JOB_DETAILS, OS_QUOTE_STORE, osJobBySlug } from '@/lib/os-jobs'
 import { OS_PRICE, won } from '@/lib/os-lineup'
+import { osReleaseLd } from '@/lib/os-release'
+import { osUpdatesBySlug, type OsRelease } from '@/lib/os-updates'
+import { site } from '@/lib/site'
 import { storeUrl } from '@/lib/store-link'
 import BreadcrumbLd from '@/components/BreadcrumbLd'
 import JobStage from '@/components/os/JobStage'
@@ -12,7 +15,7 @@ import JobFilm from '@/components/os/JobFilm'
 
 // 우리회사OS 10가지 일 상세페이지 — 2026-12-04 대표 "상세페이지를 좀 더 보기 좋게 … 설명도 더욱 간결하게".
 // 배치 = "사장님 한마디 → 돌아오는 것"(12-04). 2026-12-23 첫 화면에 결과물·값·시작하는 길을 함께 올렸다(들어온 사람이 0~3초 만에 나가서).
-// 한 쪽 = 첫 화면 · 이런 날 · 따로 사서 쓰기 · 다른 길 · 함께 · 끝 행동. 글과 값은 전부 src/lib/os-jobs.ts(정본에서 뽑은 파일).
+// 한 쪽 = 첫 화면 · 이런 날 · 따로 사서 쓰기(업데이트 기록 포함) · 다른 길 · 함께 · 끝 행동. 글과 값은 전부 src/lib/os-jobs.ts·os-updates.ts(정본에서 뽑은 파일).
 export const dynamicParams = false
 
 export function generateStaticParams() {
@@ -54,6 +57,23 @@ const START = [
   ['말로 시키기', '클로드나 코덱스에서 그 폴더를 열고 평소 말로 시키십니다. AI 없이 쓰실 때는 도구 창에서 단추를 누르시면 됩니다.'],
 ]
 
+// 업데이트 기록 한 줄 — 버전과 날짜 · 바뀐 것
+const releaseRow = (r: OsRelease) => (
+  <div key={r.version} className="border-line grid gap-x-6 gap-y-1.5 border-b py-4 sm:grid-cols-[150px_1fr]">
+    <dt className="text-ink-soft text-[15px]">
+      <b className="text-ink mr-2 text-base font-bold sm:mr-0 sm:block">{r.version}</b>
+      {r.dateText}
+    </dt>
+    <dd className="text-ink-soft space-y-1.5 text-[15px] leading-relaxed">
+      {r.changes.map((c) => (
+        <p key={c} className="break-keep">
+          {c}
+        </p>
+      ))}
+    </dd>
+  </div>
+)
+
 export default async function OsJobPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
   const job = osJobBySlug(slug)
@@ -65,6 +85,29 @@ export default async function OsJobPage({ params }: { params: Promise<{ slug: st
   const buy = job.store && storeUrl(job.store, job.slug)
   const related = job.related.map((s) => osJobBySlug(s)).filter((j): j is NonNullable<typeof j> => !!j)
   const lines = job.title.split('\n')
+  const { releases } = osUpdatesBySlug(job.slug)!
+  // 따로 파는 묶음을 값·지금 버전 그대로 검색·AI가 읽게(2026-12-24)
+  const appJsonLd = buy && {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: `우리회사OS ${job.name}`,
+    url: `${site.url}/os/jobs/${job.slug}`,
+    description: job.sub,
+    applicationCategory: 'BusinessApplication',
+    operatingSystem: 'Windows',
+    featureList: job.tools.map((t) => `${t.name}: ${t.line}`),
+    ...osReleaseLd(job.slug),
+    publisher: { '@id': `${site.url}/#organization` },
+    offers: {
+      '@type': 'Offer',
+      url: `${site.url}/os/jobs/${job.slug}#buy`,
+      price: job.price,
+      priceCurrency: 'KRW',
+      priceSpecification: { '@type': 'PriceSpecification', price: job.price, priceCurrency: 'KRW', valueAddedTaxIncluded: true },
+      availability: 'https://schema.org/InStock',
+      seller: { '@id': `${site.url}/#organization` },
+    },
+  }
 
   // 다른 길 — 줄마다 이름 · 한 문장 · 글자 링크
   const paths: { name: string; text: string; links: { href: string; label: string }[] }[] = [
@@ -101,6 +144,10 @@ export default async function OsJobPage({ params }: { params: Promise<{ slug: st
           { name: job.name, path: `/os/jobs/${job.slug}` },
         ]}
       />
+
+      {appJsonLd && (
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(appJsonLd).replace(/</g, '\\u003c') }} />
+      )}
 
       {/* 1 첫 화면 — 내 일이 있고, 이런 것이 나오고, 얼마에 어떻게 시작하는지. 휴대폰은 약속 → 결과물 → 값 순서 */}
       <section className="bg-white">
@@ -150,6 +197,16 @@ export default async function OsJobPage({ params }: { params: Promise<{ slug: st
                 </a>
               )}
             </div>
+            {buy && (
+              <p className="text-ink-soft mt-4 flex flex-wrap items-baseline gap-x-3 text-[15px] leading-relaxed">
+                <span>
+                  지금 버전 <b className="text-ink font-bold">{releases[0].version}</b> · {releases[0].dateText}
+                </span>
+                <a href="#updates" className="text-teal-700 font-semibold underline underline-offset-4 hover:no-underline">
+                  바뀐 것 보기
+                </a>
+              </p>
+            )}
             <p className="text-ink-soft mt-5 break-keep text-[15px] leading-relaxed">
               10가지 일을 우리 회사에 맞춰 모두 깔아 드리는 구축은 {won(OS_PRICE.build)}원입니다.{' '}
               <a href={contact} className="text-teal-700 whitespace-nowrap font-semibold underline underline-offset-4 hover:no-underline">
@@ -189,7 +246,7 @@ export default async function OsJobPage({ params }: { params: Promise<{ slug: st
         <section id="buy" className="cv-defer scroll-mt-24 bg-white">
           <div className={WRAP}>
             <h2 className={SECTION_H2}>이 일만 사서 내 PC에서 쓰기</h2>
-            <div className="mt-10 grid gap-x-14 gap-y-12 lg:grid-cols-12">
+            <div className="mt-10 grid gap-x-14 gap-y-12 lg:grid-cols-12 lg:grid-rows-[auto_1fr]">
               <div className="lg:col-span-7">
                 <h3 className="text-ink text-lg font-bold">
                   {job.name} 묶음에 든 도구 {job.tools.length}가지
@@ -211,7 +268,7 @@ export default async function OsJobPage({ params }: { params: Promise<{ slug: st
                   ))}
                 </ul>
               </div>
-              <div className="lg:col-span-5">
+              <div className="lg:col-span-5 lg:row-span-2">
                 <div className="border-line-strong rounded-3xl border p-6 sm:p-8">
                   <p className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
                     <b className="text-ink text-[32px] font-extrabold leading-none tracking-[-0.02em]">{won(job.price)}원</b>
@@ -238,6 +295,25 @@ export default async function OsJobPage({ params }: { params: Promise<{ slug: st
                     </a>
                   </p>
                 </div>
+              </div>
+              {/* 휴대폰에서는 구매 칸 아래, 데스크톱에서는 왼쪽 단의 이어지는 자리 */}
+              <div id="updates" className="scroll-mt-24 lg:col-span-7">
+                <h3 className="text-ink text-lg font-bold">업데이트 기록</h3>
+                <dl className="border-line-strong mt-4 border-t">{releases.slice(0, 1).map(releaseRow)}</dl>
+                {releases.length > 1 && (
+                  <details className="group">
+                    <summary className="text-teal-700 inline-flex min-h-12 cursor-pointer list-none items-center gap-1.5 text-[15px] font-semibold group-open:hidden [&::-webkit-details-marker]:hidden">
+                      지난 기록 {releases.length - 1}개 보기
+                      <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                        <path d="m6 9 6 6 6-6" />
+                      </svg>
+                    </summary>
+                    <dl>{releases.slice(1).map(releaseRow)}</dl>
+                  </details>
+                )}
+                <Link href="/os#updates" className={TEXT_LINK}>
+                  다른 상품의 기록까지 보기
+                </Link>
               </div>
             </div>
           </div>

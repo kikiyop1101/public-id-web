@@ -6,14 +6,16 @@ import { OS_FAQ, OS_INDUSTRY, OS_JOBS, OS_PRICE, OS_STEPS, OS_SUMMARY, OS_TIERS,
 import ScanClient from '@/components/ScanClient'
 import BreadcrumbLd from '@/components/BreadcrumbLd'
 import FullViewLink from '@/components/FullViewLink'
+import UpdateLog, { UPDATE_DAYS } from '@/components/os/UpdateLog'
 import { OS_JOB_DETAILS, OS_QUOTE_STORE } from '@/lib/os-jobs'
+import { OS_LAST_RELEASE, OS_RELEASE_NOTE, osRelease, osReleaseLd } from '@/lib/os-release'
 import { storeUrl } from '@/lib/store-link'
 import { site } from '@/lib/site'
 import { paymentsEnabled } from '@/lib/pay-products'
 
 // 2026-12-04 대표 확정 — 키트 47종 목록을 10가지 일 + 가격 세 단(무료 · 견적시스템 · 전체 구축)으로.
 // 시안 A안(휴대폰 화면 중심, public-greensign.com/2026-12-04/os-page-10/)을 옮겼다. 문구·값 정본 = src/lib/os-lineup.ts.
-// 화면 구성: 첫 화면 → 10가지 일 → 다른 점 → 견적시스템 → 가격 → 전체 구축 → 업종별 → 진행 순서 → 3분 진단 → 질문 → 마지막 띠
+// 화면 구성: 첫 화면 → 10가지 일 → 다른 점 → 견적시스템 → 가격 → 전체 구축 → 업종별 → 진행 순서 → 3분 진단 → 업데이트 기록 → 질문 → 마지막 띠
 export const metadata: Metadata = pageMeta({
   title: '우리회사OS — 회사 일 10가지를 우리 회사 방식대로',
   description: OS_SUMMARY,
@@ -26,6 +28,7 @@ export const metadata: Metadata = pageMeta({
 
 const DEMO_URL = '/os/demo'
 const CONTACT_URL = `/contact?msg=${encodeURIComponent('[우리회사OS 구축 상담] ')}`
+const FIX_URL = `/contact?msg=${encodeURIComponent('[우리회사OS 고칠 곳] ')}`
 const QUOTE_CONTACT_URL = `/contact?msg=${encodeURIComponent('[우리회사OS 견적시스템 상담] ')}`
 // 2026-12-08 대표 지시 — 우리회사OS 해부도(정적 쪽, 볼트 Agent/관리본부/윤결-시스템-소개/build-os.mjs가 만든다)를 '구축 상담' 옆 버튼으로
 const ANATOMY_URL = '/os-anatomy/index.html'
@@ -129,15 +132,16 @@ export default function OsPage() {
     '@context': 'https://schema.org',
     '@graph': (
       [
-        ['우리회사OS 견적시스템', OS_PRICE.quote, OS_TIERS[1].items, `${site.url}/os#quote-system`],
-        ['우리회사OS 구축', OS_PRICE.build, OS_TIERS[2].items, `${site.url}/os#build`],
+        ['우리회사OS 견적시스템', OS_PRICE.quote, OS_TIERS[1].items, `${site.url}/os#quote-system`, 'quote-system'],
+        ['우리회사OS 구축', OS_PRICE.build, OS_TIERS[2].items, `${site.url}/os#build`, 'build'],
       ] as const
-    ).map(([name, price, items, url]) => ({
+    ).map(([name, price, items, url, slug]) => ({
       '@type': 'SoftwareApplication',
       name,
       url,
       applicationCategory: 'BusinessApplication',
       featureList: items,
+      ...osReleaseLd(slug),
       publisher: { '@id': `${site.url}/#organization` },
       offers: {
         '@type': 'Offer',
@@ -205,12 +209,22 @@ export default function OsPage() {
             견적시스템 <b className="font-bold">{won(OS_PRICE.quote)}원</b> · 구축 <b className="font-bold">{won(OS_PRICE.build)}원</b>{' '}
             <span className="text-ink-soft">(부가세 포함)</span>
           </p>
+          {/* 판 뒤에도 고친다는 것이 값 옆에서 보이게(2026-12-24 대표) — 번호와 날짜는 os-updates.ts에서 */}
+          <p className="text-ink-soft mt-1.5 flex flex-wrap gap-x-4 text-[15px] leading-relaxed">
+            <span>
+              지금 버전 견적시스템 {osRelease('quote-system').version} · 구축 {osRelease('build').version}
+            </span>
+            <span>마지막 업데이트 {OS_LAST_RELEASE.dateText}</span>
+          </p>
           <p className="flex flex-wrap gap-x-6">
             <a href="#price" className="text-teal-700 inline-flex min-h-11 items-center text-[15px] font-semibold underline underline-offset-4 hover:no-underline">
               값 비교하기
             </a>
             <a href={CONTACT_URL} className="text-teal-700 inline-flex min-h-11 items-center text-[15px] font-semibold underline underline-offset-4 hover:no-underline">
               바로 상담하기
+            </a>
+            <a href="#updates" className="text-teal-700 inline-flex min-h-11 items-center text-[15px] font-semibold underline underline-offset-4 hover:no-underline">
+              업데이트 기록 보기
             </a>
           </p>
         </div>
@@ -590,6 +604,27 @@ export default function OsPage() {
 
       {/* 3분 무료 진단 — 구 /scan 주소는 301 → /os#scan */}
       <ScanClient />
+
+      {/* 업데이트 기록 — 상품마다 지금 버전과 고친 것. 앞으로의 일정이나 '계속 무료'는 약속하지 않고 이미 한 일만 적는다(2026-12-24) */}
+      <section id="updates" className="cv-defer scroll-mt-24">
+        <div className={WRAP}>
+          <h2 className={SECTION_H2}>판매를 시작한 뒤에도 고치고 있습니다</h2>
+          <p className="text-ink-soft mt-5 max-w-[42em] break-keep text-lg leading-relaxed">
+            최근에 고친 날은 <b className="text-ink font-semibold">{UPDATE_DAYS}</b>입니다. 줄을 누르시면 지난 기록이 모두 나옵니다.
+          </p>
+          <div className="mt-10">
+            <UpdateLog />
+          </div>
+          <p className="text-ink mt-6 break-keep text-[15px] leading-relaxed">
+            틀린 곳을 보시면{' '}
+            <a href={FIX_URL} className="text-teal-700 font-semibold underline underline-offset-4 hover:no-underline">
+              알려 주세요
+            </a>
+            . 확인해서 고치고 여기에 적습니다.
+          </p>
+          <p className="text-ink-soft mt-2 max-w-[52em] break-keep text-sm leading-relaxed">{OS_RELEASE_NOTE}</p>
+        </div>
+      </section>
 
       {/* 자주 묻는 질문 */}
       <section className="cv-defer bg-cloud border-line border-y">

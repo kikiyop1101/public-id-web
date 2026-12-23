@@ -12,6 +12,8 @@ import { CONTENT_PROPOSALS } from "@/lib/content-proposals";
 import { smartstoreUrl, STICKER_FACT, STICKERS } from "@/lib/store-stickers";
 import { OS_FAQ, OS_INDUSTRY, OS_JOBS, OS_PRICE, OS_SUMMARY, OS_TIERS } from "@/lib/os-lineup";
 import { OS_JOB_DETAILS, osJobBySlug } from "@/lib/os-jobs";
+import { OS_RELEASE_NOTE } from "@/lib/os-release";
+import { OS_UPDATES, osUpdatesBySlug, type OsRelease } from "@/lib/os-updates";
 import { news, getNews } from "@/lib/news";
 import { answers, getAnswer } from "@/lib/answers";
 import { searchSite } from "@/lib/site-search";
@@ -29,13 +31,17 @@ function head(title: string, pagePath: string): string {
   return `# ${title}\n\n> 출처: ${site.legalName}(${site.nameEn}) 공식 홈페이지 · 원문 ${url(pagePath)} · 회사 요약 ${site.url}/llms.txt\n`;
 }
 
+/** 업데이트 기록 한 버전 — 화면(/os#updates·/os/jobs/<일>#updates)과 같은 os-updates.ts */
+const releaseMd = (r: OsRelease) => `- ${r.version} (${r.dateText})\n${r.changes.map((c) => `  - ${c}`).join("\n")}`;
+
 function mdHome(): string {
   const llms = fs.readFileSync(path.join(process.cwd(), "public", "llms.txt"), "utf8");
   const recent = news
     .slice(0, 5)
     .map((n) => `- [${n.title}](${url(`/news/${n.slug}`)}) — ${n.subtitle}`)
     .join("\n");
-  return `${llms.trimEnd()}\n\n## 최근 소식\n${recent}\n`;
+  const versions = OS_UPDATES.map((p) => `${p.name} ${p.releases[0].version}(${p.releases[0].dateText})`).join(" · ");
+  return `${llms.trimEnd()}\n\n## 우리회사OS 지금 버전\n${versions}. 고친 기록: ${url("/os#updates")}\n\n## 최근 소식\n${recent}\n`;
 }
 
 function mdProducts(): string {
@@ -91,6 +97,12 @@ ${tiers}
 ## 업종별로 먼저 쓰는 세 가지
 
 ${industry}
+
+## 업데이트 기록
+
+${OS_RELEASE_NOTE} 10가지 일은 지금 버전만 적고, 지난 기록은 일마다 있는 문서에 있습니다.
+
+${OS_UPDATES.map((p) => `### ${p.name}\n${(osJobBySlug(p.slug) ? p.releases.slice(0, 1) : p.releases).map(releaseMd).join("\n")}`).join("\n\n")}
 
 ## 자주 묻는 질문
 
@@ -281,6 +293,9 @@ ${j.store ? `- 구매 페이지: ${j.store}\n` : ""}- 필요한 것: 윈도우 P
 
 ### 하지 않는 것
 ${j.nots.map((n) => `- ${n}`).join("\n")}
+
+### 업데이트 기록
+${osUpdatesBySlug(j.slug)!.releases.map(releaseMd).join("\n")}
 
 ## 이런 날에 씁니다
 ${j.pains.map((p) => `- ${p}`).join("\n")}

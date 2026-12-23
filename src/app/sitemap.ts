@@ -4,6 +4,7 @@ import { parseBlogListItem } from "@/lib/blog";
 import { news } from "@/lib/news";
 import { answers } from "@/lib/answers";
 import { OS_JOB_DETAILS } from "@/lib/os-jobs";
+import { OS_LAST_RELEASE, osRelease } from "@/lib/os-release";
 // 디자인시스템 문서(정적 HTML, /design에서 링크) — 문서 묶음의 검색 색인 목록이 곧 쪽 목록이다(빌드 때 번들, 런타임 파일 읽기 없음).
 import designDocsIndex from "../../public/design-docs/assets/search-index.json";
 
@@ -68,9 +69,12 @@ async function blogEntries(): Promise<MetadataRoute.Sitemap> {
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // 고정 경로엔 lastModified를 넣지 않는다 — 전 URL 동일한 빌드 시각은
   // 검색엔진이 신뢰하지 않는 패턴(2026-08-26 감사). 실제 수정일이 있는 블로그 글만 기재.
+  // 2026-12-24 우리회사OS는 업데이트 기록에 실제 날짜가 있어 그 상품의 지금 버전 날짜를 낸다(/os = 가장 최근에 낸 버전).
+  const osDates = new Map([["/os", OS_LAST_RELEASE.date], ...OS_JOB_DETAILS.map((j) => [`/os/jobs/${j.slug}`, osRelease(j.slug).date] as const)]);
   const staticEntries: MetadataRoute.Sitemap = routes.map((route) => ({
     url: `${base}${route}`,
     priority: route === "" ? 1 : 0.8,
+    ...(osDates.has(route) ? { lastModified: new Date(osDates.get(route)!) } : {}),
   }));
   // 2026-09-08 소식 개별 페이지(/news/[slug]) — 정적 JSON이라 실패 지점 없음.
   // 2026-09-12 datePublished(기계 메타, 화면 비표시)가 있으면 lastModified로 낸다.

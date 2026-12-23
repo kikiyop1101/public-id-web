@@ -64,6 +64,8 @@ function mapFile(file, routes, from, to) {
   if (file === "src/content/news.json") return { paths: newsChanges(from, to) };
   if (file === "src/content/videos.json") return { paths: new Set(["/", "/videos"]) };
   if (file.startsWith("src/content/")) return { ambiguous: true };
+  // 우리회사OS 새 버전 — sitemap lastmod가 그 상품의 버전 날짜라 바뀐 쪽만 최근 7일에 걸린다
+  if (file === "src/lib/os-updates.ts") return { ambiguous: true };
 
   if (file.startsWith("public/")) {
     // 키 파일·llms.txt는 페이지가 아니다. 이미지·영상 등은 어느 페이지가 쓰는지 단정할 수 없다.
