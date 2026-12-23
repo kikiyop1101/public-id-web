@@ -8,6 +8,7 @@ export async function saveOrder(orderId: string, buyer: Buyer): Promise<void> {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ orderId, ...buyer }),
+    signal: AbortSignal.timeout(20_000),
   }).catch(() => null);
   const j = (await res?.json().catch(() => null)) as { ok?: boolean; message?: string } | null;
   if (!j?.ok) throw new Error(j?.message || `주문서를 저장하지 못해 결제를 시작하지 않았습니다. 잠시 뒤 다시 시도하시거나 ${site.tel}로 전화해 주세요.`);

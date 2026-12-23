@@ -122,11 +122,11 @@ const loadImg = (src: string) =>
     im.src = src;
   });
 
-/** 그림 한 장(A4 가로 1,654px = 200dpi). 여러 쪽이면 세로로 잇는다. */
+/** 그림 한 장(A4 가로 1,654px = 200dpi). 여러 쪽이면 세로로 잇고, 아이폰이 한 번에 그리는 한도(약 1,677만 화소)를 넘으면 그만큼 줄인다. */
 export async function toPng(pages: Prim[][]): Promise<Blob> {
-  const k = 1654 / PAGE_W;
+  const k = Math.min(1654 / PAGE_W, Math.sqrt(16_000_000 / (PAGE_W * PAGE_H * pages.length)));
   const cv = document.createElement("canvas");
-  cv.width = 1654;
+  cv.width = Math.round(PAGE_W * k);
   cv.height = Math.round(PAGE_H * k) * pages.length;
   const g = cv.getContext("2d")!;
   g.fillStyle = "#fff";
@@ -159,7 +159,7 @@ export async function toPng(pages: Prim[][]): Promise<Blob> {
       }
     }
   }
-  return new Promise((ok) => cv.toBlob((b) => ok(b!), "image/png"));
+  return new Promise((ok, no) => cv.toBlob((b) => (b ? ok(b) : no(new Error("그림을 만들지 못했습니다"))), "image/png"));
 }
 
 /** 흰 종이에 찍은 도장 사진 → 바탕을 지운 PNG(긴 변 360px). 종이의 밝기를 재서 그보다 어둡거나 붉은 곳만 남긴다. */

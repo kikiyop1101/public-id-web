@@ -12,6 +12,8 @@ const END = "(?![가-힣A-Za-z0-9²])";
 const JOSA = "(?:에|씩|이|은|는|을|를|만|요|이요|으로|로)?"; // 5박스에 · 2개씩 · 3장이요
 const RE_COUNT = new RegExp(`(\\d[\\d,]*(?:\\.\\d+)?)\\s?(${COUNT})(${JOSA})${END}`, "gi");
 const RE_MEASURE = new RegExp(`(\\d[\\d,]*(?:\\.\\d+)?)\\s?(${MEASURE})(${JOSA})${END}`, "gi");
+const RE_UNIT = new RegExp(`^(?:${COUNT}|${MEASURE})$`, "i"); // 표의 단위 칸
+const RE_COUNTED = new RegExp(`^(-?\\d[\\d,]*(?:\\.\\d+)?)\\s?(${COUNT})$`, "i"); // 표의 "2개" 칸
 const RE_NATIVE = new RegExp(`(^|\\s)(${Object.keys(NATIVE).join("|")})\\s?(${COUNT})(${JOSA})${END}`, "i");
 
 // 우리말로 적은 수 — 1천2백만원 · 1억 2천만원 · 1,200만원 · 3만5 · 만원 · 3천장. 다른 규칙이 보기 전에 숫자로 바꿔 둔다.
@@ -94,14 +96,20 @@ function cleanName(s: string): { name: string; spec: string } {
   return { name, spec };
 }
 
+/** 맨 앞의 날짜(앞뒤로 빈칸이 있는 글에서) — 2026-12-03 · 12.03 · 12/3 · 12월 3일(목) */
+function leadDate(s: string): { date: string; len: number } | null {
+  const d = s.match(/^\s20\d{2}\s?[.\-/년]\s?(\d{1,2})\s?[.\-/월]\s?(\d{1,2})[일.]?(?:\s?\([월화수목금토일]\))?\s/) ?? s.match(/^\s(\d{1,2})\.(\d{2})\s/) ?? s.match(/^\s(\d{1,2})(?:\/|월\s?)(\d{1,2})일?(?:\s?\([월화수목금토일]\))?\s/);
+  return d && Number(d[1]) <= 12 && Number(d[2]) <= 31 && Number(d[1]) > 0 && Number(d[2]) > 0 ? { date: `${Number(d[1])}/${Number(d[2])}`, len: d[0].length } : null;
+}
+
 function parseLine(input: string): Row | null {
   const row = emptyRow();
   let s = plainNumbers(` ${input} `);
 
-  const d = s.match(/^\s20\d{2}\s?[.\-/년]\s?(\d{1,2})\s?[.\-/월]\s?(\d{1,2})[일.]?(?:\s?\([월화수목금토일]\))?\s/) ?? s.match(/^\s(\d{1,2})\.(\d{2})\s/) ?? s.match(/^\s(\d{1,2})(?:\/|월\s?)(\d{1,2})일?(?:\s?\([월화수목금토일]\))?\s/);
-  if (d && Number(d[1]) <= 12 && Number(d[2]) <= 31 && Number(d[1]) > 0 && Number(d[2]) > 0) {
-    row.date = `${Number(d[1])}/${Number(d[2])}`;
-    s = s.slice(d[0].length - 1);
+  const d = leadDate(s);
+  if (d) {
+    row.date = d.date;
+    s = s.slice(d.len - 1);
   }
   s = s.replace(TALK, " ").replace(TALK, " ");
 
@@ -209,8 +217,21 @@ function parseTable(lines: string[]): Row[] {
       const firstNum = cells.findIndex((c, n) => n > 0 && isNum(c));
       const texts = cells.slice(0, firstNum < 0 ? cells.length : firstNum).filter((c) => c && !/^\d{1,2}$/.test(c));
       const nums = cells.slice(Math.max(firstNum, 0)).filter(isNum);
-      [row.name = "", row.spec = ""] = texts;
-      [row.qty = "", row.price = ""] = nums;
+      const day = texts.length > 1 ? leadDate(` ${texts[0]} `) : null;
+      if (day && day.len === texts[0].length + 2) {
+        row.date = day.date;
+        texts.shift();
+      }
+      // 숫자가 하나뿐이고 돈처럼 보이면(100 이상·쉼표·원) 글줄과 같이 단가다 — "배송비 | 3,000". 뒤 칸이 단위면 수량이다
+      if (nums.length === 1 && (Math.abs(num(nums[0])) >= 100 || /[,원₩\\]/.test(nums[0])) && !RE_UNIT.test(cells[firstNum + 1] ?? "")) {
+        const counted = texts.slice(1).find((c) => RE_COUNTED.test(c)); // "토너 | 2개 | 55,000"
+        [, row.qty, row.unit] = counted?.match(RE_COUNTED) ?? ["", "1", ""];
+        [row.name = "", row.spec = ""] = texts.filter((c) => c !== counted);
+        row.price = nums[0];
+      } else {
+        [row.name = "", row.spec = ""] = texts;
+        [row.qty = "", row.price = ""] = nums;
+      }
     }
     row.qty = row.qty.replace(/[^\d.-]/g, "");
     row.price = row.price.replace(/[^\d.-]/g, "");

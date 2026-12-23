@@ -53,6 +53,8 @@ const EARLY_COVERS: Record<string, string> = {
   'mr9e2fj2-jg9l': '/work/cases/goods-exhibit.webp',
 }
 export const coverOf = (p: BlogListItem): string => p.cover_image ?? EARLY_COVERS[p.slug] ?? '/work/cases/place-playfloor.webp'
+/** 우리 저장소 밖의 그림 주소(postimg 등)는 next.config의 remotePatterns에 없어 줄여 보낼 수 없다 — 원본 그대로 보낸다 */
+export const coverAsIs = (p: BlogListItem): boolean => /^https?:/.test(coverOf(p)) && !coverOf(p).includes('.supabase.co/storage/v1/object/public/blog/')
 
 // 게시된 자체 블로그 글 목록(최신순). RLS로 published=true만 반환.
 export async function getPublishedPosts(): Promise<BlogListItem[]> {

@@ -50,7 +50,7 @@ export async function POST(request: Request) {
         .join("\n"),
       status: "closed",
       utm: ORDER_PENDING,
-    });
+    }).abortSignal(AbortSignal.timeout(6000)); // 저장소가 멈춰도 화면이 '여는 중'에 갇히지 않게
     if (error) throw new Error(error.message);
   } catch (err) {
     console.error("order save failed:", err);

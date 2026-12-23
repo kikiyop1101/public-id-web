@@ -80,6 +80,7 @@ export default function ReportForm() {
   return (
     <form
       ref={formEl}
+      action={() => {}} // 화면이 깨어나기 전에 눌러도 적은 값이 주소창으로 나가지 않게 — 보내기는 onSubmit이 한다
       onSubmit={(event) => {
         // 기본 form action은 오류가 나도 적은 글을 비운다 — 직접 보내고 접수됐을 때만 비운다(LeadForm과 같은 방식).
         event.preventDefault()

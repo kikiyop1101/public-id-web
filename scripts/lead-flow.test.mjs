@@ -190,6 +190,57 @@ test("첫 응답 때 서버가 죽었어도 새로 고침에서 알린다", asyn
   assert.equal(rows[0].status, "new");
   assert.equal(bot.length, 1);
 });
+test("이미 승인된 결제인데 조회가 안 되면 '승인 못 함'이 아니라 모른다고 답한다(다시 결제하지 않게)", async () => {
+  for (const code of ["ALREADY_PROCESSED_PAYMENT", "ALREADY_PROCESSING_REQUEST"]) {
+    const o = order();
+    await post(prepare, { orderId: o.orderId, ...buyer });
+    toss = (kind) => { if (kind === "lookup") throw new Error("timeout"); return json({ code }, 400); };
+    assert.equal((await post(confirm, o.req)).status, 502, code);
+  }
+  assert.equal(bot.length, 0);
+});
+test("승인을 부른 뒤 결과를 모르는 주문서는 신규로 남고, 하루가 지나도 지우지 않는다", async () => {
+  const o = order();
+  await post(prepare, { orderId: o.orderId, ...buyer });
+  toss = () => { assert.equal(rows[0].utm, "order:approving"); throw new Error("timeout"); }; // 부르기 전에 이미 올라가 있다
+  assert.equal((await post(confirm, o.req)).status, 502);
+  rows[0].created_at = "2020-01-01T00:00:00Z";
+  await post(prepare, { orderId: order().orderId, ...buyer });
+  assert.equal(rows.length, 2);
+  assert.equal(rows[0].status, "new");
+  toss = (kind) => (kind === "confirm" ? json({ code: "ALREADY_PROCESSED_PAYMENT" }, 400) : json(o.paid));
+  assert.equal((await post(confirm, o.req)).ok, true);
+  assert.equal(rows[0].utm, "order:approved");
+  assert.equal(bot.length, 1);
+});
+test("토스가 거절했거나 기한이 지난 결제는 결제 전으로 돌아가 하루 뒤 지워진다", async () => {
+  for (const answer of [() => json({ code: "REJECT_CARD_PAYMENT", message: "한도 초과" }, 403), (o) => (kind) => (kind === "confirm" ? json({ code: "ALREADY_PROCESSED_PAYMENT" }, 400) : json({ ...o.paid, status: "EXPIRED" }))]) {
+    rows = [];
+    const o = order();
+    await post(prepare, { orderId: o.orderId, ...buyer });
+    toss = answer.length ? answer(o) : answer;
+    assert.equal((await post(confirm, o.req)).status, 400);
+    assert.deepEqual([rows[0].utm, rows[0].status], ["order:pending", "closed"]);
+  }
+  assert.equal(bot.length, 0);
+});
+test("취소된 결제를 새 주문으로 알리지 않는다", async () => {
+  for (const status of ["CANCELED", "PARTIAL_CANCELED"]) {
+    const o = order();
+    await post(prepare, { orderId: o.orderId, ...buyer });
+    toss = (kind) => (kind === "confirm" ? json({ code: "ALREADY_PROCESSED_PAYMENT" }, 400) : json({ ...o.paid, status }));
+    assert.equal((await post(confirm, o.req)).payment.status, status);
+    assert.notEqual(rows.at(-1).utm, "order:approved");
+  }
+  assert.equal(bot.length, 0);
+});
+test("저장소가 답 없이 멈추면 주문서 저장이 끝없이 기다리지 않는다", async (t) => {
+  const real = AbortSignal.timeout;
+  t.after(() => { AbortSignal.timeout = real; });
+  AbortSignal.timeout = () => real.call(AbortSignal, 20); // 6초씩 기다리지 않게
+  down.db = "hang";
+  assert.equal((await post(prepare, { orderId: order().orderId, ...buyer })).status, 502);
+});
 test("봇 알림이 실패해도 결제된 주문은 신규 신청으로 남는다", async () => {
   const o = order();
   await post(prepare, { orderId: o.orderId, ...buyer });

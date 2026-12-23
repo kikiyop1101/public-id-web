@@ -146,13 +146,15 @@ export default function PaySuccessClient({
       <h1 className="text-ink break-keep text-3xl font-extrabold leading-[1.15] tracking-[-0.025em] sm:text-4xl">
         {done ? "결제가 완료되었습니다" : waiting ? "입금을 기다리고 있습니다" : "결제 상태를 확인해 주세요"}
       </h1>
-      <p className="text-ink-soft mt-4 break-keep text-[15px] leading-relaxed">
-        {waiting
-          ? `가상계좌로 입금하시면 결제가 끝납니다. 입금 기한 안에 입금해 주시고, 입금 뒤 확인이 필요하면 전화 ${site.tel}로 알려 주세요.`
-          : goods
-            ? "주문을 확인한 뒤 제작해, 결제 확인일부터 5영업일 안에 로젠택배로 보냅니다. 수량이나 규격 때문에 더 걸리면 미리 연락드립니다."
-            : "담당자가 연락해 회사 자료를 받고 설치·교육 일정을 정합니다. 이용 기간은 설치를 마친 날부터 1년입니다."}
-      </p>
+      {(done || waiting) && (
+        <p className="text-ink-soft mt-4 break-keep text-[15px] leading-relaxed">
+          {waiting
+            ? `가상계좌로 입금하시면 결제가 끝납니다. 입금 기한 안에 입금해 주시고, 입금 뒤 확인이 필요하면 전화 ${site.tel}로 알려 주세요.`
+            : goods
+              ? "주문을 확인한 뒤 제작해, 결제 확인일부터 5영업일 안에 로젠택배로 보냅니다. 수량이나 규격 때문에 더 걸리면 미리 연락드립니다."
+              : "담당자가 연락해 회사 자료를 받고 설치·교육 일정을 정합니다. 이용 기간은 설치를 마친 날부터 1년입니다."}
+        </p>
+      )}
       <dl className="border-line mt-8 border-t">
         {rows.map(([k, v]) => (
           <div key={k} className="border-line grid grid-cols-[6.5rem_1fr] gap-x-4 border-b py-3 text-[15px] sm:grid-cols-[8rem_1fr]">

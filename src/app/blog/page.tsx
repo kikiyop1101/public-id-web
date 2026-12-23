@@ -4,7 +4,7 @@ import { pageMeta } from '@/lib/seo'
 import Image from 'next/image'
 import Link from 'next/link'
 import Container from '@/components/Container'
-import { coverOf, getPublishedPosts } from '@/lib/blog'
+import { coverAsIs, coverOf, getPublishedPosts } from '@/lib/blog'
 import NaverBlogFeed from '@/components/NaverBlogFeed'
 import PageHero from '@/components/PageHero'
 import BreadcrumbLd from '@/components/BreadcrumbLd'
@@ -54,6 +54,7 @@ export default async function BlogPage() {
                   >
                     <Image
                       src={coverOf(post)}
+                      unoptimized={coverAsIs(post)}
                       alt=""
                       fill
                       priority={i === 0}

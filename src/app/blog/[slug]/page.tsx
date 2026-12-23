@@ -5,7 +5,7 @@ import LiteYouTube from '@/components/LiteYouTube'
 import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { coverOf, getPostBySlug } from '@/lib/blog'
+import { coverAsIs, coverOf, getPostBySlug } from '@/lib/blog'
 import BreadcrumbLd from '@/components/BreadcrumbLd'
 import Button from '@/components/Button'
 
@@ -197,7 +197,7 @@ export default async function BlogPostPage({
       </time>
 
       <span className="relative mt-8 block aspect-[4/3] overflow-hidden rounded-xl bg-cloud">
-        <Image src={coverOf(post)} alt="" fill priority sizes="(min-width: 768px) 728px, 100vw" className="object-cover" />
+        <Image src={coverOf(post)} unoptimized={coverAsIs(post)} alt="" fill priority sizes="(min-width: 768px) 728px, 100vw" className="object-cover" />
       </span>
 
       <div className="mt-10 text-[17px] leading-[1.8] text-ink">{renderBody(post.body, post.title)}</div>

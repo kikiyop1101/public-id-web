@@ -1,7 +1,7 @@
 import { clientIp, rateLimited } from "@/lib/rate-limit";
 import { relayToHermes } from "@/lib/hermes-relay";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { ORDER_APPROVED, ORDER_PENDING } from "@/lib/order-ledger";
+import { ORDER_APPROVED, ORDER_APPROVING, ORDER_PENDING } from "@/lib/order-ledger";
 import { goodsEnabled, paymentsEnabled, orderFromOrderId, orderLine, orderUuid, type PricedOrder } from "@/lib/pay-products";
 import { SHOP_SPEC_INDEX } from "@/lib/shop-catalog";
 import { won } from "@/lib/os-lineup";
@@ -11,7 +11,7 @@ import { bankName } from "@/lib/bank-codes";
 // ① 주문번호의 <규격 id>_<수량>으로 금액(상품+배송비)을 서버 표에서 다시 계산해 보낸 금액과 다르면 토스를 부르기 전에 거절한다.
 // ② 결제 전에 저장한 주문서(/api/payments/prepare — 연락처·배송지)가 없으면 승인하지 않는다.
 // ③ 승인 호출은 시크릿 키(TOSS_SECRET_KEY, 서버 env 전용)로만. ④ 승인되면 주문서를 '신규 신청'으로 올리고 헤르메스 릴레이로도 알린다 —
-// 응답이 끊겨 새로 고침으로 다시 들어와도 주문서가 아직 '결제 전'이면 그때 알린다(한 주문에 한 번).
+// 응답이 끊겨 새로 고침으로 다시 들어와도 주문서가 아직 '승인됨'이 아니면 그때 알린다(한 주문에 한 번).
 
 const TOSS_API = "https://api.tosspayments.com/v1/payments";
 const RATE_MAX = 10;
@@ -61,8 +61,12 @@ function publicView(p: TossPayment, o: PricedOrder) {
 
 // 승인이 끝난 결제가 아닌 상태 — 이 상태로 조회되면 승인된 것으로 치지 않는다
 const NOT_APPROVED = new Set(["READY", "IN_PROGRESS", "ABORTED", "EXPIRED"]);
+// 돈을 받았거나(가상계좌는 받을) 주문으로 올릴 상태 — 취소된 결제(CANCELED·PARTIAL_CANCELED)는 새 주문으로 알리지 않는다
+const PAID = new Set(["DONE", "WAITING_FOR_DEPOSIT"]);
+// 4xx지만 이미 승인됐거나 승인 중일 수 있는 답
+const MAYBE_PAID = new Set(["ALREADY_PROCESSED_PAYMENT", "ALREADY_PROCESSING_REQUEST"]);
 
-/** 승인 응답을 못 받았거나 이미 처리된 결제를 토스에서 다시 확인한다. 이 주문의 승인된 결제가 아니면 null. */
+/** 승인 응답을 못 받았거나 이미 처리된 결제를 토스에서 다시 확인한다. 확인하지 못했거나 이 주문의 결제가 아니면 null. */
 async function lookup(secret: string, paymentKey: string, orderId: string, total: number): Promise<TossPayment | null> {
   try {
     const g = await fetch(`${TOSS_API}/${encodeURIComponent(paymentKey)}`, {
@@ -70,7 +74,7 @@ async function lookup(secret: string, paymentKey: string, orderId: string, total
       signal: AbortSignal.timeout(10_000),
     });
     const p = (await g.json()) as TossPayment;
-    return g.ok && p.orderId === orderId && p.totalAmount === total && !NOT_APPROVED.has(p.status ?? "") ? p : null;
+    return g.ok && p.orderId === orderId && p.totalAmount === total ? p : null;
   } catch (err) {
     console.error("toss lookup failed:", err);
     return null;
@@ -114,7 +118,7 @@ export async function POST(request: Request) {
     .from("leads")
     .select("name, email, phone, product, message, utm")
     .eq("id", ledgerId)
-    .in("utm", [ORDER_PENDING, ORDER_APPROVED])
+    .in("utm", [ORDER_PENDING, ORDER_APPROVING, ORDER_APPROVED])
     .maybeSingle();
   if (ledgerError) {
     console.error("order ledger read failed:", ledgerError.message);
@@ -122,6 +126,22 @@ export async function POST(request: Request) {
   }
   if (!saved || saved.product !== orderLine(order)) {
     return fail(400, "ORDER_NOT_FOUND", "받는 분 정보가 담긴 주문서를 찾지 못해 결제를 승인하지 않았습니다. 상품 화면에서 다시 주문해 주세요.");
+  }
+
+  // 승인을 부르기 전에 '승인 중'으로 올린다 — 승인 뒤 여기서 멈춰도 주문서가 지워지지 않고 신규 신청으로 뜬다.
+  let raised = false;
+  if (saved.utm === ORDER_PENDING) {
+    const { data, error } = await db
+      .from("leads")
+      .update({ utm: ORDER_APPROVING, status: "new" })
+      .eq("id", ledgerId)
+      .eq("utm", ORDER_PENDING)
+      .select("id");
+    if (error) {
+      console.error("order ledger update failed:", error.message);
+      return fail(502, "LEDGER_UNAVAILABLE", "주문서를 확인하지 못했습니다.");
+    }
+    raised = data.length > 0;
   }
 
   let paid: TossPayment | null = null;
@@ -138,15 +158,24 @@ export async function POST(request: Request) {
       paid = body;
     } else {
       // 새로 고침으로 이미 승인된 주문이거나 토스 쪽 오류면, 실제로 승인됐는지 조회해 본다
-      if (body.code === "ALREADY_PROCESSED_PAYMENT" || res.status >= 500) paid = await lookup(secret, paymentKey, orderId, order.total);
-      if (!paid) return fail(res.status >= 500 ? 502 : 400, body.code ?? "TOSS_ERROR", body.message ?? "결제 승인에 실패했습니다.");
+      const maybePaid = res.status >= 500 || MAYBE_PAID.has(body.code ?? "");
+      if (maybePaid) paid = await lookup(secret, paymentKey, orderId, order.total);
+      if (!paid || NOT_APPROVED.has(paid.status ?? "")) {
+        // 조회로도 모르면 5xx로 답한다 — 4xx면 화면이 '승인하지 못했습니다'라며 다시 결제로 이끈다
+        const unknown = maybePaid && paid?.status !== "ABORTED" && paid?.status !== "EXPIRED";
+        if (!unknown && raised) {
+          const { error } = await db.from("leads").update({ utm: ORDER_PENDING, status: "closed" }).eq("id", ledgerId).eq("utm", ORDER_APPROVING);
+          if (error) console.error("order ledger rollback failed:", orderId, error.message);
+        }
+        return fail(unknown ? 502 : 400, body.code ?? "TOSS_ERROR", body.message ?? "결제 승인에 실패했습니다.");
+      }
       already = true;
     }
   } catch (err) {
     // 응답만 끊기고 승인은 됐을 수 있다
     console.error("toss confirm request failed:", err);
     paid = await lookup(secret, paymentKey, orderId, order.total);
-    if (!paid) return fail(502, "UPSTREAM_UNAVAILABLE", "결제 승인 서버에 연결하지 못했습니다.");
+    if (!paid || NOT_APPROVED.has(paid.status ?? "")) return fail(502, "UPSTREAM_UNAVAILABLE", "결제 승인 서버에 연결하지 못했습니다.");
   }
 
   // 승인 직후 한 번 더 — 토스가 돌려준 금액·주문번호가 서버 계산과 같은지
@@ -155,7 +184,7 @@ export async function POST(request: Request) {
     return fail(502, "RESPONSE_MISMATCH", "승인 결과가 주문과 맞지 않습니다. 문의해 주세요.");
   }
 
-  if (saved.utm === ORDER_PENDING) {
+  if (saved.utm !== ORDER_APPROVED && PAID.has(paid.status ?? "")) {
     const waiting = paid.status === "WAITING_FOR_DEPOSIT";
     const va = paid.virtualAccount;
     const goods = order.kind === "goods";
@@ -186,7 +215,7 @@ export async function POST(request: Request) {
       .from("leads")
       .update({ utm: ORDER_APPROVED, status: "new", message })
       .eq("id", ledgerId)
-      .eq("utm", ORDER_PENDING)
+      .in("utm", [ORDER_PENDING, ORDER_APPROVING])
       .select("id");
     if (claimError) console.error("ORDER NOT MARKED — 토스 상점관리자에서 확인:", orderId, claimError.message);
     if (claimError || claimed.length > 0) {

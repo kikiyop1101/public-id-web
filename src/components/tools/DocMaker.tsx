@@ -69,6 +69,7 @@ export default function DocMaker({ kind, children }: { kind: DocKind; children: 
   const noteBox = useRef<HTMLDivElement>(null);
   const pdf = useRef<{ pages: Prim[][]; blob: Promise<Blob> } | null>(null);
   const counted = useRef(false);
+  const wrote = useRef<Doc | null>(null); // 이 창이 마지막으로 남긴 판
 
   useEffect(() => {
     const m = loadMemory();
@@ -85,16 +86,20 @@ export default function DocMaker({ kind, children }: { kind: DocKind; children: 
   }, [kind]);
 
   // 적는 대로 이 기기에 남긴다. 도장 그림은 한 벌만 둔다.
+  // 견적서와 거래명세서를 두 창에 열어 두기도 한다 — 쓰기 직전에 다시 읽어 이 창에서 바꾼 것만 얹는다.
   useEffect(() => {
     if (!ready) return;
+    const now = loadMemory();
+    const was = wrote.current;
+    wrote.current = doc;
     saveMemory({
-      ...mem,
-      seller: doc.seller,
-      stamp: doc.stamp,
-      bank: doc.bank,
-      drafts: { ...mem.drafts, [kind]: doc === saved ? undefined : { ...doc, stamp: "" } },
+      ...now,
+      seller: doc.seller === was?.seller ? now.seller : doc.seller,
+      stamp: doc.stamp === was?.stamp ? now.stamp : doc.stamp,
+      bank: doc.bank === was?.bank ? now.bank : doc.bank,
+      drafts: { ...now.drafts, [kind]: doc === saved ? undefined : { ...doc, stamp: "" } },
     });
-  }, [doc, mem, ready, saved, kind]);
+  }, [doc, ready, saved, kind]);
 
   const pages = useMemo(() => layoutDoc(doc), [doc]);
   const total = calcTotals(doc).total;
@@ -123,10 +128,10 @@ export default function DocMaker({ kind, children }: { kind: DocKind; children: 
     warmExport();
   }
 
-  /** 단가가 비었으면 지난번에 쓴 단가로 */
+  /** 단가가 비었으면 지난번에 쓴 단가로 — 부가세 기준이 같을 때만(포함 단가를 별도 문서에 넣으면 10%가 더 붙는다) */
   const recall = (r: Row): Row => {
     const known = mem.items[r.name];
-    return known && !r.price ? { ...r, price: known.price, unit: r.unit || known.unit, spec: r.spec || known.spec } : r;
+    return known && known.vat === doc.vat && !r.price ? { ...r, price: known.price, unit: r.unit || known.unit, spec: r.spec || known.spec } : r;
   };
 
   function read(text: string, how: "paste" | "sample") {
@@ -223,7 +228,9 @@ export default function DocMaker({ kind, children }: { kind: DocKind; children: 
       }
       if (how === "print") printAs(fileName);
       leadEvent(EXPORTS[how], { tool: kind });
-      setMem((m) => remember(m, doc));
+      const m = remember(loadMemory(mem), doc);
+      saveMemory(m);
+      setMem(m);
       setSaved(doc);
     } catch (e) {
       if (!(e instanceof DOMException && e.name === "AbortError")) setFailed(true); // 공유 창을 그냥 닫은 것은 실패가 아니다
@@ -442,7 +449,12 @@ export default function DocMaker({ kind, children }: { kind: DocKind; children: 
                     autoComplete="off"
                     value={r.name}
                     onPaste={onPasteName}
-                    onChange={(e) => patchRow(i, recall({ ...r, name: e.target.value }))}
+                    onChange={(e) => patchRow(i, { name: e.target.value })}
+                    onBlur={() => {
+                      // 이름을 다 적은 뒤에 — 글자마다 찾으면 '토너 검정'을 적는 도중에 '토너' 단가가 들어간다
+                      const known = recall(r);
+                      if (known !== r) patchRow(i, known);
+                    }}
                     className={cn(INPUT, "col-span-3 sm:col-span-1")}
                   />
                   <button

@@ -3,7 +3,7 @@ import { redirect } from 'next/navigation'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { isAuthed } from '@/lib/auth'
 import { LEAD_KINDS, parseLeadRow, type LeadKind } from '@/lib/leads'
-import { ORDER_APPROVED, ORDER_PENDING, purgeUnpaidOrders } from '@/lib/order-ledger'
+import { ORDER_APPROVED, ORDER_APPROVING, ORDER_PENDING, purgeUnpaidOrders } from '@/lib/order-ledger'
 import { parseBlogAdminRow } from '@/lib/blog'
 import { parseReportAdminRow, REPORT_CATEGORIES } from '@/lib/reports'
 import { parseRows } from '@/lib/rows'
@@ -85,7 +85,7 @@ export default async function AdminPage() {
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="text-ink font-medium">
                   <span className="text-teal-600 mr-2 text-sm font-semibold">
-                    [{lead.utm === ORDER_APPROVED ? '온라인 주문' : (LEAD_KINDS[lead.kind as LeadKind] ?? lead.kind)}]
+                    [{lead.utm === ORDER_APPROVED ? '온라인 주문' : lead.utm === ORDER_APPROVING ? '온라인 주문 — 결제됐는지 토스에서 확인' : (LEAD_KINDS[lead.kind as LeadKind] ?? lead.kind)}]
                   </span>
                   {lead.name}
                   {lead.org ? ` · ${lead.org}` : ''}
@@ -103,7 +103,7 @@ export default async function AdminPage() {
                 {lead.email}
                 {lead.phone ? ` · ${lead.phone}` : ''}
                 {lead.product ? ` · ${lead.product}` : ''}
-                {lead.utm && lead.utm !== ORDER_APPROVED ? ` · 유입 ${lead.utm}` : ''}
+                {lead.utm && lead.utm !== ORDER_APPROVED && lead.utm !== ORDER_APPROVING ? ` · 유입 ${lead.utm}` : ''}
               </p>
               {lead.message && (
                 <p className="text-ink-soft mt-2 whitespace-pre-wrap text-sm">{lead.message}</p>
