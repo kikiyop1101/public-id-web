@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation'
 import { pageMeta } from '@/lib/seo'
 import { OS_JOB_DETAILS, OS_QUOTE_STORE, osJobBySlug } from '@/lib/os-jobs'
 import { OS_PRICE, won } from '@/lib/os-lineup'
-import { osReleaseLd } from '@/lib/os-release'
+import { OS_BUYER_NOTE, osReleaseLd } from '@/lib/os-release'
 import { osUpdatesBySlug, type OsRelease } from '@/lib/os-updates'
 import { site } from '@/lib/site'
 import { storeUrl } from '@/lib/store-link'
@@ -299,6 +299,7 @@ export default async function OsJobPage({ params }: { params: Promise<{ slug: st
               {/* 휴대폰에서는 구매 칸 아래, 데스크톱에서는 왼쪽 단의 이어지는 자리 */}
               <div id="updates" className="scroll-mt-24 lg:col-span-7">
                 <h3 className="text-ink text-lg font-bold">업데이트 기록</h3>
+                <p className="text-ink-soft mt-2 max-w-[42em] break-keep text-[15px] leading-relaxed">{OS_BUYER_NOTE}</p>
                 <dl className="border-line-strong mt-4 border-t">{releases.slice(0, 1).map(releaseRow)}</dl>
                 {releases.length > 1 && (
                   <details className="group">

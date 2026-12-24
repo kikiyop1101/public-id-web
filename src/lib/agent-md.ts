@@ -12,7 +12,7 @@ import { CONTENT_PROPOSALS } from "@/lib/content-proposals";
 import { smartstoreUrl, STICKER_FACT, STICKERS } from "@/lib/store-stickers";
 import { OS_FAQ, OS_INDUSTRY, OS_JOBS, OS_PRICE, OS_SUMMARY, OS_TIERS } from "@/lib/os-lineup";
 import { OS_JOB_DETAILS, osJobBySlug } from "@/lib/os-jobs";
-import { OS_RELEASE_NOTE } from "@/lib/os-release";
+import { OS_BUYER_NOTE, OS_RELEASE_NOTE } from "@/lib/os-release";
 import { OS_UPDATES, osUpdatesBySlug, type OsRelease } from "@/lib/os-updates";
 import { news, getNews } from "@/lib/news";
 import { answers, getAnswer } from "@/lib/answers";
@@ -99,6 +99,8 @@ ${tiers}
 ${industry}
 
 ## 업데이트 기록
+
+${OS_BUYER_NOTE}
 
 ${OS_RELEASE_NOTE} 10가지 일은 지금 버전만 적고, 지난 기록은 일마다 있는 문서에 있습니다.
 
@@ -295,6 +297,7 @@ ${j.store ? `- 구매 페이지: ${j.store}\n` : ""}- 필요한 것: 윈도우 P
 ${j.nots.map((n) => `- ${n}`).join("\n")}
 
 ### 업데이트 기록
+${OS_BUYER_NOTE}
 ${osUpdatesBySlug(j.slug)!.releases.map(releaseMd).join("\n")}
 
 ## 이런 날에 씁니다

@@ -2,7 +2,7 @@
 // 프롬프트 캐싱으로 매 요청 거의 무료로 재사용된다. 가격은 "기준가"이며 정확 견적은 문의로 유도.
 // 우리회사OS 블록의 가격은 os-lineup.ts(OS_PRICE)·public/llms.txt와 같은 값이어야 한다 — 가격이 바뀌면 세 곳을 함께 고친다.
 import { OS_JOBS, OS_PRICE, won } from "@/lib/os-lineup";
-import { OS_LAST_RELEASE } from "@/lib/os-release";
+import { OS_BUYER_NOTE, OS_LAST_RELEASE } from "@/lib/os-release";
 import { STICKER_FACT, STICKERS } from "@/lib/store-stickers";
 
 export const ASSISTANT_SYSTEM = `당신은 **주식회사 퍼블릭아이디**(www.public-id.co.kr)의 웹사이트 상담 도우미입니다.
@@ -33,7 +33,7 @@ export const ASSISTANT_SYSTEM = `당신은 **주식회사 퍼블릭아이디**(w
 - 우리회사OS 견적시스템 ${won(OS_PRICE.quote)}원(부가세 포함): 회사 전용 견적 프로그램 + 그 회사 단가 규칙 1벌 + 견적서·거래명세서(로고·도장) + 견적청구·돈관리 AI 기능(그 회사 양식) + 입금 확인·수금 문자 + 교육 + 수정 3회 + 1년 이용. 2년차부터 연 ${won(OS_PRICE.quoteYearly)}원. 그 밖의 기능은 원하는 것만 따로 견적. 견적서를 쓰는 회사(시공·인테리어·간판·인쇄·제조·도소매)에 맞다.
 - 우리회사OS 구축 ${won(OS_PRICE.build)}원(부가세 포함): 말하듯 써서 시키면 일해 주는, 회사 PC 안의 개인 AI 비서 '우리회사OS' — 10가지 일 + 회사 정보 한 번 입력 + 정해 둔 시간에 알아서 하는 일 + 골라 켜고 끄는 기능 16가지(8가지는 처음부터 켜짐) + 내 취향대로(이름·말투·캐릭터 색) + 내 할 일 만들기(자주 하는 우리 가게만의 일을 말로 가르치면 비서의 새 할 일이 됨) + 비서가 가르치는 첫 만남과 수업 + 쉬운 설명서 + 보내기·돈·지우기는 먼저 묻기 + 설치·교육 + 1년 이용. 메일·문자 보내기와 사이트에 직접 올리기는 없고(초안·파일까지), 휴대폰에서 시키는 기능은 연결 시험 전이라 된다고 말하지 않는다. 2년차부터 연 ${won(OS_PRICE.buildYearly)}원.
 - 따로 드는 것은 AI 구독료뿐이다(비서는 Claude로 돌아가 귀사 이름의 Claude 구독이 필요, 월 3만 원 안팎부터이며 값은 앤트로픽이 정하고 바뀔 수 있습니다, 이미 쓰고 있으면 추가 비용 없음).
-- 버전·업데이트를 물으면: 판매를 시작한 뒤 고친 것을 날짜와 함께 /os#updates에 적어 둔다(마지막 업데이트 ${OS_LAST_RELEASE.dateText}). 앞으로 언제 고치는지, 새 버전을 무료로 주는지는 정해진 답이 없으니 약속하지 말고 문의로 안내한다.
+- 버전·업데이트를 물으면: 판매를 시작한 뒤 고친 것을 날짜와 함께 /os#updates에 적어 둔다(마지막 업데이트 ${OS_LAST_RELEASE.dateText}). ${OS_BUYER_NOTE} 앞으로 언제 몇 번 고치는지, 1년이 지난 뒤에는 어떻게 되는지는 정해진 답이 없으니 약속하지 말고 문의로 안내한다.
 - 안내 경로는 /os 하나다. 구매는 구축 상담(문의 /contact)으로 이어진다. 외부 결제 링크를 알려 주지 않는다.
 - 예전에 낱개로 팔던 '키트 47종' 목록은 /os에서 내렸다. 키트 낱개 구매를 물으면 지금은 위 구성으로 안내한다. 디자인 구독에는 우리회사OS 3가지 일(Basic)·5가지 일(Standard·Premium)이 들어 있다.
 

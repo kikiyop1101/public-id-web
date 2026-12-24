@@ -8,7 +8,7 @@ import BreadcrumbLd from '@/components/BreadcrumbLd'
 import FullViewLink from '@/components/FullViewLink'
 import UpdateLog, { UPDATE_DAYS } from '@/components/os/UpdateLog'
 import { OS_JOB_DETAILS, OS_QUOTE_STORE } from '@/lib/os-jobs'
-import { OS_LAST_RELEASE, OS_RELEASE_NOTE, osRelease, osReleaseLd } from '@/lib/os-release'
+import { OS_BUYER_NOTE, OS_LAST_RELEASE, OS_RELEASE_NOTE, osRelease, osReleaseLd } from '@/lib/os-release'
 import { storeUrl } from '@/lib/store-link'
 import { site } from '@/lib/site'
 import { paymentsEnabled } from '@/lib/pay-products'
@@ -605,13 +605,14 @@ export default function OsPage() {
       {/* 3분 무료 진단 — 구 /scan 주소는 301 → /os#scan */}
       <ScanClient />
 
-      {/* 업데이트 기록 — 상품마다 지금 버전과 고친 것. 앞으로의 일정이나 '계속 무료'는 약속하지 않고 이미 한 일만 적는다(2026-12-24) */}
+      {/* 업데이트 기록 — 상품마다 지금 버전과 고친 것. 약속은 '산 날부터 1년, 새 버전은 메일로' 하나뿐이고(2026-12-24 대표) 앞으로의 일정은 적지 않는다 */}
       <section id="updates" className="cv-defer scroll-mt-24">
         <div className={WRAP}>
           <h2 className={SECTION_H2}>판매를 시작한 뒤에도 고치고 있습니다</h2>
           <p className="text-ink-soft mt-5 max-w-[42em] break-keep text-lg leading-relaxed">
             최근에 고친 날은 <b className="text-ink font-semibold">{UPDATE_DAYS}</b>입니다. 줄을 누르시면 지난 기록이 모두 나옵니다.
           </p>
+          <p className="text-ink mt-3 max-w-[42em] break-keep text-lg font-semibold leading-relaxed">{OS_BUYER_NOTE}</p>
           <div className="mt-10">
             <UpdateLog />
           </div>
