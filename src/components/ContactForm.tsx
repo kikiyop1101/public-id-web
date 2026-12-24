@@ -6,6 +6,7 @@ import { site } from "@/lib/site";
 import { track } from "@vercel/analytics";
 import { gaEvent } from "@/lib/lead-event";
 import { readUtm } from "@/lib/utm";
+import { useHydrated } from "@/lib/use-hydrated";
 
 // 문의는 Web3Forms를 통해 public-id@naver.com 으로 수신됩니다.
 // 공개용 클라이언트 키(노출 안전) — 교체가 필요하면 web3forms.com에서 재발급.
@@ -28,6 +29,7 @@ export default function ContactForm({ children }: { children?: ReactNode }) {
   });
   const [status, setStatus] = useState<Status>("idle");
   const [botcheck, setBotcheck] = useState(false);
+  const hydrated = useHydrated();
   const [errs, setErrs] = useState<Partial<Record<keyof Fields, string>>>({});
 
   // 홈페이지 도우미에서 넘어온 상담 내용(?msg=)을 문의 내용에 미리 채운다.
@@ -225,7 +227,7 @@ export default function ContactForm({ children }: { children?: ReactNode }) {
 
       <button
         type="submit"
-        disabled={status === "sending"}
+        disabled={!hydrated || status === "sending"}
         className="mt-6 inline-flex h-12 w-full items-center justify-center rounded-full bg-arch px-8 text-[15px] font-semibold text-white transition hover:brightness-105 disabled:cursor-not-allowed disabled:opacity-70 sm:w-auto"
       >
         {status === "sending" ? "보내는 중…" : "문의 보내기"}

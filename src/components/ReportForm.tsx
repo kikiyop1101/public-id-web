@@ -4,6 +4,7 @@ import { startTransition, useActionState, useEffect, useRef, useState } from 're
 import dynamic from 'next/dynamic'
 import { createReport, type ReportFormState } from '@/app/safety-report/actions'
 import { compressPhoto } from '@/lib/photo'
+import { useHydrated } from '@/lib/use-hydrated'
 import { REPORT_CATEGORIES } from '@/lib/reports'
 
 const SafetyMap = dynamic(() => import('@/components/SafetyMap'), { ssr: false })
@@ -47,6 +48,7 @@ function sendEmailNotice(data: FormData) {
 
 export default function ReportForm() {
   const [state, formAction, pending] = useActionState(submitReport, initial)
+  const hydrated = useHydrated()
   const [photos, setPhotos] = useState<File[]>([])
   const [pin, setPin] = useState<{ lat: number; lng: number } | null>(null)
   const formEl = useRef<HTMLFormElement | null>(null)
@@ -206,7 +208,7 @@ export default function ReportForm() {
 
       <button
         type="submit"
-        disabled={pending}
+        disabled={!hydrated || pending}
         className="bg-teal-700 hover:bg-teal-600 mt-4 inline-flex h-12 items-center justify-center rounded-full px-6 text-[15px] font-semibold text-white transition-colors disabled:opacity-50"
       >
         {pending ? '접수 중…' : '위험 지점 제보하기'}

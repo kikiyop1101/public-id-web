@@ -8,6 +8,7 @@ import { site } from '@/lib/site'
 import { gaEvent } from '@/lib/lead-event'
 import { LEAD_KINDS, type LeadKind } from '@/lib/leads'
 import { readUtm } from '@/lib/utm'
+import { useHydrated } from '@/lib/use-hydrated'
 
 const initial: LeadFormState = {}
 
@@ -118,6 +119,7 @@ export default function LeadForm({
   // useActionState로 묶으면 서버가 멈췄을 때 20초 뒤 결과까지 화면에 못 나온다(전환이 서버 응답을 기다린다) — 상태를 직접 든다.
   const [state, setState] = useState(initial)
   const [pending, setPending] = useState(false)
+  const hydrated = useHydrated()
   // 제출 "순간"의 폼 값 — 서버 액션 성공 후에는 React가 폼을 비워버리므로 여기서 잡아둔다.
   const lastSubmit = useRef<FormData | null>(null)
   const [sent, setSent] = useState<{ email: string; phone: string; product: string; message: string } | null>(null)
@@ -332,7 +334,7 @@ export default function LeadForm({
 
       <button
         type="submit"
-        disabled={pending}
+        disabled={!hydrated || pending}
         className="bg-arch mt-4 inline-flex h-12 w-full items-center justify-center rounded-full px-8 text-[15px] font-semibold text-white transition hover:brightness-105 disabled:opacity-50 sm:w-auto"
       >
         {pending ? '접수 중…' : submitLabel}

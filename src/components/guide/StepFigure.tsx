@@ -18,18 +18,28 @@ export default function StepFigure({ step, alt }: { step: 1 | 2 | 3 | 4; alt: st
     if (!el) return;
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let played = still;
-    const io = new IntersectionObserver(
+    // 미리 받기는 200px 앞에서, 재생은 실제 화면 기준으로 — rootMargin은 intersectionRatio도 키워 화면 아래에서 먼저 돌아 버린다
+    const load = new IntersectionObserver(
       ([e]) => {
         if (e.isIntersecting && !still) setNear(true);
+      },
+      { rootMargin: "200px 0px" },
+    );
+    const io = new IntersectionObserver(
+      ([e]) => {
         if (e.intersectionRatio >= 0.55 && !played) {
           played = true;
           video.current?.play().catch(() => {});
         }
       },
-      { rootMargin: "200px 0px", threshold: [0, 0.55, 0.9] },
+      { threshold: [0, 0.55, 0.9] },
     );
+    load.observe(el);
     io.observe(el);
-    return () => io.disconnect();
+    return () => {
+      load.disconnect();
+      io.disconnect();
+    };
   }, []);
 
   const replay = () => {

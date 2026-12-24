@@ -224,6 +224,29 @@ test("토스가 거절했거나 기한이 지난 결제는 결제 전으로 돌�
   }
   assert.equal(bot.length, 0);
 });
+test("결과를 모르던 주문서가 다시 왔을 때 끝난 결제면 되돌리고, 조회가 안 되면 신규로 남긴다", async () => {
+  for (const [looked, utm] of [["ABORTED", "order:pending"], [null, "order:approving"]]) {
+    rows = [];
+    const o = order();
+    await post(prepare, { orderId: o.orderId, ...buyer });
+    toss = () => { throw new Error("timeout"); };
+    assert.equal((await post(confirm, o.req)).status, 502);
+    toss = (kind) => {
+      if (kind === "confirm") return json({ code: "REJECT_CARD_PAYMENT" }, 403);
+      if (!looked) throw new Error("timeout");
+      return json({ ...o.paid, status: looked });
+    };
+    assert.equal((await post(confirm, o.req)).status, 400);
+    assert.equal(rows[0].utm, utm);
+  }
+});
+test("승인 응답이 끊겼는데 조회가 중단이면 결제 전으로 돌린다", async () => {
+  const o = order();
+  await post(prepare, { orderId: o.orderId, ...buyer });
+  toss = (kind) => { if (kind === "confirm") throw new Error("timeout"); return json({ ...o.paid, status: "ABORTED" }); };
+  assert.equal((await post(confirm, o.req)).status, 400);
+  assert.deepEqual([rows[0].utm, rows[0].status], ["order:pending", "closed"]);
+});
 test("취소된 결제를 새 주문으로 알리지 않는다", async () => {
   for (const status of ["CANCELED", "PARTIAL_CANCELED"]) {
     const o = order();

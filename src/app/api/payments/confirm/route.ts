@@ -65,6 +65,8 @@ const NOT_APPROVED = new Set(["READY", "IN_PROGRESS", "ABORTED", "EXPIRED"]);
 const PAID = new Set(["DONE", "WAITING_FOR_DEPOSIT"]);
 // 4xx지만 이미 승인됐거나 승인 중일 수 있는 답
 const MAYBE_PAID = new Set(["ALREADY_PROCESSED_PAYMENT", "ALREADY_PROCESSING_REQUEST"]);
+// 다시 살아나지 않는 결제 — 조회가 이 상태면 주문서를 '결제 전'으로 되돌린다
+const DEAD = new Set(["ABORTED", "EXPIRED"]);
 
 /** 승인 응답을 못 받았거나 이미 처리된 결제를 토스에서 다시 확인한다. 확인하지 못했거나 이 주문의 결제가 아니면 null. */
 async function lookup(secret: string, paymentKey: string, orderId: string, total: number): Promise<TossPayment | null> {
@@ -144,6 +146,11 @@ export async function POST(request: Request) {
     raised = data.length > 0;
   }
 
+  const rollback = async () => {
+    const { error } = await db.from("leads").update({ utm: ORDER_PENDING, status: "closed" }).eq("id", ledgerId).eq("utm", ORDER_APPROVING);
+    if (error) console.error("order ledger rollback failed:", orderId, error.message);
+  };
+
   let paid: TossPayment | null = null;
   let already = false;
   try {
@@ -162,10 +169,15 @@ export async function POST(request: Request) {
       if (maybePaid) paid = await lookup(secret, paymentKey, orderId, order.total);
       if (!paid || NOT_APPROVED.has(paid.status ?? "")) {
         // 조회로도 모르면 5xx로 답한다 — 4xx면 화면이 '승인하지 못했습니다'라며 다시 결제로 이끈다
-        const unknown = maybePaid && paid?.status !== "ABORTED" && paid?.status !== "EXPIRED";
-        if (!unknown && raised) {
-          const { error } = await db.from("leads").update({ utm: ORDER_PENDING, status: "closed" }).eq("id", ledgerId).eq("utm", ORDER_APPROVING);
-          if (error) console.error("order ledger rollback failed:", orderId, error.message);
+        const unknown = maybePaid && !DEAD.has(paid?.status ?? "");
+        if (!unknown) {
+          // 앞선 시도가 '승인 중'으로 남긴 주문서는 이번 거절 답(요청 제한·키 오류일 수도 있다)만 믿지 않고 조회로 끝난 결제인지 확인한 뒤 되돌린다
+          let dead = raised;
+          if (!dead && saved.utm === ORDER_APPROVING) {
+            paid ??= await lookup(secret, paymentKey, orderId, order.total);
+            dead = DEAD.has(paid?.status ?? "");
+          }
+          if (dead) await rollback();
         }
         return fail(unknown ? 502 : 400, body.code ?? "TOSS_ERROR", body.message ?? "결제 승인에 실패했습니다.");
       }
@@ -175,6 +187,10 @@ export async function POST(request: Request) {
     // 응답만 끊기고 승인은 됐을 수 있다
     console.error("toss confirm request failed:", err);
     paid = await lookup(secret, paymentKey, orderId, order.total);
+    if (paid && DEAD.has(paid.status ?? "")) {
+      await rollback();
+      return fail(400, "PAYMENT_NOT_APPROVED", "결제가 승인되지 않았습니다.");
+    }
     if (!paid || NOT_APPROVED.has(paid.status ?? "")) return fail(502, "UPSTREAM_UNAVAILABLE", "결제 승인 서버에 연결하지 못했습니다.");
   }
 

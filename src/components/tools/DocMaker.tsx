@@ -131,7 +131,9 @@ export default function DocMaker({ kind, children }: { kind: DocKind; children: 
   /** 단가가 비었으면 지난번에 쓴 단가로 — 부가세 기준이 같을 때만(포함 단가를 별도 문서에 넣으면 10%가 더 붙는다) */
   const recall = (r: Row): Row => {
     const known = mem.items[r.name];
-    return known && known.vat === doc.vat && !r.price ? { ...r, price: known.price, unit: r.unit || known.unit, spec: r.spec || known.spec } : r;
+    // 부가세 기준을 적기 전(12-23)에 기억한 단가는 그 단가가 들어 있는 지난 문서에서 기준을 찾는다
+    const vat = known?.vat ?? mem.docs.find((d) => d.rows.some((x) => x.name === r.name && x.price === known?.price))?.vat;
+    return known && vat === doc.vat && !r.price ? { ...r, price: known.price, unit: r.unit || known.unit, spec: r.spec || known.spec } : r;
   };
 
   function read(text: string, how: "paste" | "sample") {
