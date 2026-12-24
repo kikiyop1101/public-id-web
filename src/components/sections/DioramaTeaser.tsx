@@ -3,14 +3,14 @@ import Reveal from "@/components/Reveal";
 
 // 2026-11-27 대표 "모르는 사람이 궁금함을 가지고 누를 수 있게" — 3D 디지털 디오라마(/diorama, 정적 three.js 페이지) 입구.
 // 2026-11-30 확장(대표 "스마트스토어랑 쿠팡에 판매하고 있는것을 … 최대한") — 판매 중인 제품 72가지(12-01 지식재산권 현수막·가로등 배너를 더해 74가지), 사람은 실사 3D.
-// 그림 = 세이프타운 마지막 장면(Blender). 물음표 점 = 그 카메라로 제품 자리를 투영한 위치(%)
-// (디지털-디오라마\scripts\project_dots.py) — 건물에 가린 자리는 뺐다. 노랑 점 = 제품 지시라 노랑을 쓴다(design.md).
+// 그림 = 12-24에 새로 지은 동네를 웹 장면에서 크게 뽑은 것(디지털-디오라마\scripts\town_stills.py). 물음표 점 = 그 카메라로 제품 자리를
+// 투영한 위치(%, town_dots.py) — 건물에 가린 자리는 뺐다. 노랑 점 = 제품 지시라 노랑을 쓴다(design.md).
 const DOTS = [
-  { x: 30.8, y: 41.8, label: "노란발자국" },
-  { x: 22.9, y: 34.0, label: "안전놀이표지" },
-  { x: 69.9, y: 36.6, label: "포토존" },
-  { x: 85.8, y: 71.3, label: "계단 그래픽" },
-  { x: 78.2, y: 67.6, label: "지게차 작업주의" },
+  { x: 27.5, y: 52.2, label: "노란발자국" },
+  { x: 14.6, y: 50.5, label: "안전놀이표지" },
+  { x: 63.4, y: 28.7, label: "포토존" },
+  { x: 86.4, y: 45.8, label: "계단 그래픽" },
+  { x: 48.0, y: 57.9, label: "웨이파인딩 바닥 안내" },
 ];
 const HREF = "/diorama";
 
@@ -47,12 +47,12 @@ export default function DioramaTeaser() {
             <a
               href={HREF}
               aria-label="3D 디지털 디오라마 열기 — 숨은 제품 74가지 찾기"
-              className="group relative block overflow-hidden rounded-3xl border border-line bg-[#c9d0cf] shadow-sm transition duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700 focus-visible:ring-offset-2 motion-reduce:transition-none"
+              className="group relative block overflow-hidden rounded-3xl border border-line bg-[#e8ece8] shadow-sm transition duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700 focus-visible:ring-offset-2 motion-reduce:transition-none"
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/diorama-3d/img/teaser-1130.webp"
-                alt="퍼블릭아이디 세이프타운 3D 디오라마 — 흰 모형 동네에 우리 제품 74가지가 실제 색으로 놓였다"
+                alt="퍼블릭아이디 세이프타운 3D 디오라마 — 벽돌 학교와 상가, 공원, 사거리가 있는 모형 동네에 우리 제품 74가지가 실제 색으로 놓였다"
                 width={1600}
                 height={900}
                 loading="lazy"

@@ -15,6 +15,8 @@
 <link rel="canonical" href="https://www.public-id.co.kr/diorama-3d/index.html">
 <script defer src="/track.js"></script>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preload" as="image" href="img/open.webp" media="(min-width:861px)" fetchpriority="high">
+<link rel="preload" as="image" href="img/open-m.webp" media="(max-width:860px)" fetchpriority="high">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" integrity="sha384-GIdEBaqGN9mNkDkMkzMHW8EKUqtpPIe/sLj1X7DIrnc9uPtLROJgmuDlh+3rBw0j" crossorigin="anonymous">
 <style>
 :root{
@@ -26,7 +28,7 @@
   --ease:cubic-bezier(.16,1,.3,1);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%;overflow:hidden;background:#cdd6d9;color:var(--ink);
+html,body{height:100%;overflow:hidden;background:#dfe5e6;color:var(--ink);
   font-family:"Pretendard Variable",Pretendard,system-ui,sans-serif;letter-spacing:-.011em;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
 canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
@@ -44,6 +46,9 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--primary-strong);out
 .legacy .box p{grid-column:1/-1;font-size:15px;line-height:1.625;color:var(--ink-soft)}
 .legacy .box img{width:100%;height:440px;object-fit:cover;border-radius:16px;display:block}
 @media (max-width:860px){.legacy .box{grid-template-columns:1fr;padding:20px}.legacy .box img{height:auto}.brand .story{display:none}}
+/* 제품을 볼 때는 머리말 뒤로 동네가 지나가므로 옅은 판을 깐다 */
+body.focus .brand{top:14px;left:14px;padding:12px 18px 14px;border-radius:20px;background:rgba(255,255,255,.9);box-shadow:var(--shadow-sm);gap:6px}
+body.focus .brand h1{font-size:20px}
 /* 목록 */
 .list{position:fixed;left:24px;top:232px;bottom:96px;width:268px;z-index:30;overflow:auto;padding:6px 8px 6px 0;scrollbar-width:thin}
 .list h2{font-weight:600;font-size:13px;color:var(--ink-soft);margin:14px 0 8px}
@@ -63,16 +68,21 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--primary-strong);out
   body.focus .list:not(:hover) .chip>span:not(.n){display:none}   /* 접힌 목록 = 번호만(글자가 한 자씩 세로로 접혀 보이던 것) */
   .list{transition:width .4s var(--ease)}
   body.focus .brand p{display:none}
+  body.focus .note{background:rgba(255,255,255,.9);padding:8px 14px;border-radius:16px;box-shadow:var(--shadow-sm);bottom:22px}
 }
 .chip[aria-current="true"] .n{background:#fff;color:var(--navy)}
 /* 핫스팟 */
-.hs{position:fixed;left:0;top:0;z-index:10;transform:translate(-50%,-50%);display:flex;align-items:center;gap:6px;pointer-events:auto;cursor:pointer;will-change:transform;padding:9px;margin:-9px}
+.hs{position:fixed;left:0;top:0;z-index:10;transform:translate(-50%,-50%);display:flex;align-items:center;gap:6px;pointer-events:auto;cursor:pointer;will-change:transform;user-select:none;-webkit-user-select:none;padding:9px;margin:-9px}
 .hs .dot{width:26px;height:26px;border-radius:9999px;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:700;
   font-family:"Plus Jakarta Sans",Pretendard,sans-serif;box-shadow:0 0 0 3px rgba(255,255,255,.9),var(--shadow-md);position:relative}
 .hs .dot::after{content:"";position:absolute;inset:-3px;border-radius:9999px;border:2px solid var(--primary);opacity:0;animation:pulse 2.4s var(--ease) infinite}
 .hs.on .dot{background:var(--primary-strong);color:#fff}
-.hs .lbl{font-size:13px;font-weight:600;background:rgba(255,255,255,.94);padding:5px 10px;border-radius:9999px;box-shadow:var(--shadow-sm);white-space:nowrap;opacity:0;transform:translateX(-4px);transition:opacity .25s,transform .25s var(--ease);pointer-events:none}
-.hs:hover .lbl,.hs.on .lbl{opacity:1;transform:none}
+/* 이름표는 자리를 차지하지 않게 띄운다 — 안 보이는 이름표가 옆 번호 누르기와 동네 끌기를 막았다 */
+.hs .lbl{position:absolute;left:41px;font-size:13px;font-weight:600;background:rgba(255,255,255,.94);padding:5px 10px;border-radius:9999px;box-shadow:var(--shadow-sm);white-space:nowrap;opacity:0;transform:translateX(-4px);transition:opacity .25s,transform .25s var(--ease);pointer-events:none}
+.hs:hover .lbl{opacity:1;transform:none}
+/* 보고 있는 제품 = 번호를 제품 위로 띄우고 짧은 줄로 잇는다(이름은 옆 카드에 있다) */
+.hs.on::before{content:"";position:absolute;left:21px;top:30px;width:2px;height:22px;background:#fff;box-shadow:0 0 3px rgba(22,48,61,.45)}
+.hs.on.under::before{top:-8px}
 @keyframes pulse{0%{opacity:.9;transform:scale(1)}70%{opacity:0;transform:scale(1.8)}100%{opacity:0}}
 /* 카드 */
 .card{position:fixed;right:24px;top:24px;bottom:96px;width:380px;z-index:40;background:var(--canvas);border:1px solid var(--hairline);border-radius:24px;
@@ -108,17 +118,26 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--primary-strong);out
 .note a{color:var(--primary-strong);text-decoration:none;font-weight:600}
 .hint{position:fixed;left:50%;top:22px;transform:translateX(-50%);z-index:19;font-size:13px;color:var(--ink-soft);background:rgba(255,255,255,.8);padding:7px 14px;border-radius:9999px;transition:opacity .6s;white-space:nowrap}
 /* 로딩 */
-.loader{position:fixed;inset:0;z-index:500;background:var(--navy);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:opacity .8s var(--ease)}
-.loader img{height:30px;filter:brightness(0) invert(1)}
-.loader .t{font-size:15px;opacity:.8}
-.loader .track{width:220px;height:4px;border-radius:9999px;background:rgba(255,255,255,.15);overflow:hidden}
-.loader .fill{height:100%;width:0;background:var(--arch);transition:width .3s}
+/* 새 장면을 찍은 그림을 먼저 보인다. 받는 만큼 흰 모형에 색이 들고, 다 받으면 같은 자리의 3D로 바뀐다 */
+.loader{position:fixed;inset:0;z-index:20;background:#dfe5e6;overflow:hidden;transition:opacity 1.1s ease;--p:0}
+.loader .shot{position:absolute;top:0;left:calc(50% + 150px);height:100%;width:auto;max-width:none;transform:translateX(-50%);filter:saturate(calc(.08 + var(--p)*.92)) brightness(calc(1.07 - var(--p)*.07));transition:filter .5s linear}
+.loader .state{position:absolute;left:50%;bottom:96px;transform:translateX(-50%);display:flex;align-items:center;gap:14px;padding:12px 20px;border-radius:9999px;background:rgba(255,255,255,.94);box-shadow:var(--shadow-md);white-space:nowrap}
+.loader .t{font-size:14px;font-weight:600;color:var(--ink)}
+.loader .track{width:160px;height:4px;border-radius:9999px;background:var(--hairline);overflow:hidden}
+.loader .fill{height:100%;width:100%;background:var(--primary);transform:scaleX(var(--p));transform-origin:left;transition:transform .3s}
 .loader.done{opacity:0;pointer-events:none}
+.loader.still{pointer-events:none}
+.loader.still .track{display:none}
+.loader.still .shot{filter:none}
+.loader.still .state{bottom:88px}
 /* 모바일 */
 @media (max-width:860px){
   .brand{top:16px;left:16px;right:16px;gap:6px}
   .brand img{height:20px}
   .brand h1{font-size:22px}
+  body.focus .brand{top:12px;left:8px;right:auto;padding:10px 14px 11px;border-radius:16px}
+  body.focus .brand h1{font-size:16px}
+  body.focus .brand .msub{display:none}
   .brand p:not(.msub){display:none}
   .list{left:0;right:0;top:auto;bottom:76px;width:auto;height:auto;display:flex;gap:6px;overflow-x:auto;overflow-y:hidden;padding:4px 16px;scroll-snap-type:x mandatory}
   .list h2{display:none}
@@ -133,6 +152,8 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--primary-strong);out
   .note{display:none}
   .hs .lbl{display:none}
   .hint{top:auto;bottom:128px}
+  .loader .shot{left:50%}
+  .loader .state,.loader.still .state{bottom:140px}
 }
 .film{position:fixed;inset:0;z-index:300;background:rgba(15,23,42,.82);display:none;align-items:center;justify-content:center;padding:24px}
 .film.open{display:flex}
@@ -156,8 +177,8 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--primary-strong);out
 <header class="brand">
   <a class="home" href="/products" aria-label="퍼블릭아이디 제품 화면으로"><img src="img/logo.png" alt="퍼블릭아이디"></a>
   <h1>우리 동네가 안전해지는 자리</h1>
-  <p>퍼블릭아이디가 판매 중인 친환경 그래픽 노면표시재·직물시트 제품 <span class="cnt"></span>가지를 실제 크기로 놓았습니다. 끌어서 돌려 보고, 제품을 누르면 그 자리로 날아갑니다.</p>
-  <p class="msub" hidden>퍼블릭아이디 제품 <span class="cnt"></span>가지 — 번호를 눌러 보세요</p>
+  <p>퍼블릭아이디가 판매 중인 친환경 그래픽 노면표시재·직물시트 제품 <span class="cnt">74</span>가지를 실제 크기로 놓았습니다. 끌어서 돌려 보고, 제품을 누르면 그 자리로 날아갑니다.</p>
+  <p class="msub" hidden>퍼블릭아이디 제품 <span class="cnt">74</span>가지 — 번호를 눌러 보세요</p>
   <button class="story" id="bLegacy">예전엔 손으로 만들었습니다 — 실물 디오라마 보기</button>
 </header>
 <div class="film legacy" id="legacy" role="dialog" aria-modal="true" aria-label="실물 디오라마">
@@ -196,7 +217,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--primary-strong);out
 </div>
 <p class="note">3D 장면은 설명을 위한 연출이며, 제품 그림은 실제 출력 원본을 실제 크기로 놓았습니다.<br>제작 · 주식회사 퍼블릭아이디 · <a href="https://www.public-id.co.kr" target="_blank" rel="noopener">www.public-id.co.kr</a></p>
 
-<div class="loader" id="loader"><img src="img/logo.png" alt=""><div class="t">세이프타운을 짓는 중</div><div class="track"><div class="fill" id="fill"></div></div></div>
+<div class="loader" id="loader"><picture><source media="(max-width:860px)" srcset="img/open-m.webp"><img class="shot" src="img/open.webp" alt="퍼블릭아이디 제품이 실제 크기로 놓인 3D 동네 전경"></picture><div class="state" role="status"><div class="t" id="state">세이프타운을 짓는 중</div><div class="track"><div class="fill"></div></div></div></div>
 
 <script type="module">
 import * as THREE from 'three';
@@ -206,83 +227,68 @@ import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
-import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
 import CameraControls from 'camera-controls';
+import { buildTown, dome, light, sky, sunLight, table, U } from './town.js';
 CameraControls.install({ THREE });
 
 const MOBILE = matchMedia('(max-width:860px)').matches || matchMedia('(pointer:coarse)').matches;
 const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const B = (a) => new THREE.Vector3(a[0], a[2], -a[1]);            // Blender(x,y,z) → three(x,z,-y)
-const BG = 0xcdd6d9;
+const BG = 0xdfe5e6;
+const loader = document.getElementById('loader');
 
+// 3D를 켤 수 없는 기기 — 동네 그림과 제품 목록·설명은 그대로 쓴다
+function noGL() {
+  loader.classList.add('still'); document.getElementById('state').textContent = '이 기기에서는 3D 대신 그림으로 보여 드립니다';
+  document.querySelectorAll('#hint,#bOverview,#bTour,#bMini').forEach((e) => { e.style.display = 'none'; });
+}
 const canvas = document.getElementById('c');
-const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
-renderer.setPixelRatio(Math.min(devicePixelRatio, MOBILE ? 1.6 : 2));
-renderer.setSize(innerWidth, innerHeight);
-renderer.shadowMap.enabled = true;
-renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-renderer.toneMapping = THREE.NeutralToneMapping;
-renderer.toneMappingExposure = 1.12;
-
+let renderer = null;
+// 바탕이 비치지 않는 캔버스 — 잎·바닥 그래픽 가장자리에 쪽 바탕색이 새어 하얀 테가 생기지 않게 한다
+const gl2 = canvas.getContext('webgl2', { alpha: false, antialias: MOBILE, powerPreference: 'high-performance' });
+if (gl2) renderer = new THREE.WebGLRenderer({ canvas, context: gl2 }); else noGL();
+const DPR = MOBILE ? 1.6 : 2; let dpr = Math.min(devicePixelRatio, DPR);
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(BG);
-scene.fog = new THREE.Fog(BG, 260, 900);
-const camera = new THREE.PerspectiveCamera(MOBILE ? 48 : 38, innerWidth / innerHeight, 0.3, 3000);
-
-// 빛: 하늘 반사광 + 남서쪽 해(Blender 렌더와 같은 방향)
-scene.add(new THREE.HemisphereLight(0xf3f7f9, 0xc9c4bb, 1.7));
-const sun = new THREE.DirectionalLight(0xfff5e8, 2.5);
-sun.position.set(-18, 86, 48); sun.target.position.set(30, 0, 0); scene.add(sun.target); sun.castShadow = true;
-sun.shadow.mapSize.set(MOBILE ? 2048 : 4096, MOBILE ? 2048 : 4096);
-Object.assign(sun.shadow.camera, { left: -110, right: 110, top: 110, bottom: -110, near: 1, far: 320 });
-sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.03;
-scene.add(sun);
-const ground = new THREE.Mesh(new THREE.PlaneGeometry(3000, 3000), new THREE.MeshStandardMaterial({ color: BG, roughness: 1 }));
-ground.rotation.x = -Math.PI / 2; ground.position.y = -1.415; ground.receiveShadow = true; scene.add(ground);
-
-// 바닥 재질 무늬(인도 보도블록·아스팔트) — 캔버스로 만든다
-function canvasTex(draw, size = 512) {
-  const c = document.createElement('canvas'); c.width = c.height = size; draw(c.getContext('2d'), size);
-  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace;
-  t.anisotropy = 8; return t;
+const camera = new THREE.PerspectiveCamera(MOBILE ? 48 : 38, innerWidth / innerHeight, 0.3, 1200);
+if (renderer) {
+  renderer.setPixelRatio(dpr); renderer.setSize(innerWidth, innerHeight);
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.toneMapping = THREE.NeutralToneMapping; renderer.toneMappingExposure = U.uExpo.value = 1.12; renderer.localClippingEnabled = true;
 }
-const paverTex = canvasTex((g, s) => {
-  g.fillStyle = '#bab6ae'; g.fillRect(0, 0, s, s);
-  const bw = s / 2.5, bh = s / 5;                                   // 1m = 512px, 블록 0.4×0.2m
-  for (let r = 0; r < 5; r++) for (let k = -1; k < 3; k++) {
-    const x = k * bw + (r % 2 ? bw / 2 : 0), y = r * bh, v = 200 + ((r * 7 + k * 13) % 5) * 3;
-    g.fillStyle = `rgb(${v + 6},${v + 2},${v - 6})`; g.fillRect(x + 2, y + 2, bw - 4, bh - 4);
-  }
-});
-const asphaltTex = canvasTex((g, s) => {
-  g.fillStyle = '#44484c'; g.fillRect(0, 0, s, s);
-  for (let i = 0; i < 9000; i++) { const v = 55 + Math.random() * 40 | 0; g.fillStyle = `rgba(${v},${v + 2},${v + 4},.55)`; g.fillRect(Math.random() * s, Math.random() * s, 1.6, 1.6); }
-});
-asphaltTex.repeat.set(90, 42);                                       // 판 180×84m(11-30 동쪽 확장)
-
-// 데이터·모형 불러오기
-const fill = document.getElementById('fill');
-const data = await (await fetch('data.json')).json();
-const draco = new DRACOLoader().setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/libs/draco/gltf/');
-const gltf = await new GLTFLoader().setDRACOLoader(draco).loadAsync('diorama.glb', (e) => { if (e.total) fill.style.width = (e.loaded / e.total * 100).toFixed(0) + '%'; });
-const root = gltf.scene; scene.add(root);
-const pickables = [];
-root.traverse((o) => {
-  if (!o.isMesh) return;
-  const ms = Array.isArray(o.material) ? o.material : [o.material];
-  const decal = ms.some((m) => /^P_|bollard_sleeve/.test(m.name));
-  o.castShadow = !decal || /bollard/.test(o.name); o.receiveShadow = true;
-  for (const m of ms) {
-    if (m.map) m.map.anisotropy = 8;
-    if (/^P_/.test(m.name)) { m.transparent = false; m.alphaTest = 0.45; m.polygonOffset = true; m.polygonOffsetFactor = -2; m.polygonOffsetUnits = -2; m.depthWrite = true; }
-    if (m.name === 'paver') { m.map = paverTex; m.color.set(0xffffff); m.needsUpdate = true; }
-    if (m.name === 'asphalt') { m.map = asphaltTex; m.color.set(0xffffff); m.needsUpdate = true; }
-    if (/^plinth/.test(m.name)) { m.roughness = 0.45; m.polygonOffset = true; m.polygonOffsetFactor = 4; m.polygonOffsetUnits = 4; }
-  }
-  let p = o; while (p && !p.userData.pi_product) p = p.parent;
-  if (p) { o.userData.spot = groupToSpot(p.userData.pi_product); if (o.userData.spot) pickables.push(o); }
-});
-// 아스팔트 UV는 판 전체 0..1 — 무늬 반복은 텍스처 repeat로
+// 데이터·모형 불러오기 — 받은 만큼 막대와 그림의 색이 찬다
+const json = (u) => fetch(u).then((r) => r.json()), want = json('data.json');
+const SIZE = { 'diorama.glb': 4010000, 'town.glb': 1864000 }, got = {};
+async function load(url) {
+  const r = await fetch(url), rd = r.body.getReader(), parts = [];
+  for (;;) { const { done, value } = await rd.read(); if (done) break; parts.push(value); got[url] = (got[url] || 0) + value.length; loader.style.setProperty('--p', Math.min(1, (got['diorama.glb'] || 0) + (got['town.glb'] || 0)) / 1 && Math.min(1, ((got['diorama.glb'] || 0) + (got['town.glb'] || 0)) / (SIZE['diorama.glb'] + SIZE['town.glb'])).toFixed(3)); }
+  return new Blob(parts).arrayBuffer();
+}
+const files = renderer && [load('diorama.glb'), load('town.glb'), json('town.json')];
+if (renderer) { scene.environment = sky(renderer); scene.environmentIntensity = .84; scene.add(dome(BG), table(0xc8cfd0)); }
+const sun = renderer && sunLight(scene, MOBILE ? 2048 : 4096), data = await want;
+const pickables = []; let town = null;
+if (renderer) try {
+  const draco = new DRACOLoader().setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/libs/draco/gltf/'), gl = new GLTFLoader().setDRACOLoader(draco);
+  const [gltf, tg, info] = await Promise.all([files[0].then((b) => gl.parseAsync(b, '')), files[1].then((b) => gl.parseAsync(b, '')), files[2]]);
+  town = await buildTown({ glb: tg, info }); scene.add(town.group);
+  const root = gltf.scene; root.traverse((o) => {
+    if (!o.isMesh) return;
+    const ms = Array.isArray(o.material) ? o.material : [o.material];
+    const decal = ms.some((m) => /^P_|bollard_sleeve/.test(m.name)), wall = info.wall[o.name];
+    o.castShadow = !decal || /bollard/.test(o.name); o.receiveShadow = true;
+    const nm = ms.map((m) => {
+      if (m.map) m.map.anisotropy = 8;
+      if (wall !== undefined) m = m.clone();
+      if (/^P_/.test(m.name)) { m.transparent = false; m.alphaTest = 0.45; m.alphaToCoverage = true; m.polygonOffset = true; m.polygonOffsetFactor = -2; m.polygonOffsetUnits = -2; m.depthWrite = true; }
+      return light(m, { ao: wall !== undefined ? wall : 'g' });
+    });
+    o.material = nm.length > 1 ? nm : nm[0];
+    let p = o; while (p && !p.userData.pi_product) p = p.parent;
+    if (p) { o.userData.spot = groupToSpot(p.userData.pi_product); if (o.userData.spot) pickables.push(o); }
+  });
+  scene.add(root);
+} catch (e) { renderer = null; noGL(); }                                     // 끝내 못 받으면 그림으로
 function groupToSpot(g) {
   if (!g) return null;
   if (/^foot_S/.test(g)) return 'foot2';
@@ -291,27 +297,19 @@ function groupToSpot(g) {
   return map[g] || (data.spots.find((s) => s.id === g) ? g : null);
 }
 
-// 후처리: 주변 가림(AO) + 미니어처(틸트시프트)
-const composer = new EffectComposer(renderer);
-composer.addPass(new RenderPass(scene, camera));
-let gtao = null;
-if (!MOBILE) { try { gtao = new GTAOPass(scene, camera, innerWidth, innerHeight); gtao.blendIntensity = 0.85; composer.addPass(gtao); } catch (e) { console.warn(e); } }
+// 후처리: 미니어처(위아래를 부드럽게 흐려 모형을 들여다보는 느낌). 흐림이 없을 때 휴대폰은 바로 그린다
+const composer = renderer && new EffectComposer(renderer, new THREE.WebGLRenderTarget(innerWidth * dpr, innerHeight * dpr, { samples: 4, type: THREE.HalfFloatType }));
 const tilt = new ShaderPass({
   uniforms: { tDiffuse: { value: null }, amount: { value: 0 }, res: { value: new THREE.Vector2(innerWidth, innerHeight) } },
   vertexShader: `varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
   fragmentShader: `uniform sampler2D tDiffuse; uniform float amount; uniform vec2 res; varying vec2 vUv;
     void main(){
-      float d = smoothstep(0.10, 0.48, abs(vUv.y-0.52));
-      float r = amount*d;
-      vec4 acc=vec4(0.); float w=0.;
-      for(int i=0;i<16;i++){ float a=float(i)*2.39996; float rr=sqrt(float(i)/16.); vec2 o=vec2(cos(a),sin(a))*rr*r/res;
-        acc+=texture2D(tDiffuse,vUv+o); w+=1.; }
-      vec4 col = acc/w;
-      col.rgb = mix(col.rgb, col.rgb*1.06, d*0.4*step(0.01,amount)); // 미니어처 채도 살짝
-      gl_FragColor=col; }`,
+      float r = amount*smoothstep(0.16, 0.56, abs(vUv.y-0.47));
+      vec4 acc = texture2D(tDiffuse, vUv); float w = 1.;
+      if (r > .15) for(int i=1;i<32;i++){ float f=float(i), a=f*2.39996, rr=sqrt(f/32.); vec2 o=vec2(cos(a),sin(a))*rr*r/res; acc+=texture2D(tDiffuse,vUv+o); w+=1.; }
+      gl_FragColor=vec4(acc.rgb/w,1.); }`,
 });
-composer.addPass(tilt);
-composer.addPass(new OutputPass());
+if (composer) { composer.setPixelRatio(dpr); composer.addPass(new RenderPass(scene, camera)); composer.addPass(tilt); composer.addPass(new OutputPass()); }
 
 // 카메라 조작
 const controls = new CameraControls(camera, canvas);
@@ -321,8 +319,9 @@ controls.minDistance = 1.2; controls.maxDistance = 300;
 controls.maxPolarAngle = Math.PI * 0.485;
 controls.setBoundary(new THREE.Box3(new THREE.Vector3(-62, -1, -46), new THREE.Vector3(122, 40, 46)));
 controls.dollyToCursor = true;
-const OV = MOBILE ? { pos: [10, -150, 190], target: [30, 2, -2] } : data.overview;
-controls.setLookAt(...B([-70, -240, 190]).toArray(), ...B(OV.target).toArray(), false);
+// 세로 화면은 동네의 긴 쪽이 위로 오게 남서쪽에서 비스듬히 본다
+const OV = innerWidth < innerHeight ? { pos: [-173, -39, 239], target: [13, 5, 0] } : data.overview;
+controls.setLookAt(...B(OV.pos).toArray(), ...B(OV.target).toArray(), false);
 
 // 목록·핫스팟
 const list = document.getElementById('list');
@@ -362,8 +361,8 @@ function renderCard(s) {
     <h3>${s.title}</h3><p class="sub">${s.sub}</p>
     <p class="desc">${s.desc}</p>
     <dl><dt>소재</dt><dd>${s.mat}</dd><dt>크기</dt><dd>${s.size}</dd></dl>${buy}
-    ${s.print ? `<figure class="print"><img src="${s.print}" alt="${s.title} 출력 원본 디자인" loading="lazy"><figcaption>출력 원본 디자인</figcaption></figure>` : ''}
-    ${s.photo ? `<figure><img src="${s.photo}" alt="${s.photo_cap}" loading="lazy"><figcaption>${s.photo_cap}</figcaption></figure>` : ''}`;
+    ${s.print ? `<figure class="print"><img decoding="async" src="${s.print}" alt="${s.title} 출력 원본 디자인" loading="lazy"><figcaption>출력 원본 디자인</figcaption></figure>` : ''}
+    ${s.photo ? `<figure><img decoding="async" src="${s.photo}" alt="${s.photo_cap}" loading="lazy"><figcaption>${s.photo_cap}</figcaption></figure>` : ''}`;
   body.scrollTop = 0;
 }
 async function go(id) {
@@ -375,15 +374,20 @@ async function go(id) {
   renderCard(s); card.classList.add('open'); card.inert = false; hideHint(); document.body.classList.add('focus');
   document.getElementById('sr').textContent = `${s.n}/${data.spots.length} ${s.title}`;
   const p = B(s.view.pos), t = B(s.view.target);
-  frameOffset(p.distanceTo(t), true);
-  flyTo(p, t, s.zone === '생활안전관' ? p.distanceTo(t) * 0.55 : NEAR);
+  frameOffset(p.distanceTo(t), true); if (MOBILE && renderer) lensTo -= below(s, p, t);
+  flyTo(p, t, s.zone === '생활안전관' ? p.distanceTo(t) * (s.id === 'i_A05' ? 0.55 : 0.25) : NEAR);
 }
 // 정해진 시간(1~2.2초)에 드론처럼 떠올랐다 내려앉는 비행 — 매 프레임 위치를 직접 놓는다
 let fly = null;
 // 실내 제품은 문틀·벽이 바로 앞을 가려서, 내려앉은 뒤 카메라 가까운 쪽을 잘라 보여 준다(near)
-const NEAR = camera.near;
-function setNear(n) { if (camera.near !== n) { camera.near = n; camera.updateProjectionMatrix(); } }
+const NEAR = camera.near; let cut = NEAR;
+function setNear(n) { cut = n; }
+function stepNear(dist) {                                             // 전체 보기처럼 멀면 자르는 면도 멀리 두어, 몇 mm 차이로 겹친 바닥이 떨리지 않게
+  const h = Math.max(0, camera.position.y - 34), n = Math.max(cut, Math.min(h * .55, dist * .25));
+  if (Math.abs(camera.near - n) > n * .04) { camera.near = n; camera.updateProjectionMatrix(); }
+}
 function flyTo(p, t, near = NEAR) {
+  if (!renderer) return;
   setNear(REDUCED ? near : NEAR);
   const p0 = camera.position.clone(), t0 = new THREE.Vector3(); controls.getTarget(t0);
   const dist = p0.distanceTo(p);
@@ -404,10 +408,22 @@ canvas.addEventListener('pointerdown', () => { fly = null; setNear(NEAR); });
 function frameOffset(d, card) {
   // 카드·목록이 가리는 쪽을 피해 제품을 남은 화면 가운데로(카메라 좌우·위아래 평행 이동)
   const h = 2 * d * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)), w = h * camera.aspect;
-  let ox = 0, oy = 0;
-  if (MOBILE) { if (card) oy = (Math.min(innerHeight * 0.52, 460) / 2) / innerHeight * h; }
-  else ox = ((card ? 404 : 0) - (card ? 70 : 300)) / 2 / innerWidth * w;
-  controls.setFocalOffset(ox, oy, 0, !REDUCED);
+  let ox = 0;
+  if (MOBILE) lensTo = card ? Math.min(innerHeight * 0.52, 460) / 2 : 0;   // 위아래는 카메라를 내리지 않고 렌즈만 민다(내리면 낮은 자리에서 길 밑으로 들어가 바닥 뒷면이 보였다)
+  else if (card) { sideTo = 0; ox = (404 - 70) / 2 / innerWidth * w; }
+  else sideTo = -150;                                                   // 전체 보기도 렌즈만 민다 — 여는 그림(.shot, 오른쪽 150px)과 한 장처럼 겹쳐, 3D로 바뀔 때 동네가 움찔하지 않는다
+  controls.setFocalOffset(ox, 0, 0, !REDUCED);
+}
+let lens = 0, lensTo = 0, side = 0, sideTo = 0; const shift = () => camera.setViewOffset(innerWidth, innerHeight, side, lens, innerWidth, innerHeight);
+// 휴대폰: 벽 위쪽에 붙은 제품이 왼쪽 위 이름표에 가리면, 카드와의 사이에 남은 만큼 내려 보여 준다
+function below(s, p, t) {
+  const c = camera.clone(), q = new THREE.Vector3(); c.clearViewOffset(); c.position.copy(p); c.lookAt(t); c.updateMatrixWorld(); let top = 1e9, bot = -1e9;
+  for (const b of boxesOf(s)) { b.getCenter(q).project(c); if (q.z > 1 || Math.abs(q.x) > 1 || Math.abs(q.y) > 1) continue; for (let i = 0; i < 8; i++) { q.set(i & 1 ? b.min.x : b.max.x, i & 2 ? b.min.y : b.max.y, i & 4 ? b.min.z : b.max.z).project(c); const y = (-q.y * .5 + .5) * innerHeight - lensTo; top = Math.min(top, y); bot = Math.max(bot, y); } }
+  return Math.max(0, Math.min(96 - top, innerHeight * .46 - bot));
+}
+function stepLens(dt) {
+  if (lens === lensTo && side === sideTo) return;
+  const ease = (a, b) => (REDUCED || Math.abs(b - a) < .4 ? b : a + (b - a) * Math.min(1, dt * 4)); lens = ease(lens, lensTo); side = ease(side, sideTo); shift();
 }
 function overview() {
   cur = -1; card.classList.remove('open'); card.inert = true; document.body.classList.remove('focus');
@@ -470,17 +486,33 @@ canvas.addEventListener('pointerdown', hideHint, { once: true });
 
 // 크기
 addEventListener('resize', () => {
-  camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix();
+  camera.aspect = innerWidth / innerHeight; if (camera.view) shift(); camera.updateProjectionMatrix();
+  if (!renderer) return;
   renderer.setSize(innerWidth, innerHeight); composer.setSize(innerWidth, innerHeight);
   tilt.uniforms.res.value.set(innerWidth, innerHeight);
 });
 
 // 핫스팟 위치 갱신
-const v = new THREE.Vector3(), camT = new THREE.Vector3();
+const v = new THREE.Vector3(), camT = new THREE.Vector3(), seen = [];
+// 지금 보는 제품의 그림을 가리지 않게, 번호를 그림이 비는 바로 위 자리까지 올린다(그림마다 화면에 놓인 네모를 재어 겹치면 그 위로)
+const boxesOf = (s) => s.boxes || (s.boxes = pickables.filter((o) => o.userData.spot === s.id).map((o) => new THREE.Box3().setFromObject(o)));
+function liftDot(s) {
+  const span = []; s.rects = [];
+  for (const { min: a, max: b } of boxesOf(s)) {
+    const P = []; for (let i = 0; i < 8; i++) { v.set(i & 1 ? a.x : b.x, i & 2 ? a.y : b.y, i & 4 ? a.z : b.z).project(camera); if (v.z < 1) P.push([(v.x * .5 + .5) * innerWidth, (-v.y * .5 + .5) * innerHeight]); }
+    if (P.length < 8) continue; const X = P.map((q) => q[0]), Y = P.map((q) => q[1]); s.rects.push([Math.min(...X) - 14, Math.max(...X) + 14, Math.min(...Y) - 14, Math.max(...Y) + 14]); let t = 1e9, u = -1e9;
+    for (const x of [s.x - 15, s.x, s.x + 15]) for (let i = 0; i < 8; i++) for (let j = 0; j < i; j++) { const [x0, y0] = P[i], [x1, y1] = P[j]; if ((x0 - x) * (x1 - x) > 0 || x0 === x1) continue; const y = y0 + (y1 - y0) * (x - x0) / (x1 - x0); t = Math.min(t, y); u = Math.max(u, y); }
+    if (t < 1e9) span.push([t, u, b.y - a.y > .4]);
+  }
+  const wall = span.filter((q) => q[2]); let y = wall.length < span.length && wall.length ? Math.min(s.y, ...wall.map((q) => q[0] - 2.5)) : s.y; // 벽과 바닥에 함께 붙는 제품은 사이에 선 사람을 가리지 않게 벽 그림 위로
+  for (let k = 0; k < 40; k++) { const q = span.find(([t, u]) => y > t - 2 && y - 52 < u); if (!q) break; y = q[0] - 2.5; }
+  s.under = y - 38 < 110; hsEls[s.id].classList.toggle('under', s.under); if (!s.under) return y - 38;     // 위에 자리가 없으면(휴대폰) 그림 아래에서 가리킨다
+  const low = Math.max(...span.map((q) => q[1])) + 38; return low < (MOBILE ? innerHeight * .46 : innerHeight - 110) ? low : -99;   // 아래에도 없으면 그림을 가리지 않게 감춘다
+}
 function placeHotspots() {
   camera.updateMatrixWorld();                       // 방금 controls.update가 옮긴 카메라로 투영(번호 점이 한 박자 늦게 밀리지 않게)
   controls.getTarget(camT);
-  const camDist = camera.position.distanceTo(camT);
+  const camDist = camera.position.distanceTo(camT); seen.length = 0;
   for (const s of data.spots) {
     const el = hsEls[s.id];
     v.copy(s.anchorV).project(camera);
@@ -489,34 +521,63 @@ function placeHotspots() {
     const vis = v.z < 1 && Math.abs(v.x) < 1.05 && Math.abs(v.y) < 1.05 && d < Math.max(70, camDist * 1.6) && (cur >= 0 ? (data.spots[cur].id === s.id || d < 14) : (s.lead || d < 42));
     el.style.display = vis ? 'flex' : 'none';
     if (vis) {
-      el.style.transform = `translate(${(v.x * .5 + .5) * innerWidth}px,${(-v.y * .5 + .5) * innerHeight}px) translate(-13px,-13px)`;
-      el.style.opacity = (cur >= 0 && data.spots[cur].id !== s.id && d < 12) ? 0.35 : 1;
+      const on = cur >= 0 && data.spots[cur].id === s.id; s.x = (v.x * .5 + .5) * innerWidth; s.y = (-v.y * .5 + .5) * innerHeight; s.on = on; seen.push(s);
+      if (on && pickables.length) s.y = liftDot(s);
+      else if (!on && cur >= 0 && (data.spots[cur].rects || []).some(([l, r, t, b]) => s.x > l && s.x < r && s.y > t && s.y < b)) { el.style.display = 'none'; seen.pop(); }   // 옆 제품의 번호가 지금 보는 그림 위에 얹히지 않게
+      el.style.opacity = (cur >= 0 && !on && d < 12) ? 0.35 : 1;
     }
   }
+  // 겹친 번호는 서로 밀어내 모두 보이고 눌리게 한다
+  for (let k = 0; k < 6; k++) for (let i = 0; i < seen.length; i++) for (let j = i + 1; j < seen.length; j++) {
+    const a = seen[i], b = seen[j]; let dx = b.x - a.x, dy = b.y - a.y, l = Math.hypot(dx, dy); if (l >= 33) continue;
+    if (l < .5) { dx = 1; dy = .3; l = 1.044; } const m = (33 - l) / l * (a.on || b.on ? 1 : .5); if (!a.on) { a.x -= dx * m; a.y -= dy * m; } if (!b.on) { b.x += dx * m; b.y += dy * m; }
+  }
+  for (const s of seen) hsEls[s.id].style.transform = `translate(${s.x}px,${s.y}px) translate(-13px,-13px)`;
 }
 
-// 시작: 먼 하늘에서 내려앉기
-const clock = new THREE.Clock();
+// 그늘에 있는 제품은 내려앉으며 눈이 어둠에 익듯 화면을 조금 밝힌다(74곳을 찍어 재고 어두운 자리만 — 디지털-디오라마 README)
+const LIFT = { fabric: 1.5, notrash: 1.5, i_A28: 1.5, i_A09: 1.42, i_A06: 1.38, i_A02: 1.22, i_E02: 1.22, cpted: 1.14, c02: 1.16, ban_s: 1.14, i_A23: 1.12, drain: 1.12, 'n_A1-08': 1.12, 'n_A3-02': 1.12 }; let expo = 1;
+// 천천히 흐르는 것: 구름 그림자·나뭇잎·지나가는 차. 움직임 줄이기를 켠 기기에서는 멈춘 그림 한 장
+const clock = new THREE.Clock(); let still = 0, slow = 0, frames = 0, direct = false;
+function live(dt, dist) {
+  U.uTime.value += dt;
+  const near = cur >= 0 || dist < 60;
+  for (const c of town.movers) {
+    c.position.x += c.userData.dir * c.userData.sp * dt;
+    if (c.position.x > 128) c.position.x = -66; if (c.position.x < -66) c.position.x = 128;
+    c.visible = !(near && Math.abs(c.position.x - camT.x) < 40);           // 제품을 볼 때는 그 앞을 지나가지 않는다
+  }
+}
 function loop() {
-  const dt = clock.getDelta();
+  requestAnimationFrame(loop);
+  const raw = clock.getDelta(), dt = Math.min(raw, .1);
   stepFly(performance.now());
-  controls.update(dt);
+  const moved = controls.update(dt);
   controls.getTarget(camT);
   const dist = camera.position.distanceTo(camT);
-  const want = mini ? THREE.MathUtils.smoothstep(dist, 22, 110) * (MOBILE ? 3.5 : 4.5) : 0;
-  tilt.uniforms.amount.value += (want - tilt.uniforms.amount.value) * Math.min(1, dt * 4);
+  stepNear(dist); stepLens(dt);
+  const lit = cur >= 0 && dist < 40 ? LIFT[data.spots[cur].id] || 1 : 1; expo += (lit - expo) * (REDUCED ? 1 : Math.min(1, dt * 2.2)); renderer.toneMappingExposure = U.uExpo.value = 1.12 * expo;
+  if (!REDUCED) live(dt, dist);
+  const want = mini ? THREE.MathUtils.smoothstep(dist, 40, 130) * (MOBILE ? 2.6 : 4) : 0, t = tilt.uniforms.amount;
+  t.value = REDUCED ? want : t.value + (want - t.value) * Math.min(1, dt * 4);
+  if (REDUCED && !moved && ++still > 3) { placeHotspots(); return; } if (moved) still = 0;
   placeHotspots();
-  composer.render(dt);
-  requestAnimationFrame(loop);
+  if (direct && t.value < .2) renderer.render(scene, camera); else composer.render(dt);
+  if (frames < 1e6 && !document.hidden) {                                  // 느린 기기는 해상도를 한 단계씩 낮춘다
+    frames++; if (frames > 40) slow = slow * .96 + raw * .04;
+    if (frames % 90 === 0 && slow > .030 && dpr > 1) { dpr = Math.max(1, dpr - .3); renderer.setPixelRatio(dpr); composer.setPixelRatio(dpr); }
+  }
 }
-loop();
-setTimeout(() => {
-  document.getElementById('loader').classList.add('done');
-  const p = B(OV.pos), t = B(OV.target);
-  controls.smoothTime = REDUCED ? 0 : 0.9;
-  frameOffset(p.distanceTo(t), false);
-  controls.setLookAt(p.x, p.y, p.z, t.x, t.y, t.z, true).then(() => { controls.smoothTime = REDUCED ? 0 : 0.55; });
-}, 250);
+if (renderer) {
+  controls.setLookAt(...B(OV.pos).toArray(), ...B(OV.target).toArray(), false); const sm = controls.smoothTime; controls.smoothTime = 0; frameOffset(B(OV.pos).distanceTo(B(OV.target)), false); side = sideTo; if (side) shift(); controls.update(.016); controls.smoothTime = sm;
+  // 셰이더와 그림을 화면 뒤에서 먼저 올려, 바뀌는 순간 멈칫하지 않게 한다
+  const ready = (rt) => { renderer.setRenderTarget(rt); const p = renderer.compileAsync(scene, camera); renderer.setRenderTarget(null); return Promise.race([p, new Promise((r) => setTimeout(r, 6000))]); };
+  await ready(composer.renderTarget1);
+  const maps = new Set(); scene.traverse((o) => [].concat(o.material || []).forEach((m) => m.map && maps.add(m.map)));
+  let t0 = performance.now(); for (const m of maps) { renderer.initTexture(m); if (performance.now() - t0 > 24) { await new Promise((r) => setTimeout(r)); t0 = performance.now(); } }
+  tilt.uniforms.amount.value = mini ? (MOBILE ? 2.6 : 4) : 0; loop();                // 첫 장부터 여는 그림과 같은 흐림 — 준비해 둔 셰이더로 그린다
+  requestAnimationFrame(() => setTimeout(() => { loader.style.setProperty('--p', 1); loader.classList.add('done'); if (MOBILE) ready(null).then(() => { direct = true; }); }, 60));   // 가까이 볼 때 쓰는 가벼운 길은 준비가 끝난 뒤에 연다
+}
 </script>
 </body>
 </html>
