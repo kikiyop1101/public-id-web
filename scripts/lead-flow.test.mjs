@@ -240,6 +240,16 @@ test("결과를 모르던 주문서가 다시 왔을 때 끝난 결제면 되돌
     assert.equal(rows[0].utm, utm);
   }
 });
+test("결과를 모르던 주문서가 다시 거절 답을 받아도 조회가 결제 완료면 접수한다", async () => {
+  const o = order();
+  await post(prepare, { orderId: o.orderId, ...buyer });
+  toss = () => { throw new Error("timeout"); };
+  assert.equal((await post(confirm, o.req)).status, 502);
+  toss = (kind) => (kind === "confirm" ? json({ code: "UNAUTHORIZED_KEY" }, 401) : json(o.paid));
+  assert.equal((await post(confirm, o.req)).ok, true);
+  assert.equal(rows[0].utm, "order:approved");
+  assert.equal(bot.length, 1);
+});
 test("승인 응답이 끊겼는데 조회가 중단이면 결제 전으로 돌린다", async () => {
   const o = order();
   await post(prepare, { orderId: o.orderId, ...buyer });

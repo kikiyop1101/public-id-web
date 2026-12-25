@@ -171,15 +171,18 @@ export async function POST(request: Request) {
         // 조회로도 모르면 5xx로 답한다 — 4xx면 화면이 '승인하지 못했습니다'라며 다시 결제로 이끈다
         const unknown = maybePaid && !DEAD.has(paid?.status ?? "");
         if (!unknown) {
-          // 앞선 시도가 '승인 중'으로 남긴 주문서는 이번 거절 답(요청 제한·키 오류일 수도 있다)만 믿지 않고 조회로 끝난 결제인지 확인한 뒤 되돌린다
+          // 앞선 시도가 '승인 중'·'승인됨'으로 남긴 주문서는 이번 거절 답(요청 제한·키 오류일 수도 있다)만 믿지 않고 조회로 끝난 결제인지 확인한 뒤 되돌린다
           let dead = raised;
-          if (!dead && saved.utm === ORDER_APPROVING) {
+          if (!dead && saved.utm !== ORDER_PENDING) {
             paid ??= await lookup(secret, paymentKey, orderId, order.total);
             dead = DEAD.has(paid?.status ?? "");
           }
           if (dead) await rollback();
         }
-        return fail(unknown ? 502 : 400, body.code ?? "TOSS_ERROR", body.message ?? "결제 승인에 실패했습니다.");
+        // 조회해 보니 돈이 들어온 결제면 거절로 답하지 않고 아래 승인 길로 — 다시 결제하면 두 번 낸다
+        if (!paid || !PAID.has(paid.status ?? "")) {
+          return fail(unknown ? 502 : 400, body.code ?? "TOSS_ERROR", body.message ?? "결제 승인에 실패했습니다.");
+        }
       }
       already = true;
     }

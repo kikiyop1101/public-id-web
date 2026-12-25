@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type ChangeEvent, type FormEvent, type InvalidEvent, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type ChangeEvent, type FormEvent, type InvalidEvent, type ReactNode } from "react";
 import LeadDone from "@/components/LeadDone";
 import { site } from "@/lib/site";
 import { track } from "@vercel/analytics";
@@ -31,6 +31,14 @@ export default function ContactForm({ children }: { children?: ReactNode }) {
   const [botcheck, setBotcheck] = useState(false);
   const hydrated = useHydrated();
   const [errs, setErrs] = useState<Partial<Record<keyof Fields, string>>>({});
+
+  // 화면이 깨어나기 전에 적어 둔 글을 상태로 옮긴다 — 안 옮기면 다시 그릴 때 빈 상태가 칸을 덮어 지운다.
+  const formEl = useRef<HTMLFormElement | null>(null);
+  useLayoutEffect(() => {
+    const data = new FormData(formEl.current!);
+    const get = (k: keyof Fields) => String(data.get(k) ?? "");
+    setF({ name: get("name"), email: get("email"), phone: get("phone"), message: get("message") });
+  }, []);
 
   // 홈페이지 도우미에서 넘어온 상담 내용(?msg=)을 문의 내용에 미리 채운다.
   useEffect(() => {
@@ -136,6 +144,7 @@ export default function ContactForm({ children }: { children?: ReactNode }) {
     <>
     {quoteHint && children}
     <form
+      ref={formEl}
       action={() => {}} // 화면이 깨어나기 전에 눌러도 적은 값이 주소창으로 나가지 않게 — 보내기는 onSubmit이 한다
       onSubmit={onSubmit}
       className="rounded-3xl border border-line bg-white p-6 shadow-sm sm:p-8"
