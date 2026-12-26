@@ -1,7 +1,4 @@
-'use server'
-
 import { revalidatePath } from 'next/cache'
-import { headers } from 'next/headers'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { clientIp, rateLimited } from '@/lib/rate-limit'
 import { REPORT_CATEGORIES, validateReport } from '@/lib/reports'
@@ -11,10 +8,18 @@ export type ReportFormState = { error?: string; ok?: boolean }
 const MAX_PHOTOS = 3
 const MAX_PHOTO_BYTES = 2 * 1024 * 1024 // 클라이언트가 압축해 오지만 서버에서도 상한
 
-export async function createReport(
-  _prev: ReportFormState,
-  formData: FormData,
-): Promise<ReportFormState> {
+// 제보 접수(ReportForm). 서버 액션이면 답 없이 멈춘 뒤 다시 눌러도 앞 요청이 끝날 때까지 나가지 않아 주소로 받는다(2026-12-26).
+export async function POST(request: Request) {
+  let formData: FormData
+  try {
+    formData = await request.formData()
+  } catch {
+    return Response.json({ error: '제보 내용을 읽지 못했습니다. 다시 보내 주세요.' }, { status: 400 })
+  }
+  return Response.json(await createReport(formData, clientIp(request.headers)))
+}
+
+async function createReport(formData: FormData, ip: string): Promise<ReportFormState> {
   // 허니팟 — 게시판·리드와 동일
   if (formData.get('company')) return { ok: true }
 
@@ -48,7 +53,7 @@ export async function createReport(
   }
 
   // 속도 제한 — IP당 10분 3회(저장·업로드·알림까지 가는 제보만 센다). 허니팟만으로는 스크립트 반복을 못 막는다.
-  if (rateLimited(`report:${clientIp(await headers())}`, 3, 600_000)) {
+  if (rateLimited(`report:${ip}`, 3, 600_000)) {
     return { error: '제보가 연달아 접수되어 잠시 막았습니다. 10분 뒤 다시 시도해 주세요.' }
   }
 

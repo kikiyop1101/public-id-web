@@ -1,8 +1,8 @@
 'use client'
 
-import { startTransition, useActionState, useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import dynamic from 'next/dynamic'
-import { createReport, type ReportFormState } from '@/app/safety-report/actions'
+import type { ReportFormState } from '@/app/api/safety-report/route'
 import { compressPhoto } from '@/lib/photo'
 import { useHydrated } from '@/lib/use-hydrated'
 import { REPORT_CATEGORIES } from '@/lib/reports'
@@ -13,9 +13,12 @@ const initial: ReportFormState = {}
 const inputCls = 'rounded-xl border border-line px-3 py-2 text-sm'
 const MAX_PHOTOS = 3
 
-// 서버 호출 자체가 실패(오프라인·배포 교체 중)해도 오류 화면 대신 폼 안에서 안내한다.
-const submitReport = (prev: ReportFormState, data: FormData): Promise<ReportFormState> =>
-  createReport(prev, data).catch(() => ({ error: '제보를 보내지 못했습니다. 인터넷 연결을 확인하고 다시 보내 주세요.' }))
+// 보내기가 실패(오프라인·배포 교체 중)해도 오류 화면 대신 폼 안에서 안내한다.
+// 사진 3장을 느린 휴대폰으로 올리는 시간까지 1분을 기다리고, 그래도 답이 없으면 끊고 다시 보낼 수 있게 한다.
+const submitReport = (data: FormData): Promise<ReportFormState> =>
+  fetch('/api/safety-report', { method: 'POST', body: data, signal: AbortSignal.timeout(60_000) })
+    .then((res) => res.json())
+    .catch(() => ({ error: '제보를 보내지 못했습니다. 적으신 내용은 그대로 있으니 인터넷 연결을 확인하고 다시 보내 주세요.' }))
 
 // 이메일 알림 — 리드와 동일하게 접수 성공 후 브라우저에서 발사(Web3Forms 공개 키).
 const WEB3FORMS_KEY = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY
@@ -47,11 +50,13 @@ function sendEmailNotice(data: FormData) {
 }
 
 export default function ReportForm() {
-  const [state, formAction, pending] = useActionState(submitReport, initial)
+  const [state, setState] = useState(initial)
+  const [pending, setPending] = useState(false)
   const hydrated = useHydrated()
   const [photos, setPhotos] = useState<File[]>([])
   const [pin, setPin] = useState<{ lat: number; lng: number } | null>(null)
   const formEl = useRef<HTMLFormElement | null>(null)
+  const photoEl = useRef<HTMLInputElement | null>(null)
   const lastSubmit = useRef<FormData | null>(null)
   const notifiedState = useRef<ReportFormState | null>(null)
 
@@ -66,8 +71,13 @@ export default function ReportForm() {
     }
   }, [state])
 
-  async function onPhotoChange(event: React.ChangeEvent<HTMLInputElement>) {
-    const files = Array.from(event.target.files ?? []).slice(0, MAX_PHOTOS)
+  // 화면이 깨어나기 전에 고른 사진은 onChange가 울리지 않는다 — 깨어날 때 한 번 읽는다.
+  useEffect(() => {
+    if (photoEl.current?.files?.length) void takePhotos(photoEl.current)
+  }, [])
+
+  async function takePhotos(input: HTMLInputElement) {
+    const files = Array.from(input.files ?? []).slice(0, MAX_PHOTOS)
     const compressed: File[] = []
     for (const file of files) {
       try {
@@ -86,6 +96,7 @@ export default function ReportForm() {
       onSubmit={(event) => {
         // 기본 form action은 오류가 나도 적은 글을 비운다 — 직접 보내고 접수됐을 때만 비운다(LeadForm과 같은 방식).
         event.preventDefault()
+        if (pending) return
         const formData = new FormData(event.currentTarget)
         // 파일 input 원본 대신 압축본을 싣는다
         formData.delete('photos')
@@ -95,7 +106,11 @@ export default function ReportForm() {
           formData.set('lng', String(pin.lng))
         }
         lastSubmit.current = formData
-        startTransition(() => formAction(formData))
+        setPending(true)
+        void submitReport(formData).then((res) => {
+          setState(res)
+          setPending(false)
+        })
       }}
       className="rounded-2xl border border-line bg-white p-6 shadow-sm"
     >
@@ -134,10 +149,11 @@ export default function ReportForm() {
           현장 사진 <span className="text-ink-soft font-normal">(1~3장, 필수)</span>
         </p>
         <input
+          ref={photoEl}
           type="file"
           accept="image/*"
           multiple
-          onChange={onPhotoChange}
+          onChange={(event) => takePhotos(event.currentTarget)}
           aria-label="현장 사진 업로드"
           className="text-ink-soft mt-2 block w-full text-sm file:mr-3 file:rounded-full file:border-0 file:bg-teal-700 file:px-4 file:py-2 file:text-sm file:font-semibold file:text-white"
         />
@@ -203,6 +219,12 @@ export default function ReportForm() {
       {state.ok && (
         <p role="status" className="text-teal-700 mt-2 text-sm font-medium">
           제보가 접수됐습니다. 검토 후 지도에 공개됩니다 — 함께해 주셔서 감사합니다.
+        </p>
+      )}
+
+      {pending && (
+        <p role="status" className="text-ink-soft mt-2 text-sm">
+          사진을 올리고 있습니다. 인터넷이 느리면 1분쯤 걸립니다.
         </p>
       )}
 

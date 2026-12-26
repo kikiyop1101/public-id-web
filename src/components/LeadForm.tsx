@@ -19,24 +19,24 @@ const AGENT_FORM = {
   tooldescription: '퍼블릭아이디에 견적이나 상담을 신청하는 양식을 채웁니다. 채운 뒤 사용자가 내용을 확인하고 직접 보냅니다.',
 }
 
-// 서버 액션 호출 자체가 실패(오프라인·배포 교체 중)하면 던지고, 답 없이 멈추면 20초 뒤 실패로 본다 — 오류 화면 대신 폼 안에서 안내한다.
-// 서버가 신청을 어디에도 못 남겼으면 회사 메일로 한 번 더 보내 본다. 그 메일이 간 것이 확인될 때만 접수됐다고 말한다.
+const SEND_FAILED: LeadFormState = {
+  unsaved: true,
+  error: `신청을 보내지 못했습니다. 인터넷 연결을 확인하고 다시 신청해 주세요. 계속 안 되면 ${site.email} 으로 보내 주세요.`,
+}
+const after = (ms: number, res: LeadFormState) => new Promise<LeadFormState>((resolve) => setTimeout(resolve, ms, res))
+const sure = (p: Promise<LeadFormState>) => p.then((res) => (res.unsaved ? Promise.reject() : res))
+
+// 서버 액션 호출 자체가 실패(오프라인·배포 교체 중)하면 던진다 — 오류 화면 대신 폼 안에서 안내한다.
+// 서버가 신청을 어디에도 못 남겼거나 8초 동안 답이 없으면 회사 메일로도 보내고, 먼저 확인된 쪽으로 접수를 알린다. 늦어도 20초 안에는 답한다.
 async function submitLead(data: FormData): Promise<LeadFormState> {
-  let res: LeadFormState
-  try {
-    res = await Promise.race([
-      createLead(initial, data),
-      new Promise<never>((_, reject) => setTimeout(reject, 20_000)),
-    ])
-  } catch {
-    res = {
-      unsaved: true,
-      error: `신청을 보내지 못했습니다. 인터넷 연결을 확인하고 다시 신청해 주세요. 계속 안 되면 ${site.email} 으로 보내 주세요.`,
-    }
+  const saved = createLead(initial, data).catch(() => SEND_FAILED)
+  const first = await Promise.race([saved, after(8_000, SEND_FAILED)])
+  if (!first.unsaved) {
+    if (first.ok) void sendEmailNotice(data)
+    return first
   }
-  if (res.ok) void sendEmailNotice(data)
-  else if (res.unsaved && (await sendEmailNotice(data))) return { ok: true }
-  return res
+  const mail = sendEmailNotice(data).then((ok): LeadFormState => (ok ? { ok: true } : SEND_FAILED))
+  return Promise.race([Promise.any([sure(saved), sure(mail)]).catch(() => first), after(12_000, first)])
 }
 
 // 이메일 알림 — Web3Forms 무료 플랜은 브라우저 호출만 허용하므로(본사이트 문의폼과 동일 방식)

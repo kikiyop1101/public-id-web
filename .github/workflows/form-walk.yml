@@ -1,0 +1,42 @@
+# Vercel 프로덕션 배포가 성공하면 운영 홈페이지의 신청서를 손님처럼 눌러 보고 일부러 망가뜨려 본다(scripts/form-walk.mjs).
+# 보내기는 시험 안에서 모두 붙잡으므로 가짜 신청은 나가지 않는다. 한 번 어긋나면 잠깐 쉬고 다시 해 보고, 그래도 어긋날 때만 실패다.
+name: Form walk
+
+on:
+  deployment_status:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: form-walk
+  cancel-in-progress: true
+
+jobs:
+  walk:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.deployment_status.state == 'success' &&
+      startsWith(github.event.deployment.environment, 'Production'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.deployment.sha || github.sha }}
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - name: 브라우저 준비
+        run: |
+          npm install --prefix "$RUNNER_TEMP/pw" --no-audit --no-fund playwright@1.66.0
+          "$RUNNER_TEMP/pw/node_modules/.bin/playwright" install --with-deps chromium
+
+      - name: 신청서 걸어 보기
+        run: |
+          export PLAYWRIGHT_MODULE="file://$RUNNER_TEMP/pw/node_modules/playwright/index.mjs"
+          sleep 20
+          node scripts/form-walk.mjs || { echo "── 다시 한 번"; sleep 20; node scripts/form-walk.mjs; }
