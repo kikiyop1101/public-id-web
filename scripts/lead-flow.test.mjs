@@ -34,11 +34,16 @@ Object.assign(process.env, {
 });
 
 // ── 가짜 바깥 세계 ──
-let rows, bot, toss, down;
+let rows, bot, toss, down, photos;
 const json = (body, status = 200) => new Response(body === null ? null : JSON.stringify(body), { status, headers: { "Content-Type": "application/json" } });
 globalThis.fetch = async (input, init = {}) => {
   const req = input instanceof Request ? input : new Request(input, init);
   const url = new URL(req.url);
+  if (url.pathname.startsWith("/storage/")) { // 제보 사진
+    if (down.photo) return json({ message: "storage down" }, 503);
+    photos.push(url.pathname);
+    return json({ Key: "x" });
+  }
   const body = req.method === "GET" || req.method === "DELETE" ? null : JSON.parse((await req.text()) || "null");
   if (url.host === "bot.test") {
     if (down.bot) return json({}, 503);
@@ -60,7 +65,7 @@ globalThis.fetch = async (input, init = {}) => {
     if (req.method === "POST") rows.push(...[body].flat().map((r) => ({ status: "new", created_at: new Date().toISOString(), ...r })));
     if (req.method === "PATCH") hit.forEach((r) => Object.assign(r, body));
     if (req.method === "DELETE") rows = rows.filter((r) => !hit.includes(r));
-    if (req.method === "POST") return json(null, 201);
+    if (req.method === "POST") return url.searchParams.has("select") ? json({ id: 7 }, 201) : json(null, 201);
     return json(hit);
   }
   if (url.host === "api.tosspayments.com") return toss(req.method === "POST" ? "confirm" : "lookup", body);
@@ -70,6 +75,7 @@ let ip = 0;
 beforeEach(() => {
   rows = [];
   bot = [];
+  photos = [];
   down = { db: false, bot: false };
   toss = () => { throw new Error("토스를 부르면 안 된다"); };
   globalThis.IP = `10.0.0.${++ip}`; // 호출 제한에 안 걸리게 시험마다 다른 손님
@@ -149,6 +155,32 @@ test("저장소가 답 없이 멈춰도 견적·문의 모두 봇이 받아 접�
 test("긴 문의(4,000자)도 잘리지 않고 남는다", async () => {
   await post(inquiry, { ...ask, message: "가".repeat(4000) });
   assert.equal(rows[0].message.length, 4000);
+});
+
+// ── 안전 리포트 제보(사진) ──
+const { POST: report } = await load("app/api/safety-report/route.ts");
+const tip = async (over = {}) => {
+  const f = new FormData();
+  for (const [k, v] of Object.entries({ category: "crosswalk", description: "대기 공간이 좁습니다", lat: "36.48", lng: "127.28", addr: "가상초 앞", ...over })) f.set(k, v);
+  const res = await report(new Request("http://site.test/", { method: "POST", headers: { "x-forwarded-for": globalThis.IP }, body: f }));
+  return res.json();
+};
+const jpg = new File([new Uint8Array([0xff, 0xd8, 0xff, 0])], "photo.jpg", { type: "image/jpeg" });
+test("제보 — 사진까지 저장되고 봇에도 간다", async () => {
+  assert.deepEqual(await tip({ photos: jpg }), { ok: true });
+  assert.equal(rows.length, 1);
+  assert.equal(photos.length, 1);
+  assert.equal(bot.length, 1);
+});
+test("제보 — 사진이 없거나 사진이 아니면 저장하지 않는다", async () => {
+  assert.match((await tip()).error, /사진을 1장/);
+  assert.match((await tip({ photos: new File(["글"], "a.jpg", { type: "image/jpeg" }) })).error, /사진 형식/);
+  assert.equal(rows.length + photos.length + bot.length, 0);
+});
+test("제보 — 저장소가 죽으면 접수됐다고 하지 않는다", async () => {
+  down.db = true;
+  assert.match((await tip({ photos: jpg })).error, /오류가 발생/);
+  assert.equal(photos.length + bot.length, 0);
 });
 
 // ── 결제 ──
