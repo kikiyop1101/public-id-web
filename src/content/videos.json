@@ -1,5 +1,33 @@
 [
   {
+    "id": "MC9OoiaR6Bg",
+    "title": "밀폐공간 작업 전, 출입구에 무엇을 게시해야 하나요?",
+    "published": "2026-12-26",
+    "category": "디자인·판촉",
+    "kind": "long"
+  },
+  {
+    "id": "tia-0BMCM2A",
+    "title": "고속도로 분홍선 초록선, 색은 어떻게 정할까",
+    "published": "2026-12-26",
+    "category": "안전·시공",
+    "kind": "short"
+  },
+  {
+    "id": "zHDegjtZsXE",
+    "title": "해밀동 9천 명이 2만4천, 도담동 넘었을까?｜지도로 본 세종",
+    "published": "2026-12-26",
+    "category": "생활·계절",
+    "kind": "short"
+  },
+  {
+    "id": "-T2nEo638Os",
+    "title": "아이가 뛰어나간 학교 앞, 바닥에는 무엇이 있었을까요?",
+    "published": "2026-12-26",
+    "category": "안전·시공",
+    "kind": "short"
+  },
+  {
     "id": "fL7SjQ2gqcY",
     "title": "출입문 문턱, 몇 cm까지 괜찮을까요",
     "published": "2026-12-25",
@@ -1599,27 +1627,6 @@
     "id": "OZw9V31rUSY",
     "title": "회의 끝났는데 회의록이 남았다면? 도트 퀘스트",
     "published": "2026-10-27",
-    "category": "소상공인·우리회사OS",
-    "kind": "short"
-  },
-  {
-    "id": "91BzutP_zhY",
-    "title": "우리 회사 AI 도입, 업무 41종을 한 번에 담는다면?",
-    "published": "2026-10-26",
-    "category": "소상공인·우리회사OS",
-    "kind": "short"
-  },
-  {
-    "id": "fU6BC_B8wTI",
-    "title": "상담 끝난 뒤 견적서, 매번 30분씩 쓰고 계신가요?",
-    "published": "2026-10-26",
-    "category": "소상공인·우리회사OS",
-    "kind": "short"
-  },
-  {
-    "id": "CVXAsI0rlx4",
-    "title": "받을 돈 독촉 문자, 쓰다 하루 갔다면? 도트 퀘스트",
-    "published": "2026-10-26",
     "category": "소상공인·우리회사OS",
     "kind": "short"
   },
