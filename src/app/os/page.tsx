@@ -6,6 +6,7 @@ import { OS_FAQ, OS_INDUSTRY, OS_JOBS, OS_PRICE, OS_STEPS, OS_SUMMARY, OS_TIERS,
 import ScanClient from '@/components/ScanClient'
 import BreadcrumbLd from '@/components/BreadcrumbLd'
 import FullViewLink from '@/components/FullViewLink'
+import OsReadMore from '@/components/os/OsReadMore'
 import UpdateLog, { UPDATE_DAYS } from '@/components/os/UpdateLog'
 import { OS_JOB_DETAILS, OS_QUOTE_STORE } from '@/lib/os-jobs'
 import { OS_BUYER_NOTE, OS_LAST_RELEASE, OS_RELEASE_NOTE, osRelease, osReleaseLd } from '@/lib/os-release'
@@ -15,7 +16,7 @@ import { paymentsEnabled } from '@/lib/pay-products'
 
 // 2026-12-04 대표 확정 — 키트 47종 목록을 10가지 일 + 가격 세 단(무료 · 견적시스템 · 전체 구축)으로.
 // 시안 A안(휴대폰 화면 중심, public-greensign.com/2026-12-04/os-page-10/)을 옮겼다. 문구·값 정본 = src/lib/os-lineup.ts.
-// 화면 구성: 첫 화면 → 10가지 일 → 다른 점 → 견적시스템 → 가격 → 전체 구축 → 업종별 → 진행 순서 → 3분 진단 → 업데이트 기록 → 질문 → 마지막 띠
+// 화면 구성: 첫 화면 → 10가지 일 → 다른 점 → 견적시스템 → 가격 → 전체 구축 → 업종별 → 진행 순서 → 3분 진단 → 업데이트 기록 → 영상과 블로그 글 → 질문 → 마지막 띠
 export const metadata: Metadata = pageMeta({
   title: '우리회사OS — 회사 일 10가지를 우리 회사 방식대로',
   description: OS_SUMMARY,
@@ -626,6 +627,9 @@ export default function OsPage() {
           <p className="text-ink-soft mt-2 max-w-[52em] break-keep text-sm leading-relaxed">{OS_RELEASE_NOTE}</p>
         </div>
       </section>
+
+      {/* 영상 한 편과 블로그 글 — 레퍼런스 사이트·네이버 블로그로 이어지는 자리(2026-12-26 대표) */}
+      <OsReadMore h2={SECTION_H2} wrap={WRAP} />
 
       {/* 자주 묻는 질문 */}
       <section className="cv-defer bg-cloud border-line border-y">
