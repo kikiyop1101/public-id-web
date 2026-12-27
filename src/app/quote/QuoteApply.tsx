@@ -21,10 +21,16 @@ function ReadParams({ onRead }: { onRead: (p: Params) => void }) {
 export default function QuoteApply(props: Props) {
   const box = useRef<HTMLDivElement | null>(null)
   const [pre, setPre] = useState<Params>({ product: '' })
+  const picked = useRef('')
   const onRead = useCallback((next: Params) => {
-    // 고른 구성이 처음 들어올 때 이미 적어 둔 요청 내용이 있으면 그 아래에 이어 둔다. 합쳐서 1,800자를 넘으면 적은 글은 그대로 두고 구성 쪽을 줄인다.
-    const typed = box.current?.querySelector('textarea')?.value.trim()
-    setPre((p) => (next.items && !p.items && typed ? { ...next, items: `${next.items.slice(0, Math.max(0, 1798 - typed.length))}\n\n${typed}`.trim() } : next))
+    if (!next.items) return setPre((p) => ({ ...next, items: p.items })) // 구성 없는 주소로 와도 칸은 그대로 둔다
+    // 구성이 들어올 때마다 앞서 넣어 준 구성 줄만 새 구성으로 바꾸고, 손님이 적거나 고친 줄은 그 아래에 이어 둔다.
+    // 합쳐서 1,800자를 넘으면 적은 글은 그대로 두고 구성 쪽을 줄인다.
+    const old = new Set(picked.current.split('\n'))
+    const lines = box.current?.querySelector('textarea')?.value.split('\n') ?? []
+    const typed = lines.filter((line) => !line.trim() || !old.has(line)).join('\n').trim()
+    picked.current = typed ? next.items.slice(0, Math.max(0, 1798 - typed.length)) : next.items
+    setPre({ ...next, items: typed ? `${picked.current}\n\n${typed}`.trim() : next.items })
   }, [])
   return (
     <div ref={box}>
