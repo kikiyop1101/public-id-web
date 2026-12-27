@@ -27,8 +27,8 @@ export default async function OsReadMore({ h2, wrap }: { h2: string; wrap: strin
             <span className="relative block aspect-video overflow-hidden rounded-2xl bg-navy">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/os/two-wheels.webp"
-                alt="노란 띠와 흰 띠가 이어진 두 바퀴 위에 길과 책상이 올라선 장면"
+                src="/os/one-line.webp"
+                alt="바닥에서 시작한 다섯 색 줄이 벽과 옥상을 지나 회사 앞까지 이어진 장면"
                 loading="lazy"
                 decoding="async"
                 className="h-full w-full object-cover transition duration-700 ease-out group-hover:scale-[1.02]"
@@ -38,10 +38,10 @@ export default async function OsReadMore({ h2, wrap }: { h2: string; wrap: strin
               </span>
             </span>
             <span className="text-ink mt-5 block break-keep text-xl font-bold leading-snug group-hover:text-teal-700">
-              노란발자국 회사가 우리회사OS를 지은 까닭
+              디자인회사가 우리회사OS까지 지은 까닭
             </span>
             <span className="text-ink-soft mt-2 block break-keep text-[15px] leading-relaxed">
-              길 위의 일과 책상 위의 일이 서로를 돌리는 구조를 3분 영상과 그림으로 담았습니다.
+              바닥에서 시작한 일이 벽과 책상을 지나 회사 안까지 이어지는 모습을 1분 13초 영상에 담았습니다.
             </span>
           </a>
           {posts.length ? (
