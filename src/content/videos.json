@@ -1,5 +1,33 @@
 [
   {
+    "id": "PNksg4K1EkM",
+    "title": "횡단보도 설치 간격, 몇 m 안에는 새로 못 놓을까",
+    "published": "2026-12-27",
+    "category": "안전·시공",
+    "kind": "short"
+  },
+  {
+    "id": "kXcb1KNKucA",
+    "title": "디자인회사가 왜 바닥부터 업무 시스템까지 만들까｜퍼블릭아이디",
+    "published": "2026-12-27",
+    "category": "디자인·판촉",
+    "kind": "long"
+  },
+  {
+    "id": "WgIHIYWcXqg",
+    "title": "세종 다솜동 첫 아파트 676가구, 어디에?｜지도로 본 세종",
+    "published": "2026-12-27",
+    "category": "생활·계절",
+    "kind": "short"
+  },
+  {
+    "id": "wrn7cByQX9w",
+    "title": "학교 앞에 세운 차, 운전자에게 아이가 보일까요?",
+    "published": "2026-12-27",
+    "category": "안전·시공",
+    "kind": "short"
+  },
+  {
     "id": "MC9OoiaR6Bg",
     "title": "밀폐공간 작업 전, 출입구에 무엇을 게시해야 하나요?",
     "published": "2026-12-26",
@@ -1606,27 +1634,6 @@
     "id": "WGHSEYQzg_E",
     "title": "리뷰 답글 쓰다 지쳤다면? 도트 퀘스트",
     "published": "2026-10-28",
-    "category": "소상공인·우리회사OS",
-    "kind": "short"
-  },
-  {
-    "id": "p6rWse2fF0o",
-    "title": "매달 쌓이는 엑셀 파일, 버튼 한 번에 합친다면?",
-    "published": "2026-10-27",
-    "category": "소상공인·우리회사OS",
-    "kind": "short"
-  },
-  {
-    "id": "COEZDyZP4yQ",
-    "title": "급여날 통장 잔액, 모자랄 날을 며칠 전에야 아시나요?",
-    "published": "2026-10-27",
-    "category": "소상공인·우리회사OS",
-    "kind": "short"
-  },
-  {
-    "id": "OZw9V31rUSY",
-    "title": "회의 끝났는데 회의록이 남았다면? 도트 퀘스트",
-    "published": "2026-10-27",
     "category": "소상공인·우리회사OS",
     "kind": "short"
   },
