@@ -54,6 +54,8 @@ export default function ReportForm() {
   const [pending, setPending] = useState(false)
   const hydrated = useHydrated()
   const [photos, setPhotos] = useState<File[]>([])
+  const [packing, setPacking] = useState(false)
+  const packRun = useRef(0)
   const [pin, setPin] = useState<{ lat: number; lng: number } | null>(null)
   const formEl = useRef<HTMLFormElement | null>(null)
   const photoEl = useRef<HTMLInputElement | null>(null)
@@ -77,7 +79,9 @@ export default function ReportForm() {
   }, [])
 
   async function takePhotos(input: HTMLInputElement) {
+    const run = ++packRun.current
     const files = Array.from(input.files ?? []).slice(0, MAX_PHOTOS)
+    setPacking(true)
     const compressed: File[] = []
     for (const file of files) {
       try {
@@ -86,7 +90,9 @@ export default function ReportForm() {
         // 압축 실패(특이 포맷)면 해당 파일은 건너뛴다
       }
     }
+    if (run !== packRun.current) return // 그사이 사진을 다시 골랐다 — 나중에 고른 쪽만 싣는다
     setPhotos(compressed)
+    setPacking(false)
   }
 
   return (
@@ -96,7 +102,7 @@ export default function ReportForm() {
       onSubmit={(event) => {
         // 기본 form action은 오류가 나도 적은 글을 비운다 — 직접 보내고 접수됐을 때만 비운다(LeadForm과 같은 방식).
         event.preventDefault()
-        if (pending) return
+        if (pending || packing) return
         const formData = new FormData(event.currentTarget)
         // 파일 input 원본 대신 압축본을 싣는다
         formData.delete('photos')
@@ -230,10 +236,10 @@ export default function ReportForm() {
 
       <button
         type="submit"
-        disabled={!hydrated || pending}
+        disabled={!hydrated || pending || packing}
         className="bg-teal-700 hover:bg-teal-600 mt-4 inline-flex h-12 items-center justify-center rounded-full px-6 text-[15px] font-semibold text-white transition-colors disabled:opacity-50"
       >
-        {pending ? '접수 중…' : '위험 지점 제보하기'}
+        {pending ? '접수 중…' : packing ? '사진 준비 중…' : '위험 지점 제보하기'}
       </button>
     </form>
   )

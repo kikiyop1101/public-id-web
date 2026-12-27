@@ -22,9 +22,9 @@ export default function QuoteApply(props: Props) {
   const box = useRef<HTMLDivElement | null>(null)
   const [pre, setPre] = useState<Params>({ product: '' })
   const onRead = useCallback((next: Params) => {
-    // 고른 구성이 처음 들어올 때 이미 적어 둔 요청 내용이 있으면 그 아래에 이어 둔다.
+    // 고른 구성이 처음 들어올 때 이미 적어 둔 요청 내용이 있으면 그 아래에 이어 둔다. 합쳐서 1,800자를 넘으면 적은 글은 그대로 두고 구성 쪽을 줄인다.
     const typed = box.current?.querySelector('textarea')?.value.trim()
-    setPre((p) => (next.items && !p.items && typed ? { ...next, items: `${next.items}\n\n${typed}`.slice(0, 1800) } : next))
+    setPre((p) => (next.items && !p.items && typed ? { ...next, items: `${next.items.slice(0, Math.max(0, 1798 - typed.length))}\n\n${typed}`.trim() } : next))
   }, [])
   return (
     <div ref={box}>

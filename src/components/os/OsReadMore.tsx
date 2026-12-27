@@ -14,6 +14,7 @@ export default async function OsReadMore({ h2, wrap }: { h2: string; wrap: strin
     const res = await fetch(LIST, {
       headers: { 'User-Agent': 'Mozilla/5.0', Referer: 'https://m.blog.naver.com/public-id' },
       next: { revalidate: 3600 },
+      signal: AbortSignal.timeout(5000), // 답이 없으면 끊고 영상만 남긴다 — 빌드가 여기서 멈추지 않게
     })
     if (res.ok) posts = ((await res.json()).result?.items ?? []).slice(0, 3)
   } catch {}

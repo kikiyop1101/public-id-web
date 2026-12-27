@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto'
 import { revalidatePath } from 'next/cache'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { clientIp, rateLimited } from '@/lib/rate-limit'
@@ -59,29 +60,26 @@ async function createReport(formData: FormData, ip: string): Promise<ReportFormS
 
   const supabase = createAdminClient()
 
-  // 행을 먼저 만들어 id를 얻고, 사진을 그 폴더에 올린 뒤 경로를 채운다.
-  const { data: row, error: insertError } = await supabase
-    .from('reports')
-    .insert(report)
-    .select('id')
-    .single()
-  if (insertError || !row) {
-    return { error: '접수 중 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.' }
-  }
+  // 화면은 1분 뒤 끊고 다시 보내게 하는데 앞 요청은 서버에서 계속 돈다 — 같은 내용이면 같은 id가 나오게 해 두 번 접수되지 않는다.
+  const hash = createHash('sha256').update(JSON.stringify(report))
+  for (const file of files) hash.update(new Uint8Array(await file.arrayBuffer()))
+  const id = hash.digest('hex').slice(0, 32).replace(/^(.{8})(.{4})(.{4})(.{4})/, '$1-$2-$3-$4-')
 
+  // 사진을 먼저 올리고, 행은 마지막에 한 번만 넣는다.
   const paths: string[] = []
   for (const [index, file] of files.entries()) {
-    const path = `${row.id}/${index + 1}.jpg`
+    const path = `${id}/${index + 1}.jpg`
     const { error: uploadError } = await supabase.storage
       .from('reports')
       .upload(path, file, { contentType: 'image/jpeg', upsert: true })
     if (!uploadError) paths.push(path)
   }
   if (paths.length === 0) {
-    await supabase.from('reports').delete().eq('id', row.id)
     return { error: '사진 업로드에 실패했습니다. 잠시 후 다시 시도해 주세요.' }
   }
-  await supabase.from('reports').update({ photos: paths }).eq('id', row.id)
+  const { error: insertError } = await supabase.from('reports').insert({ ...report, id, photos: paths })
+  if (insertError?.code === '23505') return { ok: true } // 앞 요청이 이미 접수했다
+  if (insertError) return { error: '접수 중 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.' }
 
   await notifyReportTelegram(report.category, report.addr, report.description)
 

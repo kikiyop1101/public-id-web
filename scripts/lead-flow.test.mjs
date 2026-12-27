@@ -62,6 +62,7 @@ globalThis.fetch = async (input, init = {}) => {
       if (op === "lt") return r[k] < val;
       throw new Error(`시험이 모르는 조건 ${k}=${v}`);
     }));
+    if (req.method === "POST" && body?.id && rows.some((r) => r.id === body.id)) return json({ code: "23505", message: "duplicate key" }, 409);
     if (req.method === "POST") rows.push(...[body].flat().map((r) => ({ status: "new", created_at: new Date().toISOString(), ...r })));
     if (req.method === "PATCH") hit.forEach((r) => Object.assign(r, body));
     if (req.method === "DELETE") rows = rows.filter((r) => !hit.includes(r));
@@ -180,7 +181,15 @@ test("제보 — 사진이 없거나 사진이 아니면 저장하지 않는다"
 test("제보 — 저장소가 죽으면 접수됐다고 하지 않는다", async () => {
   down.db = true;
   assert.match((await tip({ photos: jpg })).error, /오류가 발생/);
-  assert.equal(photos.length + bot.length, 0);
+  assert.equal(rows.length + bot.length, 0);
+});
+test("제보 — 늦은 앞 요청과 다시 보낸 요청이 겹쳐도 한 번만 접수된다", async () => {
+  assert.deepEqual(await Promise.all([tip({ photos: jpg }), tip({ photos: jpg })]), [{ ok: true }, { ok: true }]);
+  assert.equal(rows.length, 1);
+  assert.equal(bot.length, 1);
+  assert.match(rows[0].id, /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/);
+  assert.deepEqual(await tip({ photos: jpg, description: "다른 곳입니다" }), { ok: true });
+  assert.equal(rows.length, 2);
 });
 
 // ── 결제 ──

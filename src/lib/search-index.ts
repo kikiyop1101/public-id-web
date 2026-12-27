@@ -15,7 +15,7 @@ export type SearchEntry = {
 export const SEARCH_INDEX: SearchEntry[] = [
   // 회사소개
   { label: "회사소개", href: "/about", group: "회사소개", desc: "사회적기업 · 산업디자인전문회사 제07691호", keywords: "퍼블릭아이디 소개 연혁 사회적기업 조용민 세종" },
-  { label: "사업영역", href: "/about#work", group: "회사소개", desc: "노면표시재 · 직물시트 · 디자인 구독 · 홍보판촉물 · 우리회사OS 등 하는 일 전체", keywords: "사업 서비스 포트폴리오 디자인 영역" },
+  { label: "사업영역", href: "/about#work", group: "회사소개", desc: "노면표시재 · 직물시트 · 디자인 구독 · 홍보판촉물 · 우리회사OS 등 하는 일 전체", keywords: "사업 서비스 포트폴리오 디자인 영역 웨이파인딩 길찾기 셉테드 CPTED 캠페인 안전시설관리" },
   { label: "3D 월드", href: "/world", group: "회사소개", desc: "스크롤로 둘러보는 퍼블릭아이디 월드", keywords: "월드 3d 소개 영상 인터랙티브" },
   // 제품
   { label: "제품 전체", href: "/products", group: "제품", desc: "친환경 제품군 5종 — 사진과 기준가", keywords: "제품 카탈로그 가격 기준가" },
