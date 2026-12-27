@@ -4,9 +4,19 @@ import Container from "@/components/Container";
 import Button from "@/components/Button";
 
 // 홈에서 갈래는 딱 셋(2026-08-25). 순서 = 우리회사OS → 디자인 구독 → 제품·시공(주종목 먼저, 2026-09-30).
+// 2026-12-28 아래 두 칸은 제품·시공 → 디자인 구독(대표 확정 12-27 사업 순서). 큰 칸(우리회사OS)은 대표가 따로 정한 화면이라 그대로.
 // 2026-12-23 똑같은 줄 셋 → 첫 갈래를 전체 폭으로 키우고 바로 써 보는 단추를 달았다. 나머지 둘은 큰 그림 두 칸.
 // 그림: OS = 실제 화면(예시 데이터)과 견적서, 디자인 구독 = 우리 브랜드 한 벌 정물, 제품·시공 = 실제 시공 사진.
 const GATES = [
+  {
+    href: "/products",
+    label: "제품 · 시공",
+    desc: "바닥에 붙이는 노면표시재와 벽을 바꾸는 직물시트, 친환경 홍보판촉물. 디자인부터 부착까지 맡고, 구독하시면 시공 후 1년 동안 관리합니다.",
+    img: "/work/cases/place-school.webp",
+    imgAlt: "초등학교 앞 횡단보도 대기 자리에 붙인 노란발자국",
+    pos: "object-[50%_85%]",
+    sizes: "(min-width: 640px) 580px, 100vw",
+  },
   {
     href: "/subscribe",
     label: "디자인 구독",
@@ -14,15 +24,6 @@ const GATES = [
     img: "/design/still-crop.webp",
     imgAlt: "같은 색과 무늬로 맞춘 명함, 제안서, 배너, 안내판과 휴대폰 화면",
     pos: "object-[50%_0%]",
-    sizes: "(min-width: 640px) 580px, 100vw",
-  },
-  {
-    href: "/products",
-    label: "제품 · 시공",
-    desc: "바닥에 붙이는 노면표시와 벽을 바꾸는 직물시트. 디자인부터 부착까지 맡고, 구독하시면 시공 후 1년 동안 관리합니다.",
-    img: "/work/cases/place-school.webp",
-    imgAlt: "초등학교 앞 횡단보도 대기 자리에 붙인 노란발자국",
-    pos: "object-[50%_85%]",
     sizes: "(min-width: 640px) 580px, 100vw",
   },
 ];

@@ -75,7 +75,7 @@ for (const file of walk(DIR)) {
     ["property", "og:image", `${SITE}/og.png`],
     ["property", "og:image:width", "1200"],
     ["property", "og:image:height", "630"],
-    ["property", "og:image:alt", "퍼블릭아이디 — 우리회사OS · 디자인 구독 · 안전시설 관리"],
+    ["property", "og:image:alt", "퍼블릭아이디 — 친환경 노면표시재 · 직물시트 · 디자인 구독 · 홍보판촉물"],
     ["property", "og:type", "website"],
     ["name", "twitter:card", "summary_large_image"],
     ["name", "twitter:title", title],

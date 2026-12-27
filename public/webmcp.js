@@ -20,7 +20,7 @@
   var tools = [
     {
       name: 'publicid_search_site',
-      description: '퍼블릭아이디(주식회사 퍼블릭아이디, 세종 소재 사회적기업·산업디자인전문회사) 홈페이지에서 제품·우리회사OS(회사 일 10가지를 AI에 맡기는 업무 시스템)·디자인 구독·소식·질문 답변 페이지를 찾습니다. 예: "스쿨존 노면표시", "노란발자국 가격", "견적서 자동화".',
+      description: '퍼블릭아이디(주식회사 퍼블릭아이디, 세종 소재 사회적기업·산업디자인전문회사) 홈페이지에서 제품·디자인 구독·우리회사OS(회사 일 10가지를 AI에 맡기는 업무 시스템)·소식·질문 답변 페이지를 찾습니다. 예: "스쿨존 노면표시", "노란발자국 가격", "견적서 자동화".',
       inputSchema: { type: 'object', properties: { q: { type: 'string', description: '찾을 말(예: 노란발자국 가격)' } }, required: ['q'], additionalProperties: false },
       annotations: ro('퍼블릭아이디 사이트 검색'),
       execute: function (a) { return md('/search?q=' + encodeURIComponent(String((a && a.q) || '').slice(0, 60))).then(text); },

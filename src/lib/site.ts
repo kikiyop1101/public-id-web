@@ -90,19 +90,6 @@ export const site = {
   // 푸터 전체 지도 — 헤더에 없는 쪽도 여기서 전부 닿는다(검색 = src/lib/search-index.ts).
   footerGroups: [
     {
-      label: "우리회사OS · 구독 서비스", // 2026-12-05 머리 메뉴와 같이 주종목을 맨 앞으로
-      links: [
-        { label: "우리회사OS (AI 업무 시스템)", href: "/os" },
-        { label: "견적시스템 써 보기", href: "/os/demo" },
-        { label: "3분 무료 진단", href: "/os#scan" },
-        { label: "거래명세서 만들기 (무료)", href: "/tools/statement" },
-        { label: "견적서 만들기 (무료)", href: "/tools/quote" },
-        { label: "디자인 구독", href: "/subscribe" },
-        { label: "디자인 시스템", href: "/design" },
-        { label: "안전관리 지도", href: "/safety-map" },
-      ],
-    },
-    {
       label: "회사소개",
       links: [
         { label: "회사소개", href: "/about" },
@@ -129,6 +116,19 @@ export const site = {
         { label: "콘텐츠별 제안서", href: "/products#contents" },
         { label: "노면표시재 부착 가이드", href: "/guide" },
         { label: "맞춤 견적 · 기준가 계산", href: "/quote" },
+      ],
+    },
+    {
+      label: "구독 서비스 · 우리회사OS", // 2026-12-28 대표 확정 12-27 사업 순서(제품·디자인 구독 → 우리회사OS). 머리 메뉴 맨 앞 칸은 12-05 대표 결정이라 그대로
+      links: [
+        { label: "디자인 구독", href: "/subscribe" },
+        { label: "디자인 시스템", href: "/design" },
+        { label: "안전관리 지도", href: "/safety-map" },
+        { label: "우리회사OS (AI 업무 시스템)", href: "/os" },
+        { label: "견적시스템 써 보기", href: "/os/demo" },
+        { label: "3분 무료 진단", href: "/os#scan" },
+        { label: "거래명세서 만들기 (무료)", href: "/tools/statement" },
+        { label: "견적서 만들기 (무료)", href: "/tools/quote" },
       ],
     },
     {

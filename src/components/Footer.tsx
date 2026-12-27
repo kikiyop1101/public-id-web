@@ -14,8 +14,8 @@ export default function Footer() {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/logo-white.png" alt={site.name} width={480} height={142} loading="lazy" decoding="async" className="h-8 w-auto" />
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-white/70">
-              {site.tagline}. AI 업무 시스템 우리회사OS, 디자인 구독,
-              친환경 노면표시·안전표지의 시공과 정기 관리를 하는 {site.descriptor}.
+              {site.tagline}. 친환경 그래픽 노면표시재와 직물시트, 디자인 구독, 친환경 홍보판촉물을
+              주력으로 안전시설 시공·관리와 AI 업무 시스템 우리회사OS까지 하는 {site.descriptor}.
             </p>
             {/* 휴대폰 — 바닥까지 내려온 사람이 바로 누를 것 셋(2026-12-23) */}
             <div className="mt-6 grid grid-cols-3 gap-2 text-[15px] font-semibold text-white md:hidden">

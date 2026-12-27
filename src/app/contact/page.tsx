@@ -10,7 +10,7 @@ import BreadcrumbLd from "@/components/BreadcrumbLd";
 export const metadata: Metadata = pageMeta({
   title: "상담·견적 문의",
   description:
-    "우리회사OS 구축, 디자인 구독, 제품·시공 견적까지 전화(070-4150-1172)·이메일·문의 폼으로 퍼블릭아이디에 편하게 문의하세요.",
+    "노면표시재·직물시트·홍보판촉물 견적, 디자인 구독, 우리회사OS 구축까지 전화(070-4150-1172)·이메일·문의 폼으로 퍼블릭아이디에 편하게 문의하세요.",
   path: "/contact",
   markdown: true,
 });
@@ -27,11 +27,11 @@ export default function ContactPage() {
   return (
     <>
       <BreadcrumbLd trail={[{ name: "상담·견적 문의", path: "/contact" }]} />
-      {/* 2026-12-04 정리: 머리 메뉴 버튼 '상담·견적'과 이름을 맞추고, 주종목 우리회사OS를 첫 문장에 */}
+      {/* 2026-12-04 정리: 머리 메뉴 버튼 '상담·견적'과 이름을 맞추고 · 2026-12-28 첫 문장은 대표 확정 12-27 사업 순서로 */}
       <PageHero
         eyebrow="상담·견적"
         title="상담·견적 문의"
-        description="우리회사OS 구축, 디자인 구독, 제품·시공 견적까지 편하게 문의해 주세요. 영업일 기준 빠르게 답변드리겠습니다."
+        description="제품·시공 견적, 디자인 구독, 우리회사OS 구축까지 편하게 문의해 주세요. 영업일 기준 빠르게 답변드리겠습니다."
       />
 
       <section className="py-20 sm:py-28">

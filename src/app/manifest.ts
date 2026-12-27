@@ -2,10 +2,10 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "퍼블릭아이디 — 우리회사OS · 디자인 구독 · 안전시설 관리",
+    name: "퍼블릭아이디 — 친환경 노면표시재 · 직물시트 · 디자인 구독 · 홍보판촉물 · 우리회사OS",
     short_name: "퍼블릭아이디",
     description:
-      "전용 마스코트·매월 웹툰·디자인 시스템·홈페이지 제작 구독과 노면표시·안전표지 정기 시설 관리.",
+      "친환경 그래픽 노면표시재·직물시트, 디자인 구독, 친환경 홍보판촉물에서 안전시설 시공·관리와 AI 업무 시스템 우리회사OS까지 — 인증 사회적기업 퍼블릭아이디.",
     start_url: "/",
     display: "browser",
     background_color: "#ffffff",

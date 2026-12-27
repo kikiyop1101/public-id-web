@@ -12,7 +12,7 @@ import { site } from "@/lib/site";
 // 검색 결과 쪽이라 색인하지 않는다(엑사도 robots에서 /search를 막는다).
 export const metadata: Metadata = pageMeta({
   title: "사이트 검색",
-  description: "퍼블릭아이디 홈페이지의 제품·우리회사OS·구독·소식·질문 답변을 한 번에 찾습니다.",
+  description: "퍼블릭아이디 홈페이지의 제품·구독·우리회사OS·소식·질문 답변을 한 번에 찾습니다.",
   path: "/search",
   robots: { index: false, follow: true },
 });

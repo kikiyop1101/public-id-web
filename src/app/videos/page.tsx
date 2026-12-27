@@ -40,7 +40,7 @@ const videoJsonLd = {
 export const metadata: Metadata = pageMeta({
   title: "영상관 — 제품·시공·구독 설명영상",
   description:
-    `노란발자국·노면표시재·직물시트·디자인 구독·우리회사OS를 시리즈별 2~7분 설명영상 ${LONG_COUNT_LABEL}과 1분 쇼츠로 소개합니다. 클릭할 때만 재생기가 뜹니다.`,
+    `노면표시재·직물시트·디자인 구독·노란발자국·우리회사OS를 시리즈별 2~7분 설명영상 ${LONG_COUNT_LABEL}과 1분 쇼츠로 소개합니다. 클릭할 때만 재생기가 뜹니다.`,
   path: "/videos",
 });
 

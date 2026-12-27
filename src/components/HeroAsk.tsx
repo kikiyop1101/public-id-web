@@ -11,9 +11,9 @@ import type { SearchEntry } from "@/lib/search-index";
 type Mode = "find" | "ask";
 
 const CHIPS: { label: string; q: string }[] = [
-  { label: "우리회사OS", q: "우리회사OS" },
   { label: "스쿨존 안전시설", q: "스쿨존" },
   { label: "홈페이지·마스코트", q: "홈페이지" },
+  { label: "우리회사OS", q: "우리회사OS" },
   { label: "견적 계산", q: "견적" },
 ];
 

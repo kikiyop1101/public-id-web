@@ -164,9 +164,8 @@ export default function Hero() {
             className="hero-rise mt-6 max-w-xl break-keep text-lg leading-relaxed text-ink-soft"
             style={{ animationDelay: "0.45s" }}
           >
-            기업 맞춤 AI 업무 시스템 우리회사OS, 매달 도착하는 디자인 구독,
-            친환경 <span className="whitespace-nowrap">노면표시·안전표지의</span> 시공과
-            관리까지 — 공공과 작은 회사의 디자인 파트너, 퍼블릭아이디.
+            친환경 그래픽 노면표시재와 직물시트, 매달 도착하는 디자인 구독, 친환경 홍보판촉물에
+            AI 업무 시스템 우리회사OS까지 — 공공과 작은 회사의 디자인 파트너, 퍼블릭아이디.
           </p>
           <div
             className="hero-rise mt-9 flex flex-wrap items-center gap-3"
