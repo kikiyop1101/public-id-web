@@ -10,6 +10,14 @@ export const OS_UPDATES: OsProductUpdates[] = [
     "name": "구축",
     "releases": [
       {
+        "version": "1.0.3",
+        "date": "2026-12-28",
+        "dateText": "2026년 12월 28일",
+        "changes": [
+          "'환불 걱정 없이 샀어요'나 '환불받은 친구 얘기를 들었는데 저는 괜찮았어요'처럼 문제가 아닌 리뷰까지 사장님 확인으로 올라오던 것을 줄였습니다. 환불을 바라거나 다치고 탈이 난 글은 그대로 맨 위에 올리고, 뜻이 애매하면 올리는 쪽으로 둡니다."
+        ]
+      },
+      {
         "version": "1.0.2",
         "date": "2026-12-24",
         "dateText": "2026년 12월 24일",
@@ -678,6 +686,14 @@ export const OS_UPDATES: OsProductUpdates[] = [
     "slug": "build-guide",
     "name": "구축 안내서",
     "releases": [
+      {
+        "version": "1.1.3",
+        "date": "2026-12-28",
+        "dateText": "2026년 12월 28일",
+        "changes": [
+          "구축의 지금 버전과 최근에 바뀐 점을 1.0.3에 맞췄습니다."
+        ]
+      },
       {
         "version": "1.1.2",
         "date": "2026-12-24",
