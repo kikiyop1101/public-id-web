@@ -12,9 +12,9 @@ const GATES = [
     href: "/products",
     label: "제품 · 시공",
     desc: "바닥에 붙이는 노면표시재와 벽을 바꾸는 직물시트, 친환경 홍보판촉물. 디자인부터 부착까지 맡고, 구독하시면 시공 후 1년 동안 관리합니다.",
-    img: "/work/cases/place-school.webp",
-    imgAlt: "초등학교 앞 횡단보도 대기 자리에 붙인 노란발자국",
-    pos: "object-[50%_85%]",
+    img: "/work/cases/place-playfloor.webp",
+    imgAlt: "상가 광장 바닥에 붙인 사방치기와 멀리뛰기 그래픽 노면표시재",
+    pos: "object-[50%_70%]",
     sizes: "(min-width: 640px) 580px, 100vw",
   },
   {
