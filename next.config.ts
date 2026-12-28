@@ -184,6 +184,8 @@ const nextConfig: NextConfig = {
       { source: "/press", destination: "https://www.public-id.co.kr/news", statusCode: 301 },
       { source: "/estimate", destination: "https://www.public-id.co.kr/quote#simulator", statusCode: 301 },
       { source: "/board/:path*", destination: "https://www.public-id.co.kr/contact", statusCode: 301 },
+      // 2026-12-28 접은 사업의 소식 글을 내림 — 검색 색인에 남은 주소는 소식 목록으로(.md 판 포함)
+      { source: "/news/safety-sign-700-catalog-online:md(\\.md)?", destination: "https://www.public-id.co.kr/news", statusCode: 301 },
       {
         source: "/:path*",
         has: [{ type: "host", value: "public-id.co.kr" }],

@@ -6,10 +6,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
 <title>Pagination (페이지네이션) — 퍼블릭아이디 디자인시스템</title>
-<meta name="description" content="긴 목록을 여러 페이지로 나눠 탐색하는 내비게이션 컴포넌트. 안전표지 700종 카탈로그 같은 대량 목록 UI에 쓴다.">
+<meta name="description" content="긴 목록을 여러 페이지로 나눠 탐색하는 내비게이션 컴포넌트. 시공사례 목록 같은 대량 목록 UI에 쓴다.">
 <link rel="canonical" href="https://www.public-id.co.kr/design-docs/components/pagination.html">
 <meta property="og:title" content="Pagination (페이지네이션) — 퍼블릭아이디 디자인시스템">
-<meta property="og:description" content="긴 목록을 여러 페이지로 나눠 탐색하는 내비게이션 컴포넌트. 안전표지 700종 카탈로그 같은 대량 목록 UI에 쓴다.">
+<meta property="og:description" content="긴 목록을 여러 페이지로 나눠 탐색하는 내비게이션 컴포넌트. 시공사례 목록 같은 대량 목록 UI에 쓴다.">
 <meta property="og:url" content="https://www.public-id.co.kr/design-docs/components/pagination.html">
 <meta property="og:site_name" content="퍼블릭아이디">
 <meta property="og:locale" content="ko_KR">
@@ -20,7 +20,7 @@
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Pagination (페이지네이션) — 퍼블릭아이디 디자인시스템">
-<meta name="twitter:description" content="긴 목록을 여러 페이지로 나눠 탐색하는 내비게이션 컴포넌트. 안전표지 700종 카탈로그 같은 대량 목록 UI에 쓴다.">
+<meta name="twitter:description" content="긴 목록을 여러 페이지로 나눠 탐색하는 내비게이션 컴포넌트. 시공사례 목록 같은 대량 목록 UI에 쓴다.">
 <meta name="twitter:image" content="https://www.public-id.co.kr/og.png">
 <script defer src="/track.js"></script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.css" integrity="sha384-y9k2lBaj/ETgBd4674Kql3098euvZU5fWlBcBBrlROBI6c2KDmjWhd508Rfsx9R/" crossorigin="anonymous">
@@ -65,7 +65,7 @@
 </nav>
 <main class="site-main" id="main">
 <article class="doc"><p class="doc-eyebrow">컴포넌트 · 내비게이션</p><h1 id="pagination-페이지네이션">Pagination (페이지네이션)</h1>
-<p>긴 목록을 여러 페이지로 나눠 탐색하는 내비게이션 컴포넌트. 안전표지 700종 카탈로그 같은 대량 목록 UI에 쓴다.</p>
+<p>긴 목록을 여러 페이지로 나눠 탐색하는 내비게이션 컴포넌트. 시공사례 목록 같은 대량 목록 UI에 쓴다.</p>
 <h2 id="정의">정의</h2>
 <p>긴 목록을 여러 페이지로 나눠 앞뒤·특정 페이지로 이동하게 하는 내비게이션 컴포넌트다.</p>
 <h2 id="anatomy">Anatomy</h2>
@@ -94,13 +94,13 @@
 </svg>
 <div class="table-wrap"><table><thead><tr><th>부위</th><th>토큰</th></tr></thead><tbody><tr><td>① 이전/다음 버튼</td><td>크기 <code>--pagination-size</code>(44) · 모서리 <code>--pagination-radius</code> · 글자 <code>--pagination-fg</code>, 첫/끝 페이지에서 <code>disabled</code></td></tr><tr><td>② 페이지 번호</td><td>크기 <code>--pagination-size</code> · 글자 <code>--pagination-fg</code></td></tr><tr><td>③ 현재 페이지</td><td>bg <code>--pagination-bg-current</code> · 글자 <code>--pagination-fg-current</code> · <code>aria-current="page"</code>(링크 아님)</td></tr><tr><td>④ 생략(…)</td><td>페이지가 많을 때 중간을 접는 비인터랙티브 텍스트</td></tr></tbody></table></div>
 <h2 id="변형">변형</h2>
-<div class="table-wrap"><table><thead><tr><th>변형</th><th>용도</th></tr></thead><tbody><tr><td>번호형(기본)</td><td>페이지 수가 적당할 때(약 10쪽 이하) 번호를 전부 노출</td></tr><tr><td>생략형</td><td>페이지가 많을 때(카탈로그 700종 등) 처음·끝·현재 주변만 + 생략(…)</td></tr><tr><td>간이형</td><td>번호 없이 이전/다음만 — 모바일·무한스크롤 대체</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>변형</th><th>용도</th></tr></thead><tbody><tr><td>번호형(기본)</td><td>페이지 수가 적당할 때(약 10쪽 이하) 번호를 전부 노출</td></tr><tr><td>생략형</td><td>페이지가 많을 때(시공사례 목록 등) 처음·끝·현재 주변만 + 생략(…)</td></tr><tr><td>간이형</td><td>번호 없이 이전/다음만 — 모바일·무한스크롤 대체</td></tr></tbody></table></div>
 <h2 id="상태">상태</h2>
 <div class="table-wrap"><table><thead><tr><th>상태</th><th>번호 버튼</th><th>이전/다음</th><th>현재 페이지</th></tr></thead><tbody><tr><td>Default</td><td>fg <code>--pagination-fg</code></td><td>fg <code>--pagination-fg</code></td><td>bg <code>--pagination-bg-current</code> / fg <code>--pagination-fg-current</code></td></tr><tr><td>Hover</td><td>bg <code>--color-bg-subtle</code></td><td>bg <code>--color-bg-subtle</code></td><td>— (현재는 hover 없음)</td></tr><tr><td>Focus</td><td><code>box-shadow: var(--focus-ring)</code></td><td>동일</td><td>해당 없음(링크 아님)</td></tr><tr><td>Disabled</td><td>—</td><td><code>opacity: var(--opacity-disabled)</code> + <code>cursor: not-allowed</code>(첫/끝)</td><td>—</td></tr></tbody></table></div>
 <h2 id="do-don-t">Do / Don't</h2>
-<div class="dd-pair"><div class="dd-card dd-do"><div class="dd-label">Do</div><ul><li>이전·다음 + 숫자 + 현재 페이지 강조를 함께 제공한다 — 지금 어디인지 바로 알게.</li><li>항목이 20개 이상일 때만 쓴다(700종 안전표지 카탈로그 등) — 그 미만은 한 화면에 전부 보인다.</li><li>페이지가 많으면 처음·끝·현재 주변만 남기고 생략(…)으로 접는다.</li></ul></div><div class="dd-card dd-dont"><div class="dd-label">Don't</div><ul><li>20개 미만 목록에 페이지네이션을 붙이지 말 것 — 전체 표시가 더 빠르다(KRDS 권장).</li><li>현재 페이지를 클릭 가능한 링크로 두지 말 것 — 이동할 곳이 없다(<code>aria-current</code>로 표시).</li><li>터치 타겟을 44px 미만으로 줄이지 말 것 — 손가락·저시력 접근성 미달.</li></ul></div></div>
+<div class="dd-pair"><div class="dd-card dd-do"><div class="dd-label">Do</div><ul><li>이전·다음 + 숫자 + 현재 페이지 강조를 함께 제공한다 — 지금 어디인지 바로 알게.</li><li>항목이 20개 이상일 때만 쓴다(시공사례 목록 등) — 그 미만은 한 화면에 전부 보인다.</li><li>페이지가 많으면 처음·끝·현재 주변만 남기고 생략(…)으로 접는다.</li></ul></div><div class="dd-card dd-dont"><div class="dd-label">Don't</div><ul><li>20개 미만 목록에 페이지네이션을 붙이지 말 것 — 전체 표시가 더 빠르다(KRDS 권장).</li><li>현재 페이지를 클릭 가능한 링크로 두지 말 것 — 이동할 곳이 없다(<code>aria-current</code>로 표시).</li><li>터치 타겟을 44px 미만으로 줄이지 말 것 — 손가락·저시력 접근성 미달.</li></ul></div></div>
 <h2 id="콘텐츠-규칙">콘텐츠 규칙</h2>
-<ul><li>이전/다음이 아이콘만일 때도 <code>aria-label</code>("이전 페이지"·"다음 페이지")을 반드시 준다.</li><li>페이지 번호는 아라비아 숫자만 — "1페이지"처럼 단위를 붙이지 않는다.</li><li>총 개수를 함께 보이면 "총 700종" 형식으로(숫자 뒤 단위 붙임).</li><li>전역 규칙: <code>../guidelines/ux-writing.md</code>.</li></ul>
+<ul><li>이전/다음이 아이콘만일 때도 <code>aria-label</code>("이전 페이지"·"다음 페이지")을 반드시 준다.</li><li>페이지 번호는 아라비아 숫자만 — "1페이지"처럼 단위를 붙이지 않는다.</li><li>총 개수를 함께 보이면 "총 48건" 형식으로(숫자 뒤 단위 붙임).</li><li>전역 규칙: <code>../guidelines/ux-writing.md</code>.</li></ul>
 <h2 id="키보드-인터랙션">키보드 인터랙션</h2>
 <div class="table-wrap"><table><thead><tr><th>키</th><th>동작</th></tr></thead><tbody><tr><td><code>Tab</code></td><td>페이지 링크·이전/다음으로 순차 이동(포커스 링 표시)</td></tr><tr><td><code>Enter</code></td><td>포커스된 페이지로 이동</td></tr></tbody></table></div>
 <h2 id="접근성">접근성</h2>
