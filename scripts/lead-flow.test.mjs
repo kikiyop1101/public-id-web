@@ -41,6 +41,7 @@ globalThis.fetch = async (input, init = {}) => {
   const url = new URL(req.url);
   if (url.pathname.startsWith("/storage/")) { // 제보 사진
     if (down.photo) return json({ message: "storage down" }, 503);
+    if (req.method === "DELETE") { photos = []; return json([]); }
     photos.push(url.pathname);
     return json({ Key: "x" });
   }
@@ -53,6 +54,7 @@ globalThis.fetch = async (input, init = {}) => {
   if (url.host === "db.test") {
     if (down.db === "hang") return new Promise((_, no) => init.signal?.addEventListener("abort", () => no(init.signal.reason))); // 답 없이 멈춤
     if (down.db) return json({ message: "db down" }, 503);
+    if (down.lost && req.method === "POST" && url.pathname.endsWith("/reports")) { rows.push(body); throw new TypeError("응답을 잃음"); }
     const hit = rows.filter((r) => [...url.searchParams].every(([k, v]) => {
       const [op, ...rest] = v.split(".");
       const val = rest.join(".");
@@ -181,7 +183,13 @@ test("제보 — 사진이 없거나 사진이 아니면 저장하지 않는다"
 test("제보 — 저장소가 죽으면 접수됐다고 하지 않는다", async () => {
   down.db = true;
   assert.match((await tip({ photos: jpg })).error, /오류가 발생/);
-  assert.equal(rows.length + bot.length, 0);
+  assert.equal(rows.length + bot.length + photos.length, 0);
+});
+test("제보 — 저장되고 응답만 잃으면 접수로 알리고 사진을 남긴다", async () => {
+  down.lost = true;
+  assert.deepEqual(await tip({ photos: jpg }), { ok: true });
+  assert.equal(photos.length, 1);
+  assert.equal(bot.length, 1);
 });
 test("제보 — 늦은 앞 요청과 다시 보낸 요청이 겹쳐도 한 번만 접수된다", async () => {
   assert.deepEqual(await Promise.all([tip({ photos: jpg }), tip({ photos: jpg })]), [{ ok: true }, { ok: true }]);

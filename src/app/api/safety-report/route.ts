@@ -77,9 +77,17 @@ async function createReport(formData: FormData, ip: string): Promise<ReportFormS
   if (paths.length === 0) {
     return { error: '사진 업로드에 실패했습니다. 잠시 후 다시 시도해 주세요.' }
   }
-  const { error: insertError } = await supabase.from('reports').insert({ ...report, id, photos: paths })
+  const { error: insertError, status } = await supabase.from('reports').insert({ ...report, id, photos: paths })
   if (insertError?.code === '23505') return { ok: true } // 앞 요청이 이미 접수했다
-  if (insertError) return { error: '접수 중 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.' }
+  if (insertError) {
+    // 행은 들어갔는데 응답만 잃었을 수 있어 다시 본다. 들어갔으면 알림까지 가고, 없으면 올린 사진을 치운다(행 없는 사진은 관리자 화면에서 못 지운다).
+    const { data: saved, error: checkError } = await supabase.from('reports').select('id').eq('id', id).maybeSingle()
+    if (!saved) {
+      // 넣기의 답도(status 0) 확인도 못 받았으면 저장됐을 수 있으니 사진은 둔다.
+      if (status || !checkError) await supabase.storage.from('reports').remove(paths)
+      return { error: '접수 중 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.' }
+    }
+  }
 
   await notifyReportTelegram(report.category, report.addr, report.description)
 

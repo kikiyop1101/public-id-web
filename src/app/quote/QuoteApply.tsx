@@ -23,14 +23,18 @@ export default function QuoteApply(props: Props) {
   const [pre, setPre] = useState<Params>({ product: '' })
   const picked = useRef('')
   const onRead = useCallback((next: Params) => {
-    if (!next.items) return setPre((p) => ({ ...next, items: p.items })) // 구성 없는 주소로 와도 칸은 그대로 둔다
+    if (!next.items) return setPre((p) => ({ product: next.product || p.product, items: p.items })) // 구성 없는 주소로 와도 칸과 관심 제품은 그대로 둔다
     // 구성이 들어올 때마다 앞서 넣어 준 구성 줄만 새 구성으로 바꾸고, 손님이 적거나 고친 줄은 그 아래에 이어 둔다.
     // 합쳐서 1,800자를 넘으면 적은 글은 그대로 두고 구성 쪽을 줄인다.
     const old = new Set(picked.current.split('\n'))
-    const lines = box.current?.querySelector('textarea')?.value.split('\n') ?? []
+    const area = box.current?.querySelector('textarea')
+    const lines = area?.value.split('\n') ?? []
     const typed = lines.filter((line) => !line.trim() || !old.has(line)).join('\n').trim()
     picked.current = typed ? next.items.slice(0, Math.max(0, 1798 - typed.length)) : next.items
-    setPre({ ...next, items: typed ? `${picked.current}\n\n${typed}`.trim() : next.items })
+    const items = typed ? `${picked.current}\n\n${typed}`.trim() : next.items
+    // 칸을 비운 뒤 같은 구성이 다시 오면 key가 그대로라 새로 그려지지 않는다 — 칸에도 직접 넣는다.
+    if (area) area.value = items
+    setPre({ ...next, items })
   }, [])
   return (
     <div ref={box}>
