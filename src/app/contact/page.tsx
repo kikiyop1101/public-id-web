@@ -80,6 +80,14 @@ export default function ContactPage() {
                       <a href={`mailto:${v}`} className="-my-3 inline-block py-3 transition hover:text-teal-700">
                         {v}
                       </a>
+                    ) : k === "주소" ? (
+                      <>
+                        {v}
+                        <br />
+                        <Link href="/about#office" className="link-underline -mb-3 inline-flex min-h-11 items-center font-semibold text-teal-700">
+                          사무실 3D로 보기
+                        </Link>
+                      </>
                     ) : (
                       v
                     )}

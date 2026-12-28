@@ -9,6 +9,7 @@ import Reveal from "@/components/Reveal";
 import BreadcrumbLd from "@/components/BreadcrumbLd";
 import FaqBlock, { type FaqItem } from "@/components/FaqBlock";
 import StoryFilm from "@/components/StoryFilm";
+import FullViewLink from "@/components/FullViewLink";
 import { site } from "@/lib/site";
 import { STORY_FILM } from "@/lib/story-film";
 
@@ -348,6 +349,51 @@ export default function AboutPage() {
               </li>
             ))}
           </ol>
+        </Container>
+      </section>
+
+      {/* 사무실 3D — 2026-12-28 대표 "우리 홈페이지에도 올려줘 적당한 자리 찾아서". 쪽·메뉴를 늘리지 않고 회사소개 안에 둔다.
+          3D(public/office)는 누른 사람만 받는다. 판 색 #e9ecec = 그림의 바탕색이라 이음매가 없다(그림을 바꾸면 같이 맞춘다).
+          다시 뽑기 = 시스템-외부보관\2-자산\우리사무실-3D\홈페이지판.py */}
+      <section id="office" className="scroll-mt-24 bg-white pt-20 sm:pt-28">
+        <Container>
+          <div className="grid overflow-hidden rounded-3xl bg-[#e9ecec] lg:grid-cols-12 lg:items-center">
+            <div className="px-6 pt-10 sm:px-10 sm:pt-12 lg:col-span-5 lg:py-14 lg:pl-14 lg:pr-0">
+              <h2 className="text-3xl font-extrabold leading-tight tracking-tight text-ink sm:text-4xl">
+                저희가 일하는
+                <br />
+                사무실입니다
+              </h2>
+              <p className="mt-5 break-keep text-lg leading-relaxed text-ink-soft">
+                디자인하는 책상과 출력·재단실이 한 공간에 있는 세종 사무실을 3D로 옮겼습니다. 바닥을 누르면 그
+                자리로 걸어가고, 가구나 기계를 누르면 이름과 크기가 나옵니다.
+              </p>
+              <FullViewLink
+                href="/office/index.html"
+                label="사무실 둘러보기"
+                title="퍼블릭아이디 사무실 3D"
+                className="mt-8 inline-flex h-14 items-center justify-center whitespace-nowrap rounded-full bg-arch px-7 text-[15px] font-semibold text-white transition duration-300 hover:brightness-105 motion-reduce:transition-none"
+              />
+              <p className="mt-4 break-keep text-sm leading-relaxed text-ink-soft">
+                휴대폰에서도 열립니다(약 5MB). 물건은 정리한 모습입니다.
+              </p>
+            </div>
+            <FullViewLink
+              href="/office/index.html"
+              title="퍼블릭아이디 사무실 3D"
+              className="group block lg:col-span-7"
+              label={
+                <Image
+                  src="/office/cutaway-1228.webp"
+                  alt="지붕을 연 퍼블릭아이디 사무실 3D: 로고 벽과 안내데스크, 책상, 대형 출력기, 작업대가 보인다"
+                  width={1600}
+                  height={1297}
+                  sizes="(min-width:1024px) 660px, 100vw"
+                  className="block h-auto w-full transition duration-700 group-hover:scale-[1.02] motion-reduce:transition-none"
+                />
+              }
+            />
+          </div>
         </Container>
       </section>
 

@@ -392,7 +392,7 @@ async function main() {
       if (ex) excludedRows.push([p, ex[1] + " ⚠️ 그런데 색인 허용 상태"]);
       else problems.push({ kind: "sitemap-missing", page: p, detail: "색인 대상인데 사이트맵에 없음" });
     }
-    for (const f of ["os-demo/index", "os-anatomy/index", "quote-anatomy/index", "system-anatomy/index", "ai-note/index", "ai-note/mid", "ai-note/kids", "diorama-3d/index", "design-docs/index"]) {
+    for (const f of ["os-demo/index", "os-anatomy/index", "quote-anatomy/index", "system-anatomy/index", "ai-note/index", "ai-note/mid", "ai-note/kids", "diorama-3d/index", "office/index", "design-docs/index"]) {
       if (!fs.readFileSync(path.join(ROOT, "public", `${f}.html`), "utf8").includes('src="/track.js"')) {
         problems.push({ kind: "track-missing", page: `/${f}.html`, detail: '</head> 앞에 <script defer src="/track.js"></script> 없음 — 방문·누름이 안 남는다' });
       }

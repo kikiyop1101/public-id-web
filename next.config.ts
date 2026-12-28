@@ -69,6 +69,14 @@ const nextConfig: NextConfig = {
           { key: "Content-Security-Policy", value: "frame-ancestors 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" },
         ],
       },
+      // 2026-12-28 회사소개의 사무실 3D(public/office)를 같은 사이트 iframe으로 화면 가득 띄운다(FullViewLink) — /ai-note 와 같은 방식.
+      {
+        source: "/office/:path*",
+        headers: [
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+          { key: "Content-Security-Policy", value: "frame-ancestors 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" },
+        ],
+      },
       // 2026-12-21 토스페이먼츠 결제(/os/pay·success·fail) — 결제창(iframe)이 Payment Request를 쓸 수 있게 이 경로만 payment를 연다(전역은 payment=()).
       {
         source: "/os/pay/:path*",
@@ -126,6 +134,8 @@ const nextConfig: NextConfig = {
       { source: "/quote-anatomy", destination: "/quote-anatomy/index.html", permanent: false },
       // 2026-12-10 AI 노트 강의 자료(정적 발표 화면, public/ai-note) — 짧은 주소.
       { source: "/ai-note", destination: "/ai-note/index.html", permanent: false },
+      // 2026-12-28 사무실 3D(정적 쪽, public/office) — 짧은 주소.
+      { source: "/office", destination: "/office/index.html", permanent: false },
       // 2026-12-04 우리회사OS 10가지 개편 — 키트별 쪽(/os/<킷>) 47개를 없애고 /os로 잇는다. /os/demo(견적시스템 써 보기)와 점이 든 주소(public/os 그림 파일)는 뺀다 — redirects가 rewrites·정적 파일보다 먼저 돈다.
       // 2026-12-23 일별 상세의 윗주소(/os/jobs)로 들어오면 /os 맨 위가 아니라 10가지 일 목록으로 바로 보낸다
       { source: "/os/jobs", destination: "/os#kits", permanent: false },

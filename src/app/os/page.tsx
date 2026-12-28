@@ -646,6 +646,7 @@ export default function OsPage() {
                       href={f.link.href}
                       label={f.link.label}
                       title="퍼블릭아이디 AI 노트 강의 자료"
+                      hint="화면 오른쪽을 누르면 다음 장, 왼쪽은 앞 장입니다."
                       className="text-teal-700 inline-flex min-h-10 items-center text-[15px] font-semibold underline underline-offset-4 hover:no-underline"
                     />
                   </dd>
