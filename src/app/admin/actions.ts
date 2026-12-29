@@ -5,6 +5,7 @@ import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { ADMIN_COOKIE, checkPassword, isAuthed } from '@/lib/auth'
+import { LEAD_PHOTO_BUCKET, leadPhotoPaths } from '@/lib/lead-photos'
 import { clientIp, rateLimited } from '@/lib/rate-limit'
 import { validateReport } from '@/lib/reports'
 import { isRaw, textArray } from '@/lib/rows'
@@ -66,6 +67,13 @@ export async function updateLeadStatus(id: string, status: string): Promise<void
 export async function deleteLead(id: string): Promise<void> {
   await requireAdmin()
   const admin = createAdminClient()
+  // 붙은 사진부터 지운다. 못 지웠으면 신청도 남겨 다시 누를 수 있게 한다(신청이 없는 사진은 이 화면에서 못 지운다).
+  const photos = await leadPhotoPaths(admin, id)
+  if (photos === null) return
+  if (photos.length > 0) {
+    const { error } = await admin.storage.from(LEAD_PHOTO_BUCKET).remove(photos)
+    if (error) return console.error('lead photos delete failed:', error.message)
+  }
   await admin.from('leads').delete().eq('id', id)
   revalidatePath('/admin')
 }

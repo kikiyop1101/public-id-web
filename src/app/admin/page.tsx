@@ -2,6 +2,8 @@ import Link from 'next/link'
 import { redirect } from 'next/navigation'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { isAuthed } from '@/lib/auth'
+import { PHOTO_MARK } from '@/lib/photo'
+import { LEAD_PHOTO_BUCKET, leadPhotoPaths } from '@/lib/lead-photos'
 import { LEAD_KINDS, parseLeadRow, type LeadKind } from '@/lib/leads'
 import { ORDER_APPROVED, ORDER_APPROVING, ORDER_PENDING, purgeUnpaidOrders } from '@/lib/order-ledger'
 import { parseBlogAdminRow } from '@/lib/blog'
@@ -36,6 +38,16 @@ export default async function AdminPage() {
     .limit(50)
 
   const leads = parseRows('leads', leadResult, parseLeadRow)
+
+  const leadPhotoUrls = new Map<string, string[]>()
+  await Promise.all(
+    leads.filter((lead) => lead.message?.includes(PHOTO_MARK)).map(async (lead) => {
+      const paths = await leadPhotoPaths(admin, lead.id)
+      if (!paths?.length) return
+      const { data: signed } = await admin.storage.from(LEAD_PHOTO_BUCKET).createSignedUrls(paths, 3600)
+      leadPhotoUrls.set(lead.id, (signed ?? []).flatMap((s) => (s.signedUrl ? [s.signedUrl] : [])))
+    }),
+  )
 
   const reportResult = await admin
     .from('reports')
@@ -107,6 +119,22 @@ export default async function AdminPage() {
               </p>
               {lead.message && (
                 <p className="text-ink-soft mt-2 whitespace-pre-wrap text-sm">{lead.message}</p>
+              )}
+              {leadPhotoUrls.has(lead.id) && (
+                <ul className="mt-3 flex flex-wrap gap-2">
+                  {leadPhotoUrls.get(lead.id)!.map((src, i) => (
+                    <li key={src}>
+                      <a href={src} target="_blank" rel="noopener noreferrer">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src={src}
+                          alt={`${lead.name} 님이 붙인 현장 사진 ${i + 1}`}
+                          className="border-line h-20 w-28 rounded-lg border object-cover"
+                        />
+                      </a>
+                    </li>
+                  ))}
+                </ul>
               )}
               <div className="mt-3 flex gap-2">
                 {lead.status === 'new' && (

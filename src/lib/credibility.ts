@@ -1,3 +1,5 @@
+import type { Product } from "@/lib/products";
+
 // 신인도(Track Record) 데이터 — 금액 미포함, 건수/거래처수/비율만.
 // 출처: 경영본부 매출대시보드 build_aggregates.py → credibility.json (사람 검토 후 반영).
 // ⚠️ 이 파일에는 매출 금액·단가를 절대 넣지 않는다(저장소 공개). 수치는 매출장 실거래 기준.
@@ -30,23 +32,30 @@ export const credibility = {
 // 촬영 연도·발주처 이름은 쓰지 않고 장소의 종류만 적는다. '전' 사진은 '후'에 맞춰 각도를 펴 두어 같은 자리가 겹친다.
 const shot = (name: string) => `/work/cases/${name}.webp`;
 
-export const beforeAfter = [
+// made = 그 현장에 쓴 제품(lib/products.ts id). 제품 폴더(public/products)나 제품 갤러리에 같은 현장·같은 종류의 표지가 있는 것에만 단다 — 금연구역은 근거를 못 찾아 비워 두었다(2026-12-29).
+type Made = Product["id"];
+
+const pairs: { name: string; made: Made; title: string; desc: string }[] = [
   {
     name: "ba-crossing",
+    made: "footprint",
     title: "노란 횡단보도 앞 보도",
     desc: "'멈추고 주위를 둘러보고 건너요' 띠와 노란발자국을 붙여, 차도에서 한 걸음 물러선 자리에 기다리는 곳을 만들었습니다.",
   },
   {
     name: "ba-bollard",
+    made: "bollard",
     title: "초등학교 정문 앞 볼라드",
     desc: "서 있던 볼라드를 뽑지 않고 노란 직물시트를 감싸 붙였습니다.",
   },
   {
     name: "ba-footprint",
+    made: "footprint",
     title: "학교 앞 건널목에 서는 자리",
     desc: "보도 끝에 아무 표시가 없던 곳에 노란 띠와 노란발자국을 붙였습니다.",
   },
-].map((x) => ({ ...x, before: shot(`${x.name}-before`), after: shot(`${x.name}-after`) }));
+];
+export const beforeAfter = pairs.map((x) => ({ ...x, before: shot(`${x.name}-before`), after: shot(`${x.name}-after`) }));
 
 export const crewShots = [
   { src: shot("crew-highsign"), w: 1600, h: 1056, alt: "크레인을 타고 청사 건물 높은 곳의 간판을 붙이는 모습", cap: "건물 높은 곳은 크레인을 타고" },
@@ -57,22 +66,56 @@ export const crewShots = [
 
 // 견적 신청서로 넘길 때 장소가 적힌 채로 열린다(제품 이름은 lib/products.ts 와 같아야 선택지가 채워진다)
 const ROADMARK = "친환경 그래픽 노면표시재";
-export const placeShots = [
-  { img: "place-footprint", place: "학교 앞 건널목", what: "노란발자국과 '주위를 보고 건너요' 띠", product: `${ROADMARK} · 노란발자국` },
-  { img: "place-curb", place: "어린이보호구역 연석", what: "주정차 금지 구간을 알리는 노면표시", product: ROADMARK },
-  { img: "place-office", place: "청사 로비와 기둥", what: "민원실까지 이어지는 방향 안내", product: "친환경 그래픽 직물시트" },
-  { img: "place-station", place: "역 대합실 바닥", what: "승강기까지 따라가는 안내선", product: ROADMARK },
+const places: { img: string; made?: Made; place: string; what: string; product: string }[] = [
+  { img: "place-footprint", made: "footprint", place: "학교 앞 건널목", what: "노란발자국과 '주위를 보고 건너요' 띠", product: `${ROADMARK} · 노란발자국` },
+  { img: "place-curb", made: "roadmark", place: "어린이보호구역 연석", what: "주정차 금지 구간을 알리는 노면표시", product: ROADMARK },
+  { img: "place-office", made: "fabric", place: "청사 로비와 기둥", what: "민원실까지 이어지는 방향 안내", product: "친환경 그래픽 직물시트" },
+  { img: "place-station", made: "roadmark", place: "역 대합실 바닥", what: "승강기까지 따라가는 안내선", product: ROADMARK },
   { img: "place-smoke", place: "버스정류장 금연구역", what: "보도 위 금연구역 바닥 안내", product: ROADMARK },
-  { img: "place-trail", place: "산책길과 하천길", what: "신고할 때 불러 줄 위치 번호 표시", product: ROADMARK },
-  { img: "place-playfloor", place: "상가 광장", what: "사방치기·멀리뛰기 바닥 그래픽", product: ROADMARK },
-  { img: "place-garden", place: "공원·수목원 입구", what: "전기버스 타는 곳 바닥 안내", product: ROADMARK },
-  { img: "place-police", place: "교차로 볼라드", what: "우회전 차에게 보행자를 알리는 노란볼라드", product: "친환경 그래픽 직물시트 · 노란볼라드" },
-  { img: "place-alley", place: "축제 골목", what: "공연 자리를 알려 주는 바닥 포스터", product: ROADMARK },
-].map((x) => ({
+  { img: "place-trail", made: "roadmark", place: "산책길과 하천길", what: "신고할 때 불러 줄 위치 번호 표시", product: ROADMARK },
+  { img: "place-playfloor", made: "roadmark", place: "상가 광장", what: "사방치기·멀리뛰기 바닥 그래픽", product: ROADMARK },
+  { img: "place-garden", made: "roadmark", place: "공원·수목원 입구", what: "전기버스 타는 곳 바닥 안내", product: ROADMARK },
+  { img: "place-police", made: "bollard", place: "교차로 볼라드", what: "우회전 차에게 보행자를 알리는 노란볼라드", product: "친환경 그래픽 직물시트 · 노란볼라드" },
+  { img: "place-alley", made: "roadmark", place: "축제 골목", what: "공연 자리를 알려 주는 바닥 포스터", product: ROADMARK },
+];
+export const placeShots = places.map((x) => ({
   ...x,
   src: shot(x.img),
   quote: `/quote?items=${encodeURIComponent(`[${x.place} 시공]\n설치 장소: \n크기·수량: `)}&product=${encodeURIComponent(x.product)}#apply`,
 }));
+
+/** 그 제품을 붙인 현장 — 제품 쪽에서 실적 쪽의 그 사진(#이름)으로 보낸다. 같은 이름의 장소는 한 번만 */
+export const placesOf = (id: Made) => [
+  ...placeShots.filter((x) => x.made === id).map((x) => ({ id: x.img, label: x.place })),
+  ...beforeAfter.filter((x) => x.made === id).map((x) => ({ id: x.name, label: `${x.title} 전후` })),
+];
+
+// 결재에 붙일 서류(#documents, 2026-12-29) — 받을 수 있는 파일은 public/ 에 이미 공개된 것 가운데 지금 표기와 맞는 것만 둔다.
+// 증서·성적서 원본은 올리지 않고 문의 양식으로 요청받는다(/contact?doc=이름).
+export const documents = [
+  {
+    code: "FESTIVAL",
+    title: "축제·행사 공간 제안서",
+    desc: "행사장 바닥·벽·현수막·판촉물의 쓰임새와 기준가, 진행 순서, 함께한 기관, 우선구매 근거를 담았습니다.",
+    file: "/proposals/festival.pdf",
+    name: "축제행사공간_제안서(2026.12).pdf",
+    pages: 10,
+    mb: 1.7,
+  },
+  {
+    code: "C05",
+    title: "행사·문화 공간 콘텐츠 제안서",
+    desc: "바닥 포토존 10종의 크기별 가격표와 예산별 구성 세 가지를 담았습니다.",
+    file: "/proposals/contents/c05-event-space.pdf",
+    name: "C05_행사문화공간_콘텐츠제안서(2026.12).pdf",
+    pages: 10,
+    mb: 1.7,
+  },
+];
+export const requestDocs = [
+  "사업자등록증", "통장 사본", "직접생산확인증명서", "시험성적서",
+  "사회적기업 인증서", "산업디자인전문회사 신고확인증", "특허증", "우수디자인 선정증", "회사소개서",
+];
 
 // 인증 구역에 작게 놓는 증서 사본(특허증의 발명자 주소는 가렸다)
 export const certShots = [

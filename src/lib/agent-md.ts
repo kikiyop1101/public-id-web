@@ -18,7 +18,7 @@ import { news, getNews } from "@/lib/news";
 import { answers, getAnswer } from "@/lib/answers";
 import { searchSite } from "@/lib/site-search";
 import { QUOTE_FAQ, UNIT, won } from "@/lib/estimate";
-import { beforeAfter, clients, credentialGroups, credibility, placeShots } from "@/lib/credibility";
+import { beforeAfter, clients, credentialGroups, credibility, documents, placeShots, requestDocs } from "@/lib/credibility";
 import { SUBSCRIBE_FAQ, SUBSCRIBE_PLANS } from "@/lib/subscribe";
 import { FESTIVAL_PROCESS, FESTIVAL_PRODUCTS } from "@/lib/festival";
 import { ALL_ITEMS, FACTS, PRODUCTS as VN_PRODUCTS, VENTURE_NARA_URL, vnOrderUrl, vnPrice } from "@/data/venture-nara";
@@ -175,7 +175,7 @@ function mdQuote(): string {
 ## 신청하는 길
 
 - 기준가 계산(규격·수량을 넣으면 합계, 산출서 A4 PDF 저장): ${url("/quote#simulator")}
-- 견적 신청서(성함·이메일 필수, 관심 제품·희망 시기·함께 필요한 서류 선택): ${url("/quote#apply")}
+- 견적 신청서(성함·이메일 필수, 관심 제품·희망 시기·함께 필요한 서류·현장 사진 선택): ${url("/quote#apply")}
 - 전화 ${site.tel} · 이메일 ${site.email} · 카카오톡 채널 ${site.kakao}
 
 ${faqMd(QUOTE_FAQ)}
@@ -189,6 +189,7 @@ function mdContact(): string {
 - 이메일: ${site.email}
 - 팩스: ${site.fax}
 - 주소: (${site.zip}) ${site.address.replace("\n", " ")}
+- 문의 양식: ${url("/contact")} (현장 사진 5장까지 붙일 수 있음)
 - 시공·제품 견적: ${url("/quote")}
 - 우리회사OS: ${url("/os")}
 `;
@@ -238,6 +239,12 @@ ${pct(c.lineDistribution)}
 ${clients.map((x) => `- ${x.label}: ${x.names}`).join("\n")}
 
 ${credentialGroups.map((g) => `## ${g.label}\n\n${g.items.map((i) => `- ${i.t}: ${i.d}`).join("\n")}`).join("\n\n")}
+
+## 결재에 붙일 서류
+
+${documents.map((d) => `- ${d.title}(PDF ${d.pages}쪽): ${d.desc} ${url(d.file)}`).join("\n")}
+- 기준가 산출서(A4 PDF): ${url("/quote#simulator")}
+- 요청하면 메일로 보내는 서류: ${requestDocs.join(", ")} — ${url("/credibility#documents")}
 `;
 }
 

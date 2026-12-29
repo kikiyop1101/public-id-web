@@ -2,7 +2,7 @@
 //   node scripts/form-walk.mjs                                  # 운영 홈페이지
 //   node scripts/form-walk.mjs http://localhost:3000            # 배포 전 `npm run build && npm start`
 // 보내기(GET이 아닌 요청)는 여기서 모두 붙잡는다 — 가짜 신청은 한 건도 나가지 않는다.
-// 보는 것: 화면이 깨어나기 전에 적은 글이 남는가 · 두 번 눌러도 한 번만 가는가 · 끊기거나 답이 없을 때 안내가 나오고 글이 남는가 ·
+// 보는 것: 화면이 깨어나기 전에 적은 글·고른 사진이 남는가 · 두 번 눌러도 한 번만 가는가 · 끊기거나 답이 없을 때 안내가 나오고 글이 남는가 · 사진이 갔는지 못 갔는지 그대로 말하는가 ·
 //          계산기 값이 공개 단가와 같은가 · 고른 구성이 신청서로 넘어가는가 · 휴대폰에서 옆으로 넘치지 않는가.
 // Playwright는 이 저장소에 넣지 않았다 — 없으면 PLAYWRIGHT_MODULE에 그 index.mjs의 file:// 주소를 준다.
 // 하나라도 어긋나면 종료 코드 1, 마지막 줄은 JSON.
@@ -19,7 +19,7 @@ const browser = await chromium.launch();
 const results = [];
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
-// send: 붙잡은 보내기에 어떻게 답할까 — "abort" 끊김 · "500" 서버 오류 · "hang" 답 없음 · "mail" 서버는 답이 없고 메일만 됨 · "ok" 모두 됨
+// send: 붙잡은 보내기에 어떻게 답할까 — "abort" 끊김 · "500" 서버 오류 · "hang" 답 없음 · "mail" 서버는 답이 없고 메일만 됨 · "ok" 모두 됨 · "photo" 글은 되고 사진 두 번째 장부터 안 됨
 async function open(path, { send = "abort", slowJs = 0, desktop = false } = {}) {
   const ctx = await browser.newContext({ ...(desktop ? { viewport: { width: 1440, height: 900 } } : devices["iPhone 13"]), serviceWorkers: "block", locale: "ko-KR" });
   const posts = [];
@@ -29,6 +29,8 @@ async function open(path, { send = "abort", slowJs = 0, desktop = false } = {}) 
     if (req.method() !== "GET") {
       const mail = req.url().includes("web3forms");
       posts.push(mail ? "메일" : new URL(req.url()).pathname);
+      if (send === "photo" && req.url().includes("/api/lead-photos")) return posts.filter((p) => p === "/api/lead-photos").length === 1 ? route.fulfill({ json: { ok: true } }) : route.abort();
+      if (send === "photo") return route.fulfill({ json: { saved: true, success: true, id: "00000000-0000-4000-8000-000000000000" } });
       if (send === "ok" || (send === "mail" && mail)) return route.fulfill({ json: { saved: true, success: true } });
       if (send === "500") return route.fulfill({ status: 500, body: "" });
       if (send === "abort") return route.abort();
@@ -76,7 +78,7 @@ const early = (path, desktop = false) =>
   step(`먼저 적은 글 ${decodeURIComponent(path).split("\n")[0]}${desktop ? " (PC)" : ""}`, path, { slowJs: 1500, desktop }, async (s, check) => {
     await s.form.locator("textarea").waitFor({ timeout: 45_000 });
     await fill(s);
-    const photo = s.form.locator("input[type=file]");
+    const photo = s.form.locator("input[type=file]").first();
     const hasPhoto = await photo.count();
     if (hasPhoto) await photo.setInputFiles({ name: "a.png", mimeType: "image/png", buffer: PHOTO });
     check(await s.button.isDisabled(), "적기 전에 이미 깨어나 시험이 안 됨");
@@ -116,6 +118,22 @@ const done = (path, how) =>
     await s.form.waitFor({ state: "detached", timeout: 15_000 });
   });
 
+/** 사진 세 장 가운데 한 장만 갔을 때 — 글은 접수, 못 간 장수와 다시 보내기가 보이는가. how "mail"은 글이 저장된 번호를 못 받은 경우 */
+const photos = (path, how, says) =>
+  step(`사진 ${path} (${says})`, path, { send: how }, async (s, check) => {
+    await awake(s);
+    await fill(s);
+    await s.form.locator("input[type=file]").first().setInputFiles([1, 2, 3].map((n) => ({ name: `${n}.png`, mimeType: "image/png", buffer: PHOTO })));
+    await s.form.getByText("사진 3장 준비됨").waitFor({ timeout: 10_000 });
+    await s.form.getByRole("button", { name: "사진 2 빼기" }).click();
+    await s.form.getByText("사진 2장 준비됨").waitFor({ timeout: 5_000 });
+    await s.button.click();
+    await s.page.getByText("접수됐습니다", { exact: true }).waitFor({ timeout: 15_000 });
+    await s.page.getByText(says).waitFor({ timeout: 25_000 }).catch(() => check(false, "사진이 못 갔다는 말이 없음"));
+    check(!(await s.page.getByText(/현장 사진 \d장도 받았습니다/).count()), "못 간 사진을 받았다고 함");
+    if (how === "photo") check(await s.page.getByRole("button", { name: "사진 다시 보내기" }).count(), "다시 보낼 수 없음");
+  });
+
 const jobs = [
   early("/contact"),
   early("/quote"),
@@ -132,6 +150,9 @@ await Promise.all([
   send("/safety-report/new", "hang", 62),
   done("/contact", "ok"),
   done("/quote", "mail"),
+  photos("/contact", "photo", "사진 2장 가운데 1장은 보내지 못했습니다"),
+  photos("/contact", "mail", "사진 2장은 보내지 못했습니다"),
+  photos("/quote", "mail", "사진 2장은 보내지 못했습니다"),
   step("계산기 값과 신청서로 넘기기 /quote", "/quote", {}, async (s, check) => {
     await awake(s);
     await s.form.locator('[name="name"]').fill(TYPED.name);
@@ -156,7 +177,7 @@ await Promise.all([
     await s.page.waitForFunction(() => /노란발자국/.test([...document.querySelectorAll("form textarea")].pop()?.value ?? ""), null, { timeout: 8000 }).catch(() => check(false, "고른 구성이 신청서에 안 들어옴"));
     check((await s.form.locator('[name="name"]').inputValue()) === TYPED.name, "구성을 넘기면 적어 둔 이름이 지워짐");
   }),
-  ...["/", "/quote", "/products", "/os", "/contact"].map((p) =>
+  ...["/", "/quote", "/products", "/os", "/contact", "/credibility"].map((p) =>
     step(`휴대폰 옆 넘침 ${p}`, p, {}, async (s, check) => {
       await s.page.waitForLoadState("load");
       const over = await s.page.evaluate(() => document.documentElement.scrollWidth - innerWidth);

@@ -62,6 +62,7 @@ export const SEARCH_INDEX: SearchEntry[] = [
   // 실적·인증
   { label: "실적", href: "/credibility", group: "실적·인증", desc: "같은 자리 시공 전후와 장소별 시공 사진, 함께한 고객사", keywords: "실적 레퍼런스 사례 시공사진 시공전후 전후사진 포트폴리오 학교앞 역 청사 광장 산책로" },
   { label: "인증·특허", href: "/credibility#credentials", group: "실적·인증", desc: "KIDP·사회적기업·GD 인증과 특허·성적서", keywords: "인증 특허 성적서 kidp gd 사회적기업 증빙" },
+  { label: "결재에 붙일 서류", href: "/credibility#documents", group: "실적·인증", desc: "제안서 PDF 내려받기와 증서·성적서 사본 요청", keywords: "서류 결재 제안서 pdf 사업자등록증 통장사본 시험성적서 직접생산확인증명서 인증서 특허증 회사소개서" },
   // 소식
   { label: "소식 · 보도자료", href: "/news", group: "소식", desc: "보도자료와 활동 소식 전체", keywords: "뉴스 소식 활동 보도자료 언론 프레스 기사 press" },
   { label: "기업 블로그", href: "/blog", group: "소식", desc: "퍼블릭아이디의 이야기와 현장 소식", keywords: "블로그 글 이야기 현장" },

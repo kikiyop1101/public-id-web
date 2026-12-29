@@ -8,7 +8,9 @@ import PhotoHero from "@/components/PhotoHero";
 import Reveal from "@/components/Reveal";
 import BeforeAfter from "@/components/BeforeAfter";
 import BreadcrumbLd from "@/components/BreadcrumbLd";
-import { beforeAfter, certShots, clients, credentialGroups, credibility as c, crewShots, placeShots } from "@/lib/credibility";
+import ProposalLink from "@/components/ProposalLink";
+import { beforeAfter, certShots, clients, credentialGroups, credibility as c, crewShots, documents, placeShots, requestDocs } from "@/lib/credibility";
+import { PRODUCTS, type Product } from "@/lib/products";
 
 // 2026-12-23 다시 지음 — 숫자 카드·성장 곡선·비중 카드뿐이던 쪽을 '같은 자리 전후 → 장소별 시공 → 붙이는 사람들 → 숫자 한 줄 → 인증' 순서로.
 // 사진은 전부 우리 시공 사진(목록·고른 기준 = lib/credibility.ts). 글은 장소의 종류만 말하고 연도·발주처는 쓰지 않는다.
@@ -29,6 +31,19 @@ const SPAN = [
   "lg:col-span-4", "lg:col-span-4", "lg:col-span-4",
 ];
 const TALL = new Set([0, 1, 5, 6]);
+
+/** 그 현장에 쓴 제품 — 이름을 누르면 제품 설명으로 간다 */
+function Made({ id }: { id: Product["id"] }) {
+  const p = PRODUCTS.find((x) => x.id === id)!;
+  return (
+    <p className="text-[15px] text-ink-soft">
+      쓴 제품{" "}
+      <Link href={p.anchor} className="relative z-10 inline-flex min-h-11 items-center font-semibold text-ink underline decoration-line-input underline-offset-4 transition hover:text-teal-700 hover:decoration-teal-700">
+        {p.short}
+      </Link>
+    </p>
+  );
+}
 
 const [lead, ...restPairs] = beforeAfter;
 
@@ -77,7 +92,7 @@ export default function CredibilityPage() {
       {/* 같은 자리, 전과 후 */}
       <section className="py-20 sm:py-28">
         <Container>
-          <div className="grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-10">
+          <div id={lead.name} className="grid scroll-mt-24 gap-6 lg:grid-cols-12 lg:items-end lg:gap-10">
             <BeforeAfter before={lead.before} after={lead.after} alt={lead.title} className="aspect-[3/2] lg:col-span-8" />
             <div className="lg:col-span-4 lg:pb-2">
               <h2 className="text-3xl font-extrabold leading-[1.2] tracking-tight text-ink sm:text-4xl">
@@ -87,14 +102,16 @@ export default function CredibilityPage() {
               </h2>
               <p className="mt-6 text-lg font-bold text-ink">{lead.title}</p>
               <p className="mt-1.5 leading-relaxed text-ink-soft">{lead.desc}</p>
+              <Made id={lead.made} />
             </div>
           </div>
           <div className="mt-12 grid gap-10 sm:mt-14 md:grid-cols-2">
             {restPairs.map((p) => (
-              <div key={p.name}>
+              <div key={p.name} id={p.name} className="scroll-mt-24">
                 <BeforeAfter before={p.before} after={p.after} alt={p.title} sizes="(min-width: 768px) 560px, 100vw" className="aspect-[3/2]" />
                 <h3 className="mt-5 text-lg font-bold text-ink">{p.title}</h3>
                 <p className="mt-1.5 leading-relaxed text-ink-soft">{p.desc}</p>
+                <Made id={p.made} />
               </div>
             ))}
           </div>
@@ -107,15 +124,14 @@ export default function CredibilityPage() {
           <div className="max-w-2xl">
             <h2 className="text-3xl font-extrabold leading-[1.2] tracking-tight text-ink sm:text-4xl">어디에 붙였는지 보시면 빠릅니다</h2>
             <p className="mt-5 text-lg leading-relaxed text-ink-soft">
-              비슷한 장소를 고르시면 장소 이름이 적힌 신청서가 열립니다.
+              비슷한 장소를 고르시면 장소 이름이 적힌 신청서가 열립니다. 제품 이름을 누르시면 제품 설명으로 갑니다.
             </p>
           </div>
           <ul className="mt-10 grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-5 lg:grid-cols-12 lg:gap-y-12">
             {placeShots.map((p, i) => {
               const wide = i === 0 || i === 3 || i === 6 || i === 9;
               return (
-                <li key={p.img} className={`${wide ? "col-span-2" : ""} ${SPAN[i]}`}>
-                  <Link href={p.quote} className="group block">
+                <li key={p.img} id={p.img} className={`group relative scroll-mt-24 ${wide ? "col-span-2" : ""} ${SPAN[i]}`}>
                     <div className={`relative overflow-hidden rounded-xl bg-cloud ${wide ? "aspect-[4/3]" : "aspect-square"} lg:aspect-auto ${TALL.has(i) ? "lg:h-[430px]" : "lg:h-[290px]"}`}>
                       <Image
                         src={p.src}
@@ -127,8 +143,11 @@ export default function CredibilityPage() {
                     </div>
                     <h3 className="mt-3.5 text-[17px] font-bold leading-snug text-ink sm:text-lg">{p.place}</h3>
                     <p className="mt-1 text-[15px] leading-relaxed text-ink-soft">{p.what}</p>
-                    <span className="mt-1.5 inline-flex min-h-7 items-center text-[15px] font-semibold text-teal-700 underline-offset-4 group-hover:underline">이런 현장 견적 받기</span>
-                  </Link>
+                    {p.made && <Made id={p.made} />}
+                    {/* 견적 링크가 카드 전체를 덮고(after), 제품 이름만 그 위에 따로 눌린다 */}
+                    <Link href={p.quote} className={`inline-flex min-h-7 items-center text-[15px] font-semibold text-teal-700 underline-offset-4 after:absolute after:inset-0 group-hover:underline ${p.made ? "" : "mt-1.5"}`}>
+                      이런 현장 견적 받기
+                    </Link>
                 </li>
               );
             })}
@@ -199,8 +218,11 @@ export default function CredibilityPage() {
                 갖추고 있습니다
               </h2>
               <p className="mt-5 max-w-md text-lg leading-relaxed text-ink-soft">
-                입찰이나 결재에 붙일 증서 사본과 시험성적서가 필요하시면 상담 때 말씀해 주세요. 보내 드립니다.
+                입찰이나 결재에 붙일 증서 사본과 시험성적서는 아래에서 고르시면 메일로 보내 드립니다.
               </p>
+              <Link href="#documents" className="link-underline mt-2 inline-flex min-h-11 items-center font-semibold text-teal-700">
+                결재에 붙일 서류 보기
+              </Link>
             </div>
             <Reveal className="lg:col-span-7">
               <ul className="grid grid-cols-4 gap-2.5 sm:gap-5">
@@ -227,6 +249,59 @@ export default function CredibilityPage() {
                 </ul>
               </div>
             ))}
+          </div>
+        </Container>
+      </section>
+
+      {/* 결재에 붙일 서류 — 바로 받는 것과, 원본을 올리지 않아 요청받는 것 */}
+      <section id="documents" className="scroll-mt-20 border-t border-line py-20 sm:py-28">
+        <Container>
+          <h2 className="text-3xl font-extrabold leading-[1.2] tracking-tight text-ink sm:text-4xl">결재에 붙일 서류</h2>
+          <div className="mt-10 grid gap-x-16 gap-y-14 lg:grid-cols-2">
+            <div>
+              <h3 className="text-lg font-bold text-ink">바로 받으실 수 있습니다</h3>
+              <ul className="mt-4 divide-y divide-line border-y border-line">
+                {documents.map((d) => (
+                  <li key={d.code} className="py-5">
+                    <p className="font-semibold leading-snug text-ink">{d.title}</p>
+                    <p className="mt-1 text-[15px] leading-relaxed text-ink-soft">{d.desc}</p>
+                    <ProposalLink kind="download" code={d.code} href={d.file} downloadName={d.name} ariaLabel={`${d.title} PDF 내려받기`} className="mt-1 inline-flex min-h-11 items-center gap-2.5 text-[15px] font-semibold text-teal-700 underline-offset-4 hover:underline">
+                      PDF 내려받기
+                      <span className="font-normal text-ink-soft">{d.pages}쪽 · {d.mb.toFixed(1)}MB</span>
+                    </ProposalLink>
+                  </li>
+                ))}
+                <li className="py-5">
+                  <p className="font-semibold leading-snug text-ink">기준가 산출서</p>
+                  <p className="mt-1 text-[15px] leading-relaxed text-ink-soft">
+                    규격과 수량을 넣으면 공개 기준가로 계산한 내역이 A4 PDF로 나옵니다. 예산안에 붙이기 좋고, 정식 견적서는 따로 신청하시면 됩니다.
+                  </p>
+                  <Link href="/quote#simulator" className="mt-1 inline-flex min-h-11 items-center text-[15px] font-semibold text-teal-700 underline-offset-4 hover:underline">
+                    산출서 만들기
+                  </Link>
+                </li>
+              </ul>
+            </div>
+            <form action="/contact">
+              <h3 className="text-lg font-bold text-ink">요청하시면 메일로 보내 드립니다</h3>
+              <fieldset className="mt-4 border-t border-line pt-5">
+                <legend className="sr-only">필요한 서류</legend>
+                <p className="text-[15px] leading-relaxed text-ink-soft">필요한 서류를 고르시면 문의 양식에 적힌 채로 열립니다.</p>
+                {/* 하나도 안 골라도 문의 양식이 서류 요청으로 열리게 */}
+                <input type="hidden" name="doc" value="" />
+                <div className="mt-4 flex flex-wrap gap-2">
+                  {requestDocs.map((d) => (
+                    <label key={d} className="flex min-h-11 cursor-pointer items-center gap-2 rounded-full border border-line bg-white px-3.5 text-sm text-ink transition has-[:checked]:border-teal-700 has-[:checked]:bg-teal-100 has-[:checked]:font-semibold has-[:checked]:text-teal-700 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-teal/40">
+                      <input type="checkbox" name="doc" value={d} className="accent-teal-700 h-4 w-4 outline-none" />
+                      {d}
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
+              <button type="submit" className="mt-6 inline-flex h-12 items-center justify-center rounded-full bg-teal-700 px-6 text-[15px] font-semibold text-white transition hover:bg-teal">
+                서류 요청하기
+              </button>
+            </form>
           </div>
         </Container>
       </section>

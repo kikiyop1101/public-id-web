@@ -1,5 +1,6 @@
 'use server'
 
+import { randomUUID } from 'node:crypto'
 import { revalidatePath } from 'next/cache'
 import { headers } from 'next/headers'
 import { createAdminClient } from '@/lib/supabase/admin'
@@ -8,8 +9,9 @@ import { clientIp, rateLimited } from '@/lib/rate-limit'
 import { notifyLead } from '@/lib/notify'
 import { site } from '@/lib/site'
 
-/** unsaved = 원장에 못 남겼고 봇 알림도 못 갔다 — 브라우저가 메일로라도 보내 보고 그때 결과를 정한다(LeadForm) */
-export type LeadFormState = { error?: string; ok?: boolean; unsaved?: boolean }
+/** id = 원장에 저장된 신청 번호. 사진을 붙인 신청에만 돌려주고, 화면이 이 번호로 사진을 올린다(api/lead-photos).
+ *  unsaved = 원장에 못 남겼고 봇 알림도 못 갔다 — 브라우저가 메일로라도 보내 보고 그때 결과를 정한다(LeadForm) */
+export type LeadFormState = { error?: string; ok?: boolean; unsaved?: boolean; id?: string }
 
 const SAVE_FAILED =
   `접수하지 못했습니다. 잠시 후 다시 신청해 주시거나 ${site.email}으로 보내 주세요.`
@@ -38,10 +40,11 @@ export async function createLead(
   })
   if (error || !lead) return { error }
 
+  const id = randomUUID()
   // leads 테이블은 RLS 정책이 없어 anon이 접근할 수 없다 — service_role로만 쓴다.
   // 클라이언트 생성(env 누락)까지 try 안에 둔다 — 던지면 폼 대신 오류 화면이 떠서 입력이 사라진다.
   try {
-    const { error: dbError } = await createAdminClient().from('leads').insert(lead).abortSignal(AbortSignal.timeout(6000)) // 저장소가 멈춰도 봇 알림까지 간다
+    const { error: dbError } = await createAdminClient().from('leads').insert({ ...lead, id }).abortSignal(AbortSignal.timeout(6000)) // 저장소가 멈춰도 봇 알림까지 간다
     if (dbError) throw new Error(dbError.message)
   } catch (err) {
     console.error('lead save failed:', err)
@@ -53,5 +56,5 @@ export async function createLead(
   await notifyLead(lead)
 
   revalidatePath('/admin')
-  return { ok: true }
+  return formData.get('photos') ? { ok: true, id } : { ok: true }
 }

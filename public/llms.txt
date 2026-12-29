@@ -90,7 +90,7 @@
 
 - [맞춤 견적](https://www.public-id.co.kr/quote)
 - [기준가 계산](https://www.public-id.co.kr/quote#simulator): 규격·수량 슬라이더로 기준가 합계·예산 역산, 맞춤 견적 페이지 안
-- [상담·견적 문의](https://www.public-id.co.kr/contact)
+- [상담·견적 문의](https://www.public-id.co.kr/contact): 현장 사진 5장까지 붙일 수 있음
 
 ## 회사와 실적
 
@@ -98,6 +98,7 @@
 - [사업영역](https://www.public-id.co.kr/about#work)
 - [인증·특허](https://www.public-id.co.kr/credibility#credentials)
 - [시공실적·고객사](https://www.public-id.co.kr/credibility)
+- [결재에 붙일 서류](https://www.public-id.co.kr/credibility#documents): 제안서 PDF 내려받기, 사업자등록증·시험성적서·인증서 사본 요청
 - [소식·보도자료](https://www.public-id.co.kr/news)
 - [블로그](https://www.public-id.co.kr/blog)
 

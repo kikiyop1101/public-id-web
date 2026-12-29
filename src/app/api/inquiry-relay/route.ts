@@ -1,3 +1,4 @@
+import { randomUUID } from "node:crypto";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { validateLead } from "@/lib/leads";
 import { clientIp, rateLimited } from "@/lib/rate-limit";
@@ -39,9 +40,10 @@ export async function POST(request: Request) {
   if (!lead) return Response.json({ saved: false, relayed: false }, { status: 400 });
 
   // 일반 문의도 leads 원장에 남긴다(2026-09-27) — 메일·텔레그램을 놓치면 복구할 곳이 없었다.
+  const id = randomUUID();
   let saved = false;
   try {
-    const { error } = await createAdminClient().from("leads").insert(lead).abortSignal(AbortSignal.timeout(6000));
+    const { error } = await createAdminClient().from("leads").insert({ ...lead, id }).abortSignal(AbortSignal.timeout(6000));
     if (error) throw new Error(error.message);
     saved = true;
   } catch (err) {
@@ -54,5 +56,6 @@ export async function POST(request: Request) {
     message: lead.message ?? "",
     source: "public-id.co.kr 문의폼",
   });
-  return Response.json({ saved, relayed });
+  // 사진을 붙인 문의에만 저장된 번호를 돌려준다 — 화면이 이 번호로 사진을 올린다(api/lead-photos).
+  return Response.json({ saved, relayed, ...(saved && b.photos ? { id } : {}) });
 }

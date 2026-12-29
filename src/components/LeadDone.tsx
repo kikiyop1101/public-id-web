@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import Link from "next/link";
+import LeadPhotoStatus, { type LeadPhotos } from "@/components/LeadPhotoStatus";
 import { site } from "@/lib/site";
 
 // 접수 완료 화면 — 견적·구독 신청(LeadForm)과 문의(ContactForm)가 같이 쓴다(2026-12-23).
@@ -10,7 +11,7 @@ import { site } from "@/lib/site";
 const BTN =
   "inline-flex min-h-12 items-center justify-center rounded-full border border-line bg-white px-5 text-[15px] font-semibold text-ink transition hover:border-teal hover:text-teal-700";
 
-export default function LeadDone({ email, phone, product, message }: { email: string; phone?: string; product?: string; message?: string }) {
+export default function LeadDone({ email, phone, product, message, photos }: { email: string; phone?: string; product?: string; message?: string; photos?: LeadPhotos }) {
   const ref = useRef<HTMLDivElement>(null);
   // 폼이 사라지면 포커스가 날아가고 긴 폼 아래쪽을 보고 있던 화면이 엉뚱한 곳에 남는다 — 완료 칸으로 옮긴다.
   useEffect(() => {
@@ -35,6 +36,8 @@ export default function LeadDone({ email, phone, product, message }: { email: st
         </span>
         <h3 className="text-2xl font-extrabold tracking-tight text-ink">접수됐습니다</h3>
       </div>
+
+      {photos && <LeadPhotoStatus {...photos} />}
 
       {(product || lines.length > 0) && (
         <div className="mt-7 rounded-2xl border border-line bg-paper px-5 py-4">

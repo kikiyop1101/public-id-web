@@ -1,6 +1,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import type { Product } from '@/lib/products'
+import { placesOf } from '@/lib/credibility'
 import type { ProductMedia } from '@/lib/product-media'
 import BeforeAfter from '@/components/BeforeAfter'
 import ProductGallery from '@/components/ProductGallery'
@@ -22,6 +23,7 @@ export default function ProductSection({
 }) {
   const reversed = index % 2 === 1
   const { main, gallery } = media
+  const places = placesOf(product.id)
 
   return (
     <section id={product.id} className="border-line scroll-mt-32 border-b">
@@ -121,6 +123,17 @@ export default function ProductSection({
         )}
 
         <ProductGallery cases={product.cases} items={gallery} productName={product.name} />
+
+        {places.length > 0 && (
+          <div className="mt-8 flex flex-wrap items-center gap-x-5 text-[15px]">
+            <p className="text-ink w-full font-semibold sm:w-auto">이 제품을 붙인 현장</p>
+            {places.map((p) => (
+              <Link key={p.id} href={`/credibility#${p.id}`} className="inline-flex min-h-11 items-center font-semibold text-teal-700 underline decoration-teal-700/30 underline-offset-4 transition hover:decoration-teal-700">
+                {p.label}
+              </Link>
+            ))}
+          </div>
+        )}
       </div>
     </section>
   )

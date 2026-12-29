@@ -2,6 +2,9 @@
 
 import { useEffect, useLayoutEffect, useRef, useState, type ChangeEvent, type FormEvent, type InvalidEvent, type ReactNode } from "react";
 import LeadDone from "@/components/LeadDone";
+import type { LeadPhotos } from "@/components/LeadPhotoStatus";
+import PhotoField from "@/components/PhotoField";
+import { photoLine } from "@/lib/photo";
 import { site } from "@/lib/site";
 import { track } from "@vercel/analytics";
 import { gaEvent } from "@/lib/lead-event";
@@ -28,6 +31,9 @@ export default function ContactForm({ children }: { children?: ReactNode }) {
     message: "",
   });
   const [status, setStatus] = useState<Status>("idle");
+  const [photos, setPhotos] = useState<File[]>([]);
+  const [packing, setPacking] = useState(false);
+  const [sentPhotos, setSentPhotos] = useState<LeadPhotos>();
   const [botcheck, setBotcheck] = useState(false);
   const hydrated = useHydrated();
   const [errs, setErrs] = useState<Partial<Record<keyof Fields, string>>>({});
@@ -40,10 +46,13 @@ export default function ContactForm({ children }: { children?: ReactNode }) {
     setF({ name: get("name"), email: get("email"), phone: get("phone"), message: get("message") });
   }, []);
 
-  // 홈페이지 도우미에서 넘어온 상담 내용(?msg=)을 문의 내용에 미리 채운다.
+  // 홈페이지 도우미에서 넘어온 상담 내용(?msg=)이나 실적 쪽에서 고른 서류(?doc=)를 문의 내용에 미리 채운다.
   useEffect(() => {
-    const msg = new URLSearchParams(window.location.search).get("msg");
-    // 마운트 시 URL 쿼리(?msg=)를 1회 반영 — 클라이언트 전용 초기화라 의도된 패턴.
+    const query = new URLSearchParams(window.location.search);
+    const msg = query.has("doc")
+      ? `[서류 요청] ${query.getAll("doc").filter(Boolean).join(", ")}\n받으실 기관·부서: \n쓰실 곳(결재·입찰 등): `
+      : query.get("msg");
+    // 마운트 시 URL 쿼리를 1회 반영 — 클라이언트 전용 초기화라 의도된 패턴.
     if (msg) {
       // eslint-disable-next-line react-hooks/set-state-in-effect
       setF((p) => ({ ...p, message: msg }));
@@ -82,14 +91,15 @@ export default function ContactForm({ children }: { children?: ReactNode }) {
 
   const onSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    if (status === "sending") return;
+    if (status === "sending" || packing) return;
 
     setStatus("sending");
     const utm = readUtm();
+    const message = photos.length ? `${f.message.trimEnd()}\n\n${photoLine(photos.length)}` : f.message;
 
     // ① 원장(leads) 저장 + 사내 실시간 알림 — 둘 중 하나라도 됐는지 응답으로 확인한다.
-    const received: Promise<boolean> = botcheck
-      ? Promise.resolve(false)
+    const relay: Promise<{ saved?: boolean; relayed?: boolean; id?: string } | null> = botcheck
+      ? Promise.resolve(null)
       : fetch("/api/inquiry-relay", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -98,13 +108,15 @@ export default function ContactForm({ children }: { children?: ReactNode }) {
             email: f.email,
             phone: f.phone,
             utm,
-            message: f.message,
+            message,
+            photos: photos.length,
           }),
           signal: AbortSignal.timeout(20_000),
         })
           .then((res) => (res.ok ? res.json() : null))
-          .then((data) => data?.saved === true || data?.relayed === true)
-          .catch(() => false);
+          .catch(() => null);
+    const received = relay.then((data) => data?.saved === true || data?.relayed === true);
+    setSentPhotos(photos.length ? { files: photos, lead: relay.then((data) => data?.id) } : undefined);
 
     // ② 이메일(Web3Forms) — 정본 수신 경로. HTTP 상태와 success를 둘 다 확인한다.
     const mail: Promise<boolean> = fetch("https://api.web3forms.com/submit", {
@@ -118,7 +130,7 @@ export default function ContactForm({ children }: { children?: ReactNode }) {
         name: f.name,
         email: f.email,
         phone: f.phone,
-        message: f.message,
+        message,
       }),
       signal: AbortSignal.timeout(20_000),
     })
@@ -138,7 +150,7 @@ export default function ContactForm({ children }: { children?: ReactNode }) {
     }
   };
 
-  if (status === "sent") return <LeadDone email={f.email} phone={f.phone} message={f.message} />;
+  if (status === "sent") return <LeadDone email={f.email} phone={f.phone} message={f.message} photos={sentPhotos} />;
 
   return (
     <>
@@ -224,7 +236,7 @@ export default function ContactForm({ children }: { children?: ReactNode }) {
           required
           name="message"
           {...a11y("message")}
-          maxLength={4000}
+          maxLength={3900}
           rows={5}
           value={f.message}
           onChange={set("message")}
@@ -234,12 +246,14 @@ export default function ContactForm({ children }: { children?: ReactNode }) {
         {err("message")}
       </label>
 
+      <PhotoField photos={photos} setPhotos={setPhotos} packing={packing} setPacking={setPacking} />
+
       <button
         type="submit"
-        disabled={!hydrated || status === "sending"}
+        disabled={!hydrated || packing || status === "sending"}
         className="mt-6 inline-flex h-12 w-full items-center justify-center rounded-full bg-arch px-8 text-[15px] font-semibold text-white transition hover:brightness-105 disabled:cursor-not-allowed disabled:opacity-70 sm:w-auto"
       >
-        {status === "sending" ? "보내는 중…" : "문의 보내기"}
+        {status === "sending" ? "보내는 중…" : packing ? "사진 준비 중…" : "문의 보내기"}
       </button>
       {status === "error" && (
         <p role="alert" className="mt-3 text-sm text-yellow-700">

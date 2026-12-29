@@ -4,9 +4,12 @@ import { useEffect, useRef, useState } from 'react'
 import { track } from '@vercel/analytics'
 import { createLead, type LeadFormState } from '@/app/quote/actions'
 import LeadDone from '@/components/LeadDone'
+import type { LeadPhotos } from '@/components/LeadPhotoStatus'
+import PhotoField from '@/components/PhotoField'
 import { site } from '@/lib/site'
 import { gaEvent } from '@/lib/lead-event'
 import { LEAD_KINDS, type LeadKind } from '@/lib/leads'
+import { photoLine } from '@/lib/photo'
 import { readUtm } from '@/lib/utm'
 import { useHydrated } from '@/lib/use-hydrated'
 
@@ -28,8 +31,7 @@ const sure = (p: Promise<LeadFormState>) => p.then((res) => (res.ok ? res : Prom
 
 // 서버 액션 호출 자체가 실패(오프라인·배포 교체 중)하면 던진다 — 오류 화면 대신 폼 안에서 안내한다.
 // 서버가 신청을 어디에도 못 남겼거나 8초 동안 답이 없으면 회사 메일로도 보내고, 먼저 접수된 쪽으로 알린다(서버의 오류 안내는 메일도 안 갔을 때만). 늦어도 20초 안에는 답한다.
-async function submitLead(data: FormData): Promise<LeadFormState> {
-  const saved = createLead(initial, data).catch(() => SEND_FAILED)
+async function submitLead(data: FormData, saved: Promise<LeadFormState>): Promise<LeadFormState> {
   const first = await Promise.race([saved, after(8_000, SEND_FAILED)])
   if (!first.unsaved) {
     if (first.ok) void sendEmailNotice(data)
@@ -122,7 +124,9 @@ export default function LeadForm({
   const hydrated = useHydrated()
   // 제출 "순간"의 폼 값 — 서버 액션 성공 후에는 React가 폼을 비워버리므로 여기서 잡아둔다.
   const lastSubmit = useRef<FormData | null>(null)
-  const [sent, setSent] = useState<{ email: string; phone: string; product: string; message: string } | null>(null)
+  const [sent, setSent] = useState<{ email: string; phone: string; product: string; message: string; photos?: LeadPhotos } | null>(null)
+  const [photos, setPhotos] = useState<File[]>([])
+  const [packing, setPacking] = useState(false)
   const notifiedState = useRef<LeadFormState | null>(null)
   const utmInput = useRef<HTMLInputElement | null>(null)
 
@@ -160,7 +164,7 @@ export default function LeadForm({
       onSubmit={(event) => {
         // 기본 form action은 서버 응답 뒤 입력을 비운다 — 검증 오류가 나도 입력이 남도록 직접 보낸다.
         event.preventDefault()
-        if (pending) return
+        if (pending || packing) return
         // 유입 꼬리표(2026-09-27) — 제출 순간 값을 숨김 필드에 넣어 서버 액션(leads.utm)으로
         if (utmInput.current) utmInput.current.value = readUtm()
         const data = new FormData(event.currentTarget)
@@ -168,13 +172,22 @@ export default function LeadForm({
         const extra = [
           data.get('when') ? `[희망 시기] ${data.get('when')}` : '',
           docs ? `[함께 필요한 서류] ${docs}` : '',
+          photos.length ? photoLine(photos.length) : '',
         ].filter(Boolean)
         const message = String(data.get('message') ?? '')
         if (extra.length) data.set('message', [message.trimEnd(), '', ...extra].join('\n'))
+        if (photos.length) data.set('photos', String(photos.length))
         lastSubmit.current = data
-        setSent({ email: String(data.get('email') ?? ''), phone: String(data.get('phone') ?? ''), product: String(data.get('product') ?? ''), message })
+        const saved = createLead(initial, data).catch(() => SEND_FAILED)
+        setSent({
+          email: String(data.get('email') ?? ''),
+          phone: String(data.get('phone') ?? ''),
+          product: String(data.get('product') ?? ''),
+          message,
+          photos: photos.length ? { files: photos, lead: saved.then((res) => res.id) } : undefined,
+        })
         setPending(true)
-        void submitLead(data).then((res) => {
+        void submitLead(data, saved).then((res) => {
           setState(res)
           setPending(false)
         })
@@ -294,6 +307,8 @@ export default function LeadForm({
         />
       </label>
 
+      {messageRequired && <PhotoField photos={photos} setPhotos={setPhotos} packing={packing} setPacking={setPacking} />}
+
       {messageRequired && (
         <div className="mt-4 grid gap-4 sm:grid-cols-[minmax(0,11rem)_1fr]">
           <label className="block">
@@ -334,10 +349,10 @@ export default function LeadForm({
 
       <button
         type="submit"
-        disabled={!hydrated || pending}
+        disabled={!hydrated || pending || packing}
         className="bg-arch mt-4 inline-flex h-12 w-full items-center justify-center rounded-full px-8 text-[15px] font-semibold text-white transition hover:brightness-105 disabled:opacity-50 sm:w-auto"
       >
-        {pending ? '접수 중…' : submitLabel}
+        {pending ? '접수 중…' : packing ? '사진 준비 중…' : submitLabel}
       </button>
     </form>
     </>

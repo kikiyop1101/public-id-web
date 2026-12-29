@@ -10,7 +10,8 @@ import assert from "node:assert/strict";
 
 const SRC = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "src");
 const STUB = {
-  "next/headers": "export const headers = async () => new Headers({ 'x-forwarded-for': globalThis.IP })",
+  "next/headers": "export const headers = async () => new Headers({ 'x-forwarded-for': globalThis.IP }); export const cookies = async () => ({ get: () => ({ value: globalThis.ADMIN }) })",
+  "next/navigation": "export const redirect = (to) => { throw new Error('이동 ' + to) }",
   "next/cache": "export const revalidatePath = () => {}",
   "@/components/icons": "export const Footprint = 0, Bollard = 0, Sign = 0, Flag = 0, Banner = 0, MapPin = 0",
 };
@@ -31,6 +32,7 @@ Object.assign(process.env, {
   HERMES_WEBHOOK_SECRET: "fake",
   NEXT_PUBLIC_TOSS_CLIENT_KEY: "fake",
   TOSS_SECRET_KEY: "fake",
+  ADMIN_SESSION_TOKEN: "fake-admin",
 });
 
 // ── 가짜 바깥 세계 ──
@@ -39,9 +41,13 @@ const json = (body, status = 200) => new Response(body === null ? null : JSON.st
 globalThis.fetch = async (input, init = {}) => {
   const req = input instanceof Request ? input : new Request(input, init);
   const url = new URL(req.url);
-  if (url.pathname.startsWith("/storage/")) { // 제보 사진
+  if (url.pathname.startsWith("/storage/")) { // 제보·신청 사진
     if (down.photo) return json({ message: "storage down" }, 503);
     if (req.method === "DELETE") { photos = []; return json([]); }
+    if (url.pathname.includes("/object/list/")) {
+      const { prefix } = JSON.parse(await req.text());
+      return json(photos.filter((p) => p.includes(`/lead-photos/${prefix}/`)).map((p) => ({ name: p.split("/").pop() })));
+    }
     photos.push(url.pathname);
     return json({ Key: "x" });
   }
@@ -198,6 +204,74 @@ test("제보 — 늦은 앞 요청과 다시 보낸 요청이 겹쳐도 한 번�
   assert.match(rows[0].id, /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/);
   assert.deepEqual(await tip({ photos: jpg, description: "다른 곳입니다" }), { ok: true });
   assert.equal(rows.length, 2);
+});
+
+// ── 문의·견적에 붙이는 현장 사진 ──
+const { POST: leadPhoto } = await load("app/api/lead-photos/route.ts");
+const { deleteLead } = await load("app/admin/actions.ts");
+const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/;
+const attach = async (over = {}) => {
+  const f = new FormData();
+  for (const [k, v] of Object.entries({ slot: "1", photo: jpg, ...over })) f.set(k, v);
+  const res = await leadPhoto(new Request("http://site.test/", { method: "POST", headers: { "x-forwarded-for": globalThis.IP }, body: f }));
+  return [res.status, (await res.json()).ok];
+};
+const quoteLead = async () => (await createLead({}, form({ photos: "2" }))).id;
+test("사진 — 견적·문의 모두 접수된 번호를 받아 그 신청 아래에 저장한다", async () => {
+  const quote = await quoteLead();
+  const contact = (await post(inquiry, { ...ask, photos: 1 })).id;
+  for (const id of [quote, contact]) {
+    assert.match(id, UUID);
+    assert.ok(rows.some((r) => r.id === id));
+    assert.deepEqual(await attach({ lead: id }), [200, true]);
+    assert.ok(photos.at(-1).endsWith(`/lead-photos/${id}/1.jpg`));
+  }
+});
+test("사진 — 저장소가 죽어도 글은 접수돼 있고, 사진은 못 받았다고 답한다", async () => {
+  down.photo = true;
+  const lead = await quoteLead();
+  assert.equal(rows.length, 1);
+  assert.equal(bot.length, 1);
+  assert.deepEqual(await attach({ lead }), [502, false]);
+});
+test("사진 — 글이 봇으로만 접수되면 번호를 주지 않는다(붙일 곳이 없다)", async () => {
+  down.db = true;
+  assert.deepEqual(await createLead({}, form({ photos: "2" })), { ok: true });
+  assert.deepEqual(await post(inquiry, { ...ask, photos: 2 }), { status: 200, saved: false, relayed: true });
+});
+test("사진 — 사진이 아니거나 크거나 번호가 틀리면 받지 않는다", async () => {
+  const lead = await quoteLead();
+  const big = new File([new Uint8Array([0xff, 0xd8, 0xff]), new Uint8Array(2 * 1024 * 1024)], "a.jpg", { type: "image/jpeg" });
+  for (const over of [{ photo: new File(["<svg>"], "a.jpg", { type: "image/jpeg" }) }, { photo: big }, { photo: "글" }, { slot: "0" }, { slot: "6" }, { slot: "1.5" }, { lead: "../reports" }])
+    assert.deepEqual(await attach({ lead, ...over }), [400, false]);
+  assert.equal(photos.length, 0);
+});
+test("사진 — 없는 신청·한 시간 지난 신청·주문서에는 붙지 않는다", async () => {
+  assert.deepEqual(await attach({ lead: "00000000-0000-4000-8000-000000000000" }), [404, false]);
+  const lead = await quoteLead();
+  rows[0].created_at = new Date(Date.now() - 3_700_000).toISOString();
+  assert.deepEqual(await attach({ lead }), [404, false]);
+  Object.assign(rows[0], { created_at: new Date().toISOString(), utm: "order:pending" });
+  assert.deepEqual(await attach({ lead }), [404, false]);
+  assert.equal(photos.length, 0);
+});
+test("사진 — 한 곳에서 10분에 20장까지만 받는다", async () => {
+  const lead = await quoteLead();
+  for (let i = 0; i < 20; i++) assert.deepEqual(await attach({ lead }), [200, true]);
+  assert.deepEqual(await attach({ lead }), [429, false]);
+});
+test("사진 — 신청을 지우면 사진도 지우고, 사진을 못 지우면 신청을 남긴다", async (t) => {
+  t.after(() => { globalThis.ADMIN = undefined; });
+  const lead = await quoteLead();
+  await attach({ lead });
+  await assert.rejects(deleteLead(lead), /이동 \/admin\/login/); // 관리자가 아니면 못 지운다
+  globalThis.ADMIN = "fake-admin";
+  down.photo = true;
+  await deleteLead(lead);
+  assert.deepEqual([rows.length, photos.length], [1, 1]);
+  down.photo = false;
+  await deleteLead(lead);
+  assert.deepEqual([rows.length, photos.length], [0, 0]);
 });
 
 // ── 결제 ──
