@@ -43,7 +43,7 @@ globalThis.fetch = async (input, init = {}) => {
   const url = new URL(req.url);
   if (url.pathname.startsWith("/storage/")) { // 제보·신청 사진
     if (down.photo) return json({ message: "storage down" }, 503);
-    if (req.method === "DELETE") { photos = []; return json([]); }
+    if (req.method === "DELETE") { const gone = JSON.parse(await req.text()).prefixes; photos = photos.filter((p) => !gone.some((x) => p.endsWith(`/${x}`))); return json([]); }
     if (url.pathname.includes("/object/list/")) {
       const { prefix } = JSON.parse(await req.text());
       return json(photos.filter((p) => p.includes(`/lead-photos/${prefix}/`)).map((p) => ({ name: p.split("/").pop() })));
@@ -189,7 +189,8 @@ test("제보 — 사진이 없거나 사진이 아니면 저장하지 않는다"
 test("제보 — 저장소가 죽으면 접수됐다고 하지 않는다", async () => {
   down.db = true;
   assert.match((await tip({ photos: jpg })).error, /오류가 발생/);
-  assert.equal(rows.length + bot.length + photos.length, 0);
+  assert.equal(rows.length + bot.length, 0);
+  assert.equal(photos.length, 1); // 저장 여부를 확인하지 못하면 사진은 남긴다
 });
 test("제보 — 저장되고 응답만 잃으면 접수로 알리고 사진을 남긴다", async () => {
   down.lost = true;
@@ -202,6 +203,8 @@ test("제보 — 늦은 앞 요청과 다시 보낸 요청이 겹쳐도 한 번�
   assert.equal(rows.length, 1);
   assert.equal(bot.length, 1);
   assert.match(rows[0].id, /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/);
+  assert.equal(photos.length, 1); // 겹친 요청은 제 사진만 치운다
+  assert.ok(photos[0].endsWith(`/${rows[0].photos[0]}`));
   assert.deepEqual(await tip({ photos: jpg, description: "다른 곳입니다" }), { ok: true });
   assert.equal(rows.length, 2);
 });
@@ -267,10 +270,10 @@ test("사진 — 신청을 지우면 사진도 지우고, 사진을 못 지우�
   await assert.rejects(deleteLead(lead), /이동 \/admin\/login/); // 관리자가 아니면 못 지운다
   globalThis.ADMIN = "fake-admin";
   down.photo = true;
-  await deleteLead(lead);
+  await assert.rejects(deleteLead(lead), /이동 \/admin\?notice=photos$/); // 왜 남았는지 화면이 말한다
   assert.deepEqual([rows.length, photos.length], [1, 1]);
   down.photo = false;
-  await deleteLead(lead);
+  await assert.rejects(deleteLead(lead), /이동 \/admin$/);
   assert.deepEqual([rows.length, photos.length], [0, 0]);
 });
 

@@ -307,7 +307,7 @@ export default function LeadForm({
         />
       </label>
 
-      {messageRequired && <PhotoField photos={photos} setPhotos={setPhotos} packing={packing} setPacking={setPacking} />}
+      {messageRequired && <PhotoField photos={photos} setPhotos={setPhotos} packing={packing} setPacking={setPacking} sending={pending} />}
 
       {messageRequired && (
         <div className="mt-4 grid gap-4 sm:grid-cols-[minmax(0,11rem)_1fr]">

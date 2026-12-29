@@ -27,8 +27,14 @@ export default function LeadPhotoStatus({ files, lead }: LeadPhotos) {
     setState('sending')
     const id = await Promise.race([lead, new Promise<undefined>((resolve) => setTimeout(resolve, 20_000))])
     if (!id) return setState('no-lead')
-    const sent = await Promise.all(targets.map((i) => send(id, i + 1, files[i])))
-    setLeft(targets.filter((_, k) => !sent[k]))
+    // 한 장씩 — 한꺼번에 보내면 느린 회선을 나눠 써 모두 1분을 넘길 수 있다.
+    let rest = targets
+    setLeft(rest)
+    for (const i of targets) {
+      if (!(await send(id, i + 1, files[i]))) continue
+      rest = rest.filter((k) => k !== i)
+      setLeft(rest)
+    }
     setState('done')
   }
 

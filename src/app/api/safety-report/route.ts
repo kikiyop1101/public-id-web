@@ -1,4 +1,4 @@
-import { createHash } from 'node:crypto'
+import { createHash, randomUUID } from 'node:crypto'
 import { revalidatePath } from 'next/cache'
 import { isJpeg, MAX_PHOTO_BYTES } from '@/lib/photo'
 import { createAdminClient } from '@/lib/supabase/admin'
@@ -64,9 +64,11 @@ async function createReport(formData: FormData, ip: string): Promise<ReportFormS
   const id = hash.digest('hex').slice(0, 32).replace(/^(.{8})(.{4})(.{4})(.{4})/, '$1-$2-$3-$4-')
 
   // 사진을 먼저 올리고, 행은 마지막에 한 번만 넣는다.
+  // 경로는 시도마다 다르게 — 실패한 다시 보내기가 정리하면서 앞 요청의 사진을 지우지 않는다.
+  const attempt = randomUUID().slice(0, 8)
   const paths: string[] = []
   for (const [index, file] of files.entries()) {
-    const path = `${id}/${index + 1}.jpg`
+    const path = `${id}/${attempt}-${index + 1}.jpg`
     const { error: uploadError } = await supabase.storage
       .from('reports')
       .upload(path, file, { contentType: 'image/jpeg', upsert: true })
@@ -76,14 +78,23 @@ async function createReport(formData: FormData, ip: string): Promise<ReportFormS
     return { error: '사진 업로드에 실패했습니다. 잠시 후 다시 시도해 주세요.' }
   }
   const { error: insertError, status } = await supabase.from('reports').insert({ ...report, id, photos: paths })
-  if (insertError?.code === '23505') return { ok: true } // 앞 요청이 이미 접수했다
+  // 이번 시도가 올린 사진만 치운다(행 없는 사진은 관리자 화면에서 못 지운다).
+  const discard = () => supabase.storage.from('reports').remove(paths)
+  if (insertError?.code === '23505') {
+    await discard()
+    return { ok: true } // 앞 요청이 이미 접수했다
+  }
   if (insertError) {
-    // 행은 들어갔는데 응답만 잃었을 수 있어 다시 본다. 들어갔으면 알림까지 가고, 없으면 올린 사진을 치운다(행 없는 사진은 관리자 화면에서 못 지운다).
-    const { data: saved, error: checkError } = await supabase.from('reports').select('id').eq('id', id).maybeSingle()
+    // 행은 들어갔는데 응답만 잃었을 수 있어 다시 본다. 들어갔으면 알림까지 간다.
+    const { data: saved, error: checkError } = await supabase.from('reports').select('photos').eq('id', id).maybeSingle()
     if (!saved) {
-      // 넣기의 답도(status 0) 확인도 못 받았으면 저장됐을 수 있으니 사진은 둔다.
-      if (status || !checkError) await supabase.storage.from('reports').remove(paths)
+      // 확인을 못 했으면 저장됐을 수 있다 — 저장 거절(4xx)이 분명할 때만 그래도 치운다.
+      if (!checkError || (status >= 400 && status < 500)) await discard()
       return { error: '접수 중 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.' }
+    }
+    if (!saved.photos?.includes(paths[0])) {
+      await discard()
+      return { ok: true } // 행은 다른 시도의 것 — 알림도 그쪽이 보낸다
     }
   }
 

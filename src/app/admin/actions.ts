@@ -69,13 +69,21 @@ export async function deleteLead(id: string): Promise<void> {
   const admin = createAdminClient()
   // 붙은 사진부터 지운다. 못 지웠으면 신청도 남겨 다시 누를 수 있게 한다(신청이 없는 사진은 이 화면에서 못 지운다).
   const photos = await leadPhotoPaths(admin, id)
-  if (photos === null) return
+  if (photos === null) redirect('/admin?notice=photos')
   if (photos.length > 0) {
     const { error } = await admin.storage.from(LEAD_PHOTO_BUCKET).remove(photos)
-    if (error) return console.error('lead photos delete failed:', error.message)
+    if (error) {
+      console.error('lead photos delete failed:', error.message)
+      redirect('/admin?notice=photos')
+    }
   }
-  await admin.from('leads').delete().eq('id', id)
+  const { error } = await admin.from('leads').delete().eq('id', id)
   revalidatePath('/admin')
+  if (error) {
+    console.error('lead delete failed:', error.message)
+    redirect(photos.length > 0 ? '/admin?notice=row-after-photos' : '/admin?notice=row')
+  }
+  redirect('/admin')
 }
 
 // 안전 리포트(제보) 관리 — 승인 시 공개 표시명(동 단위)을 함께 기록한다.

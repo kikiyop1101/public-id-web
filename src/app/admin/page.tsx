@@ -23,7 +23,13 @@ import ShowcaseForm from './ShowcaseForm'
 
 export const dynamic = 'force-dynamic'
 
-export default async function AdminPage() {
+const NOTICES: Record<string, string> = {
+  photos: '저장소 오류로 사진을 지우지 못해 신청도 남겼습니다. 잠시 뒤 다시 삭제해 주세요.',
+  row: '신청을 지우지 못했습니다. 잠시 뒤 다시 삭제해 주세요.',
+  'row-after-photos': '사진은 지워졌지만 신청이 남았습니다. 다시 삭제해 주세요.',
+}
+
+export default async function AdminPage({ searchParams }: { searchParams: Promise<{ notice?: string }> }) {
   // 리드에는 개인정보(이메일·전화)가 있으므로 페이지 조회 자체를 로그인 뒤로 막는다.
   if (!(await isAuthed())) redirect('/admin/login')
 
@@ -39,13 +45,18 @@ export default async function AdminPage() {
 
   const leads = parseRows('leads', leadResult, parseLeadRow)
 
+  const notice = NOTICES[(await searchParams).notice ?? '']
   const leadPhotoUrls = new Map<string, string[]>()
+  const leadPhotoFailed = new Set<string>()
   await Promise.all(
     leads.filter((lead) => lead.message?.includes(PHOTO_MARK)).map(async (lead) => {
       const paths = await leadPhotoPaths(admin, lead.id)
-      if (!paths?.length) return
+      if (paths === null) return leadPhotoFailed.add(lead.id)
+      if (paths.length === 0) return
       const { data: signed } = await admin.storage.from(LEAD_PHOTO_BUCKET).createSignedUrls(paths, 3600)
-      leadPhotoUrls.set(lead.id, (signed ?? []).flatMap((s) => (s.signedUrl ? [s.signedUrl] : [])))
+      const urls = (signed ?? []).flatMap((s) => (s.signedUrl ? [s.signedUrl] : []))
+      if (urls.length < paths.length) leadPhotoFailed.add(lead.id)
+      leadPhotoUrls.set(lead.id, urls)
     }),
   )
 
@@ -83,6 +94,12 @@ export default async function AdminPage() {
         </form>
       </div>
 
+      {notice && (
+        <p role="alert" className="mt-6 break-keep rounded-2xl border border-warning-line bg-warning-bg px-5 py-4 text-sm text-warning-deep">
+          {notice}
+        </p>
+      )}
+
       {/* 리드(구독·견적 신청) 관리 */}
       <section className="mt-8">
         <h2 className="text-ink text-lg font-bold">
@@ -119,6 +136,9 @@ export default async function AdminPage() {
               </p>
               {lead.message && (
                 <p className="text-ink-soft mt-2 whitespace-pre-wrap text-sm">{lead.message}</p>
+              )}
+              {leadPhotoFailed.has(lead.id) && (
+                <p className="mt-3 text-sm text-warning-deep">사진을 불러오지 못했습니다. 새로고침해 주세요(못 받은 것이 아닐 수 있습니다).</p>
               )}
               {leadPhotoUrls.has(lead.id) && (
                 <ul className="mt-3 flex flex-wrap gap-2">

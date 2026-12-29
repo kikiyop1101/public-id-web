@@ -25,9 +25,11 @@ type Props = {
   setPhotos: Dispatch<SetStateAction<File[]>>
   packing: boolean
   setPacking: (packing: boolean) => void
+  /** 신청을 보내는 중 — 보낼 목록은 이미 정해져 고르기·빼기를 막는다 */
+  sending: boolean
 }
 
-export default function PhotoField({ photos, setPhotos, packing, setPacking }: Props) {
+export default function PhotoField({ photos, setPhotos, packing, setPacking, sending }: Props) {
   const box = useRef<HTMLFieldSetElement>(null)
   const [note, setNote] = useState('')
 
@@ -61,7 +63,7 @@ export default function PhotoField({ photos, setPhotos, packing, setPacking }: P
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
-  const locked = packing || photos.length >= LEAD_PHOTO_MAX
+  const locked = sending || packing || photos.length >= LEAD_PHOTO_MAX
 
   return (
     <fieldset ref={box} className="mt-4">
@@ -76,12 +78,13 @@ export default function PhotoField({ photos, setPhotos, packing, setPacking }: P
               <Thumb file={photo} alt={`고른 사진 ${i + 1}`} />
               <button
                 type="button"
+                disabled={sending}
                 onClick={() => {
                   setPhotos((prev) => prev.filter((p) => p !== photo))
                   setNote('')
                 }}
                 aria-label={`사진 ${i + 1} 빼기`}
-                className="absolute right-0 top-0 flex h-11 w-11 items-start justify-end p-1.5"
+                className="absolute right-0 top-0 flex h-11 w-11 items-start justify-end p-1.5 disabled:opacity-50"
               >
                 <span className="flex h-7 w-7 items-center justify-center rounded-full bg-navy text-white">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" aria-hidden="true">

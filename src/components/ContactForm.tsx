@@ -246,7 +246,7 @@ export default function ContactForm({ children }: { children?: ReactNode }) {
         {err("message")}
       </label>
 
-      <PhotoField photos={photos} setPhotos={setPhotos} packing={packing} setPacking={setPacking} />
+      <PhotoField photos={photos} setPhotos={setPhotos} packing={packing} setPacking={setPacking} sending={status === "sending"} />
 
       <button
         type="submit"

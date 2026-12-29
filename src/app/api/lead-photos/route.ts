@@ -42,5 +42,11 @@ export async function POST(request: Request) {
     console.error('lead photo upload failed:', uploadError.message)
     return no(502)
   }
+  // 올리는 사이에 관리자가 신청을 지웠으면 사진도 거둔다(신청 없는 사진은 관리자 화면에서 못 지운다).
+  const still = await db.from('leads').select('id').eq('id', lead).abortSignal(AbortSignal.timeout(6000)).maybeSingle()
+  if (!still.error && !still.data) {
+    await db.storage.from(LEAD_PHOTO_BUCKET).remove([`${lead}/${slot}.jpg`])
+    return no(404)
+  }
   return Response.json({ ok: true })
 }
