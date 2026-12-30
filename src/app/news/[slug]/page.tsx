@@ -207,8 +207,8 @@ export default async function NewsDetailPage({
               {/* 회사 소개 = 보도자료 맺음말. 설립 연도·인증 번호·전문회사 표기는 BRAND_CONSTANTS 정본대로(2026-12-05) */}
               <p className="mt-3 break-keep text-sm leading-relaxed text-ink-soft">
                 2017년 세종에 설립된 인증 사회적기업(제2020-227호)이자 산업디자인전문회사 제07691호입니다.
-                작은 회사용 AI 업무 시스템 우리회사OS와 디자인 구독, 친환경 노면표시·안전표지 시공과 정기 관리를
-                합니다.
+                친환경 그래픽 노면표시재와 직물시트, 디자인 구독, 친환경 홍보판촉물을 주력으로 하고, 안전시설 시공과
+                관리, 작은 회사용 AI 업무 시스템 우리회사OS까지 함께합니다.
               </p>
               <p className="mt-5 text-sm text-ink-soft">
                 취재·자료 요청은{" "}
