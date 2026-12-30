@@ -21,7 +21,7 @@
 .news b { flex: none; font-weight: 600; color: #d8e64a; }
 .news span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .news:hover span { text-decoration: underline; text-underline-offset: 4px; }
-.say h1 { margin-top: 0.5rem; font-size: clamp(40px, 4.6vw, 74px); font-weight: 800; line-height: 1.14; letter-spacing: -0.035em; text-shadow: 0 0 40px rgb(2 10 14 / 0.6); }
+.say h1 { margin-top: 0.5rem; font-size: clamp(38px, 4.35vw, 68px); font-weight: 800; line-height: 1.14; letter-spacing: -0.035em; text-shadow: 0 0 40px rgb(2 10 14 / 0.6); }
 .say h1 span { display: block; white-space: nowrap; }
 .now { min-height: 6.6em; margin-top: 1.5rem; }
 .now p { max-width: 29rem; font-size: 17px; line-height: 1.62; color: #d5e4e6; animation: rise 700ms cubic-bezier(0.2, 0.8, 0.2, 1); }
@@ -64,7 +64,7 @@
 .cap { margin-top: 1.25rem; font-size: 14px; color: #b9cdd1; }
 .hero :focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 
-@media (max-width: 1023px) and (min-aspect-ratio: 17/20) { .say { width: min(36rem, 62%); } .now p { max-width: 25rem; } .tabs > div { gap: 0.75rem; } .tabs button { font-size: 15px; } }
+@media (max-width: 1023px) and (min-aspect-ratio: 17/20) { .say { width: min(36rem, 62%); } .news { max-width: 24rem; } .now p { max-width: 25rem; } .tabs > div { gap: 0.75rem; } .tabs button { font-size: 15px; } }
 
 /* 세로로 긴 화면: 위에 아치, 아래에 글 */
 @media (max-aspect-ratio: 17/20) {
@@ -89,19 +89,21 @@
   .arrive dt { max-width: 7em; font-size: 13px; line-height: 1.4; }
   .arrive dd { font-size: clamp(32px, 10vw, 48px); }
 }
+/* 키 작은 휴대폰: 새 소식 줄이 아치 다리에 걸려 내린다(소식은 아래 소식 구역과 메뉴에 있다) */
+@media (max-height: 720px) and (max-aspect-ratio: 17/20) { .news { display: none; } .now { min-height: 6.4em; } }
 @media (max-height: 700px) and (min-aspect-ratio: 17/20) { .say { bottom: 100px; } .say h1 { font-size: clamp(36px, 4.2vw, 56px); } .now { margin-top: 0.9rem; min-height: 5.6em; } .now p { font-size: 15px; } .acts a { height: 48px; } .tabs { bottom: 12px; } }
 
 /* 움직임 줄이기: 붙잡지 않고, 첫 화면과 현장 칸을 위아래로 편다 */
 @media (prefers-reduced-motion: reduce) {
   .hero { height: auto; }
-  .stick { position: relative; height: auto; overflow: visible; }
+  .stick { position: relative; height: auto; padding-top: max(100svh, 600px); overflow: visible; }
   .scene, .grab { inset: 0 0 auto; height: 100svh; min-height: 600px; }
   .say { bottom: auto; top: calc(100svh - 118px - 5.2svh); transform: translateY(-100%); }
   .tabs { bottom: auto; top: calc(100svh - 78px); }
   .tabs i[data-run], .tabs i[data-run]::after, .now p { animation: none; }
   .acts .hold { display: none; }
   .big { transform: none; }
-  .arrive { position: relative; inset: auto; margin-top: 100svh; min-height: 78svh; opacity: 1; background: linear-gradient(to top, rgb(2 12 17 / 0.94), rgb(2 12 17 / 0.5)), url("/light/film-still.webp") 50% 50% / cover; }
+  .arrive { position: relative; inset: auto; min-height: 78svh; opacity: 1; background: linear-gradient(to top, rgb(2 12 17 / 0.94), rgb(2 12 17 / 0.5)), url("/light/film-still.webp") 50% 50% / cover; }
   .spare { display: none; }
 }
 @media (prefers-reduced-motion: reduce) and (max-aspect-ratio: 17/20) { .say { top: calc(100svh - 128px); } .tabs { top: calc(100svh - 108px); } }
