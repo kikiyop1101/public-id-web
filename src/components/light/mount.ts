@@ -24,7 +24,7 @@ export function mount(el: HTMLCanvasElement, kit: Kit): () => void {
     if (typeof WebGL2RenderingContext === "undefined") return kit.onFail();
     const { Stage } = await import("./stage"); if (gone) return;
     const s = stage = new Stage(el, kit.plans, small, still, count); if (at) s.frozen = Number(at); if (pass) s.pass = Number(pass);
-    s.onShow = kit.onScene;
+    s.onShow = kit.onScene; s.onSlow = () => { quit(); kit.onFail(); };
     const io = new IntersectionObserver(([e]) => { seen = e.isIntersecting; run(); }); io.observe(box); off.push(() => io.disconnect());
     const fit = new ResizeObserver(() => s.size(box.clientWidth, box.clientHeight)); fit.observe(box); off.push(() => fit.disconnect());
     document.addEventListener("visibilitychange", run); off.push(() => document.removeEventListener("visibilitychange", run));
@@ -43,5 +43,6 @@ export function mount(el: HTMLCanvasElement, kit: Kit): () => void {
     for (const id of [kit.back, first, ...rest]) await ask(id);
     if (q.has("scene")) Object.assign(window, { light });
   })().catch((e) => { console.warn(e); kit.onFail(); });
-  return () => { gone = true; off.forEach((f) => f()); worker?.terminate(); stage?.dispose(); };
+  const quit = () => { if (gone) return; gone = true; off.forEach((f) => f()); worker?.terminate(); stage?.dispose(); };
+  return quit;
 }

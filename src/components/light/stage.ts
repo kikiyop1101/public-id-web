@@ -32,10 +32,12 @@ export class Stage {
   private main: WebGLRenderTarget; private refl: WebGLRenderTarget; private downs: WebGLRenderTarget[] = []; private ups: WebGLRenderTarget[] = [];
   private mats: Record<"down" | "up" | "last", ShaderMaterial>;
   private from: string | null = null; to: string | null = null; private t = 1; private next: string | null = null;
-  private w = 1; private h = 1; private dpr = 1; private frame = 0; private last = 0; private clock = 6; private slow: number[] = [];
+  private w = 1; private h = 1; private dpr = 1; private frame = 0; private last = 0; private clock = 6; private slow: number[] = []; private late = 0;
   /** 손으로 돌린 각도와 마우스가 있는 자리 */
   drag = { x: 0, y: 0 }; mouse = { x: 0, y: 0 }; private soft = { x: 0, y: 0, mx: 0, my: 0 };
   onShow: (id: string) => void = () => {};
+  /** 그래픽카드가 없는 기기처럼 도저히 못 그릴 때(초당 8장 아래로 3초) */
+  onSlow: () => void = () => {};
   /** 멈춤 단추를 누른 상태. 형상의 움직임만 서고, 손으로 돌리는 것은 그대로 된다 */
   held = false;
   frozen: number | null = null; fps = 0;
@@ -43,7 +45,7 @@ export class Stage {
   pass = 0; private extra: Extra | null = null;
 
   constructor(private canvas: HTMLCanvasElement, private plans: Record<string, Plan>, private small: boolean, private still: boolean, private count: number) {
-    this.gl = new WebGLRenderer({ canvas, antialias: false, alpha: false, depth: false, stencil: false, powerPreference: "high-performance" });
+    this.gl = new WebGLRenderer({ canvas, antialias: false, alpha: false, depth: false, stencil: false, powerPreference: "high-performance", failIfMajorPerformanceCaveat: true });
     this.gl.autoClear = false; this.gl.info.autoReset = true;
     const rt = (o: object = {}) => new WebGLRenderTarget(2, 2, { type: HalfFloatType, format: RGBAFormat, minFilter: LinearFilter, magFilter: LinearFilter, depthBuffer: false, ...o });
     this.main = rt({ depthBuffer: true, samples: small ? 0 : 4 });
@@ -213,7 +215,7 @@ export class Stage {
   private tick(w: number, h: number, mirror: boolean) { this.extra?.tick?.({ time: this.u.uTime.value, pass: this.pass, w, h, mirror, to: this.to!, t: this.t }); }
 
   running = false;
-  play() { if (this.running || this.still) return; this.running = true; this.last = performance.now(); this.slow = []; const loop = (now: number) => { if (!this.running) return; this.frame = requestAnimationFrame(loop); const d = Math.min(0.1, (now - this.last) / 1000); this.last = now; this.watch(d); this.draw(d); }; this.frame = requestAnimationFrame(loop); }
+  play() { if (this.running || this.still) return; this.running = true; this.last = performance.now(); this.slow = []; this.late = 0; const loop = (now: number) => { if (!this.running) return; this.frame = requestAnimationFrame(loop); const gap = (now - this.last) / 1000, d = Math.min(0.1, gap); this.last = now; this.late = Math.max(0, this.late + (gap > 0.125 ? Math.min(1.5, gap) : -gap)); if (this.late > 3) return this.onSlow(); this.watch(d); this.draw(d); }; this.frame = requestAnimationFrame(loop); }
   stop() { this.running = false; cancelAnimationFrame(this.frame); }
   /** 느린 기기에서는 화소와 점을 덜어 부드러움을 지킨다 */
   private watch(d: number) {

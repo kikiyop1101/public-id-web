@@ -32,7 +32,7 @@ export default function LightHero({ news, count }: { news: { slug: string; title
     plans: PLANS, order: ORDER, back: "plaza", masks: masksOf,
     worker: () => new Worker(new URL("./worker.ts", import.meta.url), { type: "module" }),
     stand: async (...a) => (await import("./stand")).standGate(...a),
-    onScene: (x) => setId(x as SceneId), onReady: (l) => { light.current = l; setState("on"); }, onFail: () => setState("off"),
+    onScene: (x) => setId(x as SceneId), onReady: (l) => { light.current = l; setState("on"); }, onFail: () => { light.current = null; setId(ORDER[0]); setState("off"); },
   }), []);
 
   // 내린 만큼(0~1)을 화면과 카메라에 함께 준다
