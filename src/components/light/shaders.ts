@@ -7,7 +7,7 @@ uniform vec2 uRes, uOrbit;
 uniform vec3 uDeep, uPale, uWarm;
 
 const vec3 HUE[8] = vec3[8](vec3(.50, .70, .012), vec3(.13, .52, .06), vec3(.0, .34, .52), vec3(1., .60, .0), vec3(1., .20, .13), vec3(.42, .24, .95), vec3(.12, .42, 1.), vec3(1., .84, .62));
-vec3 tint(float t) { if (t > .722) return HUE[clamp(int((t - .74) / .035 + .5), 0, 7)]; return t < .35 ? mix(uDeep, uPale, t / .35) : mix(uPale, uWarm, (t - .35) / .35); }
+vec3 tint(float t) { vec3 c = t < .35 ? mix(uDeep, uPale, t / .35) : mix(uPale, uWarm, (t - .35) / .35); if (t > .722) c = HUE[clamp(int((t - .74) / .035 + .5), 0, 7)]; return c; }
 mat2 rot(float a) { float c = cos(a), s = sin(a); return mat2(c, s, -s, c); }
 float hash(vec2 p) { vec3 q = fract(vec3(p.xyx) * .1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
 float vnoise(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x), mix(hash(i + vec2(0, 1)), hash(i + 1.), f.x), f.y); }
