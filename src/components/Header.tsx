@@ -3,6 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import dynamic from "next/dynamic";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/cn";
 import { site } from "@/lib/site";
@@ -12,6 +13,9 @@ const SearchDialog = dynamic(() => import("@/components/SearchDialog"), { ssr: f
 
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
+  // 홈 첫 화면(밤의 광장, [data-over="dark"]) 위에 있는 동안은 바탕이 비치고 글이 희다(2026-12-31). 메뉴를 열면 흰 머리로 돌아온다.
+  const home = usePathname() === "/";
+  const [past, setPast] = useState(false);
   const [open, setOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   // 모바일 메뉴 링크는 처음 열 때 그린다(2026-11-04 성능 H3). 닫힌 서랍은 invisible(=화면 안 영역)이라
@@ -26,11 +30,15 @@ export default function Header() {
   }, [searchOpen]);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 8);
+      const dark = document.querySelector('[data-over="dark"]');
+      setPast(!dark || dark.getBoundingClientRect().bottom < 69);
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  }, [home]);
 
   // 검색 단축키 — Ctrl/Cmd+K, 그리고 입력 필드 밖에서의 '/'
   useEffect(() => {
@@ -90,12 +98,16 @@ export default function Header() {
     };
   }, [open]);
 
+  const over = home && !past && !open;
+
   return (
     <header
       ref={headerRef}
       className={cn(
         "sticky top-0 z-50 transition-all duration-300 print:static",
-        scrolled
+        over
+          ? "border-b border-transparent bg-transparent text-white"
+          : scrolled
           ? "border-b border-line bg-white shadow-sm"
           : "border-b border-transparent bg-white",
       )}
@@ -109,7 +121,7 @@ export default function Header() {
           onClick={() => setOpen(false)}
         >
           {/* 2026-11-04 성능(H3): 원본 PNG(480px·27KB) → 최적화 WebP(표시 폭 ~102px에 맞춘 srcset, 휴대폰 ~10KB). 모든 페이지 공통 */}
-          <Image src="/logo.png" alt={site.name} width={480} height={142} sizes="102px" loading="eager" fetchPriority="high" className="h-7 w-auto sm:h-[30px]" />
+          <Image src={over ? "/logo-white.png" : "/logo.png"} alt={site.name} width={480} height={142} sizes="102px" loading="eager" fetchPriority="high" className="h-7 w-auto sm:h-[30px]" />
         </Link>
 
         <nav aria-label="주 메뉴" className="hidden items-center gap-9 lg:flex">
@@ -120,7 +132,9 @@ export default function Header() {
                 className={cn(
                   "link-underline text-[15px] transition-colors",
                   // 주종목(12-05 맨 앞 칸) — 오른쪽 버튼을 없앤 대신 글자색으로 구분한다
-                  n.href === "/os" ? "font-semibold text-teal-700 hover:text-teal" : "font-medium text-ink-soft hover:text-ink",
+                  over
+                    ? n.href === "/os" ? "font-semibold text-[#d8e64a] hover:text-white" : "font-medium text-white/90 hover:text-white"
+                    : n.href === "/os" ? "font-semibold text-teal-700 hover:text-teal" : "font-medium text-ink-soft hover:text-ink",
                 )}
               >
                 {n.label}
@@ -150,7 +164,7 @@ export default function Header() {
             onClick={() => setSearchOpen(true)}
             aria-label="사이트 검색 (Ctrl+K)"
             title="검색 (Ctrl+K)"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full text-ink-soft transition hover:bg-cloud hover:text-ink"
+            className={cn("inline-flex h-10 w-10 items-center justify-center rounded-full transition", over ? "text-white hover:bg-white/15" : "text-ink-soft hover:bg-cloud hover:text-ink")}
           >
             <svg aria-hidden viewBox="0 0 20 20" className="h-[18px] w-[18px]" fill="none" stroke="currentColor" strokeWidth="1.8">
               <circle cx="9" cy="9" r="6" />
@@ -162,7 +176,7 @@ export default function Header() {
           {/* 2026-12-05 주종목 우리회사OS는 메뉴 맨 앞 칸으로 옮겼다(대표 "응") — 여기 있던 버튼은 같은 길이 둘이 되어 없앰 */}
           <Link
             href="/contact"
-            className="inline-flex h-10 items-center justify-center rounded-full bg-navy px-5 text-sm font-semibold text-white transition hover:bg-teal"
+            className={cn("inline-flex h-10 items-center justify-center rounded-full px-5 text-sm font-semibold transition", over ? "bg-white text-navy hover:bg-teal-100" : "bg-navy text-white hover:bg-teal")}
           >
             상담·견적
           </Link>
@@ -171,7 +185,7 @@ export default function Header() {
         <div className="flex items-center gap-1 lg:hidden print:hidden">
         {/* 2026-12-23 데스크톱에만 있던 '상담·견적'을 휴대폰 머리에도 — 보이는 높이 36px, 누르는 높이 44px */}
         <Link href="/contact" onClick={() => setOpen(false)} className="group flex h-11 items-center">
-          <span className="inline-flex h-9 items-center whitespace-nowrap rounded-full bg-teal-700 px-3.5 text-[13px] font-semibold text-white transition group-hover:bg-teal">
+          <span className={cn("inline-flex h-9 items-center whitespace-nowrap rounded-full px-3.5 text-[13px] font-semibold transition", over ? "bg-white text-navy" : "bg-teal-700 text-white group-hover:bg-teal")}>
             상담·견적
           </span>
         </Link>
@@ -179,7 +193,7 @@ export default function Header() {
           type="button"
           onClick={() => setSearchOpen(true)}
           aria-label="사이트 검색"
-          className="flex h-11 w-11 items-center justify-center text-ink-soft"
+          className={cn("flex h-11 w-11 items-center justify-center", over ? "text-white" : "text-ink-soft")}
         >
           <svg aria-hidden viewBox="0 0 20 20" className="h-[18px] w-[18px]" fill="none" stroke="currentColor" strokeWidth="1.8">
             <circle cx="9" cy="9" r="6" />
@@ -200,19 +214,22 @@ export default function Header() {
           <div className="flex flex-col gap-[5px]">
             <span
               className={cn(
-                "block h-0.5 w-6 bg-ink transition-transform",
+                "block h-0.5 w-6 transition-transform",
+                over ? "bg-white" : "bg-ink",
                 open && "translate-y-[7px] rotate-45",
               )}
             />
             <span
               className={cn(
-                "block h-0.5 w-6 bg-ink transition-opacity",
+                "block h-0.5 w-6 transition-opacity",
+                over ? "bg-white" : "bg-ink",
                 open && "opacity-0",
               )}
             />
             <span
               className={cn(
-                "block h-0.5 w-6 bg-ink transition-transform",
+                "block h-0.5 w-6 transition-transform",
+                over ? "bg-white" : "bg-ink",
                 open && "-translate-y-[7px] -rotate-45",
               )}
             />

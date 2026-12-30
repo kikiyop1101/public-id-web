@@ -133,6 +133,11 @@ body[data-menu="open"] > .pi-assistant {
   display: none;
 }
 
+/* 홈 첫 화면(3D)이 보이는 동안 휴대폰에서는 도우미를 잠시 내린다 — 장면 고르기 마지막 칸(우리회사OS)을 덮는다(2026-12-31) */
+@media (max-width: 767px) {
+  body[data-first] > .pi-assistant { opacity: 0; visibility: hidden; }
+}
+
 /* 결 위에서는 헤어라인이 사라진다(밝기 차 13) → 기본 보더를 한 단계 올린다 */
 .border-line {
   border-color: var(--color-line-strong);
@@ -206,13 +211,6 @@ p {
   left: var(--x);
 }
 
-/* 스크롤 깊이 레이어 (paired with components/ScrollDepth.tsx) — design.md §5 스크롤 연동 ① (2026-09-03)
-   --sp = 섹션이 화면 위로 흘러간 비율(0→1, ScrollDepth 가 씀), --d = 층별 이동량(배경 +, 전경 −) */
-.depth {
-  transform: translate3d(0, calc(var(--sp, 0) * var(--d, 0px)), 0);
-  will-change: transform;
-}
-
 /* Animated underline link (arch gradient) */
 .link-underline {
   position: relative;
@@ -264,10 +262,6 @@ video:focus-visible {
     opacity: 1;
     transform: none;
     transition: none;
-  }
-  .depth {
-    transform: none;
-    will-change: auto;
   }
 }
 
@@ -368,34 +362,6 @@ body.world-immersive > footer {
   white-space: pre-line;
   max-width: 56ch; /* 5번 첫 줄(괄호 묶음)이 40ch에서 중간에 꺾여 확장 */
   word-break: keep-all;
-}
-
-/* ── 홈 히어로 모션(2026-08-25 리서치 반영): 스태거 리빌 + 아치 1회 draw-in.
-   무한 반복 금지·reduced-motion 존중 — 커뮤니티 실측에서 호평받는 조합. ── */
-@keyframes hero-rise {
-  /* opacity 는 넣지 않는다 — 투명하게 시작하면 크롬이 첫 화면 글자를 LCP로 세지 않아 휴대폰 LCP가 0.9초 → 6.5초가 됐다(2026-12-22 실측) */
-  from { transform: translateY(22px); }
-  to { transform: none; }
-}
-@keyframes arch-draw {
-  from { stroke-dashoffset: 1; }
-  to { stroke-dashoffset: 0; }
-}
-.hero-rise { animation: hero-rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) both; }
-.arch-draw {
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  animation: arch-draw 1.2s cubic-bezier(0.4, 0, 0.2, 1) 0.2s forwards;
-}
-/* arch-fade 는 opacity 만 — transform 은 .depth(스크롤 깊이)가 쓴다. hero-rise 를 forwards 로 쓰면
-   키프레임의 transform:none 이 .depth 를 영구히 덮어 히어로 사진·글로우가 움직이지 않는다(2026-09-03 분리) */
-@keyframes arch-fade {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-.arch-fade { opacity: 0; animation: arch-fade 0.9s ease 1s forwards; }
-@media (prefers-reduced-motion: reduce) {
-  .hero-rise, .arch-draw, .arch-fade { animation: none; opacity: 1; stroke-dashoffset: 0; }
 }
 
 /* 견적 시뮬레이터 모바일 하단 바가 있을 때 AI 도우미 버튼을 바 위로 올린다(2026-09-08) */

@@ -2,42 +2,71 @@ import Image from "next/image";
 import Link from "next/link";
 import Container from "@/components/Container";
 import Button from "@/components/Button";
+import HeroAsk from "@/components/HeroAsk";
 
-// 홈에서 갈래는 딱 셋(2026-08-25). 순서 = 우리회사OS → 디자인 구독 → 제품·시공(주종목 먼저, 2026-09-30).
-// 2026-12-28 아래 두 칸은 제품·시공 → 디자인 구독(대표 확정 12-27 사업 순서). 큰 칸(우리회사OS)은 대표가 따로 정한 화면이라 그대로.
-// 2026-12-23 똑같은 줄 셋 → 첫 갈래를 전체 폭으로 키우고 바로 써 보는 단추를 달았다. 나머지 둘은 큰 그림 두 칸.
-// 그림: OS = 실제 화면(예시 데이터)과 견적서, 디자인 구독 = 우리 브랜드 한 벌 정물, 제품·시공 = 실제 시공 사진.
-const GATES = [
-  {
-    href: "/products",
-    label: "제품 · 시공",
-    desc: "바닥에 붙이는 노면표시재와 벽을 바꾸는 직물시트, 친환경 홍보판촉물. 디자인부터 부착까지 맡고, 구독하시면 시공 후 1년 동안 관리합니다.",
-    img: "/work/cases/place-playfloor.webp",
-    imgAlt: "상가 광장 바닥에 붙인 사방치기와 멀리뛰기 그래픽 노면표시재",
-    pos: "object-[50%_70%]",
-    sizes: "(min-width: 640px) 580px, 100vw",
-  },
-  {
-    href: "/subscribe",
-    label: "디자인 구독",
-    desc: "홈페이지 제작, 전용 마스코트, 매월 웹툰과 디자인 시스템. Basic 연 110만\u00a0원부터입니다.",
-    img: "/design/still-crop.webp",
-    imgAlt: "같은 색과 무늬로 맞춘 명함, 제안서, 배너, 안내판과 휴대폰 화면",
-    pos: "object-[50%_0%]",
-    sizes: "(min-width: 640px) 580px, 100vw",
-  },
+// 2026-12-31 첫 화면의 빛의 다리를 이어받아, 주력 넷을 '아치 네 개가 이어진 다리'로 세운다(그 아래가 거기서 나온 여섯, 그다음 우리회사OS).
+//  순서 = 대표 확정 12-27. 종전(12-23~12-30)은 큰 칸(우리회사OS) + 제품·시공 / 디자인 구독 두 칸이었다. 우리회사OS 큰 칸은 대표가 따로 정한 화면이라 그대로 쓴다.
+//  질문창(HeroAsk, 10-08)은 첫 화면에서 여기 제목 옆으로 옮겼다. 창의 사진은 모두 실제 시공·제작 사진(디자인 구독만 우리 브랜드 한 벌 그림).
+const ARCHES = [
+  { href: "/products#roadmark", name: "노면표시재", desc: "바닥에 붙이는 친환경 그래픽. 통학로와 광장, 역까지 붙입니다.", note: "기준가 132,000원/㎡", img: "/work/cases/place-playfloor.webp", alt: "상가 광장 바닥에 붙인 사방치기와 멀리뛰기 그래픽 노면표시재", pos: "50% 78%" },
+  { href: "/products#fabric", name: "직물시트", desc: "기둥과 벽, 천장에 붙이는 친환경 원단 시트. 붙이고 떼기 쉽습니다.", note: "기준가 88,000원/㎡", img: "/work/cases/fabric-pillar.webp", alt: "승강장 기둥에 붙인 오송역 역명 직물시트", pos: "46% 50%" },
+  { href: "/subscribe", name: "디자인 구독", desc: "홈페이지와 마스코트, 매월 웹툰과 디자인 시스템을 이어 갑니다.", note: "Basic 연 1,100,000원", img: "/design/still-crop.webp", alt: "같은 색과 무늬로 맞춘 명함, 제안서, 배너, 안내판과 휴대폰 화면", pos: "42% 30%" },
+  { href: "/products#promo", name: "홍보판촉물", desc: "타이벡 가방과 파우치, 탁상용 배너. 캠페인에 맞춰 만듭니다.", note: "맞춤 견적", img: "/work/cases/goods-bag.webp", alt: "끈으로 여미는 타이벡 안감 손가방", pos: "56% 50%" },
+];
+const MORE = [
+  { name: "안전시설관리 구독", href: "/subscribe" },
+  { name: "노란발자국", href: "/products#footprint" },
+  { name: "노란볼라드", href: "/products#bollard" },
+  { name: "웨이파인딩", href: "/about#work" },
+  { name: "셉테드", href: "/about#work" },
+  { name: "캠페인", href: "/campaign-game" },
 ];
 
 export default function ProductGateway() {
   return (
     <section className="bg-paper">
       <Container className="py-20 sm:py-28">
-        <h2 className="max-w-3xl break-keep text-3xl font-extrabold leading-[1.2] tracking-tight text-ink sm:text-4xl">
-          필요한 것부터,
-          <br />셋 중 하나에서 시작하세요.
-        </h2>
+        <div className="grid gap-8 lg:grid-cols-[1fr_minmax(0,34rem)] lg:items-end">
+          <h2 className="break-keep text-3xl font-extrabold leading-[1.2] tracking-tight text-ink sm:text-[44px]">
+            네 가지로 시작해
+            <br />거리와 회사를 바꿉니다.
+          </h2>
+          <HeroAsk />
+        </div>
 
-        <div className="mt-10 overflow-hidden rounded-2xl bg-navy lg:grid lg:min-h-[470px] lg:grid-cols-12">
+        {/* 다리: 아치 넷이 한 줄로 이어지고 라임에서 청록까지 색이 한 번에 흐른다 */}
+        <ul className="mt-14 grid grid-cols-2 gap-x-3 gap-y-10 sm:mt-16 lg:grid-cols-4 lg:gap-x-0">
+          {ARCHES.map((a, i) => (
+            <li key={a.name} className="min-w-0">
+              <Link href={a.href} className="group block">
+                <span className="block rounded-t-full px-[7%] pt-[7%] transition duration-300 group-hover:brightness-110" style={{ backgroundImage: "linear-gradient(90deg, #cada1f, #7cc63f 42%, #069cbb)", backgroundSize: "400% 100%", backgroundPosition: `${(i / 3) * 100}% 0` }}>
+                  <span className="relative block aspect-[4/5] overflow-hidden rounded-t-full bg-navy">
+                    <Image src={a.img} alt={a.alt} fill sizes="(min-width: 1024px) 260px, 46vw" className="object-cover transition duration-700 ease-out group-hover:scale-[1.04]" style={{ objectPosition: a.pos }} />
+                  </span>
+                </span>
+                <span className="mt-5 block pr-3 lg:px-3">
+                  <span className="block text-xl font-extrabold tracking-tight text-ink transition group-hover:text-teal-700 sm:text-[26px]">{a.name}</span>
+                  <span className="mt-1.5 block break-keep text-[15px] leading-relaxed text-ink-soft sm:text-base">{a.desc}</span>
+                  <span className="mt-2 block text-[15px] font-semibold text-ink">{a.note}</span>
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-6 text-sm text-ink-soft lg:px-3">값은 부가세를 포함한 기준가이고, 수량과 현장 조건에 따라 달라집니다.</p>
+
+        <div className="mt-12 flex flex-col gap-3 border-t border-line pt-7 lg:flex-row lg:items-center lg:gap-8">
+          <h3 className="shrink-0 text-lg font-bold text-ink">여기서 나온 일</h3>
+          <ul className="flex flex-wrap gap-x-7 gap-y-1">
+            {MORE.map((m) => (
+              <li key={m.name}>
+                <Link href={m.href} className="inline-flex min-h-11 items-center text-lg font-semibold text-teal-700 underline decoration-teal/30 underline-offset-[6px] transition hover:text-teal hover:decoration-teal">{m.name}</Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="mt-14 overflow-hidden rounded-2xl bg-navy lg:grid lg:min-h-[470px] lg:grid-cols-12">
           <div className="flex flex-col justify-center px-6 pb-2 pt-10 sm:px-10 lg:col-span-5 lg:py-14 lg:pl-14 lg:pr-0">
             <h3 className="text-3xl font-extrabold tracking-tight text-white sm:text-[40px]">
               <Link href="/os" className="transition hover:text-teal-100">
@@ -65,22 +94,6 @@ export default function ProductGateway() {
             </div>
           </div>
         </div>
-
-        <ul className="mt-5 grid gap-5 sm:grid-cols-2">
-          {GATES.map((g) => (
-            <li key={g.href}>
-              <Link href={g.href} className="group flex h-full flex-col overflow-hidden rounded-2xl bg-white">
-                <span className="relative block aspect-[16/11] overflow-hidden bg-cloud">
-                  <Image src={g.img} alt={g.imgAlt} fill sizes={g.sizes} className={`object-cover ${g.pos} transition duration-700 ease-out group-hover:scale-[1.03]`} />
-                </span>
-                <span className="flex flex-1 flex-col px-6 pb-7 pt-6 sm:px-8 sm:pb-8">
-                  <span className="text-2xl font-extrabold tracking-tight text-ink transition group-hover:text-teal-700 sm:text-[28px]">{g.label}</span>
-                  <span className="mt-2 max-w-md break-keep leading-relaxed text-ink-soft">{g.desc}</span>
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
       </Container>
     </section>
   );
