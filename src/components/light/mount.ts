@@ -15,13 +15,13 @@ type Kit = {
 
 /** 캔버스에 빛의 장면을 켠다. 돌려주는 함수를 부르면 끈다. 주소에 ?scene=road&at=8을 붙이면 그 장면, 그 때에 멈춘다(살펴보기용) */
 export function mount(el: HTMLCanvasElement, kit: Kit): () => void {
-  const box = el.parentElement!, off: (() => void)[] = []; let stage: Lights | null = null, gone = false, worker: Worker | null = null, seen = true, left = 2;
+  const box = el.parentElement!, off: (() => void)[] = []; let stage: Lights | null = null, gone = false, worker: Worker | null = null, seen = true, left = 3; // 남은 준비: 배경, 첫 장면, 셰이더
   const q = new URLSearchParams(location.search), want = q.get("scene"), at = q.get("at"), pass = q.get("pass");
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches, small = matchMedia("(max-width: 760px), (pointer: coarse)").matches, count = small ? 26000 : 64000;
   const lost = () => kit.onFail(); el.addEventListener("webglcontextlost", lost); off.push(() => el.removeEventListener("webglcontextlost", lost));
   const run = () => { if (!stage || left) return; if (seen && !document.hidden) stage.play(); else stage.stop(); };
   (async () => {
-    if (!document.createElement("canvas").getContext("webgl2")) return kit.onFail();
+    if (typeof WebGL2RenderingContext === "undefined") return kit.onFail();
     const { Stage } = await import("./stage"); if (gone) return;
     const s = stage = new Stage(el, kit.plans, small, still, count); if (at) s.frozen = Number(at); if (pass) s.pass = Number(pass);
     s.onShow = kit.onScene;
@@ -37,7 +37,7 @@ export function mount(el: HTMLCanvasElement, kit: Kit): () => void {
     worker = kit.worker();
     const first = want && want in kit.plans ? want : kit.order[0], rest = kit.order.filter((x) => x !== first);
     worker.onerror = (e) => { console.warn(e.message); if (left) kit.onFail(); };
-    worker.onmessage = ({ data }: MessageEvent<Made>) => { if (gone) return; s.add(data); if (left && --left === 0) { kit.onReady(light); run(); } };
+    worker.onmessage = ({ data }: MessageEvent<Made>) => { if (gone) return; s.add(data); if (left > 1 && --left === 1) s.warm().then(() => { if (gone) return; left = 0; kit.onReady(light); run(); }); };
     const masks = await kit.masks(); if (gone) return;
     const ask = async (id: string) => { const m = await masks(id); if (!gone) worker!.postMessage({ id, dots: id === kit.back ? 0 : count, masks: m } satisfies Order); };
     for (const id of [kit.back, first, ...rest]) await ask(id);

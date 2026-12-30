@@ -62,6 +62,8 @@
 .arrive dd { font-size: clamp(44px, 5vw, 72px); font-weight: 800; line-height: 1.1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
 .arrive small { margin-left: 0.12em; font-size: 0.42em; font-weight: 700; letter-spacing: 0; }
 .cap { margin-top: 1.25rem; font-size: 14px; color: #b9cdd1; }
+/* 붙박이 화면 안에서는 초점을 따라 쪽이 내려가지 않는다(전역 scroll-margin 끔) */
+.hero :is(a, button) { scroll-margin: 0; }
 .hero :focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 
 @media (max-width: 1023px) and (min-aspect-ratio: 17/20) { .say { width: min(36rem, 62%); } .news { max-width: 24rem; } .now p { max-width: 25rem; } .tabs > div { gap: 0.75rem; } .tabs button { font-size: 15px; } }

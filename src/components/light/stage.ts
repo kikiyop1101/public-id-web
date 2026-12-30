@@ -68,6 +68,15 @@ export class Stage {
     this.quad = new Mesh(new PlaneGeometry(2, 2), this.mats.last); this.quad.frustumCulled = false; this.flat.add(this.quad);
   }
 
+  /** 셰이더를 뒤에서 미리 준비한다. 이것 없이 바로 그리면 첫 장에서 화면이 1초쯤 멈춘다 */
+  async warm() {
+    const g = this.gl, { down, up, last } = this.mats, jobs: Promise<unknown>[] = [];
+    g.setRenderTarget(this.main); jobs.push(g.compileAsync(this.world, this.cam));
+    g.setRenderTarget(this.downs[0]); for (const m of [down, up]) { this.quad.material = m; jobs.push(g.compileAsync(this.flat, this.lens)); }
+    g.setRenderTarget(null); this.quad.material = last; jobs.push(g.compileAsync(this.flat, this.lens));
+    await Promise.all(jobs); this.hot = true; if (this.still) this.draw(0);
+  }
+  private hot = false;
   /** 따로 짠 물건을 세운다 */
   stand(x: Extra) { this.extra = x; this.world.add(x.group); x.group.updateMatrixWorld(true); }
   /** 배경인가: 장면(plans)에 없는 이름은 배경이다 */
@@ -163,7 +172,7 @@ export class Stage {
   }
 
   draw(dt: number) {
-    if (!this.to || this.w < 2) return;
+    if (!this.hot || !this.to || this.w < 2) return;
     if (this.frozen === null) { if (!this.held || this.t < 1) this.clock += dt; } else this.clock = this.frozen;
     this.u.uTime.value = this.still ? 6 : this.clock;
     if (this.t < 1) { this.t = Math.min(1, this.t + (dt / CHANGE) * (this.next ? 2.4 : 1)); }
