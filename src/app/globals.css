@@ -133,6 +133,11 @@ body[data-menu="open"] > .pi-assistant {
   display: none;
 }
 
+/* 홈 첫 화면(3D)이 보이는 동안 휴대폰에서는 도우미를 잠시 내린다 — 장면 고르기 마지막 칸(우리회사OS)을 덮는다(2026-12-31) */
+@media (max-width: 767px) {
+  body[data-first] > .pi-assistant { opacity: 0; visibility: hidden; }
+}
+
 /* 결 위에서는 헤어라인이 사라진다(밝기 차 13) → 기본 보더를 한 단계 올린다 */
 .border-line {
   border-color: var(--color-line-strong);
