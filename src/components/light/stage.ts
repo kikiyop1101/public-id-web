@@ -13,7 +13,7 @@ export type Plan = { wide: Pose; tall: Pose; set: string; deep: V; pale: V; warm
 export type Order = { id: string; dots: number; masks: Record<string, Mask> };
 export type Made = { id: string; pack: Pack };
 /** 배경에 늘 서 있는 따로 짠 물건(빛의 아치, 걸린 그림). through = 지나 들어갈 때의 카메라 */
-export type Extra = { group: Object3D; through?: (tall: boolean) => { at: V; dist: number; fov: number }; tick?: (s: { time: number; pass: number; w: number; h: number; mirror: boolean }) => void; dispose: () => void };
+export type Extra = { group: Object3D; through?: (tall: boolean) => { at: V; dist: number; fov: number }; tick?: (s: { time: number; pass: number; w: number; h: number; mirror: boolean; to: string; t: number }) => void; dispose: () => void };
 
 type Look = { seg: Mesh | null; tri: Mesh | null; tex: Texture[]; u: { uShow: { value: number }; uLeave: { value: number } } };
 const CHANGE = 3.1; // 모습이 바뀌는 데 걸리는 시간(초)
@@ -210,7 +210,7 @@ export class Stage {
     last.uniforms.tGlow.value = src; this.quad.material = last; g.setRenderTarget(null); g.render(this.flat, this.lens);
   }
 
-  private tick(w: number, h: number, mirror: boolean) { this.extra?.tick?.({ time: this.u.uTime.value, pass: this.pass, w, h, mirror }); }
+  private tick(w: number, h: number, mirror: boolean) { this.extra?.tick?.({ time: this.u.uTime.value, pass: this.pass, w, h, mirror, to: this.to!, t: this.t }); }
 
   running = false;
   play() { if (this.running || this.still) return; this.running = true; this.last = performance.now(); this.slow = []; const loop = (now: number) => { if (!this.running) return; this.frame = requestAnimationFrame(loop); const d = Math.min(0.1, (now - this.last) / 1000); this.last = now; this.watch(d); this.draw(d); }; this.frame = requestAnimationFrame(loop); }

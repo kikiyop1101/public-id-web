@@ -10,6 +10,7 @@
 | `gate.ts` | 로고의 다리(아치)와 그 창의 시공 영상. `stage.pass` 0~1 = 아치 속으로 들어간 정도 |
 | `mount.ts` | 캔버스에 켜고 끄기(리액트 없이도 됨 — 시안 사이트가 이것을 쓴다) |
 | `home/` | 홈의 여섯 장면과 첫 화면(`LightHero.tsx`) |
+| `gallery/` | 시안 사이트(public-greensign.com) 첫 화면의 전시장: 걸린 시안·영상 필름·웹툰 두루마리. 이 저장소의 화면에는 쓰지 않고, 고친 뒤 볼트 `Agent\관리본부\tools\design-share\`에서 `node hall_build.mjs` → `python publish.py --rebuild`로 올린다 |
 
 - 장면 하나만 멈춰 보기: 주소 뒤에 `?scene=safety&at=8`. `&pass=0.5`를 더하면 아치를 반쯤 지난 모습.
 - 장면·카메라(`home/plans.ts`)·아치를 고치면 `public/light/first-*.webp`(첫 그림)와 `close-*.webp`(맨 아래 상담 자리)를 다시 찍는다. 찍는 도구 = `시스템-외부보관\5-작업기록\화면-시안\2026-12-31-빛의-다리\dev\`(`serve.mjs`를 켠 뒤 `shot.mjs`·`bare.mjs`). 새 그림은 파일 이름을 바꿔 올린다(캐시).
