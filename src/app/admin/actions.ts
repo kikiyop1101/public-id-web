@@ -7,8 +7,8 @@ import { createAdminClient } from '@/lib/supabase/admin'
 import { ADMIN_COOKIE, checkPassword, isAuthed } from '@/lib/auth'
 import { LEAD_PHOTO_BUCKET, leadPhotoPaths } from '@/lib/lead-photos'
 import { clientIp, rateLimited } from '@/lib/rate-limit'
+import { reportPhotoPaths } from '@/lib/report-photos'
 import { validateReport } from '@/lib/reports'
-import { isRaw, textArray } from '@/lib/rows'
 
 export type AuthState = { error?: string }
 
@@ -172,10 +172,16 @@ export async function createShowcase(
 export async function deleteReport(id: string): Promise<void> {
   await requireAdmin()
   const admin = createAdminClient()
-  const { data: row } = await admin.from('reports').select('photos').eq('id', id).single()
-  // 스토리지 remove()에 문자열이 아닌 값이 섞이면 삭제가 통째로 실패한다.
-  const photos = isRaw(row) ? textArray(row, 'photos') : []
-  if (photos.length > 0) await admin.storage.from('reports').remove(photos)
+  // 행에 적힌 사진만이 아니라 폴더째 지운다 — 실패한 시도가 남긴 사진까지. 못 지웠으면 제보도 남긴다(deleteLead와 같은 까닭).
+  const photos = await reportPhotoPaths(admin, id)
+  if (photos === null) redirect('/admin?notice=report-photos')
+  if (photos.length > 0) {
+    const { error } = await admin.storage.from('reports').remove(photos)
+    if (error) {
+      console.error('report photos delete failed:', error.message)
+      redirect('/admin?notice=report-photos')
+    }
+  }
   await admin.from('reports').delete().eq('id', id)
   revalidatePath('/admin')
   revalidatePath('/safety-report')

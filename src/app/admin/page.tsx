@@ -27,6 +27,7 @@ const NOTICES: Record<string, string> = {
   photos: '저장소 오류로 사진을 지우지 못해 신청도 남겼습니다. 잠시 뒤 다시 삭제해 주세요.',
   row: '신청을 지우지 못했습니다. 잠시 뒤 다시 삭제해 주세요.',
   'row-after-photos': '사진은 지워졌지만 신청이 남았습니다. 다시 삭제해 주세요.',
+  'report-photos': '저장소 오류로 사진을 지우지 못해 제보도 남겼습니다. 잠시 뒤 다시 삭제해 주세요.',
 }
 
 export default async function AdminPage({ searchParams }: { searchParams: Promise<{ notice?: string }> }) {
