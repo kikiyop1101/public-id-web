@@ -6,7 +6,8 @@ import { site } from '@/lib/site'
 /** 접수된 신청에 붙일 사진 — lead는 원장에 저장된 신청 번호. 저장이 안 됐으면 undefined가 온다. */
 export type LeadPhotos = { files: File[]; lead: Promise<string | undefined> }
 
-const send = (lead: string, slot: number, photo: File): Promise<boolean> => {
+/** true 갔음 · false 서버가 받지 않음 · null 끊기거나 1분 동안 답 없음 */
+const send = (lead: string, slot: number, photo: File): Promise<boolean | null> => {
   const data = new FormData()
   data.set('lead', lead)
   data.set('slot', String(slot))
@@ -14,7 +15,7 @@ const send = (lead: string, slot: number, photo: File): Promise<boolean> => {
   // 느린 휴대폰 회선까지 1분을 기다린다(제보 폼과 같은 기준)
   return fetch('/api/lead-photos', { method: 'POST', body: data, signal: AbortSignal.timeout(60_000) })
     .then(async (res) => res.ok && (await res.json()).ok === true)
-    .catch(() => false)
+    .catch(() => null)
 }
 
 // 접수 완료 화면의 사진 칸 — 글이 접수된 뒤 사진을 한 장씩 올리고, 간 것과 못 간 것을 그대로 말한다(2026-12-29).
@@ -31,7 +32,9 @@ export default function LeadPhotoStatus({ files, lead }: LeadPhotos) {
     let rest = targets
     setLeft(rest)
     for (const i of targets) {
-      if (!(await send(id, i + 1, files[i]))) continue
+      const sent = await send(id, i + 1, files[i])
+      if (sent === null) break // 회선이 멈췄으면 남은 사진도 1분씩 기다리지 않고 바로 알린다
+      if (!sent) continue
       rest = rest.filter((k) => k !== i)
       setLeft(rest)
     }

@@ -3,6 +3,7 @@ import { revalidatePath } from 'next/cache'
 import { isJpeg, MAX_PHOTO_BYTES } from '@/lib/photo'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { clientIp, rateLimited } from '@/lib/rate-limit'
+import { reportPhotoPaths } from '@/lib/report-photos'
 import { REPORT_CATEGORIES, validateReport } from '@/lib/reports'
 
 export type ReportFormState = { error?: string; ok?: boolean }
@@ -86,10 +87,10 @@ async function createReport(formData: FormData, ip: string): Promise<ReportFormS
   }
   if (insertError) {
     // 행은 들어갔는데 응답만 잃었을 수 있어 다시 본다. 들어갔으면 알림까지 간다.
-    const { data: saved, error: checkError } = await supabase.from('reports').select('photos').eq('id', id).maybeSingle()
+    const { data: saved } = await supabase.from('reports').select('photos').eq('id', id).maybeSingle()
     if (!saved) {
-      // 확인을 못 했으면 저장됐을 수 있다 — 저장 거절(4xx)이 분명할 때만 그래도 치운다.
-      if (!checkError || (status >= 400 && status < 500)) await discard()
+      // 지금 행이 없어도 늦게 저장될 수 있다 — 저장 거절(4xx)이 분명할 때만 치운다. 남긴 사진은 다시 보낸 제보가 접수될 때 아래에서 정리한다.
+      if (status >= 400 && status < 500) await discard()
       return { error: '접수 중 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.' }
     }
     if (!saved.photos?.includes(paths[0])) {
@@ -99,6 +100,10 @@ async function createReport(formData: FormData, ip: string): Promise<ReportFormS
   }
 
   await notifyReportTelegram(report.category, report.addr, report.description)
+
+  // 실패한 앞 시도가 남긴 사진을 치운다 — 행은 이번 시도의 것이라 다른 사진은 어디에도 쓰이지 않는다.
+  const stale = (await reportPhotoPaths(supabase, id))?.filter((path) => !paths.includes(path)) ?? []
+  if (stale.length > 0) await supabase.storage.from('reports').remove(stale)
 
   revalidatePath('/admin')
   return { ok: true }

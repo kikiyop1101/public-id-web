@@ -46,7 +46,7 @@ globalThis.fetch = async (input, init = {}) => {
     if (req.method === "DELETE") { const gone = JSON.parse(await req.text()).prefixes; photos = photos.filter((p) => !gone.some((x) => p.endsWith(`/${x}`))); return json([]); }
     if (url.pathname.includes("/object/list/")) {
       const { prefix } = JSON.parse(await req.text());
-      return json(photos.filter((p) => p.includes(`/lead-photos/${prefix}/`)).map((p) => ({ name: p.split("/").pop() })));
+      return json(photos.filter((p) => p.includes(`/${url.pathname.split("/").pop()}/${prefix}/`)).map((p) => ({ name: p.split("/").pop() })));
     }
     photos.push(url.pathname);
     return json({ Key: "x" });
@@ -61,6 +61,7 @@ globalThis.fetch = async (input, init = {}) => {
     if (down.db === "hang") return new Promise((_, no) => init.signal?.addEventListener("abort", () => no(init.signal.reason))); // 답 없이 멈춤
     if (down.db) return json({ message: "db down" }, 503);
     if (down.lost && req.method === "POST" && url.pathname.endsWith("/reports")) { rows.push(body); throw new TypeError("응답을 잃음"); }
+    if (down.late && req.method === "POST" && url.pathname.endsWith("/reports")) { down.late = body; return json({ message: "gateway timeout" }, 504); } // 답은 끊기고 저장은 나중에 끝남
     const hit = rows.filter((r) => [...url.searchParams].every(([k, v]) => {
       const [op, ...rest] = v.split(".");
       const val = rest.join(".");
@@ -167,6 +168,7 @@ test("긴 문의(4,000자)도 잘리지 않고 남는다", async () => {
 });
 
 // ── 안전 리포트 제보(사진) ──
+const { deleteLead, deleteReport } = await load("app/admin/actions.ts");
 const { POST: report } = await load("app/api/safety-report/route.ts");
 const tip = async (over = {}) => {
   const f = new FormData();
@@ -208,10 +210,35 @@ test("제보 — 늦은 앞 요청과 다시 보낸 요청이 겹쳐도 한 번�
   assert.deepEqual(await tip({ photos: jpg, description: "다른 곳입니다" }), { ok: true });
   assert.equal(rows.length, 2);
 });
+test("제보 — 끊긴 뒤 늦게 저장된 제보도 사진이 남아 있다", async () => {
+  down.late = true;
+  assert.match((await tip({ photos: jpg })).error, /오류가 발생/);
+  rows.push(down.late); // 답이 끊긴 뒤에야 저장이 끝났다
+  down.late = false;
+  assert.deepEqual(await tip({ photos: jpg }), { ok: true });
+  assert.equal(rows.length, 1);
+  assert.deepEqual(photos.map((p) => p.split("/reports/")[1]), rows[0].photos);
+});
+test("제보 — 실패한 시도가 남긴 사진은 다시 접수될 때 치우고, 제보를 지우면 폴더째 지운다", async (t) => {
+  t.after(() => { globalThis.ADMIN = undefined; });
+  down.db = true;
+  await tip({ photos: jpg });
+  down.db = false;
+  assert.equal(photos.length, 1);
+  assert.deepEqual(await tip({ photos: jpg }), { ok: true });
+  assert.deepEqual(photos.map((p) => p.split("/reports/")[1]), rows[0].photos);
+  photos.push(`/storage/v1/object/reports/${rows[0].id}/남은사진.jpg`);
+  globalThis.ADMIN = "fake-admin";
+  down.photo = true;
+  await assert.rejects(deleteReport(rows[0].id), /이동 \/admin\?notice=report-photos$/);
+  assert.deepEqual([rows.length, photos.length], [1, 2]);
+  down.photo = false;
+  await deleteReport(rows[0].id);
+  assert.deepEqual([rows.length, photos.length], [0, 0]);
+});
 
 // ── 문의·견적에 붙이는 현장 사진 ──
 const { POST: leadPhoto } = await load("app/api/lead-photos/route.ts");
-const { deleteLead } = await load("app/admin/actions.ts");
 const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/;
 const attach = async (over = {}) => {
   const f = new FormData();

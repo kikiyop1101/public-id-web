@@ -19,7 +19,7 @@ const browser = await chromium.launch();
 const results = [];
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
-// send: 붙잡은 보내기에 어떻게 답할까 — "abort" 끊김 · "500" 서버 오류 · "hang" 답 없음 · "mail" 서버는 답이 없고 메일만 됨 · "ok" 모두 됨 · "photo" 글은 되고 사진 두 번째 장부터 안 됨
+// send: 붙잡은 보내기에 어떻게 답할까 — "abort" 끊김 · "500" 서버 오류 · "hang" 답 없음 · "mail" 서버는 답이 없고 메일만 됨 · "ok" 모두 됨 · "photo" 글은 되고 사진 두 번째 장부터 안 됨 · "photo-hang" 글은 되고 사진은 답 없음
 async function open(path, { send = "abort", slowJs = 0, desktop = false } = {}) {
   const ctx = await browser.newContext({ ...(desktop ? { viewport: { width: 1440, height: 900 } } : devices["iPhone 13"]), serviceWorkers: "block", locale: "ko-KR" });
   const posts = [];
@@ -30,7 +30,8 @@ async function open(path, { send = "abort", slowJs = 0, desktop = false } = {}) 
       const mail = req.url().includes("web3forms");
       posts.push(mail ? "메일" : new URL(req.url()).pathname);
       if (send === "photo" && req.url().includes("/api/lead-photos")) return posts.filter((p) => p === "/api/lead-photos").length === 1 ? route.fulfill({ json: { ok: true } }) : route.abort();
-      if (send === "photo") return route.fulfill({ json: { saved: true, success: true, id: "00000000-0000-4000-8000-000000000000" } });
+      if (send === "photo-hang" && req.url().includes("/api/lead-photos")) return;
+      if (send.startsWith("photo")) return route.fulfill({ json: { saved: true, success: true, id: "00000000-0000-4000-8000-000000000000" } });
       if (send === "ok" || (send === "mail" && mail)) return route.fulfill({ json: { saved: true, success: true } });
       if (send === "500") return route.fulfill({ status: 500, body: "" });
       if (send === "abort") return route.abort();
@@ -129,9 +130,9 @@ const photos = (path, how, says) =>
     await s.form.getByText("사진 2장 준비됨").waitFor({ timeout: 5_000 });
     await s.button.click();
     await s.page.getByText("접수됐습니다", { exact: true }).waitFor({ timeout: 15_000 });
-    await s.page.getByText(says).waitFor({ timeout: 25_000 }).catch(() => check(false, "사진이 못 갔다는 말이 없음"));
+    await s.page.getByText(says).waitFor({ timeout: how === "photo-hang" ? 70_000 : 25_000 }).catch(() => check(false, "사진이 못 갔다는 말이 없음"));
     check(!(await s.page.getByText(/현장 사진 \d장도 받았습니다/).count()), "못 간 사진을 받았다고 함");
-    if (how === "photo") check(await s.page.getByRole("button", { name: "사진 다시 보내기" }).count(), "다시 보낼 수 없음");
+    if (how.startsWith("photo")) check(await s.page.getByRole("button", { name: "사진 다시 보내기" }).count(), "다시 보낼 수 없음");
   });
 
 const jobs = [
@@ -151,6 +152,7 @@ await Promise.all([
   done("/contact", "ok"),
   done("/quote", "mail"),
   photos("/contact", "photo", "사진 2장 가운데 1장은 보내지 못했습니다"),
+  photos("/contact", "photo-hang", "사진 2장은 보내지 못했습니다"),
   photos("/contact", "mail", "사진 2장은 보내지 못했습니다"),
   photos("/quote", "mail", "사진 2장은 보내지 못했습니다"),
   step("계산기 값과 신청서로 넘기기 /quote", "/quote", {}, async (s, check) => {
