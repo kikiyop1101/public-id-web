@@ -1,4 +1,4 @@
-import { BufferAttribute, BufferGeometry, DoubleSide, Group, LinearFilter, LinearMipmapLinearFilter, Mesh, Raycaster, RepeatWrapping, ShaderMaterial, type Texture, TextureLoader, Vector2 } from "three";
+import { BufferAttribute, BufferGeometry, DoubleSide, Group, ImageBitmapLoader, LinearFilter, LinearMipmapLinearFilter, Mesh, Raycaster, RepeatWrapping, ShaderMaterial, Texture, Vector2 } from "three";
 import type { V } from "../kit";
 import { HEAD } from "../shaders";
 import { board } from "../shapes";
@@ -31,10 +31,10 @@ function patch(put: (u: number, v: number) => V, nx: number, ny: number, cut = [
 }
 
 type Pic = { scene: HallId; mesh: Mesh; art: Art; on: number; wait: number; u: Record<string, { value: unknown }> };
-/** 전시장에 그림을 건다. pick(x, y) = 화면 자리(-1~1)에 있는 그림 */
+/** 전시장에 그림을 건다. 그림은 뒤에서 풀어(ImageBitmap) 켜지는 순간 화면이 멈칫하지 않게 한다. pick(x, y) = 화면 자리(-1~1)에 있는 그림 */
 export async function standHall(s: Stage, show: Show, still: boolean): Promise<Extra & { pick: (x: number, y: number) => Art | null }> {
-  const group = new Group(), pics: Pic[] = [], texs: Texture[] = [], load = new TextureLoader(), ray = new Raycaster(), eye = new Vector2(), spin = new Group(); group.add(spin);
-  const get = async (src: string, wrap = false) => { const t = await load.loadAsync(src); t.minFilter = LinearMipmapLinearFilter; t.magFilter = LinearFilter; t.anisotropy = Math.min(8, s.gl.capabilities.getMaxAnisotropy()); if (wrap) t.wrapT = RepeatWrapping; texs.push(t); s.gl.initTexture(t); return t; };
+  const group = new Group(), pics: Pic[] = [], texs: Texture[] = [], load = new ImageBitmapLoader().setOptions({ imageOrientation: "flipY", premultiplyAlpha: "none" }), ray = new Raycaster(), eye = new Vector2(), spin = new Group(); group.add(spin);
+  const get = async (src: string, wrap = false) => { const t = new Texture(await load.loadAsync(src)); t.flipY = false; t.needsUpdate = true; t.minFilter = LinearMipmapLinearFilter; t.magFilter = LinearFilter; t.anisotropy = Math.min(8, s.gl.capabilities.getMaxAnisotropy()); if (wrap) t.wrapT = RepeatWrapping; texs.push(t); s.gl.initTexture(t); return t; };
   const hangUp = (scene: HallId, art: Art, g: BufferGeometry, map: Promise<Texture | null>, o: { rig?: number; phase?: number; back?: number; grid?: number; wait: number; into?: Group }) => {
     const u = { ...s.u, tMap: { value: null as Texture | null }, uOn: { value: 0 }, uHot: { value: 0 }, uFlow: { value: 0 }, uRig: { value: o.rig ?? 0 }, uPhase: { value: o.phase ?? 0 }, uBack: { value: o.back ?? 0.25 }, uGrid: { value: o.grid ?? 60 } };
     const mesh = new Mesh(g, new ShaderMaterial({ vertexShader: PIC_V, fragmentShader: PIC_F, uniforms: u, side: DoubleSide })); mesh.frustumCulled = false; mesh.renderOrder = 2; mesh.visible = false; (o.into ?? group).add(mesh);
