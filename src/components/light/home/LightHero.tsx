@@ -53,7 +53,7 @@ export default function LightHero({ news, count }: { news: { slug: string; title
           <picture>
             <source media="(max-aspect-ratio: 17/20)" srcSet="/light/first-tall.webp" />
             {/* 화면 비율마다 다른 그림을 고르고, 3D와 겹치게 자른다 */}
-            <img src="/light/first-wide.webp" alt="밤의 광장에 빛으로 선 다리 모양 아치. 아치 안으로 노면표시재를 두드려 붙이는 실제 시공 영상이 보이고, 앞 바닥에는 계산기 바닥 놀이가 켜져 있다" fetchPriority="high" />
+            <img src="/light/first-wide-2.webp" alt="밤의 광장에 빛으로 선 다리 모양 아치. 아치 안으로 노면표시재를 두드려 붙이는 실제 시공 영상이 보이고, 앞 바닥에는 계산기 바닥 놀이가 켜져 있다" fetchPriority="high" />
           </picture>
           {state !== "off" && <div className={css.live}><canvas ref={canvas} aria-hidden /></div>}
           {/* 3D를 켤 수 없을 때, 내리면 드러나는 시공 현장 */}

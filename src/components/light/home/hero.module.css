@@ -5,9 +5,11 @@
 .stick::after { content: ""; position: absolute; inset: 0 0 auto; height: 128px; pointer-events: none; background: linear-gradient(rgb(2 10 14 / 0.72), transparent); opacity: calc(var(--p) * 2.4); }
 .scene, .grab, .live, .spare { position: absolute; inset: 0; }
 .scene img, .live canvas { display: block; width: 100%; height: 100%; object-fit: cover; }
-/* 멈춘 그림은 화면보다 넓게 찍혀 있다. 아치가 3D 카메라가 놓는 자리와 겹치도록 옆을 잘라 낸다 */
-.scene img { object-position: 72% 50%; }
-.scene::after { content: ""; position: absolute; inset: 0; opacity: calc(1 - var(--p) * 2.6); background: linear-gradient(90deg, rgb(2 10 14 / 0.86) 0%, rgb(2 10 14 / 0.66) 30%, transparent 58%), linear-gradient(rgb(2 10 14 / 0.78), transparent 17%), linear-gradient(to top, rgb(2 9 13 / 0.94), rgb(2 9 13 / 0.5) 12%, transparent 26%); }
+/* 멈춘 그림(2400×1126, 카메라가 보는 점이 가로 64%)은 화면보다 넓게 찍혀 있다. 아치가 3D 카메라가 놓는 자리(plans.ts within과 같은 식)와 겹치도록 옆을 잘라 낸다 */
+.scene { container-type: size; }
+.scene img { object-position: max(100cqw - 213.1cqh, min(0px, 50cqw + max(13cqw, min(22cqw, 590px - 30cqh)) - 136.4cqh)) 50%; }
+@media (min-aspect-ratio: 2131/1000) { .scene img { object-position: 0 50%; } }
+.scene::after { content: ""; position: absolute; inset: 0; opacity: calc(1 - var(--p) * 2.6); background: linear-gradient(90deg, rgb(2 10 14 / 0.3) 0, rgb(2 10 14 / 0.74) max(0px, 50% - 568px), rgb(2 10 14 / 0.66) max(26%, 50% - 200px), transparent max(56%, 50% + 90px)), linear-gradient(rgb(2 10 14 / 0.78), transparent 17%), linear-gradient(to top, rgb(2 9 13 / 0.94), rgb(2 9 13 / 0.5) 12%, transparent 26%); }
 .live { opacity: 0; transition: opacity 1400ms ease; }
 .hero[data-state="on"] .live { opacity: 1; }
 .spare { opacity: calc((var(--p) - 0.12) * 2.6); background: url("/light/film-still.webp") 50% 50% / cover; }
@@ -21,7 +23,7 @@
 .news b { flex: none; font-weight: 600; color: #d8e64a; }
 .news span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .news:hover span { text-decoration: underline; text-underline-offset: 4px; }
-.say h1 { margin-top: 0.5rem; font-size: clamp(38px, 4.35vw, 68px); font-weight: 800; line-height: 1.14; letter-spacing: -0.035em; text-shadow: 0 0 40px rgb(2 10 14 / 0.6); }
+.say h1 { margin-top: 0.5rem; font-size: clamp(38px, 4.35vw, 64px); font-weight: 800; line-height: 1.14; letter-spacing: -0.035em; text-shadow: 0 0 40px rgb(2 10 14 / 0.6); }
 .say h1 span { display: block; white-space: nowrap; }
 .now { min-height: 6.6em; margin-top: 1.5rem; }
 .now p { max-width: 29rem; font-size: 17px; line-height: 1.62; color: #d5e4e6; animation: rise 700ms cubic-bezier(0.2, 0.8, 0.2, 1); }

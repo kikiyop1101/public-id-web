@@ -6,8 +6,8 @@ import {
 import type { Mask, Pack, V } from "./kit";
 import { DOT_F, DOT_V, DOWN_F, FLOOR_F, FLOOR_V, LAST_F, QUAD_V, SEG_F, SEG_V, SKY_F, SKY_V, TRI_F, TRI_V, UP_F } from "./shaders";
 
-/** 장면마다의 카메라. at = 바라보는 곳, az·el = 도는 각과 올려다보는 각, shift = 화면 속 자리(-1~1, 오른쪽·위가 +), dof = 초점 밖이 흐려지는 정도 */
-export type Pose = { at: V; az: number; el: number; dist: number; fov: number; shift: [number, number]; dof: number; focus?: number };
+/** 장면마다의 카메라. at = 바라보는 곳, az·el = 도는 각과 올려다보는 각, shift = 화면 속 자리(-1~1, 오른쪽·위가 +), dof = 초점 밖이 흐려지는 정도, within = 화면 크기(px)에 따라 정하는 가로 자리(shift[0] 대신 쓴다) */
+export type Pose = { at: V; az: number; el: number; dist: number; fov: number; shift: [number, number]; dof: number; focus?: number; within?: (w: number, h: number) => number };
 /** 장면 하나의 생김새. set = 뒤에 까는 배경, water = 바닥이 물인가, orbit = 도는 것의 가운데 */
 export type Plan = { wide: Pose; tall: Pose; set: string; deep: V; pale: V; warm: V; haze: V; night: V; gain: number; fog: number; glow: number; water?: number; orbit?: [number, number] };
 export type Order = { id: string; dots: number; masks: Record<string, Mask> };
@@ -152,9 +152,9 @@ export class Stage {
   private aim(k: number) {
     const tall = this.w / this.h < 0.85, L = (id: string) => this.plans[id][tall ? "tall" : "wide"], a = L(this.from!), b = L(this.to!);
     const mid = tall ? 0 : Math.min(1, Math.max(0, (1.5 - this.w / this.h) / 0.65)); // 태블릿처럼 정사각에 가까운 화면: 물러나서 가운데로
-    const m = (x: number, y: number) => lerp(x, y, k), s = this.soft, T = this.u.uTime.value;
+    const m = (x: number, y: number) => lerp(x, y, k), s = this.soft, T = this.u.uTime.value, X = (p: Pose) => p.within?.(this.w, this.h) ?? p.shift[0];
     let az = m(a.az, b.az) + s.x + s.mx * 0.09 + Math.sin(T * 0.16) * 0.055, el = Math.min(1.2, Math.max(0.045, m(a.el, b.el) + s.y + s.my * 0.035 + Math.sin(T * 0.21 + 1) * 0.012)), dist = m(a.dist, b.dist) * (1 + mid * 0.42) + Math.sin(k * Math.PI) * 2.2;
-    let at = [0, 1, 2].map((i) => m(a.at[i], b.at[i])), sx = m(a.shift[0], b.shift[0]) * (1 - mid * 0.75), sy = m(a.shift[1], b.shift[1]) + mid * 0.24, fov = m(a.fov, b.fov); const c = this.cam;
+    let at = [0, 1, 2].map((i) => m(a.at[i], b.at[i])), sx = m(X(a), X(b)) * (1 - mid * 0.75), sy = m(a.shift[1], b.shift[1]) + mid * 0.24, fov = m(a.fov, b.fov); const c = this.cam;
     this.hub.set(at[0], at[1], at[2], tall ? 3.4 : 3.9);
     const end = this.pass > 0 ? this.extra?.through?.(tall) : undefined;
     if (end) { const q = ease(this.pass); az *= 1 - q; el *= 1 - q; at = at.map((x, i) => lerp(x, end.at[i], Math.min(1, q * 1.25))); dist *= (end.dist / dist) ** q; sx *= 1 - q; sy *= 1 - q; fov = lerp(fov, end.fov, q); }

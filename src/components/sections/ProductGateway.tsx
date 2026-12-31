@@ -4,10 +4,10 @@ import Container from "@/components/Container";
 import Button from "@/components/Button";
 import HeroAsk from "@/components/HeroAsk";
 
-// 2026-12-31 첫 화면의 빛의 다리를 이어받아, 주력 넷을 '아치 네 개가 이어진 다리'로 세운다(그 아래가 거기서 나온 여섯, 그다음 우리회사OS).
+// 2026-12-31 주력 넷을 사진 네 장으로 나란히 보인다(그 아래가 거기서 나온 여섯, 그다음 우리회사OS). 사진은 아래 작품 줄과 같은 네모다 — 아치 띠를 둘렀다가 대표 "쌩뚱맞고 보기싫어"로 뺐다. 아치는 첫 화면 하나만.
 //  순서 = 대표 확정 12-27. 종전(12-23~12-30)은 큰 칸(우리회사OS) + 제품·시공 / 디자인 구독 두 칸이었다. 우리회사OS 큰 칸은 대표가 따로 정한 화면이라 그대로 쓴다.
-//  질문창(HeroAsk, 10-08)은 첫 화면에서 여기 제목 옆으로 옮겼다. 창의 사진은 모두 실제 시공·제작 사진(디자인 구독만 우리 브랜드 한 벌 그림).
-const ARCHES = [
+//  질문창(HeroAsk, 10-08)은 첫 화면에서 여기 제목 옆으로 옮겼다. 사진은 모두 실제 시공·제작 사진(디자인 구독만 우리 브랜드 한 벌 그림).
+const MAIN = [
   { href: "/products#roadmark", name: "노면표시재", desc: "바닥에 붙이는 친환경 그래픽. 통학로와 광장, 역까지 붙입니다.", note: "기준가 132,000원/㎡", img: "/work/cases/place-playfloor.webp", alt: "상가 광장 바닥에 붙인 사방치기와 멀리뛰기 그래픽 노면표시재", pos: "50% 78%" },
   { href: "/products#fabric", name: "직물시트", desc: "기둥과 벽, 천장에 붙이는 친환경 원단 시트. 붙이고 떼기 쉽습니다.", note: "기준가 88,000원/㎡", img: "/work/cases/fabric-pillar.webp", alt: "승강장 기둥에 붙인 오송역 역명 직물시트", pos: "46% 50%" },
   { href: "/subscribe", name: "디자인 구독", desc: "홈페이지와 마스코트, 매월 웹툰과 디자인 시스템을 이어 갑니다.", note: "Basic 연 1,100,000원", img: "/design/still-crop.webp", alt: "같은 색과 무늬로 맞춘 명함, 제안서, 배너, 안내판과 휴대폰 화면", pos: "42% 30%" },
@@ -34,17 +34,14 @@ export default function ProductGateway() {
           <HeroAsk />
         </div>
 
-        {/* 다리: 아치 넷이 한 줄로 이어지고 라임에서 청록까지 색이 한 번에 흐른다 */}
-        <ul className="mt-14 grid grid-cols-2 gap-x-3 gap-y-10 sm:mt-16 lg:grid-cols-4 lg:gap-x-0">
-          {ARCHES.map((a, i) => (
+        <ul className="mt-14 grid grid-cols-2 gap-x-4 gap-y-10 sm:mt-16 sm:gap-x-5 lg:grid-cols-4">
+          {MAIN.map((a) => (
             <li key={a.name} className="min-w-0">
               <Link href={a.href} className="group block">
-                <span className="block rounded-t-full px-[7%] pt-[7%] transition duration-300 group-hover:brightness-110" style={{ backgroundImage: "linear-gradient(90deg, #cada1f, #7cc63f 42%, #069cbb)", backgroundSize: "400% 100%", backgroundPosition: `${(i / 3) * 100}% 0` }}>
-                  <span className="relative block aspect-[4/5] overflow-hidden rounded-t-full bg-navy">
-                    <Image src={a.img} alt={a.alt} fill sizes="(min-width: 1024px) 260px, 46vw" className="object-cover transition duration-700 ease-out group-hover:scale-[1.04]" style={{ objectPosition: a.pos }} />
-                  </span>
+                <span className="relative block aspect-[4/5] overflow-hidden rounded-xl bg-cloud">
+                  <Image src={a.img} alt={a.alt} fill sizes="(min-width: 1024px) 460px, 62vw" className="object-cover transition duration-700 ease-out group-hover:scale-[1.03]" style={{ objectPosition: a.pos }} />
                 </span>
-                <span className="mt-5 block pr-3 lg:px-3">
+                <span className="mt-5 block pr-3">
                   <span className="block text-xl font-extrabold tracking-tight text-ink transition group-hover:text-teal-700 sm:text-[26px]">{a.name}</span>
                   <span className="mt-1.5 block break-keep text-[15px] leading-relaxed text-ink-soft sm:text-base">{a.desc}</span>
                   <span className="mt-2 block text-[15px] font-semibold text-ink">{a.note}</span>
@@ -53,7 +50,7 @@ export default function ProductGateway() {
             </li>
           ))}
         </ul>
-        <p className="mt-6 text-sm text-ink-soft lg:px-3">값은 부가세를 포함한 기준가이고, 수량과 현장 조건에 따라 달라집니다.</p>
+        <p className="mt-6 text-sm text-ink-soft">값은 부가세를 포함한 기준가이고, 수량과 현장 조건에 따라 달라집니다.</p>
 
         <div className="mt-12 flex flex-col gap-3 border-t border-line pt-7 lg:flex-row lg:items-center lg:gap-8">
           <h3 className="shrink-0 text-lg font-bold text-ink">여기서 나온 일</h3>
