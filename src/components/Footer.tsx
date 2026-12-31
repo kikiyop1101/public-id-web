@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { site } from "@/lib/site";
+import { thisYear } from "@/lib/year";
 
 export default function Footer() {
   return (
@@ -155,7 +156,7 @@ export default function Footer() {
             전화 {site.tel} · 팩스 {site.fax} · 메일 {site.email}
           </p>
           <p className="pt-2 text-white/55">
-            © {new Date().getFullYear()} {site.legalName}. All rights reserved. ·{" "}
+            © {thisYear()} {site.legalName}. All rights reserved. ·{" "}
             <Link href="/privacy" className="hover:text-white">
               개인정보처리방침
             </Link>

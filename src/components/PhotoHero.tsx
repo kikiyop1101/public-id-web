@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import Image from "next/image";
 
+// 사진 크기 지정의 (min-resolution: 2.5dppx) 70vw = 화소가 3배인 휴대폰에도 2배 그림을 보낸다(눈으로 차이가 없고 용량은 절반, 2026-12-31). 다른 사진 자리도 같다.
 // 시공 사진이 화면 오른쪽 끝까지 나가는 첫 화면(2026-12-23) — 실적·축제 쪽이 같이 쓴다. 휴대폰은 글 아래에 사진이 가로로 꽉 찬다.
 export default function PhotoHero({
   title,
@@ -29,7 +30,7 @@ export default function PhotoHero({
         </div>
       </div>
       <div className="relative aspect-[4/3] w-full sm:aspect-[16/9] lg:absolute lg:inset-y-0 lg:left-[max(45%,calc(50%-72px))] lg:right-0 lg:aspect-auto lg:w-auto">
-        <Image src={src} alt={alt} fill priority sizes="(min-width: 1024px) 56vw, 100vw" className="object-cover" style={{ objectPosition: position }} />
+        <Image src={src} alt={alt} fill priority fetchPriority="high" sizes="(min-width: 1024px) 56vw, (min-resolution: 2.5dppx) 70vw, 100vw" className="object-cover" style={{ objectPosition: position }} />
       </div>
     </section>
   );

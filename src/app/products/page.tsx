@@ -93,13 +93,13 @@ const FROM_PRICES: Partial<Record<string, { lowPrice: string; offerCount: number
   footprint: { lowPrice: '400000', offerCount: 2 },
 }
 
-// 붙일 자리로 고르는 입구(2026-12-23) — 제품 이름을 몰라도 장소 사진으로 들어간다
+// 붙일 자리로 고르는 입구(2026-12-23). 사진은 세로 3:4로 미리 잘라 둔 -tall 판(2026-12-31, 화면에서 잘라 쓰니 휴대폰이 안 보이는 부분까지 받았다) — 제품 이름을 몰라도 장소 사진으로 들어간다
 const PLACES = [
-  { img: 'place-footprint', place: '학교 앞 보도', to: '노란발자국', href: '#footprint', pos: '50% 100%' },
-  { img: 'place-curb', place: '주차장과 연석', to: '노면표시재', href: '#roadmark', pos: '30% 100%' },
-  { img: 'place-office', place: '역·청사의 벽과 기둥', to: '직물시트', href: '#fabric', pos: '50% 50%' },
-  { img: 'place-trail', place: '공원과 산책길', to: '콘텐츠 제안서', href: '#contents', pos: '50% 100%' },
-  { img: 'place-festival', place: '축제와 행사장', to: '축제·행사 안내', href: '/festival', pos: '62% 100%' },
+  { img: 'place-footprint', place: '학교 앞 보도', to: '노란발자국', href: '#footprint' },
+  { img: 'place-curb', place: '주차장과 연석', to: '노면표시재', href: '#roadmark' },
+  { img: 'place-office', place: '역·청사의 벽과 기둥', to: '직물시트', href: '#fabric' },
+  { img: 'place-trail', place: '공원과 산책길', to: '콘텐츠 제안서', href: '#contents' },
+  { img: 'place-festival', place: '축제와 행사장', to: '축제·행사 안내', href: '/festival' },
 ]
 
 const COUPANG = site.stores.find((s) => s.label === '쿠팡')
@@ -197,13 +197,12 @@ export default function ProductsPage() {
                 <Link href={p.href} className="group block">
                   <span className="relative block aspect-[3/4] overflow-hidden rounded-xl bg-cloud">
                     <Image
-                      src={`/work/cases/${p.img}.webp`}
+                      src={`/work/cases/${p.img}-tall.webp`}
                       alt={`${p.place}에 붙인 시공 사진`}
                       fill
                       priority={i < 2}
                       fetchPriority={i < 2 ? 'high' : 'auto'}
-                      sizes="(min-width: 1024px) 400px, (min-width: 640px) 54vw, 78vw"
-                      style={{ objectPosition: p.pos }}
+                      sizes="(min-width: 1024px) 215px, (min-width: 640px) 30vw, 44vw"
                       className="object-cover transition duration-700 ease-out group-hover:scale-[1.04]"
                     />
                   </span>
@@ -324,7 +323,7 @@ export default function ProductsPage() {
 
           <div className="border-line mt-16 grid gap-8 border-t pt-12 lg:grid-cols-12 lg:items-center lg:gap-12">
             <a href="/diorama" className="group relative block aspect-[1200/630] overflow-hidden rounded-xl bg-cloud lg:col-span-7">
-              <Image src="/diorama-3d/og.jpg" alt="노면표시재와 직물시트 품목이 실제 크기로 놓인 3D 동네" fill sizes="(min-width: 1024px) 660px, 100vw" className="object-cover transition duration-700 ease-out group-hover:scale-[1.03]" />
+              <Image src="/diorama-3d/og.jpg" alt="노면표시재와 직물시트 품목이 실제 크기로 놓인 3D 동네" fill sizes="(min-width: 1024px) 660px, (min-resolution: 2.5dppx) 70vw, 100vw" className="object-cover transition duration-700 ease-out group-hover:scale-[1.03]" />
             </a>
             <div className="lg:col-span-5">
               <h3 className="text-ink text-2xl font-extrabold leading-snug tracking-tight">

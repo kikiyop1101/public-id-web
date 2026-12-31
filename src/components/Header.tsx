@@ -14,7 +14,9 @@ const SearchDialog = dynamic(() => import("@/components/SearchDialog"), { ssr: f
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   // 홈 첫 화면(밤의 광장, [data-over="dark"]) 위에 있는 동안은 바탕이 비치고 글이 희다(2026-12-31). 메뉴를 열면 흰 머리로 돌아온다.
-  const home = usePathname() === "/";
+  // 버셀이 홈을 10분마다 다시 구울 때는 주소를 "/index"로 준다 — "/"만 보면 다시 구운 판의 머리가 흰 바탕으로 나갔다(2026-12-31, 배포 직후엔 멀쩡해 못 봤다).
+  const path = usePathname();
+  const home = path === "/" || path === "/index";
   const [past, setPast] = useState(false);
   const [open, setOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -33,7 +35,7 @@ export default function Header() {
     const onScroll = () => {
       setScrolled(window.scrollY > 8);
       const dark = document.querySelector('[data-over="dark"]');
-      setPast(!dark || dark.getBoundingClientRect().bottom < 69);
+      setPast(!!dark && dark.getBoundingClientRect().bottom < 69);
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });

@@ -288,7 +288,7 @@ export default function SafetyGameClient({ initialScene }: { initialScene?: stri
     return (
       <div>
         <div className="grid gap-5 md:grid-cols-3">
-          {SCENES.map((s) => (
+          {SCENES.map((s, i) => (
             <button
               key={s.id}
               type="button"
@@ -306,7 +306,8 @@ export default function SafetyGameClient({ initialScene }: { initialScene?: stri
                   alt=""
                   width={640}
                   height={357}
-                  loading="lazy"
+                  loading={i ? "lazy" : "eager"}
+                  fetchPriority={i ? "auto" : "high"}
                   decoding="async"
                   className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03] motion-reduce:transition-none"
                 />

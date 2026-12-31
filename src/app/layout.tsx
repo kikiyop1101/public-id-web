@@ -4,6 +4,8 @@ import "./globals.css";
 // 프리텐다드 공식 다이나믹 서브셋(92분할) — 페이지에 쓰인 유니코드 조각만 로드.
 // 근거: 2026-08-26 PSI 실측에서 단일 2MB 가변 woff2가 모바일 LCP를 14.5s로 만들었음.
 import "./pretendard-dynamic.css";
+// 우리 쪽들이 실제로 쓰는 글자 두 묶음 — 92조각보다 뒤에 둬야 이쪽이 먼저 쓰인다(2026-12-31, scripts/font-core.py)
+import "./pretendard-core.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Assistant from "@/components/Assistant";

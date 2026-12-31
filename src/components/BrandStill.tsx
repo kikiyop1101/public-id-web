@@ -27,7 +27,7 @@ export default function BrandStill() {
               src={`/design/still-${s.key}.webp`}
               alt={i === on ? `${s.label}의 색과 무늬로 맞춘 명함·제안서·배너·안내판·직물시트·바닥 표시·홈페이지` : ""}
               fill
-              priority={i === 0}
+              priority={i === 0} fetchPriority={i === 0 ? "high" : "auto"}
               sizes="(min-width: 1024px) 100vw, 180vw"
               className={cn(
                 "object-cover object-[100%_30%] transition-opacity duration-700 ease-out motion-reduce:transition-none",

@@ -25,7 +25,7 @@ export default function WebtoonPage() {
       <BreadcrumbLd trail={[{ name: "웹툰 — 우산 도둑", path: "/webtoon" }]} />
       {/* 첫 컷 preload는 클라이언트 <link> 컴포넌트로만(2026-09-18). React가 셸의 non-lazy <img>를 자동 preload 힌트로 만들면
           GNB 프리페치를 타고 홈·/os 문서에도 실려 "preloaded but not used" 경고가 났다 — 아래 <img>는 <picture>로 감싸 자동 힌트를 끈다. */}
-      <PreloadImage href="/webtoon/umbrella/01.webp" />
+      <PreloadImage href="/webtoon/umbrella/01.webp" fetchPriority="high" />
       {/* 2026-12-04 첫 화면에서 왜 회사 홈페이지에 웹툰이 있는지 읽히게(디자인 구독 견본) — 다음 화가 없어 '1화'는 뺐다 */}
       <PageHero
         eyebrow="디자인 구독 웹툰"

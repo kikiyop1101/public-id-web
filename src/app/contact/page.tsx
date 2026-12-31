@@ -32,7 +32,17 @@ export default function ContactPage() {
         eyebrow="상담·견적"
         title="상담·견적 문의"
         description="제품·시공 견적, 디자인 구독, 우리회사OS 구축까지 편하게 문의해 주세요. 영업일 기준 빠르게 답변드리겠습니다."
-      />
+      >
+        {/* 휴대폰은 연락처 표가 신청서 아래(화면 두 장 밑)라 바로 걸 수 있는 버튼을 앞에도 둔다(2026-12-31) */}
+        <div className="mt-7 flex flex-wrap gap-3 lg:hidden">
+          <a href={`tel:${site.tel.replace(/[^0-9+]/g, "")}`} className="inline-flex h-12 items-center rounded-full bg-teal-700 px-6 text-[15px] font-semibold text-white">
+            전화하기
+          </a>
+          <a href={site.kakao} target="_blank" rel="noopener noreferrer" className="inline-flex h-12 items-center rounded-full border border-line bg-white px-6 text-[15px] font-semibold text-ink">
+            카카오톡 상담
+          </a>
+        </div>
+      </PageHero>
 
       <section className="py-20 sm:py-28">
         <Container className="grid gap-12 lg:grid-cols-12 lg:gap-16">

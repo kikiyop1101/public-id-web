@@ -197,7 +197,7 @@ export default async function BlogPostPage({
       </time>
 
       <span className="relative mt-8 block aspect-[4/3] overflow-hidden rounded-xl bg-cloud">
-        <Image src={coverOf(post)} unoptimized={coverAsIs(post)} alt="" fill priority sizes="(min-width: 768px) 728px, 100vw" className="object-cover" />
+        <Image src={coverOf(post)} unoptimized={coverAsIs(post)} alt="" fill priority fetchPriority="high" sizes="(min-width: 768px) 728px, (min-resolution: 2.5dppx) 70vw, 100vw" className="object-cover" />
       </span>
 
       <div className="mt-10 text-[17px] leading-[1.8] text-ink">{renderBody(post.body, post.title)}</div>

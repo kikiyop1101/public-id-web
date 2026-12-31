@@ -113,7 +113,7 @@ export default function CredibilityPage() {
           <div className="mt-12 grid gap-10 sm:mt-14 md:grid-cols-2">
             {restPairs.map((p) => (
               <div key={p.name} id={p.name} className="scroll-mt-24">
-                <BeforeAfter before={p.before} after={p.after} alt={p.title} sizes="(min-width: 768px) 560px, 100vw" className="aspect-[3/2]" />
+                <BeforeAfter before={p.before} after={p.after} alt={p.title} sizes="(min-width: 768px) 560px, (min-resolution: 2.5dppx) 70vw, 100vw" className="aspect-[3/2]" />
                 <h3 className="mt-5 text-lg font-bold text-ink">{p.title}</h3>
                 <p className="mt-1.5 leading-relaxed text-ink-soft">{p.desc}</p>
                 <Made id={p.made} />
@@ -142,7 +142,7 @@ export default function CredibilityPage() {
                         src={p.src}
                         alt={`${p.place} — ${p.what}`}
                         fill
-                        sizes={`(min-width: 1024px) ${TALL.has(i) ? 680 : 390}px, ${wide ? "100vw" : "64vw"}`}
+                        sizes={`(min-width: 1024px) ${TALL.has(i) ? 680 : 390}px, ${wide ? "(min-resolution: 2.5dppx) 70vw, 100vw" : "64vw"}`}
                         className="object-cover transition duration-700 ease-out group-hover:scale-[1.03]"
                       />
                     </div>

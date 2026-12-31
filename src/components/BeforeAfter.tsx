@@ -10,7 +10,7 @@ export default function BeforeAfter({
   before,
   after,
   alt,
-  sizes = "(min-width: 1024px) 800px, 100vw",
+  sizes = "(min-width: 1024px) 800px, (min-resolution: 2.5dppx) 70vw, 100vw",
   rest = 46,
   className = "",
 }: {

@@ -164,7 +164,7 @@ export default function FestivalPage() {
             >
               <figure className={i % 2 === 1 ? 'lg:order-last' : ''}>
                 <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-cloud">
-                  <Image src={p.img} alt={p.alt} fill sizes="(min-width: 1024px) 560px, 100vw" className="object-cover" />
+                  <Image src={p.img} alt={p.alt} fill sizes="(min-width: 1024px) 560px, (min-resolution: 2.5dppx) 70vw, 100vw" className="object-cover" />
                 </div>
               </figure>
               <div>
@@ -205,7 +205,7 @@ export default function FestivalPage() {
                     src={scene.src}
                     alt={`${scene.title} — ${scene.desc}`}
                     fill
-                    sizes="(min-width: 1024px) 660px, (min-width: 640px) 50vw, 100vw"
+                    sizes="(min-width: 1024px) 660px, (min-width: 640px) 50vw, (min-resolution: 2.5dppx) 70vw, 100vw"
                     className="object-cover"
                   />
                 </div>
@@ -253,7 +253,7 @@ export default function FestivalPage() {
                 alt="보행교 바닥에 가위바위보 놀이 그래픽과 흰 선을 손으로 눌러 붙이는 모습"
                 width={1160}
                 height={656}
-                sizes="(min-width: 1024px) 560px, 100vw"
+                sizes="(min-width: 1024px) 560px, (min-resolution: 2.5dppx) 70vw, 100vw"
                 className="w-full rounded-2xl"
               />
               <figcaption className="mt-3 text-sm text-ink-soft">축제가 열리기 전, 보행교 바닥 놀이터를 붙이는 날</figcaption>

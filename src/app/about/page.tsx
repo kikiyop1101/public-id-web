@@ -212,7 +212,7 @@ export default function AboutPage() {
                 src="/work/cases/place-curb.webp"
                 alt="어린이보호구역 연석을 따라 붙인 주정차 금지 노면표시"
                 fill
-                sizes="(min-width:1024px) 568px, 100vw"
+                sizes="(min-width:1024px) 568px, (min-resolution: 2.5dppx) 70vw, 100vw"
                 className="object-cover"
               />
             </div>
@@ -269,7 +269,7 @@ export default function AboutPage() {
               <Reveal as="li" key={w.title} delay={(i % 2) * 80}>
                 <Link href={w.href} className="group block">
                   <div className="relative aspect-[16/10] overflow-hidden rounded-2xl border border-line bg-cloud">
-                    <Image src={w.img} alt={w.alt} fill sizes="(min-width:1200px) 556px, (min-width:640px) 50vw, 100vw" className="object-cover" />
+                    <Image src={w.img} alt={w.alt} fill sizes="(min-width:1200px) 556px, (min-width:640px) 50vw, (min-resolution: 2.5dppx) 70vw, 100vw" className="object-cover" />
                     {w.tag && (
                       <span className="absolute left-3 top-3 rounded-full bg-white/90 px-2.5 py-1 text-[11px] font-semibold text-teal-700">
                         {w.tag}
@@ -312,7 +312,7 @@ export default function AboutPage() {
                 src="/os/layer1-sheet.webp"
                 alt="우리회사OS 회사 기록을 한곳에 모은 화면(예시 데이터)"
                 fill
-                sizes="(min-width:640px) 560px, 100vw"
+                sizes="(min-width:640px) 560px, (min-resolution: 2.5dppx) 70vw, 100vw"
                 className="object-cover object-left-top"
               />
             </span>

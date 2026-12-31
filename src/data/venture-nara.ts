@@ -32,7 +32,7 @@ export const FACTS = {
   round: "2026년 11월",
   total: "81개사 106개 상품",
   ours: "2개 상품 · 32개 모델",
-  period: "2026.12 ~ 2032.11",
+  period: "2026.12.9 ~ 2032.12.8",
   category: "기타 아이디어상품",
 };
 

@@ -5,6 +5,7 @@
 // 사실은 정본(BRAND_CONSTANTS) 준수. 본문은 플레인 텍스트(마크다운 굵게 없음). "### "로 시작하는 문단은 소제목으로 렌더.
 import data from "@/content/news.json";
 import { PRODUCTS, type Product } from "@/lib/products";
+import { thisYear } from "@/lib/year";
 
 export type NewsItem = {
   slug: string;
@@ -27,11 +28,20 @@ export type NewsItem = {
 
 export type NewsPhoto = { src: string; w: number; h: number; caption: string; after: number; screen?: boolean }; // screen = 시공 현장이 아닌 화면·결과물 그림
 
-export const news: NewsItem[] = (data as NewsItem[]).filter((n) => !n.hidden);
+// 화면에 날짜를 내지 않아, 해가 바뀌면 지난 글의 '올해·내년'이 틀린 말이 된다 — 그때부터 쓴 해로 바꿔 보여 준다(2026-12-31). 원문(JSON)은 그대로.
+function datedWords(n: NewsItem): NewsItem {
+  const y = Number(n.datePublished?.slice(0, 4));
+  if (!y || y >= thisYear()) return n;
+  const fix = (s: string) =>
+    s.replace(/(올해|내년|지난해|작년)(는|를|가|와)?/g, (_, w: string, p = "") => `${y + (w === "올해" ? 0 : w === "내년" ? 1 : -1)}년${{ 는: "은", 를: "을", 가: "이", 와: "과" }[p as string] ?? ""}`).replace(/(?<!년 )연말까지/g, `${y}년 말까지`);
+  return { ...n, title: fix(n.title), subtitle: fix(n.subtitle), summary: fix(n.summary), body: n.body.map(fix) };
+}
+
+export const news: NewsItem[] = (data as NewsItem[]).filter((n) => !n.hidden).map(datedWords);
 
 /** 홈 첫 화면 '새 소식' 한 줄 — 기한이 남은 고정 글, 없으면 맨 앞 글. 소식을 올릴 때마다(주 3회) 다시 빌드되며 정해진다. */
 export const headline: NewsItem | undefined =
-  news.find((n) => n.pinUntil && n.pinUntil >= new Date().toISOString().slice(0, 10)) ?? news[0];
+  news.find((n) => n.pinUntil && n.pinUntil >= new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10)) ?? news[0];
 
 export function getNews(slug: string): NewsItem | undefined {
   return news.find((n) => n.slug === slug);

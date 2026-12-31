@@ -36,7 +36,7 @@ export default function ProductSection({
                 before="/work/cases/ba-bollard-before.webp"
                 after="/work/cases/ba-bollard-after.webp"
                 alt="초등학교 정문 앞 볼라드"
-                sizes="(min-width: 1024px) 660px, 100vw"
+                sizes="(min-width: 1024px) 660px, (min-resolution: 2.5dppx) 70vw, 100vw"
                 className="aspect-[3/2]"
               />
             ) : (
@@ -45,7 +45,7 @@ export default function ProductSection({
                   src={product.hero.src}
                   alt={`${product.name} — ${product.hero.alt}`}
                   fill
-                  sizes="(min-width: 1024px) 660px, 100vw"
+                  sizes="(min-width: 1024px) 660px, (min-resolution: 2.5dppx) 70vw, 100vw"
                   className="object-cover"
                 />
               </div>
