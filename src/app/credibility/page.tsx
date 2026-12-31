@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import type { CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { pageMeta } from "@/lib/seo";
@@ -9,6 +10,7 @@ import Reveal from "@/components/Reveal";
 import BeforeAfter from "@/components/BeforeAfter";
 import BreadcrumbLd from "@/components/BreadcrumbLd";
 import ProposalLink from "@/components/ProposalLink";
+import SwipeRow from "@/components/SwipeRow";
 import { beforeAfter, certShots, clients, credentialGroups, credibility as c, crewShots, documents, placeShots, requestDocs } from "@/lib/credibility";
 import { PRODUCTS, type Product } from "@/lib/products";
 
@@ -22,6 +24,9 @@ export const metadata: Metadata = pageMeta({
   markdown: true,
   images: [{ url: "/og/credibility.jpg", alt: "초등학교 앞 볼라드에 노란 직물시트를 감싸 붙이는 퍼블릭아이디 작업자의 손" }],
 });
+
+// 붙이는 사람들 — 두 장을 더하면 본문 폭에 딱 맞는다(사진 비율에 가깝게 나눈 몫)
+const CREW_W = [0.53, 0.47, 0.57, 0.43];
 
 // 장소 사진 격자 — 데스크톱은 줄마다 폭이 다르고(7:5 · 4:4:4 · 5:7 · 4:4:4), 휴대폰은 큰 사진 하나 뒤에 작은 사진 둘
 const SPAN = [
@@ -160,14 +165,14 @@ export default function CredibilityPage() {
         <Container>
           <h2 className="max-w-xl text-3xl font-extrabold leading-[1.2] tracking-tight sm:text-4xl">붙이는 일까지 저희가 갑니다</h2>
         </Container>
-        <div tabIndex={0} role="region" aria-label="시공하는 모습 사진" className="film mt-10 flex snap-x gap-4 overflow-x-auto px-5 pb-3 sm:gap-5 sm:px-8 lg:px-[max(2rem,calc(50vw-568px))]">
-          {crewShots.map((s) => (
-            <figure key={s.src} className="shrink-0 snap-center">
-              <Image src={s.src} alt={s.alt} width={s.w} height={s.h} sizes="(min-width: 640px) 620px, 80vw" className="h-[250px] w-auto max-w-none rounded-xl object-cover sm:h-[430px]" />
+        <SwipeRow dark label="시공하는 모습 사진" className="mt-10">
+          {crewShots.map((s, i) => (
+            <figure key={s.src} style={{ "--w": CREW_W[i % 4] } as CSSProperties} className="shrink-0 snap-center sm:w-[calc((100%-20px)*var(--w))] sm:snap-start">
+              <Image src={s.src} alt={s.alt} width={s.w} height={s.h} sizes="(min-width: 640px) 620px, 80vw" className="h-[250px] w-auto max-w-none rounded-xl object-cover sm:h-[430px] sm:w-full" />
               <figcaption className="mt-3.5 text-[17px] text-white/85">{s.cap}</figcaption>
             </figure>
           ))}
-        </div>
+        </SwipeRow>
       </section>
 
       {/* 누구와 — 비중 막대 하나에 이름을 이어 붙였다 */}
