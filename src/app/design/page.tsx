@@ -85,7 +85,7 @@ export default function DesignPage() {
             <Place className="lg:col-span-4 lg:row-span-2" ratio="aspect-[2/3] lg:aspect-auto lg:h-[662px]" src="/design/at-crew.webp" alt="등에 퍼블릭아이디 로고가 있는 조끼를 입고 안내판을 붙이는 작업자" sizes="(min-width: 1024px) 380px, 50vw" name="시공 조끼" />
             <Place className="order-3 col-span-2 lg:order-none lg:col-span-4" ratio="aspect-[4/3] lg:aspect-auto lg:h-[298px]" src="/work/cases/goods-exhibit.webp" alt="퍼블릭아이디 로고가 크게 인쇄된 탁자 위에 놓인 타이벡 가방과 파우치" sizes="(min-width: 1024px) 480px, 110vw" name="전시 탁자와 굿즈" />
             <Place className="lg:col-span-4 lg:row-span-2" ratio="aspect-[2/3] lg:aspect-auto lg:h-[662px]" src="/design/at-short.webp" alt="위쪽에 퍼블릭아이디 로고와 같은 글꼴을 쓴 유튜브 쇼츠 화면" sizes="(min-width: 1024px) 400px, 50vw" name="유튜브 쇼츠" />
-            <Place className="order-4 col-span-2 lg:order-none lg:col-span-4" ratio="aspect-[16/10] lg:aspect-auto lg:h-[298px]" src="/design/at-home-2.webp" alt="밤의 광장에 빛으로 선 아치가 있는 퍼블릭아이디 홈페이지 첫 화면" sizes="(min-width: 1024px) 480px, 110vw" name="홈페이지" top />
+            <Place className="order-4 col-span-2 lg:order-none lg:col-span-4" ratio="aspect-[16/10] lg:aspect-auto lg:h-[298px]" src="/design/at-home-3.webp" alt="밤의 광장에 빛으로 선 아치가 있는 퍼블릭아이디 홈페이지 첫 화면" sizes="(min-width: 1024px) 480px, 110vw" name="홈페이지" top />
           </ul>
           <div className="mt-8 overflow-hidden rounded-xl bg-navy lg:mt-10">
             <div className="grid items-end gap-8 pt-10 lg:grid-cols-12 lg:pt-12">

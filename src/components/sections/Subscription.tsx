@@ -44,7 +44,7 @@ export default function Subscription() {
 
           <ul className="mt-12 grid grid-cols-2 gap-x-4 gap-y-9 lg:grid-cols-12 lg:gap-x-5 lg:gap-y-12">
             <Item className="col-span-2 lg:col-span-7" title="홈페이지 제작" desc="디자인 시스템과 구독으로 받는 마스코트·로고·템플릿으로 홈페이지까지 만들어 드립니다.">
-              <Image src="/design/at-home-2.webp" alt="퍼블릭아이디 홈페이지 첫 화면" fill sizes="(min-width: 1024px) 680px, (min-resolution: 2.5dppx) 70vw, 100vw" className="object-cover object-left-top" />
+              <Image src="/design/at-home-3.webp" alt="퍼블릭아이디 홈페이지 첫 화면" fill sizes="(min-width: 1024px) 680px, (min-resolution: 2.5dppx) 70vw, 100vw" className="object-cover object-left-top" />
             </Item>
             <Item className="col-span-2 lg:col-span-5" title="전용 마스코트" desc="우리 회사만의 캐릭터를 만들어 어디에나 씁니다.">
               <Image src="/mascot/pui-wave.png" alt="손을 흔드는 퍼블릭아이디 마스코트 퍼이" fill sizes="(min-width: 1024px) 480px, (min-resolution: 2.5dppx) 70vw, 100vw" className="object-cover object-[50%_20%]" />

@@ -27,7 +27,9 @@ async function image(src: string, w: number, pick: (r: number, g: number, b: num
 const alpha = (_r: number, _g: number, _b: number, a: number) => a, dark = (r: number, g: number, b: number) => Math.max(0, Math.min(255, (205 - (r * 0.3 + g * 0.59 + b * 0.11)) * 2.2));
 
 export async function masksOf() {
-  await document.fonts.load(`800 120px ${FONT}`, Object.values(WORDS).flat().join("")).catch(() => {});
+  // fonts.load()는 범위가 겹치는 조각까지 다 받아 와서(약 260KB) 한 번 그려 보고 실제로 쓰는 파일만 기다린다(2026-12-31)
+  for (const t of Object.values(WORDS).flat()) draw(t, 8, 800);
+  await new Promise((r) => setTimeout(r, 50)); await document.fonts.ready;
   return async (id: string): Promise<Record<string, Mask>> => {
     const out: Record<string, Mask> = {}; for (const t of WORDS[id as SceneId] ?? []) out[t] = draw(t, 110, 800);
     const more: [string, Promise<Mask>][] = [];
