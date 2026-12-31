@@ -17,7 +17,7 @@ export const metadata: Metadata = pageMeta({
   path: '/blog',
 })
 
-export const dynamic = 'force-dynamic'
+export const revalidate = 600 // 새 글은 관리자 저장 때 바로, 밖에서 넣은 글은 10분 안에
 
 export default async function BlogPage() {
   const posts = await getPublishedPosts()

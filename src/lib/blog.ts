@@ -1,4 +1,4 @@
-import { createClient } from '@/lib/supabase/server'
+import { createPublicClient } from '@/lib/supabase/server'
 import { boolOr, isRaw, parseRow, parseRows, text, textOrNull } from '@/lib/rows'
 
 export type BlogListItem = {
@@ -58,7 +58,7 @@ export const coverAsIs = (p: BlogListItem): boolean => /^https?:/.test(coverOf(p
 
 // 게시된 자체 블로그 글 목록(최신순). RLS로 published=true만 반환.
 export async function getPublishedPosts(): Promise<BlogListItem[]> {
-  const supabase = await createClient()
+  const supabase = createPublicClient()
   const result = await supabase
     .from('blog_posts')
     .select('slug, title, cover_image, created_at')
@@ -69,7 +69,7 @@ export async function getPublishedPosts(): Promise<BlogListItem[]> {
 
 // slug로 글 하나. 없거나 미게시면 null.
 export async function getPostBySlug(slug: string): Promise<BlogPost | null> {
-  const supabase = await createClient()
+  const supabase = createPublicClient()
   const result = await supabase
     .from('blog_posts')
     .select('slug, title, cover_image, created_at, body')

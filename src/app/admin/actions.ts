@@ -52,6 +52,7 @@ export async function deleteBlogPost(id: string): Promise<void> {
   await admin.from('blog_posts').delete().eq('id', id)
   revalidatePath('/admin')
   revalidatePath('/blog')
+  revalidatePath('/blog/[slug]', 'page')
   revalidatePath('/sitemap.xml') // 사이트맵은 1시간 ISR — 글이 바뀌면 바로 다시 만든다
 }
 
@@ -218,6 +219,7 @@ export async function createBlogPost(_prev: BlogState, formData: FormData): Prom
 
   revalidatePath('/admin')
   revalidatePath('/blog')
+  revalidatePath('/blog/[slug]', 'page')
   revalidatePath('/sitemap.xml')
   return { ok: true }
 }

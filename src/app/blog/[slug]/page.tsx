@@ -9,7 +9,9 @@ import { coverAsIs, coverOf, getPostBySlug } from '@/lib/blog'
 import BreadcrumbLd from '@/components/BreadcrumbLd'
 import Button from '@/components/Button'
 
-export const dynamic = 'force-dynamic'
+export const revalidate = 600
+// 빈 목록 = 처음 열릴 때 그려 두고 10분마다 새로 본다
+export const generateStaticParams = async () => []
 
 // 본문은 플레인 텍스트다. 유튜브 주소만 있는 줄은 파사드 영상으로, 그 밖의 http(s) 주소는 링크로 바꾼다.
 const YOUTUBE_LINE =

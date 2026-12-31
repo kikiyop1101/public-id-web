@@ -20,6 +20,7 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   // 2026-12-23 블로그 대표 그림(원본 최대 2MB)을 줄여 보낸다 — 우리 Supabase 저장소의 blog 폴더만
   images: {
+    minimumCacheTTL: 2678400, // 31일 — 블로그 그림은 올릴 때마다 새 주소라 오래 두어도 된다(12-31, 4시간마다 다시 줄이던 것)
     remotePatterns: [
       { protocol: "https", hostname: "loosvurlqfiyiiskkopp.supabase.co", pathname: "/storage/v1/object/public/blog/**" },
     ],

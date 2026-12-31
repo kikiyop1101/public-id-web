@@ -17,7 +17,7 @@ export const metadata: Metadata = pageMeta({
   path: '/safety-report',
 })
 
-export const dynamic = 'force-dynamic'
+export const revalidate = 600 // 제보를 승인하면 관리자 화면이 바로 새로 그린다
 
 export default async function SafetyReportPage() {
   const supabase = createAdminClient()
