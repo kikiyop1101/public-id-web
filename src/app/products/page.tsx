@@ -202,7 +202,7 @@ export default function ProductsPage() {
                       fill
                       priority={i < 2}
                       fetchPriority={i < 2 ? 'high' : 'auto'}
-                      sizes="(min-width: 1024px) 215px, (min-width: 640px) 30vw, 44vw"
+                      sizes="(min-width: 1024px) 215px, (min-width: 640px) 30vw, (min-resolution: 2.5dppx) 31vw, 44vw"
                       className="object-cover transition duration-700 ease-out group-hover:scale-[1.04]"
                     />
                   </span>

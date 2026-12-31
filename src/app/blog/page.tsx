@@ -58,7 +58,7 @@ export default async function BlogPage() {
                       alt=""
                       fill
                       priority={i === 0} fetchPriority={i === 0 ? 'high' : 'auto'}
-                      sizes={i === 0 ? '(min-width: 1024px) 760px, (min-resolution: 2.5dppx) 70vw, 100vw' : '(min-width: 1024px) 380px, (min-width: 640px) 50vw, 180px'}
+                      sizes={i === 0 ? '(min-width: 1024px) 760px, (min-resolution: 2.5dppx) 54vw, 100vw' : '(min-width: 1024px) 380px, (min-width: 640px) 50vw, 180px'}
                       className="object-cover transition duration-700 ease-out group-hover:scale-[1.03]"
                     />
                   </span>
