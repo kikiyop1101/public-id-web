@@ -109,5 +109,8 @@
   .big { transform: none; }
   .arrive { position: relative; inset: auto; min-height: 78svh; opacity: 1; background: linear-gradient(to top, rgb(2 12 17 / 0.94), rgb(2 12 17 / 0.5)), url("/light/film-still.webp") 50% 50% / cover; }
   .spare { display: none; }
+  /* 붙잡지 않으므로 내려도 글·장면 고르기가 흐려지거나 숨지 않는다 */
+  .say, .tabs, .scene::after { opacity: 1; }
+  .hero[data-in] :is(.say, .tabs, .grab) { visibility: visible; }
 }
 @media (prefers-reduced-motion: reduce) and (max-aspect-ratio: 17/20) { .say { top: calc(100svh - 128px); } .tabs { top: calc(100svh - 108px); } }

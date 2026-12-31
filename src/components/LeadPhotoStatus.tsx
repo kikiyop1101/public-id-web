@@ -33,7 +33,11 @@ export default function LeadPhotoStatus({ files, lead }: LeadPhotos) {
     setLeft(rest)
     for (const i of targets) {
       const sent = await send(id, i + 1, files[i])
-      if (sent === null) break // 회선이 멈췄으면 남은 사진도 1분씩 기다리지 않고 바로 알린다
+      if (sent === null) {
+        // 회선이 멈췄으면 남은 사진도 1분씩 기다리지 않고 바로 알린다. 걸린 사진은 맨 뒤로 — 다시 보낼 때 뒤 사진이 막히지 않게
+        setLeft([...rest.filter((k) => k !== i), i])
+        break
+      }
       if (!sent) continue
       rest = rest.filter((k) => k !== i)
       setLeft(rest)

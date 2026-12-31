@@ -7,7 +7,7 @@ const load = () => (pui ??= fetch("/light/pui.bin").then((r) => { if (!r.ok) thr
   const [D, V, I] = new Uint32Array(b, 0, 3); let at = 12; const i2 = (n: number) => { const a = new Int16Array(b, at, n); at += n * 2; return a; };
   const d = i2(D * 3), v = i2(V * 3), i = new Uint16Array(b, at, I * 3); at += I * 6; const i1 = (n: number) => { const a = new Int8Array(b, at, n); at += n; return a; }, dn = i1(D * 3), vn = i1(V * 3);
   const dq = new Uint8Array(b, at, D); at += D; return { d, v, i, dn, vn, dq, vq: new Uint8Array(b, at, V) };
-}));
+}).catch((e) => { pui = null; throw e; }));
 
 /** 색 번호마다의 빛: 흰 배, 청록 몸, 노란 부리와 발, 눈, 빨강, 연두 */
 const COAT = [[TONE.pale, 0.62], [TONE.teal, 1.5], [TONE.yellow, 1.35], [TONE.deep, 0], [TONE.coral, 1.5], [TONE.lime, 1.3]] as const, SKIN = [[TONE.pale, 0.44], [TONE.teal, 0.42], [TONE.yellow, 0.62]] as const;

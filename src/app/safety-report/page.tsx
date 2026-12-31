@@ -27,6 +27,8 @@ export default async function SafetyReportPage() {
     .eq('status', 'approved')
     .order('created_at', { ascending: false })
     .limit(200)
+  // 조회 실패를 빈 목록으로 구우면 10분 동안 모두에게 빈 화면이 나간다 — 던지면 앞서 구운 화면이 남는다
+  if (result.error) throw new Error(`reports 조회 실패: ${result.error.message}`)
   const reports = parseRows('reports', result, parseReportRow)
 
   // 노란 핀 = 우리 시공 사례. 시설대장 시트(정본)를 그대로 읽어 오픈 첫날부터 지도를 채운다.
@@ -51,7 +53,7 @@ export default async function SafetyReportPage() {
     })),
   ]
 
-  // 스토리 카드: 사진 있는 승인 건(시공 사례 우선) 최대 6건, 서명 URL 1시간
+  // 스토리 카드: 사진 있는 승인 건(시공 사례 우선) 최대 6건, 서명 URL 30일(구운 화면은 방문이 뜸하면 오래 남는다)
   const storySource = reports
     .toSorted((a, b) => (a.kind === 'showcase' ? -1 : 0) - (b.kind === 'showcase' ? -1 : 0))
     .filter((report) => report.photos.length > 0)
@@ -60,7 +62,7 @@ export default async function SafetyReportPage() {
     storySource.map(async (report) => {
       const { data: signed } = await supabase.storage
         .from('reports')
-        .createSignedUrl(report.photos[0], 3600)
+        .createSignedUrl(report.photos[0], 2592000)
       return { report, photoUrl: signed?.signedUrl ?? null }
     }),
   )

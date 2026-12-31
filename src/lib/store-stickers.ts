@@ -11,7 +11,7 @@ export const STICKERS = [
   { no: 9749442088, name: '계단주의', place: '계단 앞', img: 'a01-a' },
   { no: 9754458767, name: '미끄럼주의', place: '화장실과 수영장', img: 'a03-b' },
   { no: 9775600410, name: '추락주의', place: '옥상과 난간', img: 'a05-c' },
-  { no: 9794214949, name: '신발은 신발장에', place: '현관과 학원 입구', img: 'a09-b' },
+  { no: 9794214949, name: '신발은 신발장에', place: '현관과 학원 입구', img: 'a09-c' },
   { no: 9754314969, name: '뛰지마시오', place: '학교 복도', img: 'a02-a' },
   { no: 9795338664, name: '금연구역', place: '건물 앞과 주차장', img: 'a10-a' },
   { no: 9973822214, name: '지게차 작업주의', place: '창고와 공장', img: 'a15-b' },

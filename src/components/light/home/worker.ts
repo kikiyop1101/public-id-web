@@ -11,7 +11,7 @@ import { studio } from "./studio";
 const BUILD: Record<string, (ink: Ink, m: Order["masks"]) => void | Promise<void>> = { plaza, road, fabric, studio, goods, safety, os };
 
 let line = Promise.resolve();
-self.onmessage = ({ data }: MessageEvent<Order>) => { line = line.then(() => make(data)); };
+self.onmessage = ({ data }: MessageEvent<Order>) => { line = line.then(() => make(data).catch(() => make(data))).catch((e) => console.warn(data.id, e)); }; // 한 장면이 실패해도(한 번 더 해 보고) 뒤 장면은 짓는다
 async function make({ id, dots, masks }: Order) {
   const ink = new Ink(rng(id.length * 7919 + 11)), r = ink.r;
   await BUILD[id](ink, masks);

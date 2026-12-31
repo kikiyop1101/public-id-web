@@ -64,6 +64,8 @@ export async function getPublishedPosts(): Promise<BlogListItem[]> {
     .select('slug, title, cover_image, created_at')
     .eq('published', true)
     .order('created_at', { ascending: false })
+  // 실패를 빈 목록·404로 구우면 10분 동안 그대로 나간다 — 던지면 앞서 구운 화면이 남는다
+  if (result.error) throw new Error(`blog_posts 조회 실패: ${result.error.message}`)
   return parseRows('blog_posts', result, parseBlogListItem)
 }
 
@@ -76,5 +78,6 @@ export async function getPostBySlug(slug: string): Promise<BlogPost | null> {
     .eq('slug', slug)
     .eq('published', true)
     .single()
+  if (result.error && result.error.code !== 'PGRST116') throw new Error(`blog_posts 조회 실패: ${result.error.message}`)
   return parseRow('blog_posts', result, parseBlogPost)
 }

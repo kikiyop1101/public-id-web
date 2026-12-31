@@ -26,25 +26,26 @@ const ORDER = SCENES.map((s) => s.id);
  */
 export default function LightHero({ news, count }: { news: { slug: string; title: string } | null; count: { clients: number; projects: number; public: number } }) {
   const [id, setId] = useState<SceneId>(ORDER[0]), [auto, setAuto] = useState(true), [state, setState] = useState<"wait" | "on" | "off">("wait");
-  const root = useRef<HTMLElement>(null), canvas = useRef<HTMLCanvasElement>(null), light = useRef<Light>(null), grip = useRef<{ x: number; y: number } | null>(null), now = SCENES.find((s) => s.id === id)!;
+  const root = useRef<HTMLElement>(null), canvas = useRef<HTMLCanvasElement>(null), light = useRef<Light>(null), grip = useRef<{ x: number; y: number } | null>(null), picked = useRef<SceneId | null>(null), now = SCENES.find((s) => s.id === id)!;
 
   useEffect(() => mount(canvas.current!, {
     plans: PLANS, order: ORDER, back: "plaza", masks: masksOf,
     worker: () => new Worker(new URL("./worker.ts", import.meta.url), { type: "module" }),
     stand: async (...a) => (await import("./stand")).standGate(...a),
-    onScene: (x) => setId(x as SceneId), onReady: (l) => { light.current = l; setState("on"); }, onFail: () => { light.current = null; setId(ORDER[0]); setState("off"); },
+    // 3D가 준비되기 전에 고른 장면은 준비되면 그리로 간다
+    onScene: (x) => setId(light.current ? (x as SceneId) : (picked.current ?? (x as SceneId))), onReady: (l) => { light.current = l; setState("on"); if (picked.current) l.go(picked.current); }, onFail: () => { light.current = null; setId(ORDER[0]); setState("off"); },
   }), []);
 
   // 내린 만큼(0~1)을 화면과 카메라에 함께 준다
   useEffect(() => {
     const el = root.current!; let ask = 0;
-    const read = () => { ask = 0; const r = el.getBoundingClientRect(), room = r.height - innerHeight, p = room > 40 ? Math.min(1, Math.max(0, -r.top / room)) : 0; el.style.setProperty("--p", p.toFixed(4)); el.toggleAttribute("data-in", p > 0.5); document.body.toggleAttribute("data-first", p < 0.45 && r.bottom > 0); light.current?.pass(Math.min(1, p / 0.72)); };
+    const read = () => { ask = 0; const r = el.getBoundingClientRect(), room = r.height - innerHeight, p = room > 40 ? Math.min(1, Math.max(0, -r.top / room)) : 0; el.style.setProperty("--p", p.toFixed(4)); el.toggleAttribute("data-in", p > 0.5); document.body.toggleAttribute("data-first", p < 0.45 && r.bottom > 0); if (!matchMedia("(prefers-reduced-motion: reduce)").matches) light.current?.pass(Math.min(1, p / 0.72)); };
     const on = () => { ask ||= requestAnimationFrame(read); };
     read(); addEventListener("scroll", on, { passive: true }); addEventListener("resize", on); return () => { document.body.removeAttribute("data-first"); cancelAnimationFrame(ask); removeEventListener("scroll", on); removeEventListener("resize", on); };
   }, [state]);
 
   const go = useCallback((to: SceneId) => { setId(to); light.current?.go(to); }, []);
-  const pick = (to: SceneId) => { setAuto(false); light.current?.hold(false); go(to); };
+  const pick = (to: SceneId) => { picked.current = to; setAuto(false); light.current?.hold(false); go(to); };
 
   return (
     <section ref={root} className={css.hero} data-over="dark" data-state={state}>
