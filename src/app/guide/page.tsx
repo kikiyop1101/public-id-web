@@ -87,11 +87,11 @@ const videoJsonLd = {
   "@type": "VideoObject",
   name: "친환경 그래픽 노면표시재 부착 방법 (전체 과정)",
   description:
-    "인쇄된 점착식 노면 그래픽 시트를 바닥에 부착하는 표준 시공 절차. 바닥 조건·온도 확인부터 위치 선정·청소·부착·밀착 4단계와 동절기 시공까지 3분 40초에 담았습니다.",
+    "인쇄된 점착식 노면 그래픽 시트를 바닥에 부착하는 표준 시공 절차. 바닥 조건·온도 확인부터 위치 선정·청소·부착·밀착 4단계와 동절기 시공까지 3분 33초에 담았습니다.",
   contentUrl: "https://www.public-id.co.kr/guide/attach-guide.mp4",
   thumbnailUrl: "https://www.public-id.co.kr/guide/attach-guide-poster.jpg",
   uploadDate: "2026-08-20T00:00:00+09:00",
-  duration: "PT3M40S",
+  duration: "PT3M33S",
   publisher: { "@id": "https://www.public-id.co.kr/#organization" },
 };
 
@@ -150,7 +150,7 @@ export default function GuidePage() {
                   부착 과정 전체 보기
                 </h2>
                 <p className="mt-3 leading-relaxed text-ink-soft">
-                  바닥 조건과 온도 확인부터 기본 4단계, 동절기 시공까지 3분 40초에 담았습니다.
+                  바닥 조건과 온도 확인부터 기본 4단계, 동절기 시공까지 3분 33초에 담았습니다.
                   현장 담당자·시공팀에게 링크로 그대로 전달하실 수 있습니다.
                 </p>
                 <div className="mt-8">
