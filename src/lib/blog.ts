@@ -65,7 +65,8 @@ export async function getPublishedPosts(): Promise<BlogListItem[]> {
     .eq('published', true)
     .order('created_at', { ascending: false })
   // 실패를 빈 목록·404로 구우면 10분 동안 그대로 나간다 — 던지면 앞서 구운 화면이 남는다
-  if (result.error) throw new Error(`blog_posts 조회 실패: ${result.error.message}`)
+  // 빌드 때는 앞서 구운 화면이 없어 던지면 배포 전체가 멈춘다 — 빈 목록으로 두고 10분 뒤 다시 읽는다
+  if (result.error && process.env.NEXT_PHASE !== 'phase-production-build') throw new Error(`blog_posts 조회 실패: ${result.error.message}`)
   return parseRows('blog_posts', result, parseBlogListItem)
 }
 

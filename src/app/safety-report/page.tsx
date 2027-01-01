@@ -28,7 +28,8 @@ export default async function SafetyReportPage() {
     .order('created_at', { ascending: false })
     .limit(200)
   // 조회 실패를 빈 목록으로 구우면 10분 동안 모두에게 빈 화면이 나간다 — 던지면 앞서 구운 화면이 남는다
-  if (result.error) throw new Error(`reports 조회 실패: ${result.error.message}`)
+  // (빌드 때는 앞선 화면이 없어 던지면 배포 전체가 멈추므로 빈 목록으로 둔다)
+  if (result.error && process.env.NEXT_PHASE !== 'phase-production-build') throw new Error(`reports 조회 실패: ${result.error.message}`)
   const reports = parseRows('reports', result, parseReportRow)
 
   // 노란 핀 = 우리 시공 사례. 시설대장 시트(정본)를 그대로 읽어 오픈 첫날부터 지도를 채운다.
@@ -53,19 +54,12 @@ export default async function SafetyReportPage() {
     })),
   ]
 
-  // 스토리 카드: 사진 있는 승인 건(시공 사례 우선) 최대 6건, 서명 URL 30일(구운 화면은 방문이 뜸하면 오래 남는다)
-  const storySource = reports
+  // 스토리 카드: 사진 있는 승인 건(시공 사례 우선) 최대 6건. 사진 주소는 열 때마다 승인 여부를 다시 본다(photo/[id])
+  const stories = reports
     .toSorted((a, b) => (a.kind === 'showcase' ? -1 : 0) - (b.kind === 'showcase' ? -1 : 0))
     .filter((report) => report.photos.length > 0)
     .slice(0, 6)
-  const stories = await Promise.all(
-    storySource.map(async (report) => {
-      const { data: signed } = await supabase.storage
-        .from('reports')
-        .createSignedUrl(report.photos[0], 2592000)
-      return { report, photoUrl: signed?.signedUrl ?? null }
-    }),
-  )
+    .map((report) => ({ report, photoUrl: `/safety-report/photo/${report.id}` }))
 
   const heroImage = getCardImage('친환경그래픽노면표시재-노란발자국')
 
@@ -205,15 +199,14 @@ export default async function SafetyReportPage() {
                   key={report.id}
                   className="border-line overflow-hidden rounded-2xl border bg-white shadow-sm"
                 >
-                  {photoUrl && (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
-                      src={photoUrl}
-                      alt={`${report.kind === 'showcase' ? '개선·시공 사례' : '시민 제보'} 현장 사진${report.public_label ? ` — ${report.public_label}` : ''}`}
-                      className="h-44 w-full object-cover"
-                      loading="lazy"
-                    />
-                  )}
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={photoUrl}
+                    alt={`${report.kind === 'showcase' ? '개선·시공 사례' : '시민 제보'} 현장 사진${report.public_label ? ` — ${report.public_label}` : ''}`}
+                    className="h-44 w-full object-cover"
+                    loading="lazy"
+                  />
+
                   <div className="p-5">
                     <p className="text-teal-700 text-xs font-semibold">
                       {report.kind === 'showcase' ? '개선·시공 사례' : '시민 제보'}

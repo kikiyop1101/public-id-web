@@ -40,7 +40,7 @@ export function mount(el: HTMLCanvasElement, kit: Kit): () => void {
     worker = kit.worker();
     const first = want && want in kit.plans ? want : kit.order[0], rest = kit.order.filter((x) => x !== first);
     worker.onerror = (e) => { console.warn(e.message); if (left) fail(); };
-    worker.onmessage = ({ data }: MessageEvent<Made>) => { if (gone) return; s.add(data); if (left > 1 && --left === 1) s.warm().then(() => { if (gone) return; left = 0; kit.onReady(light); run(); }); };
+    worker.onmessage = ({ data }: MessageEvent<Made | { id: string; failed: true }>) => { if (gone) return; if ("failed" in data) { if (data.id === kit.back || data.id === first) fail(); return; } s.add(data); if (left > 1 && --left === 1) s.warm().then(() => { if (gone) return; left = 0; kit.onReady(light); run(); }); };
     const masks = await kit.masks(); if (gone) return;
     const ask = async (id: string) => { const m = await masks(id); if (!gone) worker!.postMessage({ id, dots: id === kit.back ? 0 : count, masks: m } satisfies Order); };
     for (const id of [kit.back, first, ...rest]) await ask(id);
