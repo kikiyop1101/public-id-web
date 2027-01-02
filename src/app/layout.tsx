@@ -80,9 +80,14 @@ export const metadata: Metadata = {
 // 끌 때 화면 1/3 지점의 요소가 제자리에 있도록 스크롤을 직접 보정한다(크롬 스크롤 앵커링은 content-visibility 해제를 보정하지 않았다).
 const CV_BOOT = `(function(){try{var n=performance.getEntriesByType("navigation")[0];if(location.hash||(n&&n.type!=="navigate"))return;var d=document.documentElement;d.setAttribute("data-cv-boot","");var h=history,P=h.pushState,R=h.replaceState;function keep(f){var el=document.elementFromPoint(innerWidth/2,innerHeight/3),y0=el&&el!==d&&el!==document.body?el.getBoundingClientRect().top:null;f();if(y0!==null){var dy=el.getBoundingClientRect().top-y0;if(dy)scrollTo({top:scrollY+dy,behavior:"instant"})}}function off(){keep(function(){d.removeAttribute("data-cv-boot")});removeEventListener("popstate",off);removeEventListener("hashchange",off);document.removeEventListener("click",c,true);if(h.pushState===p)h.pushState=P;if(h.replaceState===r)h.replaceState=R}function c(e){var a=e.target&&e.target.closest&&e.target.closest("a[href]");if(a)off()}function w(f){return function(s,t,u){if(u!=null&&String(u).indexOf("#")>-1)off();return f.apply(this,arguments)}}var p=w(P),r=w(R);h.pushState=p;h.replaceState=r;addEventListener("popstate",off);addEventListener("hashchange",off);document.addEventListener("click",c,true);addEventListener("load",function(){(document.fonts&&document.fonts.ready||Promise.resolve()).then(function(){var I=window.requestIdleCallback||function(f){setTimeout(f,60)},L=[].slice.call(document.querySelectorAll(".cv-defer"));(function step(){I(function(){if(!d.hasAttribute("data-cv-boot"))return;var x=L.shift();if(!x)return off();keep(function(){x.style.contentVisibility="visible"});step()},{timeout:2000})})()})})}catch(e){}})();`;
 
-// 92조각 글꼴 목록(56KB)은 화면을 막지 않게 다 뜬 뒤에 부른다. 맨 앞에 넣어야 같은 글자면 core가 이긴다(순서를 바꾸면 쪽마다 평균 410KB를 다시 받는다).
+// 92조각 글꼴 목록(56KB)은 끼우는 순간 쪽 전체 글자를 다시 배치한다(느린 휴대폰 0.2~0.4초, 2027-01-02). 그래서 필요할 때만 부른다 —
+// 쪽에 묶음 밖 글자가 있거나(새 소식의 드문 글자), 손님이 글을 적기 시작하거나, 안전관리 지도처럼 이름을 나중에 받아 오는 쪽.
+// 맨 앞에 넣어야 같은 글자면 core가 이긴다(순서를 바꾸면 쪽마다 평균 410KB를 다시 받는다).
 const REST_CSS = "/fonts/pretendard-dynamic/list-1.3.9.css";
-const REST_FONT = `addEventListener("load",function(){setTimeout(function(){var l=document.createElement("link");l.rel="stylesheet";l.href="${REST_CSS}";document.head.prepend(l)},0)})`;
+const REST_FONT = `(function(){var d=document,on=0;function put(){if(on)return;on=1;var l=d.createElement("link");l.rel="stylesheet";l.href="${REST_CSS}";d.head.prepend(l)}
+function rare(){var r="";d.fonts.forEach(function(f){if(/Pretendard/.test(f.family))r+=f.unicodeRange.replace(/U\\+([0-9a-f]+)(?:-([0-9a-f]+))?,? */gi,function(_,a,b){return"\\\\u{"+a+"}"+(b?"-\\\\u{"+b+"}":"")})});return new RegExp("(?!["+r+"])[\\u3200-\\u33ff\\uac00-\\ud7a3]","u").test(d.body.textContent)}
+addEventListener("focusin",function(e){if(/^(INPUT|TEXTAREA)$/.test(e.target.tagName))put()});
+addEventListener("load",function(){setTimeout(function(){if(/^\\/safety-map/.test(location.pathname)||rare())put()},0)})})()`;
 
 // 다음 쪽 미리 그려 두기(2027-01-02, 크롬·엣지·삼성 인터넷·사파리 27.3) — 링크에 손이 가거나 눈앞에 머물면 브라우저가 최대 두 쪽을 뒤에서 그려 두고, 누르면 바로 바꿔 보인다.
 // 데이터 절약·배터리 절약·램이 적은 기기에서는 브라우저가 스스로 끈다. 방문 집계와 3D는 정말 열 때 시작한다(lib/when-shown.ts).
