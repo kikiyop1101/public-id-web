@@ -93,14 +93,19 @@ export default function MapSearch({
   }, [q]);
 
   const key = q.toLowerCase().replace(/\s/g, "");
-  const ours: Hit[] = !key
-    ? []
-    : facilities
-        .filter((f) => `${f.name}${f.address}${f.client}`.toLowerCase().replace(/\s/g, "").includes(key))
-        .slice(0, 4)
-        .map((f) => ({ kind: "facility", id: f.id, label: f.name, sub: `${f.type} · ${f.address}` }));
+  // 이름이 맞는 우리 시설 → 카카오가 찾은 곳(카카오 순서 그대로) → 주소·발주처로만 걸린 우리 시설.
+  // "세종특별자치시청"을 찾으면 발주처가 세종시인 시설이 아니라 시청이 먼저다
+  const ours = (by: (f: Facility) => string): Hit[] =>
+    !key
+      ? []
+      : facilities
+          .filter((f) => by(f).toLowerCase().replace(/\s/g, "").includes(key))
+          .slice(0, 4)
+          .map((f) => ({ kind: "facility", id: f.id, label: f.name, sub: `${f.type} · ${f.address}` }));
+  const named = ours((f) => f.name);
+  const near = ours((f) => (f.name.replace(/\s/g, "").toLowerCase().includes(key) ? "" : `${f.address}${f.client}`));
   const done = places.q === q;
-  const hits = [...ours, ...(done ? places.hits : [])].slice(0, 9);
+  const hits = [...named, ...(done ? places.hits.slice(0, 7) : []), ...near];
 
   const pick = (h: Hit) => {
     setOpen(false);
@@ -108,13 +113,13 @@ export default function MapSearch({
     if (h.kind === "facility") onFacility(h.id);
     else onPlace({ lat: h.lat, lng: h.lng, label: h.label, sub: h.sub });
   };
-  // 답이 오기 전에 엔터를 치면 답을 기다렸다가 첫 번째로 간다
+  // 엔터 = 화살표로 고른 줄, 안 골랐으면 첫 줄. 답이 오기 전이면 기다렸다가 첫 번째로 간다
   const submit = async () => {
-    if (hits[on]) return pick(hits[on]);
+    if (hits[on] && (done || on > 0 || named.length)) return pick(hits[on]);
     if (q.length < 2) return;
     const h = await findPlaces(q).catch(() => [] as Hit[]);
     setPlaces({ q, hits: h });
-    if (h[0]) pick(h[0]);
+    if (h[0] ?? near[0]) pick(h[0] ?? near[0]);
     else setOpen(true);
   };
 
@@ -172,8 +177,8 @@ export default function MapSearch({
                 type="button"
                 onMouseDown={(e) => e.preventDefault()}
                 onClick={() => pick(h)}
-                onMouseEnter={() => setOn(i)}
-                className={`block w-full rounded-xl px-3.5 py-2.5 text-left ${i === on ? "bg-teal-100/60" : ""}`}
+                // 마우스가 올라간 줄은 색만 바꾼다. 목록이 마우스 밑에 펼쳐져도 엔터가 그 줄로 가지 않게(2027-01-02)
+                className={`block w-full rounded-xl px-3.5 py-2.5 text-left hover:bg-paper ${i === on ? "bg-teal-100/60 hover:bg-teal-100/60" : ""}`}
               >
                 <span className="block truncate text-[15px] font-semibold text-ink">
                   {h.label}
