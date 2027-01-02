@@ -78,6 +78,19 @@ const nextConfig: NextConfig = {
           { key: "Content-Security-Policy", value: "frame-ancestors 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" },
         ],
       },
+      // 2027-01-02 안전관리지도 탭 위쪽 3D(public/safety-map-3d)를 같은 사이트 iframe으로 — /office 와 같은 방식.
+      {
+        source: "/safety-map-3d/:path*",
+        headers: [
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+          { key: "Content-Security-Policy", value: "frame-ancestors 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" },
+        ],
+      },
+      // 도시 자료(5MB)는 폴더 이름이 내용 도장이라 바뀌면 주소가 바뀐다 — 한 번 받은 것은 다시 받지 않는다
+      {
+        source: "/safety-map-3d/d/:path*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
+      },
       // 2026-12-21 토스페이먼츠 결제(/os/pay·success·fail) — 결제창(iframe)이 Payment Request를 쓸 수 있게 이 경로만 payment를 연다(전역은 payment=()).
       {
         source: "/os/pay/:path*",

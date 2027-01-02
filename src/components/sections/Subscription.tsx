@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import Container from "@/components/Container";
 import Button from "@/components/Button";
+import { SAFETY_CARE } from "@/lib/subscribe";
 
 // /subscribe 본문 — 두 구독. 2026-12-23 아이콘 목록이 든 긴 상자 둘 → 받는 것을 그림으로 보여 주는 두 구역.
 // 디자인 시스템 설명·색 바꾸기 체험은 /design 한 곳에 둔다(2026-12-04 정리). 구독 값은 아래 플랜(Pricing)이 정본이다.
@@ -21,6 +22,7 @@ const safetyFeatures = [
   { title: "노란볼라드", desc: "새로 세우지 않고, 있던 볼라드에 노란 직물시트를 감싸 눈에 잘 띄게 합니다." },
   { title: "정기 점검 · 교체", desc: "마모와 손상을 주기적으로 살피고 유지보수합니다." },
   { title: "안전 디자인 제안", desc: "CPTED와 길찾기 안내처럼 현장에 맞는 공공디자인을 제안합니다." },
+  { title: "3D 안전관리 지도", desc: "제작·설치·시공을 함께 맡기시면 담당 구역 가로세로 4km 한 곳을 걸어 다니는 3D 지도로 만들어 드립니다. 도시 전체는 협의합니다." },
 ];
 
 const safetyPrices = [
@@ -95,6 +97,11 @@ export default function Subscription() {
             <p className="mt-4 max-w-lg text-lg leading-relaxed text-white/80">
               노면표시와 안전표지를 시공부터 정기 관리까지 한 번에 맡으세요. 관공서와 학교, 비영리단체에 권합니다.
             </p>
+            <div className="mt-8">
+              <p className="text-sm text-white/70">안전시설관리 구독 1년</p>
+              <p className="num mt-1 text-[32px] font-extrabold leading-tight tracking-tight sm:text-[40px]">{SAFETY_CARE.price}</p>
+              <p className="mt-2 text-[15px] text-white/75">{SAFETY_CARE.terms}</p>
+            </div>
             <ul className="mt-9 divide-y divide-white/15 border-y border-white/15">
               {safetyFeatures.map((f) => (
                 <li key={f.title} className="py-4 sm:grid sm:grid-cols-[170px_1fr] sm:gap-6">
@@ -103,7 +110,8 @@ export default function Subscription() {
                 </li>
               ))}
             </ul>
-            <dl className="mt-9 grid gap-x-10 gap-y-5 sm:grid-cols-2">
+            <h3 className="mt-9 font-bold">제품 값(구독과 따로)</h3>
+            <dl className="mt-4 grid gap-x-10 gap-y-5 sm:grid-cols-2">
               {safetyPrices.map((p) => (
                 <div key={p.k}>
                   <dt className="text-sm text-white/70">{p.k}</dt>
@@ -112,12 +120,15 @@ export default function Subscription() {
               ))}
             </dl>
             <p className="mt-6 text-sm leading-relaxed text-white/70">
-              부가세 포함 기준가이고 현장 실측·시공비는 별도입니다. 구독하시면 시공 후 1년 동안 정기 점검과 보수를 맡습니다. 지자체 우선구매도 가능합니다.
+              제품 값은 부가세 포함 기준가이고 현장 실측·시공비는 별도입니다. 구독하시면 시공 후 1년 동안 정기 점검과 보수를 맡습니다. 지자체 우선구매도 가능합니다.
             </p>
-            <div className="mt-9">
+            <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-3">
               <Button href={`/contact?msg=${encodeURIComponent("[안전시설관리 구독 문의] ")}`} variant="light">
                 안전시설관리 구독 문의
               </Button>
+              <Link href="/safety-map" className="link-underline inline-flex min-h-11 items-center font-semibold text-white">
+                세종 3D 지도 걸어 보기
+              </Link>
             </div>
           </div>
         </Container>

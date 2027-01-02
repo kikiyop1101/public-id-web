@@ -19,7 +19,7 @@ import { answers, getAnswer } from "@/lib/answers";
 import { searchSite } from "@/lib/site-search";
 import { QUOTE_FAQ, UNIT, won } from "@/lib/estimate";
 import { beforeAfter, clients, credentialGroups, credibility, documents, placeShots, requestDocs } from "@/lib/credibility";
-import { SUBSCRIBE_FAQ, SUBSCRIBE_PLANS } from "@/lib/subscribe";
+import { SUBSCRIBE_FAQ, SAFETY_CARE, SUBSCRIBE_PLANS } from "@/lib/subscribe";
 import { FESTIVAL_PROCESS, FESTIVAL_PRODUCTS } from "@/lib/festival";
 import { ALL_ITEMS, FACTS, PRODUCTS as VN_PRODUCTS, VENTURE_NARA_URL, vnOrderUrl, vnPrice } from "@/data/venture-nara";
 
@@ -203,6 +203,11 @@ function mdSubscribe(): string {
 ## 디자인 구독 요금
 
 ${plans}
+
+## 안전시설관리 구독 요금
+
+- ${SAFETY_CARE.price}(${SAFETY_CARE.terms}). 시공 후 1년 동안 정기 점검과 보수를 맡습니다. 제품 값은 따로입니다.
+- 3D 안전관리 지도: ${SAFETY_CARE.map} 세종 행정중심복합도시 지도 ${url("/safety-map")}
 
 ${faqMd(SUBSCRIBE_FAQ)}
 `;

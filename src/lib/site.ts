@@ -70,6 +70,7 @@ export const site = {
       children: [
         { label: "디자인 구독", href: "/subscribe" },
         { label: "디자인 시스템", href: "/design" },
+        { label: "안전시설관리 구독", href: "/subscribe#safety" }, // 2027-01-02 대표 "400만원으로 해 놓은 거 … 못 찾겠네" — 값이 있는 자리로 한 번에
         { label: "안전관리 지도", href: "/safety-map" },
       ],
     },
@@ -123,6 +124,7 @@ export const site = {
       links: [
         { label: "디자인 구독", href: "/subscribe" },
         { label: "디자인 시스템", href: "/design" },
+        { label: "안전시설관리 구독", href: "/subscribe#safety" }, // 2027-01-02 대표 "400만원으로 해 놓은 거 … 못 찾겠네" — 값이 있는 자리로 한 번에
         { label: "안전관리 지도", href: "/safety-map" },
         { label: "우리회사OS (AI 업무 시스템)", href: "/os" },
         { label: "견적시스템 써 보기", href: "/os/demo" },

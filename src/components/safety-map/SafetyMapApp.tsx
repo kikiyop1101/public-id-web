@@ -1,6 +1,9 @@
 "use client";
-import { useEffect, useMemo, useState, type ReactNode } from "react";
-import KakaoMap from "./KakaoMap";
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import KakaoMap, { type View3d } from "./KakaoMap";
+import Map3D, { type Map3DHandle } from "./Map3D";
+import MapSearch from "./MapSearch";
+import { in3d, type Spot } from "@/lib/map3d";
 import { geocodeAddresses } from "@/lib/geocode";
 import {
   type Facility,
@@ -67,6 +70,14 @@ export default function SafetyMapApp({ token }: { token?: string }) {
   const [q, setQ] = useState("");
   const [selectedId, setSelectedId] = useState<string | null>(null);
 
+  // 위 3D와 아래 카카오 지도는 따로 두고, 고른 자리 하나로 함께 움직인다(대표 01-02)
+  const map3d = useRef<Map3DHandle>(null);
+  const lower = useRef<HTMLDivElement>(null);
+  const [near, setNear] = useState(false); // 아래 지도는 그 근처까지 내려오거나 찾기 시작할 때 부른다
+  const [spot, setSpot] = useState<Spot | null>(null);
+  const [view, setView] = useState<View3d | null>(null);
+  const [away, setAway] = useState(false);
+
   // 클라이언트 마운트 시점의 현재 시각. 서버에선 null(스켈레톤)로 두어 hydration
   // 불일치를 피하므로, 마운트 후 1회 setState 하는 것은 의도된 패턴이다.
   // eslint-disable-next-line react-hooks/set-state-in-effect
@@ -89,17 +100,34 @@ export default function SafetyMapApp({ token }: { token?: string }) {
   }, [token]);
 
   useEffect(() => {
-    if (!raw || raw.length === 0) return;
+    if (near || !lower.current) return;
+    const io = new IntersectionObserver(([e]) => e.isIntersecting && setNear(true), {
+      rootMargin: "250px",
+    });
+    io.observe(lower.current);
+    return () => io.disconnect();
+  }, [near, raw, now]); // 자리 표시 칸이 진짜 지도 칸으로 바뀌면 새 칸을 다시 지켜본다
+
+  useEffect(() => {
+    if (!raw || raw.length === 0 || !near) return;
     let cancelled = false;
     geocodeAddresses(raw.map((f) => f.address))
       .then((c) => {
-        if (!cancelled) setCoords(c);
+        if (cancelled) return;
+        setCoords(c);
+        // 배치가 아직 없는 새 자리도 3D에 핀이 서도록 주소 좌표를 건넨다
+        map3d.current?.send({
+          t: "coords",
+          at: Object.fromEntries(
+            raw.flatMap((f) => (c[f.address.trim()] ? [[f.address, c[f.address.trim()]]] : [])),
+          ),
+        });
       })
       .catch(() => {});
     return () => {
       cancelled = true;
     };
-  }, [raw]);
+  }, [raw, near]);
 
   const facilities: Facility[] = useMemo(
     () =>
@@ -120,15 +148,39 @@ export default function SafetyMapApp({ token }: { token?: string }) {
   );
 
   const base = useMemo(() => {
-    const needle = q.trim().toLowerCase();
-    return facilities.filter(
+    const L = facilities.filter(
       (f) =>
         (typeF === "all" || f.type === typeF) &&
-        (clientF === "all" || f.client === clientF) &&
-        (!needle ||
-          `${f.name}${f.address}${f.client}`.toLowerCase().includes(needle)),
+        (clientF === "all" || f.client === clientF),
     );
+    // 찾는 말이 우리 시설과 맞으면 목록도 좁힌다. 주소·상호를 찾는 중이면(맞는 시설 없음) 목록은 그대로 둔다
+    const needle = q.toLowerCase().replace(/\s/g, "");
+    const hit = needle
+      ? L.filter((f) =>
+          `${f.name}${f.address}${f.client}`.toLowerCase().replace(/\s/g, "").includes(needle),
+        )
+      : L;
+    return hit.length ? hit : L;
   }, [facilities, typeF, clientF, q]);
+
+  // 종류·발주처·상태로 거른 것은 3D 핀에도 그대로
+  useEffect(() => {
+    if (!now || !facilities.length) return;
+    const all = typeF === "all" && clientF === "all" && statusF === "all";
+    map3d.current?.send({
+      t: "show",
+      ids: all
+        ? null
+        : facilities
+            .filter(
+              (f) =>
+                (typeF === "all" || f.type === typeF) &&
+                (clientF === "all" || f.client === clientF) &&
+                (statusF === "all" || statusOf(f, now) === statusF),
+            )
+            .map((f) => f.id),
+    });
+  }, [facilities, typeF, clientF, statusF, now]);
 
   const counts = useMemo(() => {
     const c = { total: base.length, planned: 0, installed: 0, managed: 0, ended: 0, demolished: 0 };
@@ -164,9 +216,78 @@ export default function SafetyMapApp({ token }: { token?: string }) {
     [facilities, selectedId],
   );
 
+  // 고르기 — 목록·아래 핀·찾기에서 고르면 3D가 따라가고, 3D에서 고르면 아래가 따라온다
+  const choose = useCallback(
+    (id: string) => {
+      const f = facilities.find((x) => x.id === id);
+      setSelectedId(id);
+      setSpot(null);
+      setNear(true);
+      const out = f?.lat != null && f.lng != null && !in3d(f.lat, f.lng);
+      setAway(out);
+      map3d.current?.send({ t: "select", id: out ? null : id });
+    },
+    [facilities],
+  );
+  const goPlace = useCallback((s: Spot) => {
+    setSelectedId(null);
+    setSpot(s);
+    setNear(true);
+    const ok = in3d(s.lat, s.lng);
+    setAway(!ok);
+    map3d.current?.send(ok ? { t: "goto", ...s } : { t: "select", id: null });
+  }, []);
+  const from3d = useCallback((id: string | null) => {
+    setSelectedId(id);
+    setSpot(null);
+    setAway(false);
+  }, []);
+  const open3d = () => {
+    map3d.current?.open(!window.matchMedia("(hover: hover) and (min-width: 821px)").matches);
+    document.getElementById("map3d")?.scrollIntoView({ behavior: "smooth", block: "center" });
+  };
+
+  // 발주처 전용 링크는 그 발주처 자리가 3D 안에 있을 때만 3D를 보인다
+  const has3d =
+    !token ||
+    facilities.some((f) =>
+      f.lat == null || f.lng == null ? /세종/.test(f.address) : in3d(f.lat, f.lng),
+    );
+
+  const head = (
+    <>
+      <MapSearch
+        facilities={facilities}
+        value={q}
+        onChange={(v) => {
+          setQ(v);
+          setNear(true);
+        }}
+        onFacility={choose}
+        onPlace={goPlace}
+      />
+      {has3d ? (
+        <div id="map3d" className="mt-3">
+          <Map3D
+            ref={map3d}
+            token={token}
+            away={away}
+            label={spot?.label ?? selected?.name}
+            onSelect={from3d}
+            onRange={(ok) => setAway(!ok)}
+            onMoved={setView}
+          />
+        </div>
+      ) : null}
+    </>
+  );
+
   if (!now || raw === null)
     return (
-      <div className="h-[520px] rounded-2xl border border-line bg-cloud" />
+      <div className="mx-auto w-full max-w-[1200px]">
+        {!token && head}
+        <div className="mt-5 h-[760px] rounded-2xl border border-line bg-cloud" />
+      </div>
     );
 
   if (token && scopedClient === null)
@@ -206,15 +327,17 @@ export default function SafetyMapApp({ token }: { token?: string }) {
         </div>
       )}
 
+      {head}
+
       {loadError && (
-        <div className="mb-4 rounded-xl border border-line bg-cloud px-4 py-3 text-sm text-ink-soft">
+        <div className="mt-4 rounded-xl border border-line bg-cloud px-4 py-3 text-sm text-ink-soft">
           시설 데이터를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.
         </div>
       )}
 
       {/* 0인 상태 칸은 숨긴다(빈 칸이 줄지어 보이지 않게, 2026-12-04 정리) — 남은 칸이 한 줄을 채운다.
           휴대폰도 3열(2026-12-05) — 2열이면 세 칸일 때 셋째 칸 옆이 비었다 */}
-      <div className="grid grid-cols-3 gap-3 lg:grid-cols-[repeat(auto-fit,minmax(150px,1fr))]">
+      <div className="mt-5 grid grid-cols-3 gap-3 lg:grid-cols-[repeat(auto-fit,minmax(150px,1fr))]">
         {kpis.filter((k) => k.key === "all" || k.value > 0).map((k) => {
           const isActive = statusF === k.key && k.key !== "all";
           return (
@@ -233,12 +356,12 @@ export default function SafetyMapApp({ token }: { token?: string }) {
         })}
       </div>
 
-      <div className="mt-4 flex flex-wrap items-center gap-2">
+      <div className="mt-4 grid grid-cols-3 gap-2 sm:flex sm:flex-wrap sm:items-center">
         <select
           value={typeF}
           onChange={(e) => setTypeF(e.target.value)}
           aria-label="시설 종류"
-          className="rounded-lg border border-line bg-white px-3 py-2 text-sm text-ink outline-none focus:border-teal focus:ring-2 focus:ring-teal/20"
+          className="h-11 min-w-0 rounded-lg border border-line bg-white px-3 text-sm text-ink outline-none focus:border-teal focus:ring-2 focus:ring-teal/20"
         >
           <option value="all">전체 종류</option>
           {types.map((t) => (
@@ -252,7 +375,7 @@ export default function SafetyMapApp({ token }: { token?: string }) {
             value={clientF}
             onChange={(e) => setClientF(e.target.value)}
             aria-label="발주처"
-            className="rounded-lg border border-line bg-white px-3 py-2 text-sm text-ink outline-none focus:border-teal focus:ring-2 focus:ring-teal/20"
+            className="h-11 min-w-0 rounded-lg border border-line bg-white px-3 text-sm text-ink outline-none focus:border-teal focus:ring-2 focus:ring-teal/20"
           >
             <option value="all">전체 발주처</option>
             {clients.map((c) => (
@@ -266,7 +389,7 @@ export default function SafetyMapApp({ token }: { token?: string }) {
           value={statusF}
           onChange={(e) => setStatusF(e.target.value as StatusFilter)}
           aria-label="관리 상태"
-          className="rounded-lg border border-line bg-white px-3 py-2 text-sm text-ink outline-none focus:border-teal focus:ring-2 focus:ring-teal/20"
+          className="h-11 min-w-0 rounded-lg border border-line bg-white px-3 text-sm text-ink outline-none focus:border-teal focus:ring-2 focus:ring-teal/20"
         >
           <option value="all">전체 상태</option>
           <option value="planned">설치 예정</option>
@@ -275,20 +398,13 @@ export default function SafetyMapApp({ token }: { token?: string }) {
           <option value="ended">관리 종료</option>
           <option value="demolished">철거 완료</option>
         </select>
-        <input
-          value={q}
-          onChange={(e) => setQ(e.target.value)}
-          placeholder="명칭·주소·발주처 검색"
-          aria-label="시설 검색(명칭·주소·발주처)"
-          className="min-w-[160px] flex-1 rounded-lg border border-line bg-white px-3 py-2 text-sm text-ink outline-none focus:border-teal focus:ring-2 focus:ring-teal/20"
-        />
       </div>
 
-      <div className="mt-4 flex flex-col gap-4 lg:grid lg:grid-cols-[360px_1fr]">
+      <div ref={lower} className="mt-4 flex flex-col gap-4 lg:grid lg:grid-cols-[360px_1fr]">
         <div className="order-2 flex max-h-[520px] flex-col overflow-hidden rounded-2xl border border-line lg:order-1">
           <div className="flex items-center justify-between border-b border-line px-4 py-2.5 text-xs text-ink-soft">
             <span>시설 목록 {filtered.length}</span>
-            {unmapped > 0 && <span>지도 미표시 {unmapped}</span>}
+            {unmapped > 0 && unmapped < filtered.length && <span>지도 미표시 {unmapped}</span>}
           </div>
           <div className="flex-1 overflow-y-auto">
             {filtered.length === 0 && (
@@ -308,7 +424,7 @@ export default function SafetyMapApp({ token }: { token?: string }) {
                 <button
                   key={f.id}
                   type="button"
-                  onClick={() => setSelectedId(f.id)}
+                  onClick={() => choose(f.id)}
                   className={`flex w-full items-center gap-3 border-b border-line px-4 py-3 text-left transition hover:bg-cloud ${isSel ? "bg-cloud" : ""}`}
                 >
                   <TypeIcon
@@ -339,12 +455,19 @@ export default function SafetyMapApp({ token }: { token?: string }) {
         </div>
 
         <div className="order-1 h-[360px] lg:order-2 lg:h-[520px]">
-          <KakaoMap
-            facilities={filtered}
-            selectedId={selectedId}
-            onSelect={setSelectedId}
-            now={now}
-          />
+          {near ? (
+            <KakaoMap
+              facilities={filtered}
+              selectedId={selectedId}
+              onSelect={choose}
+              now={now}
+              spot={spot}
+              view={view}
+              onPick={has3d ? goPlace : undefined}
+            />
+          ) : (
+            <div className="h-full rounded-2xl border border-line bg-cloud" />
+          )}
         </div>
       </div>
 
@@ -353,12 +476,19 @@ export default function SafetyMapApp({ token }: { token?: string }) {
           f={selected}
           now={now}
           onClose={() => setSelectedId(null)}
+          on3d={
+            has3d && selected.lat != null && selected.lng != null && in3d(selected.lat, selected.lng)
+              ? open3d
+              : undefined
+          }
         />
       )}
 
       <p className="mt-4 text-xs text-ink-soft">
         마커 색은 상태(설치 예정·설치 완료·관리중·관리 종료·철거 완료), 아이콘은 시설
         종류를 나타냅니다.
+        {has3d && " 위 3D의 핀도 같은 색을 씁니다."}
+        {view && " 지도의 파란 네모는 3D가 지금 보여 주는 가로세로 4km입니다."}
       </p>
     </div>
   );
@@ -368,17 +498,19 @@ function SelectedDetail({
   f,
   now,
   onClose,
+  on3d,
 }: {
   f: Facility;
   now: Date;
   onClose: () => void;
+  on3d?: () => void;
 }) {
   const st = statusOf(f, now);
   const me = maintenanceEnd(f);
 
   return (
     <div className="mt-4 overflow-hidden rounded-2xl border border-line bg-white">
-      <div className="grid gap-0 md:grid-cols-[260px_1fr]">
+      <div className={f.photo ? "grid gap-0 md:grid-cols-[260px_1fr]" : undefined}>
         {f.photo && (
           // eslint-disable-next-line @next/next/no-img-element
           <img
@@ -458,6 +590,15 @@ function SelectedDetail({
           ) : null}
 
           {f.note && <p className="mt-3 text-sm text-ink-soft">{f.note}</p>}
+          {on3d && (
+            <button
+              type="button"
+              onClick={on3d}
+              className="mt-4 h-11 rounded-full bg-teal-700 px-5 text-sm font-semibold text-white transition hover:bg-teal"
+            >
+              3D로 보기
+            </button>
+          )}
         </div>
       </div>
     </div>

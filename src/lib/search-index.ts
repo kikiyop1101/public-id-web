@@ -51,9 +51,10 @@ export const SEARCH_INDEX: SearchEntry[] = [
     keywords: j.pains.join(" "),
   })),
   // 구독
-  { label: "구독 서비스", href: "/subscribe", group: "구독 서비스", desc: "디자인 구독(홈페이지 제작 포함) · 안전 시설 관리 구독", keywords: "구독 정기 멤버십 디자인구독 홈페이지 홈페이지제작" },
+  { label: "구독 서비스", href: "/subscribe", group: "구독 서비스", desc: "디자인 구독(홈페이지 제작 포함) · 안전시설관리 구독", keywords: "구독 정기 멤버십 디자인구독 홈페이지 홈페이지제작" },
+  { label: "안전시설관리 구독", href: "/subscribe#safety", group: "구독 서비스", desc: "연 4,000,000원부터 · 시공 후 1년 정기 점검과 보수", keywords: "안전 시설 관리 구독 값 가격 요금 400만원 점검 보수 유지보수 노란발자국 노란볼라드" },
   { label: "디자인 시스템", href: "/design", group: "구독 서비스", desc: "색 하나 바꾸면 전부 바뀌는 정본 — 체험 데모·문서 전체", keywords: "마스코트 웹툰 로고 브랜드 디자인시스템 캐릭터 토큰 정본" },
-  { label: "안전관리 지도", href: "/safety-map", group: "구독 서비스", desc: "시공한 안전시설을 지도에서 한눈에 관리", keywords: "안전지도 시설관리 지도 관리구독 발주처" },
+  { label: "안전관리 지도", href: "/safety-map", group: "구독 서비스", desc: "세종을 3D로 걸어 보고 시공한 안전시설의 위치와 관리 상태 확인", keywords: "안전지도 시설관리 지도 관리구독 발주처 3D 세종 입체 전후" },
   { label: "안전 리포트 · 제보", href: "/safety-report", group: "체험·참여", desc: "노란발자국·노란볼라드 등 통학로 위험 지점 제보", keywords: "제보 신고 노란발자국 노란볼라드 통학로 스쿨존 안전리포트 캠페인" },
   { label: "노란발자국 캠페인 (게임)", href: "/campaign-game", group: "체험·참여", desc: "횡단보도 앞 인도에 노란발자국을 붙이고 가로등·볼라드를 직물시트로 꾸미는 3D 캠페인 체험", keywords: "게임 캠페인 노란발자국 노란볼라드 직물시트 고무망치 봉사 학교 기업 통학로 스쿨존 3D" },
   { label: "숨은 위험 찾기 (게임)", href: "/safety-game", group: "체험·참여", desc: "스쿨존·아파트·공장 장면에서 60초 안에 위험 8곳 찾기 — 안전 교육용", keywords: "게임 위험찾기 숨은그림 안전교육 스쿨존 통학로 아파트 공장 산업안전 놀이 퀴즈" },

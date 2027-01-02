@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="t/us-pin.webp"><title>세종 안전지도 | 퍼블릭아이디</title>
+<meta name="description" content="세종 행정중심복합도시를 3D로 걸어 보고, 안전시설을 놓은 전과 후를 그 자리에서 견줘 봅니다.">
+<meta name="theme-color" content="#ffffff">
+<link rel="preload" href="d/2745f693c1/land.bin" as="fetch" crossorigin><link rel="preload" href="d/2745f693c1/city.bin" as="fetch" crossorigin><link rel="preload" href="d/2745f693c1/ground.bin" as="fetch" crossorigin><link rel="preload" href="d/2745f693c1/marks.bin" as="fetch" crossorigin>
+<script>top===self&&location.replace('/safety-map'+location.hash);/embed/.test(location.search)?document.documentElement.classList.add('em'):location.hash.length<2&&document.documentElement.classList.add('ps')</script>
+<link rel="modulepreload" href="app.js">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="font.css" media="print" onload="this.media='all'">
+</head>
+<body>
+<canvas id="c" aria-label="세종 행정중심복합도시 3D 지도"></canvas>
+<div id="arch"></div>
+<div id="pins"></div>
+
+<div id="shots" hidden><img alt="설치 전 실제 사진"><img class="aft" alt="설치 후 실제 사진"></div>
+<div id="split" hidden>
+  <div class="bar"></div>
+  <button class="knob" aria-label="전과 후를 가르는 막대. 좌우로 끕니다"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.2 6.5 4 12l5.2 5.5M14.8 6.5 20 12l-5.2 5.5"/></svg></button>
+  <span class="tag before">전</span><span class="tag after">후</span>
+</div>
+
+<header id="top">
+  <a class="brand" href="https://www.public-id.co.kr" target="_blank" rel="noopener"><img src="t/logo.webp" alt="퍼블릭아이디" width="451" height="117"></a>
+  <h1>세종 안전지도</h1>
+</header>
+
+<form id="find" role="search" autocomplete="off">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+  <input id="q" type="search" placeholder="주소, 건물, 상호 찾기" aria-label="주소, 건물, 상호 찾기" enterkeyhint="search">
+  <div id="hits" role="listbox" hidden></div>
+</form>
+
+<nav id="tools" aria-label="지도 도구">
+  <button id="b-night" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M19.5 14.2A8 8 0 0 1 9.8 4.5a8 8 0 1 0 9.7 9.7Z"/></svg><span>밤</span></button>
+  <div id="sea" role="group" aria-label="계절"><button data-s="spring" aria-pressed="false">봄</button><button data-s="summer" aria-pressed="true">여름</button><button data-s="autumn" aria-pressed="false">가을</button><button data-s="winter" aria-pressed="false">겨울</button></div>
+  <button id="b-walk" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="13" cy="4.6" r="1.9"/><path d="m9.5 21 2.3-6.2-2.4-2.6.9-4.4 3.2.6 1.6 2.9 2.9 1M12 15l2.9 2.3L15.6 21M10.3 7.8 7 9.6l-.4 3.3"/></svg><span>걷기</span></button>
+  <button id="b-put" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span>놓아 보기</span></button>
+  <button id="b-list" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/></svg><span>시공 자리</span></button>
+  <button id="b-zone" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 3.5 5 6.2v5.3c0 4.3 2.9 7.3 7 9 4.1-1.7 7-4.7 7-9V6.2L12 3.5Z"/></svg><span>보호구역</span></button>
+</nav>
+
+<section id="card" hidden aria-live="polite"></section>
+
+<section id="tray" hidden>
+  <button class="x" aria-label="닫기"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <div class="kinds"></div>
+  <div class="edit" hidden>
+    <label>돌리기<input id="e-rot" type="range" min="0" max="360" step="1"></label>
+    <label>크기<input id="e-size" type="range" min="0.4" max="3" step="0.05"></label>
+    <div class="row"><label class="up">내 그림 넣기<input id="e-img" type="file" accept="image/*"></label><button id="e-del">지우기</button></div>
+  </div>
+  <p class="hint"></p>
+</section>
+
+<div id="stick" hidden><i></i></div>
+<p id="say" hidden></p>
+<button id="home" title="처음 자리로"><svg viewBox="0 0 24 24"><path d="M4 11.5 12 5l8 6.5M6.5 10v9h11v-9"/></svg></button>
+<small id="src">지도 © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> 기여자 · 공공데이터포털 · Copernicus DEM</small>
+
+<div id="inside" hidden><iframe title="퍼블릭아이디 사무실 401호" allow="fullscreen"></iframe><button id="out">밖으로 나가기</button></div>
+<div id="load"><img class="lg" src="t/logo.webp" alt="" width="451" height="117"><div class="meter"><i></i></div></div>
+<noscript>이 지도는 자바스크립트가 켜져 있어야 보입니다.</noscript>
+<script type="module" src="app.js"></script>
+</body>
+</html>
