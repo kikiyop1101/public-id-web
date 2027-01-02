@@ -101,11 +101,6 @@ const nextConfig: NextConfig = {
         source: "/shop/:path*",
         headers: [{ key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=*, usb=()" }],
       },
-      // 2027-01-02 자주 여는 쪽은 5분 안에 다시 열면 받아 둔 것을 바로 보인다(왕복 한 번을 줄임, 새로고침은 늘 새것). 크롬은 쪽에는 stale-while-revalidate를 쓰지 않는다
-      ...["/", "/:page(products|os|subscribe|safety-map|about|contact|quote|credibility|news|answers|guide)"].map((source) => ({
-        source,
-        headers: [{ key: "Cache-Control", value: "public, max-age=300" }, { key: "Age", value: "0" }],
-      })),
       // 2026-09-30 public 정적 자산 캐시 — 종전엔 전부 max-age=0(재방문마다 재검증).
       // 폰트는 파일이 바뀌지 않아 immutable, 이미지·영상은 파일명에 해시가 없어 1일(+7일 swr)만.
       // ⚠️ 경로가 아니라 확장자로만 거른다 — /os·/news·/products 같은 경로 패턴은 페이지(HTML)까지 캐시한다. PDF(/proposals)는 제외.
