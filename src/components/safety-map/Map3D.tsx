@@ -285,8 +285,8 @@ const Map3D = forwardRef<
               </button>
             </div>
             <p className="mt-2 leading-relaxed text-ink-soft">
-              안전시설관리 구독과 함께 제작·설치·시공을 맡기시는 곳에 담당 구역 가로세로 4km 한 곳을 이런 지도로
-              만들어 드립니다.
+              제작·설치·시공을 맡기시면 그 자리를 이런 지도에 담아 드립니다. 안전시설관리 구독은 담당 구역을, 시공만
+              맡기시면 시공한 건물 둘레를 담습니다.
             </p>
             <Link href="/subscribe#safety" className="mt-2 inline-block font-semibold text-teal-700 underline underline-offset-4">
               안전시설관리 구독 보기

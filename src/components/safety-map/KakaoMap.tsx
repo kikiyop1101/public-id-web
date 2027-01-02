@@ -210,7 +210,7 @@ export default function KakaoMap({
     return () => marks.forEach((m) => m.setMap(null));
   }, [markKey, ready]);
 
-  // 위 3D가 들고 있는 4km 네모
+  // 위 3D 화면에 지금 보이는 둘레
   const rect = useRef<any>(null);
   useEffect(() => {
     const kakao = kakaoRef.current;
