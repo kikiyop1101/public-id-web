@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { ANONYMOUS, loadTossPayments, type TossPaymentsWidgets } from "@tosspayments/tosspayments-sdk";
 import { FREE_SHIPPING_FROM, MAX_QTY, SHIPPING_FEE, missingBuyerFields, newOrderId, priceOrder } from "@/lib/pay-products";
 import { saveOrder } from "@/lib/save-order";

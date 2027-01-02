@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/Link";
 import Container from "@/components/Container";
 
 // 근거 섹션(2026-10-08) — 엑사 홈의 "BENCHMARKS"(탭 + 막대 + 출처 링크) 구조를 우리 사실로.

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import type { CSSProperties } from "react";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { pageMeta } from "@/lib/seo";
 import Container from "@/components/Container";
 import Button from "@/components/Button";

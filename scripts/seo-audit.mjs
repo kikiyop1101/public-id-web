@@ -12,18 +12,22 @@
 //  3. JSON-LD — 문법 오류, @context, 형식별 필수 칸, 빈 값("", null, [])
 //  4. 제목 ≤60자·설명 ≤160자, 빠진 제목·설명·canonical, 같은 제목·설명 중복
 //  4-1. 방문 기록 줄 — 따로 된 정적 쪽(써 보기·해부도·AI 노트·디오라마·디자인 문서)에 /track.js가 있는지(해부도는 볼트에서 다시 만들어 덮어쓴다)
+//  4-2. 무게 상한 — 쪽이 열릴 때 그림 말고 받는 양(HTML·스크립트·스타일·먼저 받는 글꼴, 압축 뒤)이 아래 WEIGHT_MAX를 넘는지
 //  5. llms-full.txt·/md — 마크다운 판 목록이 현재 쪽(우리회사OS 킷·소식·질문 답변)과 일치하는지, public/llms.txt 링크가 살아 있는지
 //
 // 외부 제출(IndexNow·서치콘솔)은 하지 않는다. 네트워크는 로컬 서버에만 붙는다.
 import { spawn, spawnSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
+import { gzipSync } from "node:zlib";
 import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SITE = "https://www.public-id.co.kr";
 const TITLE_MAX = 60;
 const DESC_MAX = 160;
+// 쪽 무게 상한 KB(gzip). 2027-01-02 속도 정리 때 잰 값에 한 뼘 얹었다 — 넘으면 올리기 전에 무엇이 늘었는지 먼저 본다
+const WEIGHT_MAX = { total: 280, script: 190 };
 
 // 사이트맵에 일부러 넣지 않는 쪽 — [경로 패턴, 이유]. 여기 없는데 사이트맵에도 없고 색인 대상이면 "빠짐"으로 잡는다.
 const SITEMAP_EXCLUDED = [
@@ -92,6 +96,20 @@ const attr = (tag, name) => {
   return m ? decode(m[1] ?? m[2]) : null;
 };
 const charLen = (s) => [...s].length;
+const sizes = new Map();
+const gz = (src) => {
+  const f = src.startsWith("/_next/static/") ? path.join(ROOT, ".next", src.slice(7)) : path.join(ROOT, "public", src);
+  if (!sizes.has(src)) sizes.set(src, !fs.existsSync(f) ? 0 : src.endsWith(".woff2") ? fs.statSync(f).size / 1024 : gzipSync(fs.readFileSync(f)).length / 1024);
+  return sizes.get(src);
+};
+/** 쪽이 열릴 때 받는 양(그림·3D·나중에 부르는 것 빼고) */
+function weigh(html) {
+  const tags = [...html.replace(/<noscript>[\s\S]*?<\/noscript>/g, "").matchAll(/<(script|link)\s[^>]*>/gi)].map((m) => m[0]);
+  const sum = (list) => [...new Set(list)].filter((u) => u?.startsWith("/")).reduce((n, u) => n + gz(u.split("?")[0]), 0);
+  const script = sum(tags.filter((t) => /^<script/i.test(t) && !/nomodule/i.test(t)).map((t) => attr(t, "src")));
+  const rest = sum(tags.filter((t) => /rel="stylesheet"|as="font"/i.test(t)).map((t) => attr(t, "href")));
+  return { script: Math.round(script), total: Math.round(script + rest + gzipSync(html).length / 1024) };
+}
 
 /** <head>만(본문 속 SVG <title> 등을 피하려고) */
 function headOf(html) {
@@ -122,6 +140,7 @@ function parsePage(html) {
     ld,
     hrefs,
     ids,
+    weight: weigh(html),
   };
 }
 
@@ -414,6 +433,11 @@ async function main() {
       if (disallows.some((d) => p.startsWith(d))) problems.push({ kind: "sitemap-disallowed", page: p, detail: "robots.txt Disallow에 걸림" });
     }
 
+    // 4-2. 무게 상한
+    const heavy = sitemap.map((p) => [p, pageInfo.get(p)?.weight]).filter(([, w]) => w).sort((a, b) => b[1].total - a[1].total);
+    for (const [p, w] of heavy)
+      if (!p.endsWith(".html") && (w.total > WEIGHT_MAX.total || w.script > WEIGHT_MAX.script)) problems.push({ kind: "weight", page: p, detail: `받는 양 ${w.total}KB(상한 ${WEIGHT_MAX.total}) · 스크립트 ${w.script}KB(상한 ${WEIGHT_MAX.script})` });
+
     // 5. llms-full.txt · /md
     const expectedMd = [
       "/",
@@ -474,6 +498,7 @@ async function main() {
       "meta-desc-long": `설명 ${DESC_MAX}자 초과`,
       "meta-title-dup": "제목 중복",
       "meta-desc-dup": "설명 중복",
+      weight: "쪽 무게 상한 초과",
       "md-missing": "마크다운 판 없음",
       "md-orphan": "사람용 쪽 없는 마크다운 판",
       "md-alt-missing": "마크다운 alternate 링크 없음",
@@ -494,6 +519,7 @@ async function main() {
       for (const pr of list.slice(0, 60)) console.log(`- \`${pr.page}\` ${pr.detail}`);
       if (list.length > 60) console.log(`- … 외 ${list.length - 60}건`);
     }
+    console.log(`\n무거운 쪽(그림 빼고 받는 양/스크립트 KB): ${heavy.slice(0, 5).map(([p, w]) => `${p} ${w.total}/${w.script}`).join(" · ")}`);
     console.log("\n## 사이트맵에서 일부러 뺀 쪽\n\n| 쪽 | 이유 |\n|---|---|");
     for (const [re, why] of SITEMAP_EXCLUDED) {
       const found = excludedRows.filter(([p]) => re.test(p)).map(([p]) => p);

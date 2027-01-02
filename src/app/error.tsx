@@ -1,7 +1,7 @@
 "use client"; // 오류 경계는 클라이언트 컴포넌트여야 한다(Next 16 error.js — 다시 시도 = retry)
 
 import { useEffect } from "react";
-import Link from "next/link";
+import Link from "@/components/Link";
 import Container from "@/components/Container";
 
 // 2026-10-22 프론트엔드 패턴(에러 경계) 적용: 화면 조각 하나가 오류를 내도 머리말·바닥글은 남기고 이 안내만 보인다(전에는 사이트 전체가 'Application error' 흰 화면)

@@ -1,5 +1,5 @@
 import Image from 'next/image'
-import Link from 'next/link'
+import Link from '@/components/Link'
 import type { Product } from '@/lib/products'
 import { placesOf } from '@/lib/credibility'
 import type { ProductMedia } from '@/lib/product-media'

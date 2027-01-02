@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { pageMeta } from "@/lib/seo";
 import { site } from "@/lib/site";
 import Container from "@/components/Container";

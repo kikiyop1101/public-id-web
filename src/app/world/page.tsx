@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { pageMeta } from '@/lib/seo'
 import WorldClient from './WorldClient'
-import Link from 'next/link'
+import Link from '@/components/Link'
 import BreadcrumbLd from '@/components/BreadcrumbLd'
 
 export const metadata: Metadata = pageMeta({

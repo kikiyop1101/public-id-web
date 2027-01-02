@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { won } from "@/lib/os-lineup";
 import { site } from "@/lib/site";
 import { bankName, statusKo } from "@/lib/bank-codes";

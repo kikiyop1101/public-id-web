@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { pageMeta } from '@/lib/seo'
-import Link from 'next/link'
+import Link from '@/components/Link'
 import Image from 'next/image'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { getCardImage } from '@/lib/product-media'

@@ -1,3 +1,4 @@
+import { calmly } from "../../../lib/when-shown";
 import { type Light, mount } from "../mount";
 import { type HallId, PLANS } from "./plans";
 import type { Art, Show } from "./stand";
@@ -49,10 +50,10 @@ grab.addEventListener("pointercancel", () => { grip = null; });
 grab.addEventListener("pointerleave", () => { if (art) { spot(new PointerEvent("pointermove", { clientX: -9999, clientY: -9999 })); art = null; hold(); } });
 
 const ratios = Object.fromEntries(show.draft.map((a, i) => [`p${i}`, { w: a.w, h: a.h, a: new Uint8Array(0) }]));
-mount(one<HTMLCanvasElement>("canvas"), {
+calmly(() => mount(one<HTMLCanvasElement>("canvas"), {
   plans: PLANS, order, back: "hall", worker: () => new Worker(worker), masks: async () => async (id) => (id === "draft" ? ratios : {}),
   stand: async (s, _small, still) => { const x = await (await import("./stand")).standHall(s, show, still); pick = x.pick; if (new URLSearchParams(location.search).has("bare")) x.group.visible = false; return x; },
   onScene: (id) => { if (id !== now) say(id as HallId); },
   onReady: (l) => { light = l; root.dataset.state = "on"; if (now !== order[0]) l.go(now); beat(); },
   onFail: () => { light = null; pick = null; auto = false; root.dataset.state = "off"; one<HTMLSourceElement>("picture source").srcset = "/assets/light/end-tall.webp"; one<HTMLImageElement>("picture img").src = "/assets/light/end-wide.webp"; beat(); spare(); },
-});
+}));

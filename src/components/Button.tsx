@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/Link";
 import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
@@ -52,7 +52,7 @@ export default function Button({
     }
     return (
       // /os/demo = 정적 데모로 넘기는 주소라 미리 불러오기(RSC)가 404를 낸다
-      <Link href={href} prefetch={href === "/os/demo" ? false : undefined} className={cls}>
+      <Link href={href} className={cls}>
         {children}
       </Link>
     );

@@ -1,12 +1,14 @@
 "use client";
 
 import Script from "next/script";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { track } from "@vercel/analytics";
+import { Analytics } from "@vercel/analytics/next";
 import { leadEvent } from "@/lib/lead-event";
 import { site } from "@/lib/site";
 import { STORE_HOSTS } from "@/lib/store-link";
 import { captureUtm, readUtm } from "@/lib/utm";
+import { whenShown } from "@/lib/when-shown";
 
 // 체류시간 "시계" (2026-09-08 체류시간 기획안 0주차).
 // 1) GA4 — NEXT_PUBLIC_GA_ID(G-XXXX)가 있을 때만 로드. 참여시간·참여율 정본.
@@ -78,17 +80,39 @@ function LeadClicks() {
   return null;
 }
 
+/** GA4 태그(160KB)는 손님이 처음 움직일 때, 가만히 읽으면 열린 지 5초 뒤에 받는다(2027-01-02) — 화면이 뜨는 동안 길을 막지 않게.
+ *  5초 안에 손 한 번 대지 않고 나간 방문은 GA4에 안 남고 버셀 집계에는 그대로 남는다. */
+const HANDS = ["pointerdown", "keydown", "scroll", "mousemove"] as const;
+function useTagTime(): boolean {
+  const [go, setGo] = useState(false);
+  useEffect(() => {
+    const on = () => setGo(true);
+    const id = window.setTimeout(on, 5000);
+    for (const h of HANDS) addEventListener(h, on, { once: true, passive: true });
+    return () => {
+      window.clearTimeout(id);
+      for (const h of HANDS) removeEventListener(h, on);
+    };
+  }, []);
+  return go;
+}
+
+/** 미리 그려 둔 쪽(layout.tsx SPECULATION)은 손님이 정말 열었을 때부터 센다 — 안 연 쪽이 방문으로 잡히지 않게 */
 export default function SiteAnalytics() {
+  const [shown, setShown] = useState(false);
+  useEffect(() => whenShown(() => setShown(true)), []);
+  return shown ? <Tags /> : null;
+}
+
+function Tags() {
+  const tag = useTagTime();
   return (
     <>
+      {/* 방문자 측정 — 어느 경로로 들어와 어디서 이탈하는지 실측(2026-08-20 신설). 쿠키 없음. */}
+      <Analytics />
       {GA_ID && (
         <>
-          {/* lazyOnload(2026-09-28): afterInteractive는 head에 preload를 실어 176KB 태그가 첫 화면 CSS·히어로와 대역폭을 다퉜다.
-              load 이후 idle에 받아도 페이지뷰·참여시간 집계는 같다. (홈 휴대폰 LCP가 늦던 진짜 원인은 globals.css hero-rise의 opacity였다 — 2026-12-22) */}
-          <Script
-            src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}
-            strategy="lazyOnload"
-          />
+          {tag && <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} strategy="afterInteractive" />}
           {/* 이 줄은 받아 오는 것이 없어 먼저 둔다 — 태그가 오기 전에 누른 것도 dataLayer에 쌓였다가 함께 간다(2026-12-23, 0~3초 안의 누름이 사라졌다) */}
           <Script id="ga4-init" strategy="afterInteractive">
             {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${GA_ID}',{anonymize_ip:true});`}

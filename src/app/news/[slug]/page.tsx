@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Fragment } from "react";
 import { pageMeta } from "@/lib/seo";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { notFound } from "next/navigation";
 import Container from "@/components/Container";
 import BreadcrumbLd from "@/components/BreadcrumbLd";

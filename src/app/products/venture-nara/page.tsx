@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
-import Link from 'next/link'
+import Link from '@/components/Link'
 import { pageMeta } from '@/lib/seo'
 import { site } from '@/lib/site'
 import Button from '@/components/Button'
@@ -116,7 +116,6 @@ function ModelBuy({ it }: { it: VnItem }) {
         </a>
         <Link
           href={modelQuote(it.name, it.size, it.code)}
-          prefetch={false}
           aria-label={`${label} 견적 받기`}
           className="inline-flex min-h-11 items-center font-normal text-ink-soft underline-offset-4 hover:underline"
         >

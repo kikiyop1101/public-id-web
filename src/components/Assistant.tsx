@@ -1,7 +1,8 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/Link";
 import { useEffect, useRef, useState } from "react";
+import { whenShown } from "@/lib/when-shown";
 
 type Msg = { role: "user" | "assistant"; content: string };
 
@@ -13,6 +14,9 @@ const GREETING: Msg = {
 
 // 처음 열었을 때 누르면 바로 묻는 질문(2026-12-23 — 빈 입력칸만 있어 무엇을 물을지 막막했다)
 const STARTERS = ["주차장 바닥 표시", "노란발자국 가격", "우리회사OS가 뭔가요?", "견적서는 어떻게 받나요?"];
+
+// 쪽을 옮겨도 나누던 대화가 이어지게 이 탭에만 남긴다(2027-01-02, 링크가 브라우저 원래 이동이 되면서). 탭을 닫으면 사라진다
+const CHAT = "pi_chat";
 
 // **굵게** 마크다운만 가볍게 굵은 글씨로 렌더(말풍선에 별표가 그대로 보이지 않게).
 function renderText(text: string) {
@@ -36,6 +40,23 @@ export default function Assistant() {
   const inputRef = useRef<HTMLInputElement>(null);
   const launcherRef = useRef<HTMLButtonElement>(null);
   const wasOpenRef = useRef(false);
+  const backRef = useRef(false); // 앞 쪽에서 이어 연 것 — 휴대폰 자판이 저절로 올라오지 않게 입력칸을 잡지 않는다
+
+  useEffect(() => whenShown(() => {
+    try {
+      const v = JSON.parse(sessionStorage.getItem(CHAT) ?? "null") as { open: boolean; messages: Msg[] } | null;
+      if (!v) return;
+      backRef.current = v.open;
+      setMessages(v.messages);
+      setOpen(v.open);
+    } catch {} // 저장소가 막힌 브라우저 — 쪽마다 새 대화
+  }), []);
+  useEffect(() => {
+    try {
+      if (open || messages.length > 1) sessionStorage.setItem(CHAT, JSON.stringify({ open, messages }));
+      else sessionStorage.removeItem(CHAT);
+    } catch {}
+  }, [open, messages]);
 
   useEffect(() => {
     const el = scrollRef.current;
@@ -67,7 +88,8 @@ export default function Assistant() {
       return;
     }
     wasOpenRef.current = true;
-    inputRef.current?.focus();
+    if (!backRef.current) inputRef.current?.focus();
+    backRef.current = false;
     const onEsc = (e: KeyboardEvent) => {
       if (e.key === "Escape") setOpen(false);
     };

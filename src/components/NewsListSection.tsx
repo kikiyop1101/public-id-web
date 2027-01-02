@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/Link";
 import Container from "@/components/Container";
 
 // 소식(/news) 목록. 2026-11-17 '전체 소식 / 보도자료' 탭을 없앴다 — 게시물이 전부 보도자료라 두 탭이 같은 목록이었다

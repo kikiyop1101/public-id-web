@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { pageMeta } from '@/lib/seo'
-import Link from 'next/link'
+import Link from '@/components/Link'
 import ReportForm from '@/components/ReportForm'
 import BreadcrumbLd from '@/components/BreadcrumbLd'
 

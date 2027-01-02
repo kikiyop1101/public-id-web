@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { pageMeta } from "@/lib/seo";
 import PageHero from "@/components/PageHero";
 import Container from "@/components/Container";
@@ -53,7 +53,6 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
                   <li key={h.href}>
                     <Link
                       href={h.href}
-                      prefetch={false} /* 정적 화면(/os/demo·/diorama)은 미리 받기 요청이 404가 된다 — 2026-12-04 */
                       {...(h.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                       className="group block rounded-2xl border border-line bg-white p-5 shadow-sm transition hover:border-teal sm:p-6"
                     >

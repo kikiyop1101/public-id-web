@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/Link";
 import Image from "next/image";
 import dynamic from "next/dynamic";
 import { usePathname } from "next/navigation";
@@ -148,7 +148,6 @@ export default function Header() {
                     <Link
                       key={c.href}
                       href={c.href}
-                      prefetch={c.href === "/diorama" || c.href === "/os/demo" ? false : undefined}
                       className="block whitespace-nowrap rounded-lg px-3 py-2 text-sm text-ink-soft transition-colors hover:bg-cloud hover:text-ink"
                     >
                       {c.label}
@@ -278,7 +277,6 @@ export default function Header() {
                   <Link
                     key={c.href}
                     href={c.href}
-                    prefetch={c.href === "/diorama" || c.href === "/os/demo" ? false : undefined}
                     onClick={() => setOpen(false)}
                     className="flex min-h-11 items-center break-keep rounded-lg px-3 py-2 text-sm text-ink-soft hover:bg-cloud hover:text-ink"
                   >

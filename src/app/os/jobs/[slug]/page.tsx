@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
+import Link from '@/components/Link'
 import { notFound } from 'next/navigation'
 import { pageMeta } from '@/lib/seo'
 import { OS_JOB_DETAILS, OS_QUOTE_STORE, osJobBySlug } from '@/lib/os-jobs'

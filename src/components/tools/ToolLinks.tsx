@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/Link";
 import type { ReactNode } from "react";
 import { gaEvent, leadEvent } from "@/lib/lead-event";
 import type { DocKind } from "@/lib/doc-sheet";

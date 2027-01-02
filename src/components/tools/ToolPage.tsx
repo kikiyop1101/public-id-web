@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/Link";
 import BreadcrumbLd from "@/components/BreadcrumbLd";
 import Container from "@/components/Container";
 import FaqBlock from "@/components/FaqBlock";

@@ -1,7 +1,6 @@
 "use client";
 
-import Link from "next/link";
-import { useRouter } from "next/navigation";
+import Link from "@/components/Link";
 import { useId, useMemo, useState } from "react";
 import type { SearchEntry } from "@/lib/search-index";
 
@@ -30,7 +29,6 @@ function match(index: SearchEntry[], q: string): SearchEntry[] {
 }
 
 export default function HeroAsk() {
-  const router = useRouter();
   const listId = useId();
   const [mode, setMode] = useState<Mode>("find");
   const [q, setQ] = useState("");
@@ -53,7 +51,7 @@ export default function HeroAsk() {
       ask(text);
       setQ("");
     } else {
-      router.push(`/search?q=${encodeURIComponent(text)}`);
+      location.assign(`/search?q=${encodeURIComponent(text)}`);
     }
   };
 

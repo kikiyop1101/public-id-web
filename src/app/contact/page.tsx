@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { pageMeta } from "@/lib/seo";
 import PageHero from "@/components/PageHero";
 import Container from "@/components/Container";
-import Link from "next/link";
+import Link from "@/components/Link";
 import ContactForm from "@/components/ContactForm";
 import { site } from "@/lib/site";
 import BreadcrumbLd from "@/components/BreadcrumbLd";

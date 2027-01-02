@@ -1,7 +1,6 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { useRouter } from "next/navigation";
 import { SEARCH_INDEX, SEARCH_GROUPS, type SearchEntry } from "@/lib/search-index";
 
 // 사이트 전체 검색 (2026-08-26 — 대표: "메뉴·페이지 줄이긴 싫고 찾기 쉽게").
@@ -20,7 +19,6 @@ export default function SearchDialog({
 }
 
 function SearchPanel({ onClose }: { onClose: () => void }) {
-  const router = useRouter();
   const inputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
   const [q, setQ] = useState("");
@@ -60,10 +58,10 @@ function SearchPanel({ onClose }: { onClose: () => void }) {
       if (entry.external) {
         window.open(entry.href, "_blank", "noopener,noreferrer");
       } else {
-        router.push(entry.href);
+        location.assign(entry.href);
       }
     },
-    [onClose, router],
+    [onClose],
   );
 
   // 마운트 시 포커스 + 바디 스크롤 잠금. 닫히면 열기 전 요소(검색 버튼)로 포커스를 돌려준다.

@@ -1,7 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { track } from "@vercel/analytics";
 import type { ReactNode } from "react";
 import { readUtm } from "@/lib/utm";

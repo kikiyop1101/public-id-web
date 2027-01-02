@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { pageMeta } from '@/lib/seo'
-import Link from 'next/link'
+import Link from '@/components/Link'
 import { PRODUCTS } from '@/lib/products'
 import { getProductMedia } from '@/lib/product-media'
 import Container from '@/components/Container'

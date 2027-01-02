@@ -1,15 +1,12 @@
 import type { Metadata } from "next";
 import { Poppins } from "next/font/google";
 import "./globals.css";
-// 프리텐다드 공식 다이나믹 서브셋(92분할) — 페이지에 쓰인 유니코드 조각만 로드.
-// 근거: 2026-08-26 PSI 실측에서 단일 2MB 가변 woff2가 모바일 LCP를 14.5s로 만들었음.
-import "./pretendard-dynamic.css";
-// 우리 쪽들이 실제로 쓰는 글자 두 묶음 — 92조각보다 뒤에 둬야 이쪽이 먼저 쓰인다(2026-12-31, scripts/font-core.py)
+// 우리 쪽들이 실제로 쓰는 글자 한 묶음(2026-12-31, scripts/font-core.py). 여기 없는 글자(손님이 적은 드문 글자)만
+// 공식 92조각(public/fonts/pretendard-dynamic)에서 온다 — 그 목록은 화면이 다 뜬 뒤에 부른다(아래 REST_FONT, 2027-01-02)
 import "./pretendard-core.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Assistant from "@/components/Assistant";
-import { Analytics } from "@vercel/analytics/next";
 import SiteAnalytics from "@/components/SiteAnalytics";
 import { site } from "@/lib/site";
 import Script from "next/script";
@@ -18,6 +15,7 @@ const poppins = Poppins({
   subsets: ["latin"],
   weight: ["500", "600", "700", "800"],
   variable: "--font-poppins",
+  preload: false, // 숫자 몇 곳에만 쓴다 — 먼저 받으면 첫 글자가 늦는다(2027-01-02)
   display: "swap",
 });
 
@@ -81,6 +79,24 @@ export const metadata: Metadata = {
 // 로드와 글꼴이 끝나 한가해지면 한 칸씩 나눠 끈다(2026-12-23, 한꺼번에 끄면 휴대폰에서 0.3초 넘게 멈췄다) — 끝까지 켜 두니 화면을 읽는 AI 도구가 글을 절반도 못 읽었다(/os 1,513자 → 5,198자).
 // 끌 때 화면 1/3 지점의 요소가 제자리에 있도록 스크롤을 직접 보정한다(크롬 스크롤 앵커링은 content-visibility 해제를 보정하지 않았다).
 const CV_BOOT = `(function(){try{var n=performance.getEntriesByType("navigation")[0];if(location.hash||(n&&n.type!=="navigate"))return;var d=document.documentElement;d.setAttribute("data-cv-boot","");var h=history,P=h.pushState,R=h.replaceState;function keep(f){var el=document.elementFromPoint(innerWidth/2,innerHeight/3),y0=el&&el!==d&&el!==document.body?el.getBoundingClientRect().top:null;f();if(y0!==null){var dy=el.getBoundingClientRect().top-y0;if(dy)scrollTo({top:scrollY+dy,behavior:"instant"})}}function off(){keep(function(){d.removeAttribute("data-cv-boot")});removeEventListener("popstate",off);removeEventListener("hashchange",off);document.removeEventListener("click",c,true);if(h.pushState===p)h.pushState=P;if(h.replaceState===r)h.replaceState=R}function c(e){var a=e.target&&e.target.closest&&e.target.closest("a[href]");if(a)off()}function w(f){return function(s,t,u){if(u!=null&&String(u).indexOf("#")>-1)off();return f.apply(this,arguments)}}var p=w(P),r=w(R);h.pushState=p;h.replaceState=r;addEventListener("popstate",off);addEventListener("hashchange",off);document.addEventListener("click",c,true);addEventListener("load",function(){(document.fonts&&document.fonts.ready||Promise.resolve()).then(function(){var I=window.requestIdleCallback||function(f){setTimeout(f,60)},L=[].slice.call(document.querySelectorAll(".cv-defer"));(function step(){I(function(){if(!d.hasAttribute("data-cv-boot"))return;var x=L.shift();if(!x)return off();keep(function(){x.style.contentVisibility="visible"});step()},{timeout:2000})})()})})}catch(e){}})();`;
+
+// 92조각 글꼴 목록(56KB)은 화면을 막지 않게 다 뜬 뒤에 부른다. 맨 앞에 넣어야 같은 글자면 core가 이긴다(순서를 바꾸면 쪽마다 평균 410KB를 다시 받는다).
+const REST_CSS = "/fonts/pretendard-dynamic/list-1.3.9.css";
+const REST_FONT = `addEventListener("load",function(){setTimeout(function(){var l=document.createElement("link");l.rel="stylesheet";l.href="${REST_CSS}";document.head.prepend(l)},0)})`;
+
+// 다음 쪽 미리 그려 두기(2027-01-02, 크롬·엣지·삼성 인터넷·사파리 27.3) — 링크에 손이 가거나 눈앞에 머물면 브라우저가 최대 두 쪽을 뒤에서 그려 두고, 누르면 바로 바꿔 보인다.
+// 데이터 절약·배터리 절약·램이 적은 기기에서는 브라우저가 스스로 끈다. 방문 집계와 3D는 정말 열 때 시작한다(lib/when-shown.ts).
+// NEVER = 서버가 그때그때 그리거나(돈·개인 화면) 따로 된 정적 쪽 · LATE = 지도·게임·영상처럼 열자마자 많이 받는 쪽이라 글만 미리 받는다.
+const NEVER = ["/pis*", "/pis/*", "/api/*", "/admin*", "/admin/*", "/p/*", "/shop*", "/shop/*", "/search*", "/os/pay*", "/os/pay/*", "/os/demo*", "/safety-map/*", "/safety-report/*", "/diorama*", "/office*", "/ai-note*", "/*-anatomy*", "/*.*"];
+const LATE = ["/safety-map", "/safety-game", "/campaign-game", "/world", "/videos", "/webtoon"];
+const links = (...more: object[]) => ({ and: [{ href_matches: "/*" }, { not: { href_matches: NEVER } }, { not: { selector_matches: "[target=_blank],[download],[data-soft]" } }, ...more] });
+const SPECULATION = JSON.stringify({
+  prerender: [{ where: links({ not: { href_matches: LATE } }), eagerness: "moderate" }],
+  prefetch: [{ where: links({ href_matches: LATE }), eagerness: "moderate" }],
+});
+
+// 미리 그려 두는 쪽은 크롬이 글자 배치를 누른 뒤로 미룬다(느린 휴대폰에서 0.5초) — 뒤에 있는 동안 높이를 한 번 물어 배치까지 끝내 둔다
+const PRE_LAYOUT = `if(document.prerendering){var f=function(){if(document.prerendering)document.body.offsetHeight};document.addEventListener("DOMContentLoaded",function(){f();document.fonts.ready.then(f)});addEventListener("load",function(){f();document.fonts.ready.then(f);setTimeout(f,300)})}`;
 
 export default function RootLayout({
   children,
@@ -199,6 +215,9 @@ export default function RootLayout({
     <html lang="ko" className={poppins.variable} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: CV_BOOT }} />
+        <script dangerouslySetInnerHTML={{ __html: REST_FONT }} />
+        <script dangerouslySetInnerHTML={{ __html: PRE_LAYOUT }} />
+        <script type="speculationrules" dangerouslySetInnerHTML={{ __html: SPECULATION }} />
       </head>
       <body className="min-h-dvh bg-paper text-ink antialiased">
         <script
@@ -215,6 +234,7 @@ export default function RootLayout({
         />
         <noscript>
           <style>{`.reveal{opacity:1!important;transform:none!important}`}</style>
+          <link rel="stylesheet" href={REST_CSS} />
         </noscript>
         <a
           href="#main"
@@ -232,9 +252,7 @@ export default function RootLayout({
         <main id="main">{children}</main>
         <Footer />
         <Assistant />
-        {/* 방문자 측정 — 어느 경로로 들어와 어디서 이탈하는지 실측(2026-08-20 신설). 쿠키 없음. */}
-        <Analytics />
-        {/* 체류시간 시계(2026-09-08): GA4는 env ID가 있을 때만, 참여시간 비콘(30·60·180초)은 항상. */}
+        {/* 방문 집계(버셀)와 체류시간 시계(2026-09-08): GA4는 env ID가 있을 때만, 참여시간 비콘(30·60·180초)은 항상. */}
         <SiteAnalytics />
         {/* WebMCP(2026-10-08) — 이 페이지를 연 브라우저 에이전트가 사이트 검색·마크다운 읽기를 도구로 쓴다. 지원 안 하는 브라우저에선 아무 일도 안 한다 */}
         <Script src="/webmcp.js" strategy="lazyOnload" />

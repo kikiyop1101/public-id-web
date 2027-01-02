@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { pageMeta } from "@/lib/seo";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/Link";
 import PhotoHero from "@/components/PhotoHero";
 import Button from "@/components/Button";
 import Container from "@/components/Container";

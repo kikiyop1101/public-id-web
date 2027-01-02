@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
-import Link from 'next/link'
+import Link from '@/components/Link'
 import { pageMeta } from '@/lib/seo'
 import { OS_FAQ, OS_INDUSTRY, OS_JOBS, OS_PRICE, OS_STEPS, OS_SUMMARY, OS_TIERS, won } from '@/lib/os-lineup'
 import ScanClient from '@/components/ScanClient'

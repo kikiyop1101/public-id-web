@@ -1,6 +1,7 @@
 'use client'
 
-import Link from 'next/link'
+import SoftLink from 'next/link' // 같은 쪽 신청서로 구성을 넘길 때만 — 쪽을 새로 열면 적던 글이 지워진다
+import Link from '@/components/Link'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { track } from '@vercel/analytics'
 import { cn } from '@/lib/cn'
@@ -546,13 +547,15 @@ export default function EstimateClient() {
                 )}
               </p>
             </div>
-            <Link
+            <SoftLink
+              prefetch={false}
+              data-soft=""
               href={quoteHref}
               onClick={() => cta('/quote')}
               className="inline-flex h-11 shrink-0 items-center justify-center rounded-full bg-arch px-5 text-sm font-semibold text-white"
             >
               이 구성으로 견적 신청
-            </Link>
+            </SoftLink>
           </div>
         </div>
       )}
@@ -686,7 +689,9 @@ function SummaryCard({
       </p>
 
       <div className="mt-5 flex flex-col gap-2">
-        <Link
+        <SoftLink
+          prefetch={false}
+          data-soft=""
           href={quoteHref}
           onClick={() => onCta('/quote')}
           aria-disabled={empty}
@@ -696,7 +701,7 @@ function SummaryCard({
           )}
         >
           이 구성으로 견적 신청
-        </Link>
+        </SoftLink>
         <Link
           href={`/contact?msg=${encodeURIComponent('[견적 상담] ')}`}
           onClick={() => onCta('/contact')}
@@ -818,13 +823,15 @@ function BudgetView({
           설치 장소와 예산을 알려주시면 규격·수량을 예산 안에서 맞춰 제안드립니다.
         </p>
         <div className="mt-5 flex flex-col gap-2">
-          <Link
+          <SoftLink
+            prefetch={false}
+            data-soft=""
             href={`/quote?items=${encodeURIComponent(`[예산 문의]\n예산: ${won(budget)}\n설치 장소·품목: `)}#apply`}
             onClick={() => onCta('/quote#budget')}
             className="inline-flex h-12 items-center justify-center rounded-full bg-arch px-6 text-[15px] font-semibold text-white transition hover:brightness-105"
           >
             예산으로 견적 신청
-          </Link>
+          </SoftLink>
           <Link
             href={`/contact?msg=${encodeURIComponent('[견적 상담] ')}`}
             onClick={() => onCta('/contact#budget')}

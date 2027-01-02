@@ -62,6 +62,8 @@
 :root {
   /* signature arch gradient (lime → teal), the logo's bridge motif */
   --arch: linear-gradient(95deg, #CADA1F 0%, #7cc63f 42%, #069CBB 100%);
+  /* 본문 글꼴 — 파일은 pretendard-core.css(우리 글자 한 묶음)와 public/fonts/pretendard-dynamic(드문 글자) */
+  --font-pretendard: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, 'Helvetica Neue', 'Segoe UI', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
 }
 
 html {

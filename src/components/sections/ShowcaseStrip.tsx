@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/Link";
 import Container from "@/components/Container";
 import SwipeRow from "@/components/SwipeRow";
 

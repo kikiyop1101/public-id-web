@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import Link from '@/components/Link'
 import { osJobBySlug } from '@/lib/os-jobs'
 import { OS_UPDATES } from '@/lib/os-updates'
 

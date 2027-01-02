@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import Link from '@/components/Link'
 import { OS_JOB_DETAILS } from '@/lib/os-jobs'
 
 // 10가지 일 이동 줄 — 지금 일은 굵게 + 청록 밑줄. 좁은 화면에서는 가로로 밀어 본다.

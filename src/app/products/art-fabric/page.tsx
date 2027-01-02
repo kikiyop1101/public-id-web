@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { pageMeta } from '@/lib/seo'
 import Image from 'next/image'
-import Link from 'next/link'
+import Link from '@/components/Link'
 import PageHero from '@/components/PageHero'
 import Container from '@/components/Container'
 import artworks from '@/data/artworks.json'
@@ -52,7 +52,6 @@ function ArtCard({ art, compact = false }: { art: Artwork; compact?: boolean }) 
         {/* 그림이 132점이라 미리 받기는 끈다 */}
         <Link
           href={artQuote(art)}
-          prefetch={false}
           aria-label={`${art.title} 견적 받기`}
           className="-mb-2 inline-flex min-h-11 items-center text-sm font-semibold text-teal-700 underline underline-offset-4 hover:no-underline"
         >

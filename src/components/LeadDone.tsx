@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import Link from "next/link";
+import Link from "@/components/Link";
 import LeadPhotoStatus, { type LeadPhotos } from "@/components/LeadPhotoStatus";
 import { site } from "@/lib/site";
 

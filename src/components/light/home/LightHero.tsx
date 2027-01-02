@@ -1,7 +1,8 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/Link";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { calmly } from "@/lib/when-shown";
 import { mount, type Light } from "../mount";
 import css from "./hero.module.css";
 import { masksOf } from "./masks";
@@ -28,13 +29,14 @@ export default function LightHero({ news, count }: { news: { slug: string; title
   const [id, setId] = useState<SceneId>(ORDER[0]), [auto, setAuto] = useState(true), [state, setState] = useState<"wait" | "on" | "off">("wait");
   const root = useRef<HTMLElement>(null), canvas = useRef<HTMLCanvasElement>(null), light = useRef<Light>(null), grip = useRef<{ x: number; y: number } | null>(null), picked = useRef<SceneId | null>(null), now = SCENES.find((s) => s.id === id)!;
 
-  useEffect(() => mount(canvas.current!, {
+  // 3D는 첫 화면이 다 뜨고 한가해진 뒤, 손님이 정말 열었을 때 켠다(2027-01-02) — 글·사진과 길을 다투지 않게. 그동안은 찍어 둔 그림이 선다
+  useEffect(() => calmly(() => mount(canvas.current!, {
     plans: PLANS, order: ORDER, back: "plaza", masks: masksOf,
     worker: () => new Worker(new URL("./worker.ts", import.meta.url), { type: "module" }),
     stand: async (...a) => (await import("./stand")).standGate(...a),
     // 3D가 준비되기 전에 고른 장면은 준비되면 그리로 간다
     onScene: (x) => setId(light.current ? (x as SceneId) : (picked.current ?? (x as SceneId))), onReady: (l) => { light.current = l; setState("on"); if (picked.current) l.go(picked.current); }, onFail: () => { light.current = null; setId(ORDER[0]); setState("off"); },
-  }), []);
+  })), []);
 
   // 내린 만큼(0~1)을 화면과 카메라에 함께 준다
   useEffect(() => {

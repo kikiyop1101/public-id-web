@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { site } from "@/lib/site";
 
 // 2026-12-31 첫 화면과 짝이 되는 마지막 장면: 같은 밤 광장의 빛의 아치. 글은 아치 안에, 단추는 젖은 바닥에 비친 빛 위에 놓는다.
